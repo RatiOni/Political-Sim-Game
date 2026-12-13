@@ -1,0 +1,66 @@
+{
+  "kinds": {
+    "improve": {"label": "Improve relations", "group": "Relations", "blurb": "Slow, patient work on their ministers; trust and goodwill build month by month.", "months": 4, "load": 0.10},
+    "meet": {"label": "Meet the leader", "group": "Relations", "blurb": "One meeting, face to face; their leader's trust jumps at once.", "months": 1, "load": 0.08, "opposition_months": 0},
+    "trade": {"label": "Trade agreement", "group": "Money", "blurb": "Open your markets to each other: more trade and growth, and a step into their camp.", "months": 6, "load": 0.16},
+    "aid": {"label": "Seek aid or a loan", "group": "Money", "blurb": "Borrow from them to ease the debt, on whatever terms they set.", "months": 4, "load": 0.14},
+    "isf": {"label": "Renegotiate with the ISF", "group": "Money", "blurb": "Agree new terms with the Fund to free the money it is holding back.", "months": 2, "load": 0.14},
+    "bloc": {"label": "Join or leave a bloc", "group": "Alliances", "blurb": "Sign up to a bloc, or walk out of one; every power will take note.", "months": 4, "load": 0.18},
+    "guarantee": {"label": "Defence guarantee", "group": "Alliances", "blurb": "Promise to fight for each other; their rivals will count you as an enemy.", "months": 5, "load": 0.16},
+    "sanction": {"label": "Sanction or condemn", "group": "Pressure", "blurb": "Take a public stand against them, in words or in trade.", "months": 2, "load": 0.12},
+    "play_off": {"label": "Play them off", "group": "Pressure", "blurb": "Let two rival powers bid for you, while both still want you.", "months": 3, "load": 0.12},
+    "withdraw": {"label": "End an agreement", "group": "Pressure", "blurb": "Tear up a treaty; they will not forget it.", "months": 1, "load": 0.04}
+  },
+  "terms": {
+    "aid": {
+      "reforms": {"label": "Reform loan", "blurb": "The Concert lends cheaper if you reform; labour will hate the cuts.", "rate_cut": 0.005, "amount_mult": 1.0, "trust_extra": 0.03, "effects": {"faction_loyalty_deltas": {"@reform": 0.03, "@labour": -0.04}}},
+      "political": {"label": "Political loan", "blurb": "Krasova lends more, but wants your votes abroad; reformers will object.", "rate_cut": 0.0, "amount_mult": 1.3, "trust_extra": 0.03, "effects": {"faction_loyalty_deltas": {"@nationalist": 0.05, "@reform": -0.05}}},
+      "ports": {"label": "Ports-for-loan deal", "blurb": "Hanlin lends against port use and mining rights; nationalists will object.", "rate_cut": 0.003, "amount_mult": 1.2, "trust_extra": 0.03, "trade_volume": 300.0, "effects": {"faction_loyalty_deltas": {"@nationalist": -0.04}}},
+      "plain": {"label": "Plain loan", "blurb": "A loan at the usual rate, with no strings.", "rate_cut": 0.0, "amount_mult": 1.0, "trust_extra": 0.0, "effects": {}}
+    },
+    "sanction": {
+      "condemn": {"label": "Condemn in public", "blurb": "Speak out against them; trust falls and your nationalists cheer.", "months": 1, "load": 0.06},
+      "sanction": {"label": "Impose sanctions", "blurb": "Cut off trade; they suffer, your exporters too, and the ministry keeps working on it.", "months": 3, "load": 0.14},
+      "lift": {"label": "Lift sanctions", "blurb": "Let trade start again, from nothing.", "months": 1, "load": 0.05}
+    },
+    "bloc": {
+      "concert_application": {"months": 2},
+      "concert_agreement": {"months": 6},
+      "meridian_partnership": {"months": 4},
+      "meridian_guarantee": {"months": 6},
+      "union_observer": {"months": 3},
+      "union_member": {"months": 6},
+      "union_leave": {"months": 1}
+    }
+  },
+  "lines": {
+    "started": "{label} with {country} has begun. About {months} months.",
+    "done_improve": "The work with {country} pays off. Relations are warmer.",
+    "done_meet_opposition": "You met {leader} of {country}. They will remember it.",
+    "done_play_off": "{target} matched the rival offer. Aid comes in for a year.",
+    "failed_play_off": "{target} saw through it. Their trust drops.",
+    "fell_through": "{label} with {country} fell through: {reason}",
+    "cancelled": "{label} with {country} is called off.",
+    "lapsed": "The new government drops {count} of your foreign initiatives.",
+    "loyalty_note": "{minister} is {loyalty}% loyal, and it costs Foreign Affairs {lost}% of its capacity.",
+    "no_minister": "Foreign Affairs has no minister and runs at a fraction of its capacity.",
+    "load_text": "Foreign Affairs is at {load}% of capacity.",
+    "overload_text": "Foreign Affairs is at {load}% of capacity; everything runs at {pace}% speed.",
+    "opposition_note": "Out of office you can only meet foreign leaders. The rest is the government's.",
+    "government_only": "Only the government can do this.",
+    "unknown": "That is not an initiative.",
+    "no_country": "No such country.",
+    "running": "{label} with {country} is already under way.",
+    "no_leader": "{country} has no leader you can meet.",
+    "cooldown_meet": "You met {leader} recently. Wait {months} months.",
+    "lender_busy": "You are still repaying a loan from {country}.",
+    "no_trust": "{leader} won't lend: trust is too low (needs {needed}%).",
+    "bloc_busy": "You are already negotiating with a bloc.",
+    "bloc_not_here": "{country} has no bloc for you to join or leave.",
+    "not_contested": "No two powers are bidding for you.",
+    "not_this_power": "Only the two powers bidding for you can be played.",
+    "play_off_cooldown": "You played the powers off recently. Wait {months} months.",
+    "prospect_good": "{leader} trusts you ({trust}%). It should work.",
+    "prospect_bad": "{leader} trusts you {trust}%, and it needs {needed}%. It will fail."
+  }
+}

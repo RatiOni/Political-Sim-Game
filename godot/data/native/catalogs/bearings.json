@@ -1,0 +1,9 @@
+{
+  "bearings": [
+    {"id": "market_state", "name": "Market or state", "low": "market", "high": "state", "even": "Even between market and state"},
+    {"id": "centre_regions", "name": "Central or regional spending", "low": "the centre", "high": "the regions", "even": "Even, centre and regions"},
+    {"id": "concert_krasova", "name": "Concert or Krasova", "low": "the Concert", "high": "Krasova", "even": "Even between Concert and Krasova"}
+  ],
+  "reading": "{n} toward {pole}",
+  "movers": {"state_administration": "State administration budget", "concert_share": "Concert influence", "krasova_share": "Krasova influence"}
+}

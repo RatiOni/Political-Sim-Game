@@ -1,0 +1,18 @@
+{
+  "report": {
+    "changed": "A new government takes office.",
+    "because": "The Reckoning left no party a majority.",
+    "look_at_region": "vetrenka"
+  },
+  "wire": [
+    "The Vetrenka ceasefire has held through the winter.",
+    "Vasca's loyalists are still at large in the Anera forests.",
+    "The ISF agreement signed in December binds the new government.",
+    "In Zavost, idle plants wait on parts made in Krasova."
+  ],
+  "world": [
+    "Krasova backs the authorities beyond the Vetrenka line.",
+    "Krasova wants Ardenia back in the Economic Union.",
+    "Solheim and the Concert wait to see what Ardenia will reform."
+  ]
+}

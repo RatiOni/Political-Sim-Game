@@ -1,0 +1,399 @@
+{
+  "templates": {
+    "world_crisis_border": [
+    "{a} and {b} send troops to their border.",
+    "Shots are fired on the border between {a} and {b}.",
+    "{a} and {b} face each other across a closed border."
+    ],
+    "world_crisis_trade": [
+    "{a} and {b} put tariffs on each other.",
+    "{a} and {b} are in a trade war.",
+    "{a} shuts its ports to goods from {b}."
+    ],
+    "world_crisis_war": [
+    "War breaks out between {a} and {b}.",
+    "{a} and {b} are at war.",
+    "{a} sends its army across the border of {b}."
+    ],
+    "world_crisis_backed": [
+    "{power} backs {side} against {other}.",
+    "{power} stands with {side}.",
+    "{power} sends help to {side}."
+    ],
+    "world_crisis_won": [
+    "{winner} wins and {loser} gives way.",
+    "{loser} gives in to {winner}.",
+    "{winner} gets its way. {loser} backs down."
+    ],
+    "world_crisis_defused": [
+    "{a} and {b} pull back from the brink.",
+    "Talks calm the dispute between {a} and {b}.",
+    "The crisis between {a} and {b} fades with no winner."
+    ],
+    "world_defection": [
+    "{country} leaves {from} and joins {to}.",
+    "{country} turns away from {from}. {to} takes it in.",
+    "{from} loses {country} to {to}."
+    ],
+    "world_responds": ["{country} moves closer to {power}.", "{power} is gaining ground in {country}.", "{country} leans towards {power}."],
+    "government_foreign_improve": ["{minister} works to improve ties with {target}.", "Foreign minister {minister} reaches out to {target}.", "{minister} seeks warmer ties with {target}."],
+    "government_foreign_cool": ["{minister} lets ties with {target} cool.", "Foreign minister {minister} turns cold on {target}.", "{minister} keeps {target} at a distance."],
+    "power_improve": ["{actor} courts {target}.", "{actor} works to win over {target}.", "{actor} reaches out to {target}."],
+    "power_pressure": ["{actor} presses {target}.", "{actor} leans on {target}.", "{actor} turns up the pressure on {target}."],
+    "power_sanction": ["{actor} puts sanctions on {target}.", "{target} is hit with sanctions by {actor}.", "{actor} sanctions {target}."],
+    "power_destabilise": ["{actor} works to destabilise {target}.", "{actor} stirs up trouble in {target}.", "{actor} tries to weaken {target} from inside."],
+    "power_guarantee": ["{actor} promises to defend {target}.", "{target} gets a defence promise from {actor}.", "{actor} says it will fight for {target}."],
+    "leader_election": ["{new} wins the election in {country}, replacing {old}.", "{country} votes out {old}. {new} takes over.", "{new} beats {old} in {country}."],
+    "leader_coup": ["The army removes {old} in {country}. {new} takes power.", "{old} is overthrown in {country}. {new} takes power.", "A coup in {country} ousts {old}. {new} takes over."],
+    "leader_death": ["{old} of {country} has died. {new} takes over.", "{country} mourns {old}. {new} succeeds them.", "{old} has died. {country} is now led by {new}."],
+    "leader_presidency": ["{new} of {country} takes the Concert's presidency.", "The Concert's presidency passes to {new} of {country}."],
+    "leader_statement": ["{speaker} answered in public.", "{speaker} gave this reply to the press.", "{speaker} spoke to the press.", "{speaker} replied in public."],
+    "budget_change": [
+      "{line} {direction} {points}: income {direction} about {income}% for {people} {group}."
+    ],
+    "world_deepen": [
+      "{actor} and {target} strengthen their ties.",
+      "{actor_leader} and {target_leader} deepen ties between {actor} and {target}.",
+      "{actor} and {target} draw closer, and their ties deepen.",
+      "{actor} builds closer ties with {target}."
+    ],
+    "world_undermine": [
+      "{actor} works to undermine {target}'s standing with its neighbours.",
+      "{actor} tries to undermine {target} abroad.",
+      "{actor_leader}'s government works to undermine {target}."
+    ],
+    "world_condemn": [
+      "{actor} condemns {target}.",
+      "{actor_leader} condemns {target} in public.",
+      "{actor}'s government condemns {target}."
+    ],
+    "world_trade_pact": [
+      "{actor} and {target} sign a trade pact.",
+      "{actor} signs a trade pact with {target}.",
+      "{actor_leader} and {target_leader} sign a trade pact."
+    ],
+    "world_court_player": [
+      "{actor_leader} says {actor} wants better relations with your government.",
+      "{actor_leader} reaches out to your government.",
+      "{actor} seeks warmer ties with your government."
+    ],
+    "world_pressure_player": [
+      "{actor_leader} puts pressure on your government, and relations with {actor} cool.",
+      "{actor} leans on your government.",
+      "{actor} puts diplomatic pressure on your government."
+    ],
+    "world_condemn_player": [
+      "{actor_leader} condemns your government.",
+      "{actor} formally condemns your government's conduct.",
+      "{actor} condemns your government in public."
+    ],
+    "protest": [
+      "PROTESTS — {leader} tells crowds protesting over {grievance} that {faction} 'will not be ignored'.",
+      "PROTESTS — {faction} supporters march through the capital over {grievance}.",
+      "PROTESTS — {leader} addresses {faction} voters protesting over {grievance}."
+    ],
+    "scandal": [
+      "⚠ SCANDAL — {minister} resigns from {portfolio}, saying the government has betrayed {faction}.",
+      "⚠ SCANDAL — {minister} quits {portfolio}, accusing the government of abandoning {faction}.",
+      "⚠ SCANDAL — {minister} resigns from the {portfolio} ministry, and {faction} welcomes it."
+    ],
+    "minister_appointed": [
+      "{minister} of the {party} joins the cabinet at {portfolio}.",
+      "{minister} of the {party} takes {portfolio}.",
+      "{portfolio} goes to {minister} of the {party}."
+    ],
+    "minister_dismissed": [
+      "{minister} of the {party} is dropped from {portfolio} in the reshuffle.",
+      "{minister} of the {party} is out at {portfolio}.",
+      "The reshuffle ends {minister}'s time at {portfolio}, a loss for the {party}."
+    ],
+    "rival_jibe": [
+      "{rival} of the {party} on {subject}: 'We said this months ago.'",
+      "{rival} of the {party} calls {subject} 'too little, too late'.",
+      "{rival} says {subject} will be judged by its results, 'and so will they'.",
+      "{rival} of the {party} asks who will pay for {subject}.",
+      "{rival} dismisses {subject} as 'a headline, not a policy'."
+    ],
+    "rival_jibe_sharp": [
+      "{rival} of the {party} on {subject}: 'This is what we warned about.'",
+      "{rival} calls {subject} proof of how badly things are going.",
+      "{rival} of the {party} adds {subject} to a long list of failures.",
+      "{rival} on {subject}: 'How much more must the country take?'"
+    ],
+    "rival_jibe_bitter": [
+      "{rival} of the {party}, bitterly, on {subject}: 'They will be found out.'",
+      "{rival} says the {party} were right about {subject} and still lost.",
+      "{rival} attacks {subject}, sounding tired and bitter.",
+      "{rival} tells a half-empty chamber that history will judge {subject}."
+    ],
+    "minister_restless": [
+      "{minister} at {portfolio} is restless, and colleagues have noticed.",
+      "{minister} ({portfolio}) is restless and briefing against the government.",
+      "The {trait} at {portfolio}, {minister}, is restless and counting votes."
+    ],
+    "wing_takeover": [
+      "{party}: the {new_wing} overtakes the {old_wing}, and {leader} must now answer to it.",
+      "Inside {party}, the {new_wing} overtakes the {old_wing} under {leader}.",
+      "In {party}, the {new_wing} overtakes the {old_wing} as the largest group."
+    ],
+    "leader_ousted": [
+      "{party}: {old} is ousted, and {new} of the {wing} takes the leadership.",
+      "{party} replaces its leader: {old} is ousted and the {wing} installs {new}.",
+      "{old} is ousted as leader of {party}, and the {wing} installs {new}."
+    ],
+    "civil_war_out": [
+      "⚠ CIVIL WAR BREAKS OUT — armed groups reject the state's authority.",
+      "⚠ CIVIL WAR BREAKS OUT — armed groups seize the provinces."
+    ],
+    "civil_war_ongoing": [
+      "The civil war goes on, and the economy shrinks.",
+      "Another month of civil war brings checkpoints and shortages.",
+      "The civil war continues."
+    ],
+
+    "civil_war_end": [
+      "The civil war ends and the state begins to rebuild.",
+      "The fighting stops and the civil war is over."
+    ],
+    "world_civil_war_out": [
+      "⚠ Civil war breaks out in {country}, and {leader}'s government loses control.",
+      "⚠ {country} falls into civil war."
+    ],
+    "world_civil_war_end": [
+      "The civil war in {country} ends, and {leader}'s government begins to rebuild.",
+      "A ceasefire ends the civil war in {country}."
+    ],
+    "vote_passed": [
+      "VOTE PASSED — \"{bill}\" passes {vfor} for, {vagainst} against (needed {threshold}).",
+      "VOTE PASSED — \"{bill}\" carries {vfor} for, {vagainst} against, a win for the government.",
+      "VOTE PASSED — with {vfor} for and {vagainst} against, \"{bill}\" becomes law.",
+      "VOTE PASSED — \"{bill}\" narrowly passes {vfor} for, {vagainst} against."
+    ],
+    "vote_failed": [
+      "VOTE FAILED — \"{bill}\" falls {vfor} for, {vagainst} against (needed {threshold}).",
+      "VOTE FAILED — the chamber rejects \"{bill}\" {vfor} for, {vagainst} against.",
+      "VOTE FAILED — with {vfor} for and {vagainst} against, \"{bill}\" is defeated.",
+      "VOTE FAILED — the government miscounted its own deputies, and \"{bill}\" falls {vfor} for, {vagainst} against."
+    ],
+    "vote_rebellion": ["{leader} ({wing}) leads a revolt in the {party}: {count} of its deputies vote {direction} on \"{bill}\".", "Against the {party} whip, {count} of its deputies vote {direction} on \"{bill}\", led by {leader} ({wing}).", "{leader} of {wing} breaks with the {party} whip on \"{bill}\", and {count} of the party's deputies vote {direction}.", "On \"{bill}\", {leader} ({wing}) defies the {party} whip; {count} of its deputies vote {direction}."],
+    "law_repealed": ["REPEALED — \"{bill}\" is repealed and its effects end within the month.", "REPEALED — the government repeals \"{bill}\", and its effects stop.", "REPEALED — \"{bill}\" is gone, and its effects end with it.", "REPEALED — \"{bill}\" is struck from the books."],
+    "election_winner_quote": [
+      "{leader} claims a mandate: '{party} will govern for the whole country.'",
+      "{leader} claims victory for {party} before the count is final."
+    ],
+    "world_deliberates": [
+      "{actor} is weighing its options toward {target}.",
+      "Diplomats say {actor} is weighing a move against {target}.",
+      "{actor_leader} is weighing {actor}'s next step toward {target}."
+    ],
+    "defense_pact": ["A defence pact is signed with {country}; {leader} calls it 'a shield over both our peoples'.", "A mutual defence pact is signed with {country}.", "Your government signs a defence pact with {country}.", "{leader} of {country} signs a defence pact with your government."],
+    "sanctions_imposed": ["Sanctions are imposed on {country}, and {leader} protests.", "Your government imposes sanctions on {country}.", "Your government places sanctions on {country}; {leader} calls them hostile.", "Sanctions on {country} take effect."],
+    "sanctions_lifted": ["The sanctions on {country} are lifted.", "Sanctions on {country} end, but trade is slow to recover.", "Your government lifts the sanctions on {country}.", "Sanctions on {country} are dropped."],
+    "summit": ["{name} hosts a summit with {leader} of {country}.", "{name} and {leader} of {country} hold a summit and issue a joint statement.", "{leader} of {country} meets {name} at a summit.", "A summit between {name} and {leader} of {country} ends with talks to continue."],
+    "treaty_broken": [
+      "Your government has torn up the {treaty}, and {leader} of {country} calls it 'a betrayal'.",
+      "Your government has torn up the {treaty}, angering {country}."
+    ],
+    "vasca_operation": [
+      "Army convoys move into {region}, though the government will not confirm an operation.",
+      "Army roadblocks go up on the roads into {region}."
+    ],
+    "vasca_amnesty": [
+      "The government offers an amnesty to fighters who leave {region} by spring, except Vasca.",
+      "Vasca's fighters in {region} are offered an amnesty that does not cover Vasca himself."
+    ],
+    "vasca_captured": [
+      "Dorin Vasca is in custody, though many in {region} doubt the photographs.",
+      "Security forces capture Vasca at last, and {region} is divided."
+    ],
+    "vasca_isolated": [
+      "The fighting in {region} has stopped, and only a few of Vasca's men remain.",
+      "Vasca has too few fighters left in {region} to count as a movement."
+    ],
+    "vasca_dead": [
+      "Dorin Vasca is killed in the assault, and most of {region} believes his followers' claim that he was taken alive.",
+      "Vasca is killed in the assault on his compound, and the security forces' account is disputed across {region}."
+    ],
+    "vasca_exiled": [
+      "Vasca leaves the country on a chartered flight after reading a statement the government wrote, as {region} watches.",
+      "Vasca goes into exile, and his supporters in {region} say he will return."
+    ],
+    "vasca_unresolved": [
+      "Dorin Vasca's compound in {region} stays under watch, but the government takes no action.",
+      "The government takes no action, and {region} stays outside its control."
+    ],
+    "vetrenka_incident": [
+      "Shelling on the {region} contact line kills one person, and each side blames the other.",
+      "Prisoner lists exchanged with the {region} side still differ by forty-one names.",
+      "A Krasovan convoy in peacekeeper white uses a road through {region} that the ceasefire closes to them.",
+      "Air defences on the {region} line go on alert for nine minutes over a possible drone."
+    ],
+    "vetrenka_talks": [
+      "Ardenia joins talks on {region}.",
+      "Talks on {region} open for the first time in a year."
+    ],
+    "vetrenka_offensive": [
+      "Reservists are called up overnight for an offensive in {region}.",
+      "Tanks move toward the {region} corridor as the offensive begins."
+    ],
+    "vetrenka_settled": [
+      "Both sides initial a framework on {region} that leaves its status undecided, and the shooting stops.",
+      "The {region} agreement is signed, and the region is neither returned to Ardenia nor given up."
+    ],
+    "vetrenka_talks_failed": [
+      "The {region} talks collapse, and the government's authority suffers.",
+      "The {region} talks end without agreement, and the ceasefire line stays where it was."
+    ],
+    "vetrenka_retaken": [
+      "Ardenian troops retake {region} for the first time since 1992, but a third of its people have fled.",
+      "{region} is retaken in nine days."
+    ],
+    "vetrenka_rout": [
+      "The offensive fails, Krasovan aircraft cover the {region} corridor, and the line moves further into Ardenia.",
+      "The offensive fails, {region} gains ground, and the new ceasefire terms are worse than before."
+    ],
+    "vetrenka_partition": [
+      "The customs posts on the {region} line become permanent.",
+      "The {region} ceasefire line becomes a border in all but name."
+    ],
+    "vetrenka_normalised": [
+      "The {region} crossing has opened on schedule for five months running.",
+      "The {region} crossing runs on day permits, and protests against it have died down."
+    ],
+    "vetrenka_backlash": [
+      "The opposition campaigns on one charge: that the government gave {region} away.",
+      "Veterans and some government voters march against the loss of {region}."
+    ],
+    "schemer_arc": [
+      "{minister} at {portfolio} is meeting people outside the ministry.",
+      "{minister} ({portfolio}) is counting supporters for a move against you.",
+      "{minister} is holding meetings kept off the record."
+    ],
+    "schemer_bought": [
+      "{minister} stays at {portfolio} and stays loyal, for a price.",
+      "{minister} keeps {portfolio}, and the government keeps its majority.",
+      "{minister} is bought off with the {portfolio} brief."
+    ],
+    "schemer_neutralized": [
+      "{minister} is removed from {portfolio}.",
+      "{minister} loses {portfolio}, and the plot against you ends.",
+      "{minister} is out of {portfolio}, and the plotters drop their plan."
+    ],
+    "schemer_ascendant": [
+      "{minister} at {portfolio} has the votes to challenge you.",
+      "{minister} now has enough votes to block the government.",
+      "{minister} has turned {portfolio} into a rival power base."
+    ],
+    "world_axis": ["Diplomats now speak of a {a}–{b} axis.", "A {a}–{b} axis forms.", "{a} and {b} now act as an axis.", "An axis forms between {a} and {b}."],
+    "world_feud": ["The dispute between {a} and {b} becomes an open feud.", "{a} and {b} are now in an open feud.", "{a} and {b} fall into an open feud.", "The quarrel between {a} and {b} is now a feud."],
+    "world_arc_ends": [
+      "The {a}–{b} {kind} has ended.",
+      "The {a}–{b} {kind} has run its course."
+    ],
+    "economy_move": [
+      "The economy {direction} {pct}% this month.",
+      "Monthly figures: the economy {direction} {pct}%.",
+      "Official statistics show the economy {direction} {pct}%.",
+      "The economy {direction} {pct}% over the month.",
+      "{pct}%: the economy {direction} this month."
+    ],
+    "digest_approval_up": ["Approval rose {points} points: {cause}.", "Approval climbed {points} points: {cause}.", "Approval is up {points} points: {cause}.", "{points} points more approval this month: {cause}."],
+    "digest_approval_down": ["Approval fell {points} points: {cause}.", "Approval slipped {points} points: {cause}.", "Approval is down {points} points: {cause}.", "{points} points of approval lost this month: {cause}."],
+    "digest_stability_up": ["Government stability rose {points} points: {cause}.", "Stability improved {points} points: {cause}.", "Stability is up {points} points: {cause}.", "The government's stability gained {points} points: {cause}."],
+    "digest_stability_down": ["Government stability fell {points} points: {cause}.", "Stability slipped {points} points: {cause}.", "Stability is down {points} points: {cause}.", "The government's stability lost {points} points: {cause}."],
+    "digest_ministry_up": ["{portfolio}'s delivery recovered to {delivery} ({band}): {cause}.", "{portfolio} is back to {delivery} delivery, now {band}: {cause}.", "Delivery at {portfolio} is up to {delivery}, {band}: {cause}.", "{portfolio} delivers better, at {delivery} ({band}): {cause}."],
+    "digest_ministry_down": ["{portfolio}'s delivery fell to {delivery} ({band}): {cause}.", "{portfolio} is {band} at {delivery} delivery: {cause}.", "Delivery at {portfolio} is down to {delivery}, {band}: {cause}.", "{portfolio} delivers less, at {delivery} ({band}): {cause}."],
+    "digest_region_up": ["{region}'s pressure rose to {value} ({band}): {cause}.", "Pressure in {region} climbed to {value}, now {band}: {cause}.", "{region} is under more pressure, now {value} ({band}): {cause}.", "Pressure is up in {region}, to {value} ({band}): {cause}."],
+    "digest_region_down": ["{region}'s pressure eased to {value} ({band}): {cause}.", "Pressure in {region} fell to {value}, now {band}: {cause}.", "{region} is under less pressure, now {value} ({band}): {cause}.", "Pressure is down in {region}, to {value} ({band}): {cause}."],
+    "digest_household_worse": ["{region}: {group} moved from {before} to {after}.", "In {region}, {group} slid from {before} to {after}.", "{group} in {region} are worse off: {before} to {after}.", "In {region}, {group} went from {before} down to {after}."],
+    "digest_household_better": ["{region}: {group} moved from {before} to {after}.", "In {region}, {group} recovered from {before} to {after}.", "{group} in {region} are better off: {before} to {after}.", "In {region}, {group} went from {before} up to {after}."],
+    "digest_budget_worse": ["The budget balance moved to {balance} M ({band}): {cause}.", "The public finances slipped to {balance} M, {band}: {cause}.", "The budget is worse, at {balance} M ({band}): {cause}.", "The balance fell to {balance} M, {band}: {cause}."],
+    "digest_budget_better": ["The budget balance moved to {balance} M ({band}): {cause}.", "The public finances improved to {balance} M, {band}: {cause}.", "The budget is better, at {balance} M ({band}): {cause}.", "The balance rose to {balance} M, {band}: {cause}."]
+  },
+  "markers": {
+    "world_crisis_border": "{a}",
+    "world_crisis_trade": "{a}",
+    "world_crisis_war": "{a}",
+    "world_crisis_backed": "{side}",
+    "world_crisis_won": "{winner}",
+    "world_crisis_defused": "{a}",
+    "world_defection": "{country}",
+    "world_responds": "{country}",
+    "government_foreign_improve": "{minister}", "government_foreign_cool": "{minister}",
+    "power_improve": "{target}", "power_pressure": "{target}", "power_sanction": "{target}", "power_destabilise": "{target}", "power_guarantee": "{target}",
+    "leader_election": "{country}", "leader_coup": "{country}", "leader_death": "{country}", "leader_presidency": "{country}",
+    "leader_statement": "{speaker}",
+    "budget_change": "{line}",
+    "world_deepen": "ties",
+    "world_undermine": "undermine",
+    "world_condemn": "condemn",
+    "world_trade_pact": "trade pact",
+    "world_court_player": "your government",
+    "world_pressure_player": "your",
+    "world_condemn_player": "your government",
+    "protest": "PROTESTS",
+    "scandal": "SCANDAL",
+    "minister_appointed": "{portfolio}",
+    "minister_dismissed": "{portfolio}",
+    "rival_jibe": "{rival}",
+    "rival_jibe_sharp": "{rival}",
+    "rival_jibe_bitter": "{rival}",
+    "minister_restless": "restless",
+    "wing_takeover": "overtakes",
+    "leader_ousted": "ousted",
+    "civil_war_out": "CIVIL WAR BREAKS OUT",
+    "civil_war_ongoing": "civil war",
+
+    "civil_war_end": "civil war",
+    "world_civil_war_out": "ivil war",
+    "world_civil_war_end": "civil war",
+    "vote_passed": "VOTE PASSED",
+    "vote_failed": "VOTE FAILED",
+    "law_repealed": "REPEALED",
+    "vote_rebellion": "{wing}",
+    "election_winner_quote": "claims",
+    "world_deliberates": "weighing",
+    "defense_pact": "pact",
+    "sanctions_imposed": "anctions",
+    "sanctions_lifted": "anctions",
+    "summit": "summit",
+    "treaty_broken": "torn up",
+    "world_axis": "axis",
+    "world_feud": "feud",
+    "world_arc_ends": "{kind}",
+    "vasca_operation": "{region}",
+    "vasca_amnesty": "{region}",
+    "vasca_captured": "Vasca",
+    "vasca_isolated": "{region}",
+    "vasca_dead": "Vasca",
+    "vasca_exiled": "{region}",
+    "vasca_unresolved": "{region}",
+    "vetrenka_incident": "{region}",
+    "vetrenka_talks": "{region}",
+    "vetrenka_offensive": "{region}",
+    "vetrenka_settled": "{region}",
+    "vetrenka_talks_failed": "{region}",
+    "vetrenka_retaken": "{region}",
+    "vetrenka_rout": "{region}",
+    "vetrenka_partition": "{region}",
+    "vetrenka_normalised": "{region}",
+    "vetrenka_backlash": "{region}",
+    "schemer_arc": "{minister}",
+    "schemer_bought": "{minister}",
+    "schemer_neutralized": "{minister}",
+    "schemer_ascendant": "{minister}",
+    "economy_move": "economy",
+    "digest_approval_up": "approval",
+    "digest_approval_down": "approval",
+    "digest_stability_up": "stability",
+    "digest_stability_down": "stability",
+    "digest_ministry_up": "delivery",
+    "digest_ministry_down": "delivery",
+    "digest_region_up": "pressure",
+    "digest_region_down": "pressure",
+    "digest_household_worse": "{before}",
+    "digest_household_better": "{before}",
+    "digest_budget_worse": "{balance}",
+    "digest_budget_better": "{balance}"
+  }
+}

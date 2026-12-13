@@ -1,0 +1,124 @@
+class_name ReactionsSim
+extends RefCounted
+## Same-day feedback (flavour only, no number moves).
+## A successful player action is compared against the factions' standing just
+## before it; the biggest gainer praises it, the biggest loser criticises it.
+## Wording is picked deterministically from the label, turn and day.
+
+const CAP := 10
+const NOTICE := 0.005 # smaller loyalty or power shifts go unremarked
+
+const PRAISE := [
+	"%s welcomes %s: \"Long overdue.\"",
+	"%s backs %s and says the government has listened.",
+	"\"This is what we asked for,\" says %s of %s.",
+	"%s calls %s \"a start, and a good one\".",
+	"%s says %s shows the government can deliver.",
+	"%s on %s: \"Our people will notice this.\"",
+]
+const CRITICISM := [
+	"%s attacks %s as \"a mistake the country will pay for\".",
+	"%s says %s lets down the people it claims to help.",
+	"\"We will fight it,\" says %s of %s.",
+	"%s calls %s \"the wrong answer to the right question\".",
+	"%s says %s was decided without asking the people it hits.",
+	"%s on %s: \"Nobody asked us.\"",
+]
+const NEUTRAL := [
+	"The press notes %s; the parties hold their fire for now.",
+	"Commentators weigh %s without much heat.",
+	"Little comment in the Chamber on %s.",
+	"The papers report %s and move on.",
+]
+## Review S8 / the 6 November ruling: the rival's jibe on the same subject
+## {rival} leads the largest party on the other side.
+const RIVAL_JIBE := [
+	"{rival} of {party} on {subject}: 'We said this months ago.'",
+	"{rival} of {party} calls {subject} 'too little, too late'.",
+	"{rival} says {subject} will be judged by its results, 'and so will they'.",
+	"{rival} of {party} asks who will pay for {subject}.",
+	"{rival} dismisses {subject} as 'a headline, not a policy'.",
+]
+
+
+static func capture(state: GameState) -> Dictionary:
+	var out := {}
+	for f in state.country.factions:
+		out[f.id] = [f.loyalty, f.power]
+	return out
+
+
+static func _pick(pool: Array, label: String, salt: String, state: GameState) -> String:
+	return pool[abs(hash("%s|%s|%d|%d" % [label, salt, state.turn, state.day_index])) % pool.size()]
+
+
+static func react(state: GameState, label: String, before: Dictionary) -> Array:
+	var best: Faction = null
+	var worst: Faction = null
+	var best_gain := NOTICE
+	var worst_loss := -NOTICE
+	for f in state.country.factions:
+		if not before.has(f.id) or f.seats <= 0:
+			continue
+		var shift := (f.loyalty - float(before[f.id][0])) + (f.power - float(before[f.id][1]))
+		if shift > best_gain:
+			best_gain = shift
+			best = f
+		if shift < worst_loss:
+			worst_loss = shift
+			worst = f
+	var lines: Array = []
+	for pair in [[best, "praise", PRAISE], [worst, "criticism", CRITICISM]]:
+		var f: Faction = pair[0]
+		if f == null:
+			continue
+		var speaker := f.leader if f.leader != "" else f.name
+		lines.append(_line(state, speaker, f.id, pair[1], _pick(pair[2], label, f.id, state) % [speaker, label]))
+	if lines.is_empty():
+		lines.append(_line(state, "the press", "", "neutral", _pick(NEUTRAL, label, "", state) % label))
+	var rival := _rival(state)
+	if rival != null and (best != null or worst != null) and rival != best and rival != worst:
+		var who := rival.leader if rival.leader != "" else rival.name
+		var jibe: String = _pick(RIVAL_JIBE, label, "rival", state)
+		lines.append(_line(state, who, rival.id, "criticism",
+			jibe.format({"rival": who, "party": rival.name, "subject": label})))
+	var feed: Array = state.campaign_meta.get("reactions", [])
+	feed.append_array(lines)
+	state.campaign_meta["reactions"] = feed.slice(maxi(0, feed.size() - CAP))
+	return lines
+
+
+## In government: the largest seated party outside the coalition. In
+## opposition: the ruling party.
+static func _rival(state: GameState) -> Faction:
+	var out: Faction = null
+	for f in state.country.factions:
+		if f.seats <= 0 or f.id == state.player.faction_id:
+			continue
+		if state.player.in_government:
+			if not f.in_coalition and (out == null or f.seats > out.seats or (f.seats == out.seats and f.id < out.id)):
+				out = f
+		elif f.id == state.ruling_faction_id:
+			out = f
+	return out
+
+
+## Adds one authored line to the feed (partners' verdicts, scheduled votes).
+static func note(state: GameState, speaker: String, party_id: String, stance: String, text: String) -> void:
+	var feed: Array = state.campaign_meta.get("reactions", [])
+	feed.append(_line(state, speaker, party_id, stance, text))
+	state.campaign_meta["reactions"] = feed.slice(maxi(0, feed.size() - CAP))
+
+
+## Each line gets a stable id ("r42") from a persisted counter, so the feed can
+## tell new reactions from old ones across days and saves.
+static func _line(state: GameState, speaker: String, party_id: String, stance: String, text: String) -> Dictionary:
+	var seq := int(state.campaign_meta.get("reaction_seq", 0)) + 1
+	state.campaign_meta["reaction_seq"] = seq
+	return {"id": "r%d" % seq, "turn": state.turn, "day_index": state.day_index, "speaker": speaker,
+		"party_id": party_id, "stance": stance, "text": text}
+
+
+## Snapshot contract: latest CAP reactions, oldest first.
+static func read_model(state: GameState) -> Array:
+	return (state.campaign_meta.get("reactions", []) as Array).duplicate(true)

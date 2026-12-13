@@ -1,0 +1,789 @@
+{
+  "control_labels": {
+    "state": "Direct state administration",
+    "limited": "State authority is uneven",
+    "autonomous": "Shared authority under the peace framework",
+    "separatist": "Outside Vashtera's administration"
+  },
+  "national_support_baseline": {
+    "liberal_democrats": 0.38,
+    "national_conservatives": 0.32,
+    "social_democrats": 0.18,
+    "agrarian_union": 0.08,
+    "workers_front": 0.04
+  },
+  "region_profiles": {
+    "vashtera": {
+      "name": "Vashtera",
+      "population_weight": 0.22,
+      "unemployment_gap": -0.035,
+      "initial_unemployment": 0.075,
+      "reach_offset": 0.17,
+      "initial_state_reach": 0.92,
+      "initial_pressure": 0.24,
+      "pressure_bias": 0.0,
+      "control": "state",
+      "party_support": {
+        "liberal_democrats": 0.5,
+        "national_conservatives": 0.25,
+        "social_democrats": 0.18,
+        "agrarian_union": 0.03,
+        "workers_front": 0.04
+      },
+      "issue_id": "administrative_overload",
+      "issue_name": "Administrative overload",
+      "issue_body": "The capital has the strongest institutions and the least patient public."
+    },
+    "zavost": {
+      "name": "Zavost",
+      "population_weight": 0.14,
+      "unemployment_gap": 0.09,
+      "initial_unemployment": 0.205,
+      "reach_offset": -0.13,
+      "initial_state_reach": 0.61,
+      "initial_pressure": 0.68,
+      "pressure_bias": 0.14,
+      "control": "state",
+      "party_support": {
+        "liberal_democrats": 0.3,
+        "national_conservatives": 0.33,
+        "social_democrats": 0.25,
+        "agrarian_union": 0.03,
+        "workers_front": 0.09
+      },
+      "issue_id": "industrial_reckoning",
+      "issue_name": "Industrial reckoning",
+      "issue_body": "Idle plants, unpaid wages and run-down company towns. Zavost judges the new order by whether it brings jobs."
+    },
+    "sela": {
+      "name": "Sela",
+      "population_weight": 0.07,
+      "unemployment_gap": 0.025,
+      "initial_unemployment": 0.135,
+      "reach_offset": -0.2,
+      "initial_state_reach": 0.54,
+      "initial_pressure": 0.51,
+      "pressure_bias": 0.09,
+      "control": "state",
+      "party_support": {
+        "liberal_democrats": 0.34,
+        "national_conservatives": 0.32,
+        "social_democrats": 0.15,
+        "agrarian_union": 0.16,
+        "workers_front": 0.03
+      },
+      "issue_id": "land_settlement",
+      "issue_name": "The land settlement",
+      "issue_body": "Farm titles, old collective land and access to the Kesla corridor are being settled together. Any settlement creates winners and losers."
+    },
+    "kostrel": {
+      "name": "Kostrel",
+      "population_weight": 0.05,
+      "unemployment_gap": 0.035,
+      "initial_unemployment": 0.145,
+      "reach_offset": -0.26,
+      "initial_state_reach": 0.48,
+      "initial_pressure": 0.55,
+      "pressure_bias": 0.1,
+      "control": "state",
+      "party_support": {
+        "liberal_democrats": 0.27,
+        "national_conservatives": 0.33,
+        "social_democrats": 0.14,
+        "agrarian_union": 0.23,
+        "workers_front": 0.03
+      },
+      "issue_id": "orchard_credit",
+      "issue_name": "Water and credit",
+      "issue_body": "Kostrel's orchards depend on Union-era irrigation that nobody maintains. Banks will not lend against disputed land titles, so growers sell for cash at the Rovets gates."
+    },
+    "anera": {
+      "name": "Anera",
+      "population_weight": 0.1,
+      "unemployment_gap": 0.055,
+      "initial_unemployment": 0.165,
+      "reach_offset": -0.47,
+      "initial_state_reach": 0.28,
+      "initial_pressure": 0.7,
+      "pressure_bias": 0.13,
+      "control": "limited",
+      "party_support": {
+        "liberal_democrats": 0.2,
+        "national_conservatives": 0.55,
+        "social_democrats": 0.08,
+        "agrarian_union": 0.15,
+        "workers_front": 0.02
+      },
+      "issue_id": "absent_state",
+      "issue_name": "The absent state",
+      "issue_body": "In the back country the state means a tax notice, an understaffed police post and an unrepaired road. Local loyalties fill the gap."
+    },
+    "kelvet": {
+      "name": "Kelvet",
+      "population_weight": 0.09,
+      "unemployment_gap": -0.01,
+      "initial_unemployment": 0.1,
+      "reach_offset": -0.23,
+      "initial_state_reach": 0.51,
+      "initial_pressure": 0.48,
+      "pressure_bias": 0.07,
+      "control": "state",
+      "party_support": {
+        "liberal_democrats": 0.47,
+        "national_conservatives": 0.34,
+        "social_democrats": 0.14,
+        "agrarian_union": 0.02,
+        "workers_front": 0.03
+      },
+      "issue_id": "customs_capture",
+      "issue_name": "Customs capture",
+      "issue_body": "Trade keeps the coast running, but some cargo moves under official protection. Customs reform threatens the people who profit from it."
+    },
+    "vetrenka": {
+      "name": "Vetrenka",
+      "population_weight": 0.07,
+      "unemployment_gap": 0.12,
+      "initial_unemployment": 0.235,
+      "reach_offset": -0.71,
+      "initial_state_reach": 0.04,
+      "initial_pressure": 0.9,
+      "pressure_bias": 0.22,
+      "control": "separatist",
+      "party_support": {
+        "liberal_democrats": 0.18,
+        "national_conservatives": 0.55,
+        "social_democrats": 0.08,
+        "agrarian_union": 0.15,
+        "workers_front": 0.04
+      },
+      "issue_id": "unsettled_ceasefire",
+      "issue_name": "The unsettled ceasefire",
+      "issue_body": "The fighting has stopped, but no border or peace has been agreed. Vashtera's rules do not apply there."
+    },
+    "karsen": {
+      "name": "Karsen",
+      "population_weight": 0.07,
+      "unemployment_gap": 0.045,
+      "initial_unemployment": 0.155,
+      "reach_offset": -0.34,
+      "initial_state_reach": 0.39,
+      "initial_pressure": 0.61,
+      "pressure_bias": 0.11,
+      "control": "limited",
+      "party_support": {
+        "liberal_democrats": 0.25,
+        "national_conservatives": 0.46,
+        "social_democrats": 0.1,
+        "agrarian_union": 0.17,
+        "workers_front": 0.02
+      },
+      "issue_id": "highland_corridor",
+      "issue_name": "The Karsen road",
+      "issue_body": "Karsen's road and its bridges over the Kesla link the north to the capital. Flooded roads, thin services and local brokers make that link fragile."
+    },
+    "orvena": {
+      "name": "Orvena",
+      "population_weight": 0.07,
+      "unemployment_gap": 0.04,
+      "initial_unemployment": 0.15,
+      "reach_offset": -0.28,
+      "initial_state_reach": 0.47,
+      "initial_pressure": 0.64,
+      "pressure_bias": 0.12,
+      "control": "state",
+      "party_support": {
+        "liberal_democrats": 0.31,
+        "national_conservatives": 0.43,
+        "social_democrats": 0.11,
+        "agrarian_union": 0.12,
+        "workers_front": 0.03
+      },
+      "issue_id": "western_lifeline",
+      "issue_name": "The western lifeline",
+      "issue_body": "Orvena links the separatist coast with the country's core. Displaced families, military traffic and the last western port compete for the same roads."
+    },
+    "darev": {
+      "name": "Darev",
+      "population_weight": 0.06,
+      "unemployment_gap": 0.07,
+      "initial_unemployment": 0.18,
+      "reach_offset": -0.31,
+      "initial_state_reach": 0.43,
+      "initial_pressure": 0.66,
+      "pressure_bias": 0.13,
+      "control": "limited",
+      "party_support": {
+        "liberal_democrats": 0.23,
+        "national_conservatives": 0.49,
+        "social_democrats": 0.15,
+        "agrarian_union": 0.09,
+        "workers_front": 0.04
+      },
+      "issue_id": "eastern_frontier",
+      "issue_name": "The eastern frontier",
+      "issue_body": "Darev's border districts lie beyond the industrial belt. Smuggling and neglected market towns make foreign pressure a local problem."
+    },
+    "lower_kesla": {
+      "name": "Lower Kesla",
+      "short_name": "the Kesla",
+      "population_weight": 0.04,
+      "unemployment_gap": 0.03,
+      "initial_unemployment": 0.14,
+      "reach_offset": -0.22,
+      "initial_state_reach": 0.52,
+      "initial_pressure": 0.5,
+      "pressure_bias": 0.08,
+      "control": "state",
+      "party_support": {
+        "liberal_democrats": 0.38,
+        "national_conservatives": 0.33,
+        "social_democrats": 0.15,
+        "agrarian_union": 0.11,
+        "workers_front": 0.03
+      },
+      "issue_id": "kesla_floodplain",
+      "issue_name": "The floodplain",
+      "issue_body": "The lower Kesla floods most springs. Brodets lives off its bridge, its market and the railway to Tavri; the villages on the rises live off the fields between the levees. Both need the same pumps."
+    },
+    "mining_basin": {
+      "name": "Southern Mining Basin",
+      "short_name": "the Basin",
+      "population_weight": 0.02,
+      "unemployment_gap": 0.08,
+      "initial_unemployment": 0.19,
+      "reach_offset": -0.27,
+      "initial_state_reach": 0.47,
+      "initial_pressure": 0.62,
+      "pressure_bias": 0.12,
+      "control": "state",
+      "party_support": {
+        "liberal_democrats": 0.21,
+        "national_conservatives": 0.34,
+        "social_democrats": 0.26,
+        "agrarian_union": 0.07,
+        "workers_front": 0.12
+      },
+      "issue_id": "last_seams",
+      "issue_name": "The last seams",
+      "issue_body": "Haldovo's pit is nearly worked out. The union wants the wages kept, the pensioners want their fund honoured, and the town hall fears the bill for the pit housing."
+    }
+  },
+  "regional_issues": {
+    "administrative_overload": {
+      "name": "Administrative overload",
+      "body": "The capital has the strongest institutions and the least patient public."
+    },
+    "industrial_reckoning": {
+      "name": "Industrial reckoning",
+      "body": "Idle plants, unpaid wages and run-down company towns. Zavost judges the new order by whether it brings jobs."
+    },
+    "land_settlement": {
+      "name": "The land settlement",
+      "body": "Farm titles, old collective land and access to the Kesla corridor are being settled together. Any settlement creates winners and losers."
+    },
+    "orchard_credit": {
+      "name": "Water and credit",
+      "body": "Kostrel's orchards depend on Union-era irrigation that nobody maintains. Banks will not lend against disputed land titles, so growers sell for cash at the Rovets gates."
+    },
+    "absent_state": {
+      "name": "The absent state",
+      "body": "In the back country the state means a tax notice, an understaffed police post and an unrepaired road. Local loyalties fill the gap."
+    },
+    "customs_capture": {
+      "name": "Customs capture",
+      "body": "Trade keeps the coast running, but some cargo moves under official protection. Customs reform threatens the people who profit from it."
+    },
+    "unsettled_ceasefire": {
+      "name": "The unsettled ceasefire",
+      "body": "The fighting has stopped, but no border or peace has been agreed. Vashtera's rules do not apply there."
+    },
+    "highland_corridor": {
+      "name": "The Karsen road",
+      "body": "Karsen's road and its bridges over the Kesla link the north to the capital. Flooded roads, thin services and local brokers make that link fragile."
+    },
+    "western_lifeline": {
+      "name": "The western lifeline",
+      "body": "Orvena links the separatist coast with the country's core. Displaced families, military traffic and the last western port compete for the same roads."
+    },
+    "eastern_frontier": {
+      "name": "The eastern frontier",
+      "body": "Darev's border districts lie beyond the industrial belt. Smuggling and neglected market towns make foreign pressure a local problem."
+    },
+    "kesla_floodplain": {
+      "name": "The floodplain",
+      "body": "The lower Kesla floods most springs. Brodets lives off its bridge, its market and the railway to Tavri; the villages on the rises live off the fields between the levees. Both need the same pumps."
+    },
+    "last_seams": {
+      "name": "The last seams",
+      "body": "Haldovo's pit is nearly worked out. The union wants the wages kept, the pensioners want their fund honoured, and the town hall fears the bill for the pit housing."
+    },
+    "postwar_framework": {
+      "name": "Making the framework real",
+      "body": "The shooting has stopped under an agreed formula. Return of the displaced, policing and shared administration must now work in villages that trusted neither side."
+    },
+    "occupation_and_return": {
+      "name": "Occupation and return",
+      "body": "The army has retaken the region before civil government could follow. Security, displaced families and reconstruction compete for an administration built in war."
+    },
+    "worsened_ceasefire": {
+      "name": "A line moved by defeat",
+      "body": "The failed offensive pushed the line further inland and strengthened the separatists. Border communities live with the cost of the government's mistake."
+    },
+    "hardened_partition": {
+      "name": "The permanent temporary line",
+      "body": "Crossings and customs posts have made the ceasefire line permanent in practice but not in law. That settlement is now a political grievance."
+    },
+    "contested_partition": {
+      "name": "The partition backlash",
+      "body": "The line has hardened, but the country has not accepted the deal. Veterans, displaced families and the opposition are organising to reverse it."
+    }
+  },
+  "regional_programs": {
+    "industrial_recovery": {
+      "name": "Industrial recovery package",
+      "short_name": "Industrial recovery",
+      "body": "Payroll support, plant repairs and credit guarantees for employers who keep production and apprenticeships in the region.",
+      "portfolio": "Economy",
+      "duration": 12,
+      "monthly_cost": 110.0,
+      "effects": {
+        "unemployment": -0.035,
+        "state_reach": 0.01,
+        "pressure": -0.1
+      },
+      "faction_loyalty_deltas": {
+        "workers_front": 0.04,
+        "social_democrats": 0.03,
+        "liberal_democrats": -0.02
+      },
+      "regional_support_deltas": {
+        "workers_front": 0.025,
+        "social_democrats": 0.02,
+        "liberal_democrats": -0.01
+      },
+      "region_multipliers": {
+        "zavost": 1.25,
+        "mining_basin": 1.15,
+        "darev": 1.05,
+        "orvena": 0.95,
+        "vashtera": 0.8,
+        "anera": 0.85,
+        "karsen": 0.85
+      },
+      "blocked_controls": [
+        "separatist"
+      ]
+    },
+    "administrative_deployment": {
+      "name": "Regional administrative mission",
+      "short_name": "Administrative mission",
+      "body": "Send civil servants, inspectors and mobile public offices into the region, with money for records and access roads.",
+      "portfolio": "Interior",
+      "duration": 10,
+      "monthly_cost": 70.0,
+      "effects": {
+        "unemployment": -0.004,
+        "state_reach": 0.15,
+        "pressure": -0.08
+      },
+      "faction_loyalty_deltas": {
+        "liberal_democrats": 0.02,
+        "agrarian_union": 0.02
+      },
+      "regional_support_deltas": {
+        "liberal_democrats": 0.025,
+        "agrarian_union": 0.01
+      },
+      "region_multipliers": {
+        "anera": 1.25,
+        "karsen": 1.2,
+        "darev": 1.15,
+        "orvena": 1.1,
+        "kostrel": 1.05,
+        "vashtera": 0.7,
+        "vetrenka": 0.8
+      },
+      "blocked_controls": [
+        "separatist"
+      ]
+    },
+    "public_works": {
+      "name": "Regional public-works programme",
+      "short_name": "Public works",
+      "body": "Repair transport, power and municipal infrastructure through local contracts. Jobs come first; a stronger state presence takes longer.",
+      "portfolio": "Economy",
+      "duration": 18,
+      "monthly_cost": 140.0,
+      "effects": {
+        "unemployment": -0.018,
+        "state_reach": 0.08,
+        "pressure": -0.1
+      },
+      "faction_loyalty_deltas": {
+        "social_democrats": 0.03,
+        "agrarian_union": 0.02,
+        "liberal_democrats": -0.02
+      },
+      "regional_support_deltas": {
+        "social_democrats": 0.025,
+        "agrarian_union": 0.02,
+        "liberal_democrats": -0.01
+      },
+      "region_multipliers": {
+        "sela": 1.15,
+        "kostrel": 1.15,
+        "lower_kesla": 1.15,
+        "mining_basin": 1.1,
+        "anera": 1.1,
+        "karsen": 1.15,
+        "orvena": 1.1,
+        "darev": 1.1,
+        "vashtera": 0.8
+      },
+      "blocked_controls": [
+        "separatist"
+      ]
+    },
+    "customs_enforcement": {
+      "name": "Kelvet customs clean-up",
+      "short_name": "Customs clean-up",
+      "body": "Rotate officers, audit bonded warehouses and put the port manifests under one chain of command. State reach grows; protected traders lose out.",
+      "portfolio": "Justice",
+      "duration": 12,
+      "monthly_cost": 55.0,
+      "effects": {
+        "unemployment": 0.004,
+        "state_reach": 0.13,
+        "pressure": -0.07
+      },
+      "faction_loyalty_deltas": {
+        "liberal_democrats": 0.02,
+        "national_conservatives": 0.01
+      },
+      "regional_support_deltas": {
+        "liberal_democrats": 0.02,
+        "national_conservatives": 0.01,
+        "workers_front": -0.01
+      },
+      "region_multipliers": {
+        "kelvet": 1.3
+      },
+      "allowed_regions": [
+        "kelvet"
+      ],
+      "blocked_controls": [
+        "separatist"
+      ],
+      "launch_pressure": 0.035
+    },
+    "security_stabilisation": {
+      "name": "Security stabilisation operation",
+      "short_name": "Security operation",
+      "body": "Concentrate police, courts and intelligence against armed networks. Tension rises at launch, then falls as state reach grows.",
+      "portfolio": "Interior",
+      "duration": 8,
+      "monthly_cost": 90.0,
+      "effects": {
+        "unemployment": 0.002,
+        "state_reach": 0.09,
+        "pressure": -0.12
+      },
+      "faction_loyalty_deltas": {
+        "national_conservatives": 0.05,
+        "social_democrats": -0.03,
+        "workers_front": -0.04,
+        "liberal_democrats": -0.01
+      },
+      "regional_support_deltas": {
+        "national_conservatives": 0.035,
+        "social_democrats": -0.015,
+        "workers_front": -0.02
+      },
+      "region_multipliers": {
+        "anera": 1.15,
+        "karsen": 1.1,
+        "orvena": 1.2,
+        "darev": 1.15,
+        "vetrenka": 0.85
+      },
+      "blocked_controls": [
+        "separatist"
+      ],
+      "launch_pressure": 0.06
+    },
+    "clinic_network": {
+      "name": "Rural clinic network",
+      "short_name": "Clinic network",
+      "body": "Opens clinics in district towns, each with a doctor and an ambulance. Fewer people go without care.",
+      "portfolio": "Interior",
+      "duration": 14,
+      "monthly_cost": 60.0,
+      "effects": {
+        "unemployment": -0.004,
+        "state_reach": 0.05,
+        "pressure": -0.09,
+        "development": 0.02
+      },
+      "faction_loyalty_deltas": {
+        "social_democrats": 0.03,
+        "agrarian_union": 0.02
+      },
+      "regional_support_deltas": {
+        "social_democrats": 0.02,
+        "agrarian_union": 0.015
+      },
+      "allowed_regions": ["sela", "kostrel", "anera", "karsen", "orvena", "darev", "lower_kesla", "mining_basin"],
+      "fit_note": "Clinics go to rural regions and the pit towns; the capital, the coast and the industrial towns already have hospitals.",
+      "blocked_controls": [
+        "separatist"
+      ]
+    },
+    "school_building": {
+      "name": "School building drive",
+      "short_name": "School drive",
+      "body": "Rebuilds village schools and pays teachers to stay. The region develops slowly but for good.",
+      "portfolio": "Finance",
+      "duration": 24,
+      "monthly_cost": 80.0,
+      "effects": {
+        "unemployment": -0.005,
+        "state_reach": 0.04,
+        "pressure": -0.05,
+        "development": 0.06
+      },
+      "faction_loyalty_deltas": {
+        "liberal_democrats": 0.02,
+        "social_democrats": 0.02
+      },
+      "regional_support_deltas": {
+        "liberal_democrats": 0.015,
+        "social_democrats": 0.015
+      },
+      "allowed_regions": ["sela", "kostrel", "anera", "karsen", "orvena", "darev", "lower_kesla"],
+      "fit_note": "The drive targets regions where village schools have closed.",
+      "blocked_controls": [
+        "separatist"
+      ]
+    },
+    "port_modernisation": {
+      "name": "Port modernisation",
+      "short_name": "Port works",
+      "body": "Dredges the harbour, replaces the cranes and adds a container quay. More trade, more dock jobs.",
+      "portfolio": "Economy",
+      "duration": 18,
+      "monthly_cost": 120.0,
+      "effects": {
+        "unemployment": -0.02,
+        "state_reach": 0.04,
+        "pressure": -0.05,
+        "development": 0.04
+      },
+      "faction_loyalty_deltas": {
+        "liberal_democrats": 0.03,
+        "workers_front": 0.01
+      },
+      "regional_support_deltas": {
+        "liberal_democrats": 0.02,
+        "workers_front": 0.01
+      },
+      "allowed_regions": ["kelvet", "orvena"],
+      "fit_note": "It needs a seaport: only Kelvet and Orvena have one under state control.",
+      "blocked_controls": [
+        "separatist"
+      ]
+    },
+    "border_post": {
+      "name": "Frontier border posts",
+      "short_name": "Border posts",
+      "body": "Builds staffed crossing posts and patrol roads on the frontier. Smugglers push back at first; then the state holds the border.",
+      "portfolio": "Defense",
+      "duration": 10,
+      "monthly_cost": 50.0,
+      "effects": {
+        "unemployment": 0.003,
+        "state_reach": 0.1,
+        "pressure": -0.04
+      },
+      "faction_loyalty_deltas": {
+        "national_conservatives": 0.04,
+        "workers_front": -0.01
+      },
+      "regional_support_deltas": {
+        "national_conservatives": 0.025,
+        "liberal_democrats": -0.005
+      },
+      "allowed_regions": ["darev", "orvena", "mining_basin"],
+      "fit_note": "It needs a land frontier or ceasefire line: only Darev, Orvena and the Southern Mining Basin qualify.",
+      "blocked_controls": [
+        "separatist"
+      ],
+      "launch_pressure": 0.02
+    },
+    "rail_spur": {
+      "name": "Rail spur line",
+      "short_name": "Rail spur",
+      "body": "Lays a branch line to the main railway, so farms and quarries can ship by train.",
+      "portfolio": "Economy",
+      "duration": 20,
+      "monthly_cost": 130.0,
+      "effects": {
+        "unemployment": -0.015,
+        "state_reach": 0.06,
+        "pressure": -0.06,
+        "development": 0.05
+      },
+      "faction_loyalty_deltas": {
+        "agrarian_union": 0.03,
+        "social_democrats": 0.01
+      },
+      "regional_support_deltas": {
+        "agrarian_union": 0.02,
+        "social_democrats": 0.01
+      },
+      "allowed_regions": ["sela", "kostrel", "karsen", "darev", "lower_kesla", "mining_basin"],
+      "fit_note": "It needs an inland region off the trunk line: Sela, Kostrel, Karsen, Darev, Lower Kesla or the Southern Mining Basin.",
+      "blocked_controls": [
+        "separatist"
+      ]
+    },
+    "land_survey": {
+      "name": "Cadastral land survey",
+      "short_name": "Land survey",
+      "body": "Measures every plot and gives owners clear titles. Disputes flare at first; once done, banks will lend on the land.",
+      "portfolio": "Justice",
+      "duration": 12,
+      "monthly_cost": 40.0,
+      "effects": {
+        "unemployment": -0.004,
+        "state_reach": 0.08,
+        "pressure": -0.05,
+        "development": 0.02
+      },
+      "faction_loyalty_deltas": {
+        "agrarian_union": 0.04,
+        "liberal_democrats": 0.01,
+        "workers_front": -0.01
+      },
+      "regional_support_deltas": {
+        "agrarian_union": 0.025,
+        "liberal_democrats": 0.01
+      },
+      "allowed_regions": ["sela", "kostrel", "anera"],
+      "fit_note": "Only farm regions with disputed titles need it: Sela, Kostrel or Anera.",
+      "blocked_controls": [
+        "separatist"
+      ],
+      "launch_pressure": 0.03
+    },
+    "electrification": {
+      "name": "Rural electrification scheme",
+      "short_name": "Electrification",
+      "body": "Brings power lines to villages still on generators and repairs the substations.",
+      "portfolio": "Economy",
+      "duration": 16,
+      "monthly_cost": 100.0,
+      "effects": {
+        "unemployment": -0.008,
+        "state_reach": 0.05,
+        "pressure": -0.07,
+        "development": 0.06
+      },
+      "faction_loyalty_deltas": {
+        "agrarian_union": 0.03,
+        "social_democrats": 0.02
+      },
+      "regional_support_deltas": {
+        "agrarian_union": 0.02,
+        "social_democrats": 0.01
+      },
+      "allowed_regions": ["kostrel", "anera", "karsen", "darev"],
+      "fit_note": "Only back-country and frontier regions still lack a grid: Kostrel, Anera, Karsen or Darev.",
+      "blocked_controls": [
+        "separatist"
+      ]
+    },
+    "police_academy": {
+      "name": "Regional police academy",
+      "short_name": "Police academy",
+      "body": "Trains local recruits as police under national rules, instead of hiring through patrons.",
+      "portfolio": "Interior",
+      "duration": 12,
+      "monthly_cost": 65.0,
+      "effects": {
+        "unemployment": -0.002,
+        "state_reach": 0.07,
+        "pressure": -0.06
+      },
+      "faction_loyalty_deltas": {
+        "national_conservatives": 0.03,
+        "liberal_democrats": 0.01,
+        "workers_front": -0.02
+      },
+      "regional_support_deltas": {
+        "national_conservatives": 0.02,
+        "workers_front": -0.01
+      },
+      "allowed_regions": ["vashtera", "zavost", "kelvet"],
+      "fit_note": "An academy needs a large city: Vashtera, Zavost or Kelvet.",
+      "blocked_controls": [
+        "separatist"
+      ]
+    },
+    "housing_programme": {
+      "name": "Public housing programme",
+      "short_name": "Housing",
+      "body": "Finishes the half-built housing blocks and moves in displaced and factory families.",
+      "portfolio": "Finance",
+      "duration": 18,
+      "monthly_cost": 120.0,
+      "effects": {
+        "unemployment": -0.02,
+        "state_reach": 0.02,
+        "pressure": -0.1,
+        "development": 0.03
+      },
+      "faction_loyalty_deltas": {
+        "social_democrats": 0.03,
+        "workers_front": 0.03,
+        "liberal_democrats": -0.02
+      },
+      "regional_support_deltas": {
+        "social_democrats": 0.02,
+        "workers_front": 0.015,
+        "liberal_democrats": -0.01
+      },
+      "allowed_regions": ["vashtera", "zavost", "kelvet", "orvena"],
+      "fit_note": "Housing goes where the shortage is: the cities and Orvena's displaced families.",
+      "blocked_controls": [
+        "separatist"
+      ]
+    },
+    "regional_university": {
+      "name": "Regional university",
+      "short_name": "University",
+      "body": "Opens a university outside the capital, so young people study and stay in the region.",
+      "portfolio": "Finance",
+      "duration": 30,
+      "monthly_cost": 90.0,
+      "effects": {
+        "unemployment": -0.004,
+        "state_reach": 0.03,
+        "pressure": -0.04,
+        "development": 0.08
+      },
+      "faction_loyalty_deltas": {
+        "liberal_democrats": 0.03,
+        "social_democrats": 0.01
+      },
+      "regional_support_deltas": {
+        "liberal_democrats": 0.02,
+        "social_democrats": 0.005
+      },
+      "allowed_regions": ["zavost", "kelvet", "sela"],
+      "fit_note": "It needs a large town without a university: Zavost, Kelvet or Sela.",
+      "blocked_controls": [
+        "separatist"
+      ]
+    }
+  }
+}

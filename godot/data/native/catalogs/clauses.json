@@ -1,0 +1,81 @@
+[
+  {
+    "id": "regional_allocation",
+    "name": "Regional allocation",
+    "description": "Earmarks part of the money for the poorer provinces and the countryside.",
+    "portfolios": [],
+    "pc_cost": 3.0,
+    "ideology": {"economic": -0.1, "social": 0.0},
+    "effects": {"budget_expenditure_delta": 40.0,
+      "faction_loyalty_deltas": {"agrarian_union": 0.06, "workers_front": 0.02}}
+  },
+  {
+    "id": "means_testing",
+    "name": "Means testing",
+    "description": "Targets support at those who need it, trimming the cost and the reach.",
+    "portfolios": ["Economy", "Finance", "Interior"],
+    "pc_cost": 2.0,
+    "ideology": {"economic": 0.1, "social": 0.0},
+    "effects": {"budget_expenditure_delta": -30.0,
+      "faction_loyalty_deltas": {"liberal_democrats": 0.04, "national_conservatives": 0.03, "social_democrats": -0.05}}
+  },
+  {
+    "id": "independent_audit",
+    "name": "Independent audit",
+    "description": "Puts the programme under an auditor answerable to parliament rather than the ministry.",
+    "portfolios": [],
+    "pc_cost": 2.0,
+    "ideology": {"economic": 0.0, "social": 0.05},
+    "effects": {"budget_expenditure_delta": 8.0,
+      "faction_loyalty_deltas": {"liberal_democrats": 0.04, "social_democrats": 0.02}}
+  },
+  {
+    "id": "worker_safeguards",
+    "name": "Worker safeguards",
+    "description": "Binds employers to consult the unions and protects jobs during the transition.",
+    "portfolios": ["Economy", "Finance"],
+    "pc_cost": 3.0,
+    "ideology": {"economic": -0.15, "social": 0.0},
+    "effects": {"budget_expenditure_delta": 15.0, "unemployment_delta": -0.001,
+      "faction_loyalty_deltas": {"workers_front": 0.06, "social_democrats": 0.04, "national_conservatives": -0.03}}
+  },
+  {
+    "id": "business_relief",
+    "name": "Business relief",
+    "description": "Softens the cost to employers with a temporary tax allowance.",
+    "portfolios": ["Economy", "Finance"],
+    "pc_cost": 3.0,
+    "ideology": {"economic": 0.15, "social": 0.0},
+    "effects": {"budget_revenue_delta": -40.0, "gdp_growth_delta": 0.001,
+      "faction_loyalty_deltas": {"national_conservatives": 0.05, "liberal_democrats": 0.03, "workers_front": -0.05}}
+  },
+  {
+    "id": "national_preference",
+    "name": "National preference",
+    "description": "Reserves contracts and posts for Ardenian firms and citizens.",
+    "portfolios": ["Economy", "Defense", "Interior"],
+    "pc_cost": 2.0,
+    "ideology": {"economic": 0.0, "social": -0.15},
+    "effects": {"gdp_growth_delta": -0.0005,
+      "faction_loyalty_deltas": {"national_conservatives": 0.06, "agrarian_union": 0.02, "liberal_democrats": -0.03}}
+  },
+  {
+    "id": "family_and_parish",
+    "name": "Family and parish",
+    "description": "Routes delivery through parish councils and family associations.",
+    "portfolios": ["Interior", "Justice"],
+    "pc_cost": 2.0,
+    "ideology": {"economic": 0.0, "social": -0.2},
+    "effects": {"faction_loyalty_deltas": {"national_conservatives": 0.05, "agrarian_union": 0.04, "liberal_democrats": -0.05}}
+  },
+  {
+    "id": "dedicated_levy",
+    "name": "Dedicated levy",
+    "description": "Pays for the measure with a new earmarked levy instead of borrowing.",
+    "portfolios": ["Economy", "Finance", "Defense"],
+    "pc_cost": 2.0,
+    "ideology": {"economic": -0.1, "social": 0.0},
+    "effects": {"budget_revenue_delta": 50.0, "gdp_growth_delta": -0.0008,
+      "faction_loyalty_deltas": {"social_democrats": 0.03, "workers_front": 0.02, "liberal_democrats": -0.03}}
+  }
+]

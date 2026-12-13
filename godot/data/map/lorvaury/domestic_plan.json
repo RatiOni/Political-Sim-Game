@@ -1,0 +1,371 @@
+{
+  "note": "Authored inputs for tools/build_lorvaury.gd. Towns are source pack cell ids (the export's own settlements; Ostrena is Jiraz's harbour); routes and byroads list towns (or [x, y] drawing points) and are routed over land cells; detail sites are cell ids or drawing points. Weights and extra anchors (drawing points, miles) shape the internal region growth (MapBaker).",
+  "frame": [
+    777,
+    245.975,
+    158,
+    94.048
+  ],
+  "capital": "Vashtera",
+  "weights": {
+    "vashtera": 1.1,
+    "zavost": 1.1,
+    "sela": 1.1,
+    "kostrel": 1.25,
+    "lower_kesla": 1.05
+  },
+  "anchors": {
+    "vashtera": [
+      [
+        843.36,
+        295.82
+      ]
+    ],
+    "anera": [
+      [
+        851.26,
+        280.77
+      ]
+    ],
+    "karsen": [
+      [
+        867.06,
+        283.59
+      ]
+    ],
+    "sela": [
+      [
+        838.62,
+        306.17
+      ],
+      [
+        856,
+        303.81
+      ],
+      [
+        867.06,
+        304.76
+      ],
+      [
+        879.7,
+        301.93
+      ]
+    ],
+    "zavost": [
+      [
+        889.18,
+        295.82
+      ]
+    ],
+    "lower_kesla": [
+      [
+        841.78,
+        316.04
+      ]
+    ],
+    "kelvet": [
+      [
+        840.2,
+        324.03
+      ],
+      [
+        849.68,
+        325.45
+      ]
+    ],
+    "mining_basin": [
+      [
+        876.54,
+        310.87
+      ]
+    ]
+  },
+  "routes": [
+    {
+      "kind": "rail",
+      "via": [
+        "Vashtera",
+        "Karsen",
+        "Duvinsk"
+      ]
+    },
+    {
+      "kind": "road",
+      "via": [
+        "Vashtera",
+        "Sela",
+        "Brodets",
+        "Tavri"
+      ]
+    },
+    {
+      "kind": "rail",
+      "via": [
+        "Vashtera",
+        "Brodets",
+        "Tavri"
+      ]
+    },
+    {
+      "kind": "rail",
+      "via": [
+        "Vashtera",
+        "Haldovo"
+      ]
+    },
+    {
+      "kind": "road",
+      "via": [
+        "Sela",
+        "Haldovo"
+      ]
+    },
+    {
+      "kind": "pipeline",
+      "any_land": true,
+      "via": [
+        [
+          936,
+          290
+        ],
+        "Darev",
+        "Duvinsk",
+        "Vashtera",
+        [
+          870,
+          318
+        ],
+        [
+          872,
+          341
+        ]
+      ]
+    },
+    {
+      "kind": "road",
+      "via": [
+        "Vashtera",
+        "Karsen"
+      ]
+    },
+    {
+      "kind": "road",
+      "via": [
+        "Selvara",
+        "Vashtera"
+      ]
+    },
+    {
+      "kind": "road",
+      "via": [
+        "Anera",
+        "Selvara"
+      ]
+    }
+  ],
+  "towns": [
+    {
+      "name": "Ostrena",
+      "cell": 8895,
+      "coast": true,
+      "harbour": true
+    },
+    {
+      "name": "Kavor",
+      "cell": 8904
+    },
+    {
+      "name": "Karvel",
+      "cell": 9223
+    },
+    {
+      "name": "Lestara",
+      "cell": 10948
+    },
+    {
+      "name": "Ordel",
+      "cell": 10661
+    },
+    {
+      "name": "Meradin",
+      "cell": 11489
+    },
+    {
+      "name": "Azren",
+      "cell": 8050,
+      "coast": true
+    }
+  ],
+  "byroads": [
+    [
+      "Duvinsk",
+      "Darev"
+    ],
+    [
+      "Darev",
+      "Rovets"
+    ],
+    [
+      "Rovets",
+      "Haldovo"
+    ],
+    [
+      "Karsen",
+      "Lestara"
+    ],
+    [
+      "Lestara",
+      "Haldovo"
+    ],
+    [
+      "Anera",
+      "Kavor"
+    ],
+    [
+      "Kavor",
+      "Vetrenka"
+    ],
+    [
+      "Vetrenka",
+      "Ostrena"
+    ],
+    [
+      "Vetrenka",
+      "Azren"
+    ],
+    [
+      "Anera",
+      "Karvel"
+    ],
+    [
+      "Karvel",
+      "Karsen"
+    ],
+    [
+      "Selvara",
+      "Ordel"
+    ],
+    [
+      "Selvara",
+      "Tavri"
+    ],
+    [
+      "Sela",
+      "Meradin"
+    ],
+    [
+      "Meradin",
+      "Brodets"
+    ],
+    [
+      "Duvinsk",
+      "Karsen"
+    ]
+  ],
+  "details": {
+    "marshes": [
+      [
+        12305,
+        5,
+        2.5
+      ],
+      [
+        [
+          854.42,
+          306.64
+        ],
+        3,
+        1.6
+      ]
+    ],
+    "parks": [
+      [
+        [
+          863.9,
+          269.49
+        ],
+        4,
+        2
+      ],
+      [
+        [
+          833.88,
+          311.81
+        ],
+        4,
+        2
+      ],
+      [
+        [
+          890.76,
+          319.33
+        ],
+        4.5,
+        2
+      ]
+    ],
+    "forts": [
+      [
+        [
+          807.02,
+          273.25
+        ]
+      ],
+      [
+        [
+          856,
+          268.55
+        ]
+      ],
+      [
+        [
+          912.88,
+          288.3
+        ]
+      ],
+      [
+        [
+          840.2,
+          266.67
+        ]
+      ]
+    ],
+    "estates": [
+      [
+        [
+          856,
+          293.94
+        ],
+        5
+      ],
+      [
+        [
+          852.84,
+          298.17
+        ],
+        27
+      ],
+      [
+        [
+          887.6,
+          283.59
+        ],
+        25
+      ],
+      [
+        [
+          882.86,
+          280.77
+        ],
+        25
+      ],
+      [
+        [
+          851.26,
+          324.03
+        ],
+        25
+      ]
+    ]
+  }
+}

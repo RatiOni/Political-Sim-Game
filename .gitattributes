@@ -1,0 +1,3 @@
+# Godot writes .import files with LF line endings; keep them LF on every
+# platform so a re-import does not show them as modified.
+*.import text eol=lf

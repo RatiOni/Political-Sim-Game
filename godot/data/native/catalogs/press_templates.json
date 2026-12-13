@@ -1,0 +1,606 @@
+{
+  "headlines": {
+    "verdict_felt": [
+      "\"{law}\" counted in {region}"
+    ],
+    "programme_done": ["{programme} finished in {region}", "{region} gets its {programme}"],
+    "world_crisis_border": ["Border crisis: {a} and {b}", "{a} and {b} on the brink"],
+    "world_crisis_trade": ["Trade war: {a} and {b}", "{a} and {b} cut each other off"],
+    "world_crisis_war": ["War: {a} and {b}", "{a} attacks {b}"],
+    "world_crisis_backed": ["{power} backs {side}", "{power} takes a side"],
+    "world_crisis_won": ["{winner} wins", "{loser} gives way to {winner}"],
+    "world_crisis_defused": ["{a} and {b} step back", "Calm returns to {a} and {b}"],
+    "world_defection": ["{country} switches sides", "{country} leaves {from}"],
+    "world_responds": ["{country} turns to {power}", "{country} moves toward {power}", "{country} looks to {power}", "{country} leans to {power}"],
+    "power_improve": ["{actor} courts {target}", "{actor} warms to {target}", "{actor} reaches out to {target}", "{actor} woos {target}"],
+    "power_pressure": ["{actor} pressures {target}", "{actor} leans on {target}", "{actor} turns up the pressure on {target}", "{actor} warns {target}"],
+    "power_sanction": ["{actor} sanctions {target}", "{actor} puts sanctions on {target}", "{actor} hits {target} with sanctions", "sanctions on {target} from {actor}"],
+    "power_destabilise": ["{actor} works against {target}'s government"],
+    "power_guarantee": ["{actor} will defend {target}"],
+    "leader_election": ["{new} wins in {country}"],
+    "leader_coup": ["Coup in {country}"],
+    "leader_death": ["{old} of {country} dies"],
+    "leader_presidency": ["{new} leads the Concert"],
+    "leader_statement": ["{speaker} responds", "{speaker} speaks out"],
+    "budget_change": [
+      "{line} {direction} {points}"
+    ],
+    "election": [
+      "{winner_party} win the election",
+      "{winner_party} to form next government"
+    ],
+    "confidence_vote": [
+      "government wins confidence vote, {vfor}-{vagainst}",
+      "confidence vote: {vfor}-{vagainst}"
+    ],
+    "civil_war_out": [
+      "civil war",
+      "civil war breaks out"
+    ],
+    "civil_war_ongoing": [
+      "civil war goes on",
+      "civil war enters new month"
+    ],
+    "civil_war_end": [
+      "civil war ends",
+      "ceasefire ends the war"
+    ],
+    "world_civil_war_out": [
+      "civil war breaks out in {country}"
+    ],
+    "world_civil_war_end": [
+      "ceasefire holds in {country}"
+    ],
+    "scandal": [
+      "{minister} resigns from {portfolio} in protest",
+      "{minister} quits; {portfolio} left leaderless"
+    ],
+    "protest": [
+      "mass protests over {grievance}",
+      "{faction} stage mass protest in capital"
+    ],
+    "vote_passed": ["\"{bill}\" passes, {vfor} for, {vagainst} against", "chamber passes \"{bill}\", {vfor} to {vagainst}", "\"{bill}\" is law: {vfor} for, {vagainst} against", "\"{bill}\" through, {vfor}–{vagainst}"],
+    "vote_failed": [
+      "\"{bill}\" defeated in vote",
+      "chamber rejects \"{bill}\""
+    ],
+    "law_repealed": ["\"{bill}\" repealed", "\"{bill}\" struck off", "repeal of \"{bill}\"", "\"{bill}\" is gone"],
+    "vote_rebellion": [
+      "{leader} defies the {party} whip on \"{bill}\""
+    ],
+    "minister_appointed": [
+      "{minister} takes {portfolio}"
+    ],
+    "minister_dismissed": [
+      "{minister} out at {portfolio}"
+    ],
+    "minister_restless": [
+      "{minister} unhappy at {portfolio}"
+    ],
+    "vasca_operation": [
+      "security operation moves west"
+    ],
+    "vasca_amnesty": [
+      "amnesty offered in {region}"
+    ],
+    "vasca_captured": [
+      "VASCA TAKEN ALIVE"
+    ],
+    "vasca_isolated": [
+      "western insurgency loses support"
+    ],
+    "vasca_dead": [
+      "VASCA DEAD; cause disputed"
+    ],
+    "vasca_exiled": [
+      "Vasca flees the country"
+    ],
+    "vasca_unresolved": [
+      "no decision yet on Vasca"
+    ],
+    "vetrenka_incident": [
+      "new incident on the {region} line"
+    ],
+    "vetrenka_talks": [
+      "Ardenia opens talks on {region}"
+    ],
+    "vetrenka_offensive": [
+      "THE ARMY MOVES ON {region}"
+    ],
+    "vetrenka_settled": [
+      "PEACE DEAL SIGNED ON {region}"
+    ],
+    "vetrenka_talks_failed": [
+      "{region} talks collapse"
+    ],
+    "vetrenka_retaken": [
+      "ARMY RETAKES {region}"
+    ],
+    "vetrenka_rout": [
+      "OFFENSIVE COLLAPSES"
+    ],
+    "vetrenka_partition": [
+      "ceasefire line made border"
+    ],
+    "vetrenka_normalised": [
+      "{region} border crossing reopens"
+    ],
+    "vetrenka_backlash": [
+      "\"WHO GAVE {region} AWAY?\""
+    ],
+    "schemer_arc": [
+      "{minister} of {portfolio} builds a faction"
+    ],
+    "schemer_bought": [
+      "{minister} stays for a price"
+    ],
+    "schemer_neutralized": [
+      "{minister} out at {portfolio}"
+    ],
+    "schemer_ascendant": [
+      "{minister} has the numbers"
+    ],
+    "wing_takeover": [
+      "{new_wing} take control of {party}"
+    ],
+    "leader_ousted": [
+      "{old} ousted; {new} now leads {party}"
+    ],
+    "situation": ["{title}", "decision due: {title}", "{title}: the cabinet must choose", "on the desk: {title}"],
+    "situation_resolved": ["{title}: government chooses '{option}'", "{title}: '{option}' is the answer", "government settles {title}: '{option}'", "'{option}' chosen on {title}"],
+    "situation_lapsed": ["{title}: no government action", "{title} left to run", "no decision on {title}", "{title}: the deadline passes"],
+    "defense_pact": [
+      "defence pact signed with {country}"
+    ],
+    "sanctions_imposed": ["sanctions imposed on {country}", "government sanctions {country}", "{country} under sanctions", "sanctions on {country} take effect"],
+    "sanctions_lifted": [
+      "sanctions on {country} end"
+    ],
+    "summit": ["{name} and {leader} meet; relations improve", "{name} meets {leader} of {country}", "summit with {country}: relations warm", "{name} and {leader} hold talks"],
+    "treaty_broken": [
+      "{treaty} scrapped; anger in {country}"
+    ],
+    "world_axis": [
+      "{a} and {b} line up together"
+    ],
+    "world_feud": [
+      "{a} and {b} now open rivals"
+    ],
+    "world_arc_ends": [
+      "{a}–{b} {kind} ends"
+    ],
+    "world_deepen": ["{actor} and {target} draw closer", "{actor} and {target} grow closer", "closer ties for {actor} and {target}", "{actor} and {target} deepen ties"],
+    "world_undermine": [
+      "{actor} works against {target}"
+    ],
+    "world_condemn": ["{actor} condemns {target}", "{actor} denounces {target}", "{actor} attacks {target} in public", "{target} condemned by {actor}"],
+    "world_trade_pact": [
+      "{actor}–{target} trade pact signed"
+    ],
+    "world_court_player": [
+      "{actor} seeks closer ties"
+    ],
+    "world_pressure_player": [
+      "{actor} steps up pressure"
+    ],
+    "world_condemn_player": [
+      "{actor} condemns the government"
+    ],
+    "economy_move": ["economy {direction} {pct}% on the month", "economy {direction} by {pct}% this month", "monthly figures: economy {direction} {pct}%", "{pct}%: the economy {direction} on the month"],
+    "world_deliberates": [
+      "{actor} weighs its options on {target}"
+    ],
+    "government_bill": [
+      "{party} bring \"{bill}\" before the chamber",
+      "government tables \"{bill}\"; vote due next month"
+    ]
+  },
+  "leads": {
+    "verdict_felt": ["Voters in {region} had felt \"{law}\" for themselves, and it showed in the result."],
+    "leader_statement": ["{speaker} has answered in public."],
+    "budget_change": ["The budget for {line} has been changed this month."],
+    "civil_war_ongoing": ["The civil war has gone on for another month. Armed groups still hold ground the government cannot reach."],
+    "civil_war_end": ["The civil war is over. The fighting has stopped and the state begins to rebuild."],
+    "world_civil_war_out": ["Civil war has broken out in {country}."],
+    "world_civil_war_end": ["A ceasefire is holding in {country}, and the civil war there is over."],
+    "vote_passed": ["Parliament passed \"{bill}\", {vfor} for and {vagainst} against. It is now law.", "\"{bill}\" is law. It passed {vfor} for and {vagainst} against, with {threshold} votes needed."],
+    "law_repealed": ["\"{bill}\" has been repealed. Its effects end this month."],
+    "vote_rebellion": ["{leader} ({wing}) led a revolt in the {party}: {count} of its deputies voted {direction} on \"{bill}\", against the whip."],
+    "minister_appointed": ["{minister} of the {party} is the new minister at {portfolio}."],
+    "minister_dismissed": ["{minister} of the {party} has been dropped from {portfolio} in a reshuffle."],
+    "minister_restless": ["{minister} is unhappy at {portfolio}, and colleagues have noticed."],
+    "vasca_operation": ["Army units have moved into {region}. The government will not confirm an operation against Vasca."],
+    "vasca_amnesty": ["The government has offered an amnesty to Vasca's fighters in {region}. It does not cover Vasca himself."],
+    "vasca_captured": ["Dorin Vasca is in custody. Many in {region} doubt the official photographs.", "Security forces have taken Vasca alive, and {region} is divided over it."],
+    "vasca_isolated": ["The fighting in {region} has stopped. Vasca has only a few men left.", "Vasca's insurgency in {region} has lost its support and most of its fighters."],
+    "vasca_dead": ["Dorin Vasca was killed in the assault on his compound. Across {region}, the security forces' account is disputed.", "Vasca is dead. Most of {region} believes his followers, who say he was taken alive."],
+    "vasca_exiled": ["Vasca has left the country after reading a statement the government wrote.", "Vasca is in exile. His supporters in {region} say he will return."],
+    "vasca_unresolved": ["The government has taken no action on Vasca, and {region} stays outside its control."],
+    "vetrenka_incident": ["There has been a new incident on the {region} ceasefire line. Each side blames the other."],
+    "vetrenka_talks": ["Ardenia has joined talks on the future of {region}."],
+    "vetrenka_offensive": ["The army has begun an offensive to retake {region}. Reservists have been called up.", "Tanks are moving toward the {region} corridor. The offensive has begun."],
+    "vetrenka_settled": ["A framework on {region} has been signed. The shooting stops, and the region's status is left undecided.", "The {region} agreement is signed. The region is neither returned to Ardenia nor given up."],
+    "vetrenka_talks_failed": ["The {region} talks have ended without agreement. The ceasefire line stays where it was.", "Talks on {region} have collapsed, and the government's authority has suffered."],
+    "vetrenka_retaken": ["Ardenian troops hold {region} for the first time since 1992. A third of its people have fled.", "The army has retaken {region}. Now the government has to govern it."],
+    "vetrenka_rout": ["The offensive in {region} has failed. The ceasefire line has moved further into Ardenia.", "The army's offensive has collapsed. The new ceasefire terms are worse than the old ones."],
+    "vetrenka_partition": ["The {region} ceasefire line is now a border in all but name.", "Customs posts on the {region} line have become permanent."],
+    "vetrenka_normalised": ["The {region} crossing has reopened, and protests against it have died down."],
+    "vetrenka_backlash": ["The opposition is campaigning on one charge: that the government gave {region} away.", "Veterans and some of the government's own voters have marched against the loss of {region}."],
+    "schemer_arc": ["{minister} at {portfolio} is counting supporters for a move against you."],
+    "schemer_bought": ["{minister} stays at {portfolio}, and stays loyal, for a price."],
+    "schemer_neutralized": ["{minister} has been removed from {portfolio}. The plot against you is over."],
+    "schemer_ascendant": ["{minister} at {portfolio} now has the votes to challenge you."],
+    "wing_takeover": ["The {new_wing} is now the largest group in {party}, and {leader} must answer to it."],
+    "leader_ousted": ["{old} has been ousted as leader of {party}. The {wing} has put {new} in charge."],
+    "situation_resolved": ["{title}: the government has chosen \"{option}\"."],
+    "defense_pact": ["Ardenia has signed a mutual defence pact with {country}."],
+    "sanctions_imposed": ["The government has imposed sanctions on {country}."],
+    "sanctions_lifted": ["The sanctions on {country} have been lifted."],
+    "summit": ["{name} has held a summit with {leader} of {country}, and relations have improved."],
+    "treaty_broken": ["The government has torn up the {treaty}, and {country} is angry."],
+    "world_arc_ends": ["The {kind} between {a} and {b} is over."],
+    "world_deepen": ["{actor} and {target} are drawing closer."],
+    "world_undermine": ["{actor} is working against {target}."],
+    "world_condemn": ["{actor} has condemned {target}."],
+    "world_trade_pact": ["{actor} and {target} have signed a trade pact."],
+    "world_court_player": ["{actor} wants closer ties with Ardenia."],
+    "world_pressure_player": ["{actor} is putting more pressure on Ardenia."],
+    "world_condemn_player": ["{actor} has condemned the government."],
+    "economy_move": ["Official figures show the economy {direction} {pct}% this month."],
+    "world_deliberates": ["{actor} has not yet decided what to do about {target}."],
+    "programme_done": ["The {programme} in {region} is complete."],
+    "world_crisis_border": ["{a} and {b} have sent troops to their border. Neither says it will step back."],
+    "world_crisis_trade": ["{a} and {b} have put tariffs on each other's goods."],
+    "world_crisis_war": ["{a} and {b} are at war. The powers are choosing sides."],
+    "world_crisis_backed": ["{power} says it stands with {side} against {other}."],
+    "world_crisis_won": ["{loser} has given way to {winner}. The powers behind each side will count what they gained and lost."],
+    "world_crisis_defused": ["The crisis between {a} and {b} has ended with no winner."],
+    "world_defection": ["{country} has left {from} for {to}. {leader} says the decision is final."],
+    "world_responds": ["{country} is moving closer to {power}."],
+    "power_improve": ["{actor} is working to win over {target}."],
+    "power_pressure": ["{actor} is putting pressure on {target}."],
+    "power_sanction": ["{actor} has put sanctions on {target}."],
+    "power_destabilise": ["{actor} is working to weaken the government of {target}."],
+    "power_guarantee": ["{actor} has promised to defend {target} if it is attacked."],
+    "leader_election": ["Voters in {country} have replaced {old} with {new}."],
+    "leader_coup": ["The army has removed {old}. {new} now runs {country}."],
+    "leader_death": ["{old} has died in office. {new} takes over in {country}."],
+    "leader_presidency": ["{new} of {country} now speaks for the Concert."],
+    "election": [
+      "Polls closed on turnout of {turnout}%. {winner_party} won and will lead the next government, with {winner_leader} at its head. Talks on forming the government begin at once.",
+      "{winner_party} won the election on a turnout of {turnout}%. {winner_leader} will lead the talks on the next government."
+    ],
+    "confidence_vote": [
+      "The government survived a confidence vote, {vfor}-{vagainst}. It stays in office.",
+      "The government won the confidence vote, {vfor} for and {vagainst} against, and stays in office."
+    ],
+    "civil_war_out": [
+      "Civil war has broken out. Armed groups now hold territory the government cannot control."
+    ],
+    "scandal": [
+      "{minister} has resigned, and the press saw the letter before the government did. The {portfolio} ministry has no minister, and {faction} are demanding an explanation."
+    ],
+    "protest": [
+      "{leader} told a large crowd in the capital that {faction} would not be ignored. The organisers say they will hold more protests."
+    ],
+    "vote_failed": [
+      "The government brought \"{bill}\" to a vote expecting to win. It lost.",
+      "Parliament voted down \"{bill}\", {vfor} for and {vagainst} against."
+    ],
+    "situation": [
+      "A major issue needs a decision from the government this month."
+    ],
+    "situation_lapsed": [
+      "The government did not decide in time. The issue has played out without it."
+    ],
+    "world_axis": [
+      "{a} and {b} are now acting as allies."
+    ],
+    "world_feud": [
+      "Tension between {a} and {b} has turned into open hostility."
+    ],
+    "quiet": [
+      "A quiet month. There was no major crisis or scandal, and the government carried on with routine business.",
+      "The quietest month in some time. No minister resigned."
+    ],
+    "government_bill": [
+      "The government has put \"{bill}\" before parliament and expects a vote next month. The opposition must decide whether to support it, oppose it or seek amendments first."
+    ]
+  },
+  "sample_fields": {
+    "verdict_felt": {
+      "law": "Land Reform Act",
+      "region": "Zavost"
+    },
+    "programme_done": {"programme": "P", "region": "R"},
+    "world_crisis_border": {"a": "A", "b": "B"},
+    "world_crisis_trade": {"a": "A", "b": "B"},
+    "world_crisis_war": {"a": "A", "b": "B"},
+    "world_crisis_backed": {"power": "P", "side": "S", "other": "O"},
+    "world_crisis_won": {"winner": "W", "loser": "L"},
+    "world_crisis_defused": {"a": "A", "b": "B"},
+    "world_defection": {"country": "C", "from": "F", "to": "T", "leader": "L"},
+    "world_responds": {"country": "X", "power": "Y"},
+    "power_improve": {"actor": "X", "target": "Y", "speaker": "Z", "statement": "S"},
+    "power_pressure": {"actor": "X", "target": "Y", "speaker": "Z", "statement": "S"},
+    "power_sanction": {"actor": "X", "target": "Y", "speaker": "Z", "statement": "S"},
+    "power_destabilise": {"actor": "X", "target": "Y", "speaker": "Z", "statement": "S"},
+    "power_guarantee": {"actor": "X", "target": "Y", "speaker": "Z", "statement": "S"},
+    "leader_election": {"country": "X", "old": "Y", "new": "Z"},
+    "leader_coup": {"country": "X", "old": "Y", "new": "Z"},
+    "leader_death": {"country": "X", "old": "Y", "new": "Z"},
+    "leader_presidency": {"country": "X", "new": "Z"},
+    "leader_statement": {"speaker": "Z", "statement": "S"},
+    "budget_change": {
+      "line": "Pensions",
+      "points": "2 points",
+      "people": "410,000",
+      "group": "pensioners",
+      "income": "3",
+      "direction": "down"
+    },
+    "election": {
+      "tag": "GENERAL ELECTION",
+      "winner_party": "X",
+      "winner_leader": "Y",
+      "turnout": "64.2",
+      "player_won": true,
+      "lost_office": false,
+      "gained_office": false
+    },
+    "confidence_vote": {
+      "survived": true,
+      "vfor": 60,
+      "vagainst": 40
+    },
+    "civil_war_out": {},
+    "civil_war_ongoing": {},
+    "civil_war_end": {},
+    "world_civil_war_out": {
+      "country": "X",
+      "leader": "Y"
+    },
+    "world_civil_war_end": {
+      "country": "X",
+      "leader": "Y"
+    },
+    "scandal": {
+      "minister": "X",
+      "portfolio": "Finance",
+      "faction": "Y"
+    },
+    "protest": {
+      "faction": "X",
+      "leader": "Y",
+      "grievance": "austerity"
+    },
+    "vote_passed": {
+      "bill": "X",
+      "vfor": 60,
+      "vagainst": 40,
+      "threshold": 51
+    },
+    "vote_failed": {
+      "bill": "X",
+      "vfor": 40,
+      "vagainst": 60,
+      "threshold": 51
+    },
+    "law_repealed": {
+      "bill": "X"
+    },
+    "vote_rebellion": {
+      "leader": "Zora Kalinek",
+      "count": 6,
+      "party": "Workers' Front",
+      "wing": "The Shop Floor",
+      "bill": "Z",
+      "direction": "against"
+    },
+    "minister_appointed": {
+      "minister": "X",
+      "portfolio": "Finance",
+      "party": "Liberal Democrats"
+    },
+    "minister_dismissed": {
+      "minister": "X",
+      "portfolio": "Finance",
+      "party": "Liberal Democrats"
+    },
+    "rival_jibe": {
+      "rival": "X",
+      "party": "Liberal Democrats",
+      "subject": "the Land Act"
+    },
+    "rival_jibe_sharp": {
+      "rival": "X",
+      "party": "Liberal Democrats",
+      "subject": "the Land Act"
+    },
+    "rival_jibe_bitter": {
+      "rival": "X",
+      "party": "Liberal Democrats",
+      "subject": "the Land Act"
+    },
+    "minister_restless": {
+      "minister": "X",
+      "portfolio": "Finance",
+      "trait": "Schemer"
+    },
+    "vasca_operation": {
+      "region": "the west"
+    },
+    "vasca_amnesty": {
+      "region": "the west"
+    },
+    "vasca_captured": {
+      "region": "the west"
+    },
+    "vasca_isolated": {
+      "region": "the west"
+    },
+    "vasca_dead": {
+      "region": "the west"
+    },
+    "vasca_exiled": {
+      "region": "the west"
+    },
+    "vasca_unresolved": {
+      "region": "the west"
+    },
+    "vetrenka_incident": {
+      "region": "Vetrenka"
+    },
+    "vetrenka_talks": {
+      "region": "Vetrenka"
+    },
+    "vetrenka_offensive": {
+      "region": "Vetrenka"
+    },
+    "vetrenka_settled": {
+      "region": "Vetrenka"
+    },
+    "vetrenka_talks_failed": {
+      "region": "Vetrenka"
+    },
+    "vetrenka_retaken": {
+      "region": "Vetrenka"
+    },
+    "vetrenka_rout": {
+      "region": "Vetrenka"
+    },
+    "vetrenka_partition": {
+      "region": "Vetrenka"
+    },
+    "vetrenka_normalised": {
+      "region": "Vetrenka"
+    },
+    "vetrenka_backlash": {
+      "region": "Vetrenka"
+    },
+    "schemer_arc": {
+      "minister": "X",
+      "portfolio": "Finance"
+    },
+    "schemer_bought": {
+      "minister": "X",
+      "portfolio": "Finance"
+    },
+    "schemer_neutralized": {
+      "minister": "X",
+      "portfolio": "Finance"
+    },
+    "schemer_ascendant": {
+      "minister": "X",
+      "portfolio": "Finance"
+    },
+    "wing_takeover": {
+      "party": "X",
+      "new_wing": "Y",
+      "old_wing": "Z",
+      "leader": "W"
+    },
+    "leader_ousted": {
+      "party": "X",
+      "old": "A",
+      "new": "B",
+      "wing": "Y"
+    },
+    "situation": {
+      "title": "X",
+      "category": "Economic"
+    },
+    "situation_resolved": {
+      "title": "X",
+      "option": "Y"
+    },
+    "situation_lapsed": {
+      "title": "X",
+      "option": "Y"
+    },
+    "defense_pact": {
+      "country": "X",
+      "leader": "Y"
+    },
+    "sanctions_imposed": {
+      "country": "X",
+      "leader": "Y"
+    },
+    "sanctions_lifted": {
+      "country": "X"
+    },
+    "summit": {
+      "country": "X",
+      "leader": "Y",
+      "name": "Z"
+    },
+    "treaty_broken": {
+      "country": "X",
+      "treaty": "T",
+      "leader": "Y"
+    },
+    "world_axis": {
+      "a": "X",
+      "b": "Y"
+    },
+    "world_feud": {
+      "a": "X",
+      "b": "Y"
+    },
+    "world_arc_ends": {
+      "a": "X",
+      "b": "Y",
+      "kind": "axis"
+    },
+    "world_deepen": {
+      "actor": "X",
+      "actor_leader": "XL",
+      "target": "Y",
+      "target_leader": "YL"
+    },
+    "world_undermine": {
+      "actor": "X",
+      "actor_leader": "XL",
+      "target": "Y",
+      "target_leader": "YL"
+    },
+    "world_condemn": {
+      "actor": "X",
+      "actor_leader": "XL",
+      "target": "Y",
+      "target_leader": "YL"
+    },
+    "world_trade_pact": {
+      "actor": "X",
+      "actor_leader": "XL",
+      "target": "Y",
+      "target_leader": "YL"
+    },
+    "world_court_player": {
+      "actor": "X",
+      "actor_leader": "XL"
+    },
+    "world_pressure_player": {
+      "actor": "X",
+      "actor_leader": "XL"
+    },
+    "world_condemn_player": {
+      "actor": "X",
+      "actor_leader": "XL"
+    },
+    "economy_move": {
+      "direction": "grew",
+      "pct": "1.00"
+    },
+    "world_deliberates": {
+      "actor": "X",
+      "actor_leader": "XL",
+      "target": "Y"
+    },
+    "quiet": {},
+    "government_bill": {
+      "bill": "X",
+      "party": "Y"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Runtime data
+saves/
+logs/
+
+# Godot generated files and build output
+godot/.godot/
+godot/.mono/
+godot/bin/
+godot/export/
+build/
+dist/
+
+# Editor and OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Written at export with the build's short commit id; never committed.
+godot/scripts/build_info.gd
+godot/scripts/build_info.gd.uid

@@ -1,0 +1,38 @@
+{
+  "offer": "Shall I walk you through the first year? I ran the handover, so I know where the problems are.",
+  "government": {
+    "opening": [
+      {"id": "welcome", "text": "{leader}, you are {office}. The {party} hold {seats} seats with {partner}; a majority is {majority}. The state spends {deficit} more than it raises, {unemployment} are out of work, and Vetrenka is outside our control. Regions in unrest: {unrest_count}.", "point_at": "", "until": "continue"},
+      {"id": "republic", "text": "Approval and stability keep you in office. Political capital pays for every action.", "point_at": "NationalPanel", "until": "continue"},
+      {"id": "map", "text": "Click a region marked UNREST. Regions in unrest today: {unrest_count}. Pressure shows how close it is to trouble. State reach shows how much policy arrives there.", "point_at": "ArdeniaMap", "until": "region_selected"},
+      {"id": "budget_open", "text": "Now open the Budget.", "point_at": "BudgetButton", "until": "desk_opened:budget"},
+      {"id": "budget_tour", "text": "Twelve lines share the budget. Drag one up and the others shrink. Money arrives over months; cuts arrive first.", "point_at": "BudgetRows", "until": "desk_closed:budget"},
+      {"id": "clock", "text": "Start the clock. Pick a speed from one to five; the clock stops when a decision needs you.", "point_at": "PlayButton", "until": "clock_started"}
+    ],
+    "agenda": [
+      {"id": "budget", "text": "Move some money in the Budget", "consequence": "", "describes": "", "done_when": "budget_touched", "due": "", "opens": "budget"},
+      {"id": "situation", "text": "Answer a situation before it lapses", "consequence": "A situation left alone takes its default outcome.", "describes": "events_sim default_option_id", "done_when": "situation_answered", "due": "", "opens": ""},
+      {"id": "bill", "text": "Put a bill to the Chamber", "consequence": "", "describes": "", "done_when": "bill_voted", "due": "", "opens": "legislation"},
+      {"id": "programme", "text": "Launch a regional programme", "consequence": "", "describes": "", "done_when": "programme_launched", "due": "", "opens": ""},
+      {"id": "diplomacy", "text": "Take one diplomatic step", "consequence": "", "describes": "", "done_when": "diplomacy_acted", "due": "", "opens": "diplomacy"}
+    ],
+    "briefings": [
+      {"id": "first_situation", "when": "first_situation", "text": "A decision is on your desk. If you do not choose in time, the default option is taken."},
+      {"id": "first_report", "when": "first_report", "text": "The monthly report shows what changed and why."},
+      {"id": "first_vote", "when": "first_vote", "text": "Every party weighs a bill against its own interests. Its wings can vote against the party line."},
+      {"id": "cabinet", "when": "desk_opened:cabinet", "text": "Your ministers. Competence sets how well a ministry delivers. Loyalty and ambition decide whether the minister stays with you."},
+      {"id": "year_end", "when": "date>=1994-01-01", "text": "A year, {leader}. The Record shows how you did. From here you govern alone."}
+    ]
+  },
+  "opposition": {
+    "opening": [],
+    "agenda": [
+      {"id": "shadow", "text": "Name a shadow minister", "consequence": "", "describes": "", "done_when": "shadow_named", "due": "", "opens": "legislation"},
+      {"id": "pledges", "text": "Make three pledges", "consequence": "", "describes": "", "done_when": "three_pledges", "due": "", "opens": "legislation"},
+      {"id": "respond", "text": "Oppose or amend a government bill", "consequence": "", "describes": "", "done_when": "bill_responded", "due": "", "opens": "legislation"}
+    ],
+    "briefings": [
+      {"id": "year_end", "when": "date>=1994-01-01", "text": "A year in opposition, {leader}. The Record shows how you did. From here you are on your own."}
+    ]
+  }
+}

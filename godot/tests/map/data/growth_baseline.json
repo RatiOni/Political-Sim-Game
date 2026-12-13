@@ -1,0 +1,859 @@
+{
+	"anera": [
+		{
+			"hamlets": 2,
+			"houses": [
+				6,
+				2
+			],
+			"lit": 0.4675,
+			"towns": [
+				20
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				8,
+				3
+			],
+			"lit": 0.4739,
+			"towns": [
+				22
+			]
+		},
+		{
+			"hamlets": 3,
+			"houses": [
+				9,
+				6,
+				2
+			],
+			"lit": 0.4803,
+			"towns": [
+				24
+			]
+		},
+		{
+			"hamlets": 4,
+			"houses": [
+				9,
+				9,
+				6,
+				2
+			],
+			"lit": 0.493,
+			"towns": [
+				27
+			]
+		},
+		{
+			"hamlets": 5,
+			"houses": [
+				9,
+				9,
+				9,
+				8,
+				3
+			],
+			"lit": 0.51,
+			"towns": [
+				32
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				9,
+				9
+			],
+			"lit": 0.525,
+			"towns": [
+				40
+			]
+		}
+	],
+	"darev": [
+		{
+			"hamlets": 1,
+			"houses": [
+				1
+			],
+			"lit": 0.4505,
+			"towns": [
+				14
+			]
+		},
+		{
+			"hamlets": 1,
+			"houses": [
+				2
+			],
+			"lit": 0.4543,
+			"towns": [
+				16
+			]
+		},
+		{
+			"hamlets": 1,
+			"houses": [
+				2
+			],
+			"lit": 0.4582,
+			"towns": [
+				17
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				5,
+				1
+			],
+			"lit": 0.4658,
+			"towns": [
+				19
+			]
+		},
+		{
+			"hamlets": 3,
+			"houses": [
+				9,
+				4,
+				1
+			],
+			"lit": 0.476,
+			"towns": [
+				22
+			]
+		},
+		{
+			"hamlets": 5,
+			"houses": [
+				9,
+				9,
+				9,
+				4,
+				1
+			],
+			"lit": 0.5015,
+			"towns": [
+				29
+			]
+		}
+	],
+	"karsen": [
+		{
+			"hamlets": 1,
+			"houses": [
+				2
+			],
+			"lit": 0.4548,
+			"towns": [
+				16
+			]
+		},
+		{
+			"hamlets": 1,
+			"houses": [
+				3
+			],
+			"lit": 0.4592,
+			"towns": [
+				17
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				4,
+				1
+			],
+			"lit": 0.4637,
+			"towns": [
+				19
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				8,
+				3
+			],
+			"lit": 0.4726,
+			"towns": [
+				21
+			]
+		},
+		{
+			"hamlets": 3,
+			"houses": [
+				9,
+				7,
+				3
+			],
+			"lit": 0.4845,
+			"towns": [
+				25
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				4,
+				1
+			],
+			"lit": 0.5143,
+			"towns": [
+				33
+			]
+		}
+	],
+	"kelvet": [
+		{
+			"hamlets": 2,
+			"houses": [
+				4,
+				1
+			],
+			"lit": 0.4633,
+			"towns": [
+				19
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				6,
+				2
+			],
+			"lit": 0.469,
+			"towns": [
+				20
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				8,
+				3
+			],
+			"lit": 0.4747,
+			"towns": [
+				22
+			]
+		},
+		{
+			"hamlets": 3,
+			"houses": [
+				9,
+				8,
+				3
+			],
+			"lit": 0.4862,
+			"towns": [
+				25
+			]
+		},
+		{
+			"hamlets": 5,
+			"houses": [
+				9,
+				9,
+				9,
+				4,
+				1
+			],
+			"lit": 0.5015,
+			"towns": [
+				29
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				9,
+				9
+			],
+			"lit": 0.525,
+			"towns": [
+				39
+			]
+		}
+	],
+	"kostrel": [
+		{
+			"hamlets": 0,
+			"houses": [],
+			"lit": 0.4463,
+			"towns": [
+				13
+			]
+		},
+		{
+			"hamlets": 0,
+			"houses": [],
+			"lit": 0.4494,
+			"towns": [
+				14
+			]
+		},
+		{
+			"hamlets": 1,
+			"houses": [
+				1
+			],
+			"lit": 0.4526,
+			"towns": [
+				15
+			]
+		},
+		{
+			"hamlets": 1,
+			"houses": [
+				3
+			],
+			"lit": 0.459,
+			"towns": [
+				17
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				6,
+				2
+			],
+			"lit": 0.4675,
+			"towns": [
+				20
+			]
+		},
+		{
+			"hamlets": 4,
+			"houses": [
+				9,
+				9,
+				4,
+				1
+			],
+			"lit": 0.4888,
+			"towns": [
+				26
+			]
+		}
+	],
+	"lower_kesla": [
+		{
+			"hamlets": 0,
+			"houses": [],
+			"lit": 0.442,
+			"towns": [
+				11
+			]
+		},
+		{
+			"hamlets": 0,
+			"houses": [],
+			"lit": 0.4446,
+			"towns": [
+				12
+			]
+		},
+		{
+			"hamlets": 0,
+			"houses": [],
+			"lit": 0.4471,
+			"towns": [
+				13
+			]
+		},
+		{
+			"hamlets": 1,
+			"houses": [
+				1
+			],
+			"lit": 0.4522,
+			"towns": [
+				15
+			]
+		},
+		{
+			"hamlets": 1,
+			"houses": [
+				3
+			],
+			"lit": 0.459,
+			"towns": [
+				17
+			]
+		},
+		{
+			"hamlets": 3,
+			"houses": [
+				9,
+				4,
+				1
+			],
+			"lit": 0.476,
+			"towns": [
+				22
+			]
+		}
+	],
+	"mining_basin": [
+		{
+			"hamlets": 0,
+			"houses": [],
+			"lit": 0.4335,
+			"towns": [
+				7
+			]
+		},
+		{
+			"hamlets": 0,
+			"houses": [],
+			"lit": 0.4348,
+			"towns": [
+				7
+			]
+		},
+		{
+			"hamlets": 0,
+			"houses": [],
+			"lit": 0.4361,
+			"towns": [
+				8
+			]
+		},
+		{
+			"hamlets": 0,
+			"houses": [],
+			"lit": 0.4386,
+			"towns": [
+				9
+			]
+		},
+		{
+			"hamlets": 0,
+			"houses": [],
+			"lit": 0.442,
+			"towns": [
+				11
+			]
+		},
+		{
+			"hamlets": 1,
+			"houses": [
+				1
+			],
+			"lit": 0.4505,
+			"towns": [
+				14
+			]
+		}
+	],
+	"orvena": [
+		{
+			"hamlets": 1,
+			"houses": [
+				2
+			],
+			"lit": 0.4548,
+			"towns": [
+				16
+			]
+		},
+		{
+			"hamlets": 1,
+			"houses": [
+				3
+			],
+			"lit": 0.4592,
+			"towns": [
+				17
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				4,
+				1
+			],
+			"lit": 0.4637,
+			"towns": [
+				19
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				8,
+				3
+			],
+			"lit": 0.4726,
+			"towns": [
+				21
+			]
+		},
+		{
+			"hamlets": 3,
+			"houses": [
+				9,
+				7,
+				3
+			],
+			"lit": 0.4845,
+			"towns": [
+				25
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				4,
+				1
+			],
+			"lit": 0.5143,
+			"towns": [
+				33
+			]
+		}
+	],
+	"sela": [
+		{
+			"hamlets": 1,
+			"houses": [
+				2
+			],
+			"lit": 0.4548,
+			"towns": [
+				16
+			]
+		},
+		{
+			"hamlets": 1,
+			"houses": [
+				3
+			],
+			"lit": 0.4592,
+			"towns": [
+				17
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				4,
+				1
+			],
+			"lit": 0.4637,
+			"towns": [
+				19
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				8,
+				3
+			],
+			"lit": 0.4726,
+			"towns": [
+				21
+			]
+		},
+		{
+			"hamlets": 3,
+			"houses": [
+				9,
+				7,
+				3
+			],
+			"lit": 0.4845,
+			"towns": [
+				25
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				4,
+				1
+			],
+			"lit": 0.5143,
+			"towns": [
+				33
+			]
+		}
+	],
+	"vashtera": [
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				6,
+				2
+			],
+			"lit": 0.5185,
+			"towns": [
+				45
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				9,
+				7
+			],
+			"lit": 0.525,
+			"towns": [
+				50
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				9,
+				9
+			],
+			"lit": 0.525,
+			"towns": [
+				54
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				9,
+				9
+			],
+			"lit": 0.525,
+			"towns": [
+				62
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				9,
+				9
+			],
+			"lit": 0.525,
+			"towns": [
+				72
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				9,
+				9
+			],
+			"lit": 0.525,
+			"towns": [
+				94
+			]
+		}
+	],
+	"vetrenka": [
+		{
+			"hamlets": 1,
+			"houses": [
+				2
+			],
+			"lit": 0.4548,
+			"towns": [
+				16
+			]
+		},
+		{
+			"hamlets": 1,
+			"houses": [
+				3
+			],
+			"lit": 0.4592,
+			"towns": [
+				17
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				4,
+				1
+			],
+			"lit": 0.4637,
+			"towns": [
+				19
+			]
+		},
+		{
+			"hamlets": 2,
+			"houses": [
+				8,
+				3
+			],
+			"lit": 0.4726,
+			"towns": [
+				21
+			]
+		},
+		{
+			"hamlets": 3,
+			"houses": [
+				9,
+				7,
+				3
+			],
+			"lit": 0.4845,
+			"towns": [
+				25
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				4,
+				1
+			],
+			"lit": 0.5143,
+			"towns": [
+				33
+			]
+		}
+	],
+	"zavost": [
+		{
+			"hamlets": 3,
+			"houses": [
+				9,
+				7,
+				3
+			],
+			"lit": 0.4845,
+			"towns": [
+				25
+			]
+		},
+		{
+			"hamlets": 4,
+			"houses": [
+				9,
+				9,
+				6,
+				2
+			],
+			"lit": 0.4934,
+			"towns": [
+				27
+			]
+		},
+		{
+			"hamlets": 5,
+			"houses": [
+				9,
+				9,
+				9,
+				4,
+				1
+			],
+			"lit": 0.5023,
+			"towns": [
+				30
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				7,
+				2
+			],
+			"lit": 0.5202,
+			"towns": [
+				34
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				9,
+				9
+			],
+			"lit": 0.525,
+			"towns": [
+				40
+			]
+		},
+		{
+			"hamlets": 6,
+			"houses": [
+				9,
+				9,
+				9,
+				9,
+				9,
+				9
+			],
+			"lit": 0.525,
+			"towns": [
+				40
+			]
+		}
+	]
+}

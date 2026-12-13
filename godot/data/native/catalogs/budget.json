@@ -1,0 +1,39 @@
+{
+  "priorities": {
+    "ld_circle": {"foreign_affairs": 0.6, "courts": 0.6}, "ld_return": {"foreign_affairs": 0.6, "defence": 0.3},
+    "ld_bar": {"courts": 0.8}, "nc_square": {"defence": 0.5, "police": 0.5},
+    "nc_line": {"defence": 1.0, "police": 0.4}, "nc_parish": {"education": 0.4, "pensions": 0.5},
+    "sd_works": {"industry_and_jobs": 0.8, "pensions": 0.6, "social_support": 0.4},
+    "sd_reform": {"state_administration": 0.8, "education": 0.4},
+    "ag_grange": {"regional_development": 0.8, "infrastructure": 0.4},
+    "ag_leftout": {"regional_development": 1.0, "social_support": 0.5},
+    "wf_shopfloor": {"industry_and_jobs": 1.0, "social_support": 0.5},
+    "wf_nostalgics": {"pensions": 1.0}
+  },
+  "reach": {
+    "healthcare": {"urban_workers": 0.4, "salaried_middle": 0.5, "small_business": 0.5, "rural_households": 0.4, "pensioners": 0.4, "insecure_households": 0.25},
+    "pensions": {"urban_workers": 0.2, "salaried_middle": 0.3, "small_business": 0.25, "rural_households": 0.35, "pensioners": 0.5, "insecure_households": 0.1},
+    "social_support": {"urban_workers": 0.4, "salaried_middle": 0.2, "small_business": 0.25, "rural_households": 0.25, "pensioners": 0.1, "insecure_households": 0.65},
+    "education": {"urban_workers": 0.7, "salaried_middle": 1.0, "small_business": 0.6, "rural_households": 0.8, "pensioners": 0.0, "insecure_households": 0.8},
+    "infrastructure": {"urban_workers": 0.5, "salaried_middle": 0.3, "small_business": 0.6, "rural_households": 0.7, "pensioners": 0.1, "insecure_households": 0.3},
+    "industry_and_jobs": {"urban_workers": 0.8, "salaried_middle": 0.3, "small_business": 0.6, "rural_households": 0.4, "pensioners": 0.0, "insecure_households": 0.7},
+    "regional_development": {"urban_workers": 0.1, "salaried_middle": 0.1, "small_business": 0.3, "rural_households": 0.9, "pensioners": 0.2, "insecure_households": 0.5},
+    "police": {"urban_workers": 0.6, "salaried_middle": 0.6, "small_business": 0.8, "rural_households": 0.5, "pensioners": 0.6, "insecure_households": 0.4},
+    "courts": {"urban_workers": 0.3, "salaried_middle": 0.5, "small_business": 0.7, "rural_households": 0.3, "pensioners": 0.2, "insecure_households": 0.3}
+  },
+  "envelopes": [
+    {"id": "state_administration", "name": "State Administration", "body": "Pays the civil servants who collect tax and keep records.", "share": 0.080, "portfolio": "Interior", "group": "state", "economic_weight": 0.1, "social_weight": -0.15},
+    {"id": "foreign_affairs", "name": "Foreign Affairs", "body": "Pays for embassies, treaty staff and foreign intelligence.", "share": 0.040, "portfolio": "Foreign Affairs", "group": "state", "economic_weight": 0.05, "social_weight": 0.1},
+    {"id": "courts", "name": "Courts", "body": "Pays judges and prosecutors and keeps the courts open.", "share": 0.025, "portfolio": "Justice", "group": "order", "economic_weight": 0.05, "social_weight": -0.2},
+    {"id": "police", "name": "Police", "body": "Pays police officers and runs the prisons.", "share": 0.045, "portfolio": "Justice", "group": "order", "economic_weight": 0.05, "social_weight": -0.9},
+    {"id": "defence", "name": "Defence", "body": "Pays soldiers, guards the border and buys equipment.", "share": 0.150, "portfolio": "Defense", "group": "order", "economic_weight": 0.15, "social_weight": -0.85},
+    {"id": "infrastructure", "name": "Infrastructure", "body": "Builds and repairs roads, rail, water and power lines.", "share": 0.092, "portfolio": "Economy", "group": "economy", "economic_weight": -0.35, "social_weight": 0.05},
+    {"id": "industry_and_jobs", "name": "Industry and Jobs", "body": "Backs factories, job schemes and credit for farmers.", "share": 0.068, "portfolio": "Economy", "group": "economy", "economic_weight": -0.6, "social_weight": 0.05},
+    {"id": "education", "name": "Education", "body": "Pays for schools, colleges and job training.", "share": 0.160, "portfolio": "Finance", "group": "people", "economic_weight": -0.65, "social_weight": 0.55},
+    {"id": "healthcare", "name": "Healthcare", "body": "Keeps hospitals and clinics open.", "share": 0.130, "portfolio": "Finance", "group": "people", "economic_weight": -0.9, "social_weight": 0.35},
+    {"id": "pensions", "name": "Pensions", "body": "Pays monthly pensions to older people.", "share": 0.108, "portfolio": "Finance", "group": "people", "economic_weight": -0.9, "social_weight": 0.0},
+    {"id": "social_support", "name": "Social Support", "body": "Pays jobless benefit and helps families in need.", "share": 0.052, "portfolio": "Finance", "group": "people", "economic_weight": -0.9, "social_weight": 0.5},
+    {"id": "regional_development", "name": "Regional Development", "body": "Pays for local works and services in the poorer regions.", "share": 0.050, "portfolio": "Economy", "group": "economy", "economic_weight": -0.45, "social_weight": 0.05}
+  ],
+  "interest": {"name": "Interest on the debt", "body": "Paid to lenders before anything else, and you can't move it."}
+}

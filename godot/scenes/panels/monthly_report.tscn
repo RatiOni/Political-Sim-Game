@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[node name="MonthlyReport" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 192)
+
+[node name="Columns" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Report" type="VBoxContainer" parent="Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Heading" type="Label" parent="Columns/Report"]
+layout_mode = 2
+theme_type_variation = &"Section"
+text = "MONTHLY GOVERNING REPORT"
+
+[node name="Lead" type="VBoxContainer" parent="Columns/Report"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Changed" type="HBoxContainer" parent="Columns/Report/Lead"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Columns/Report/Lead/Changed"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Changed"
+
+[node name="Value" type="Label" parent="Columns/Report/Lead/Changed"]
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+text_overrun_behavior = 3
+text = "-"
+metadata/keep_case = true
+
+[node name="Because" type="HBoxContainer" parent="Columns/Report/Lead"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Columns/Report/Lead/Because"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Because"
+
+[node name="Value" type="Label" parent="Columns/Report/Lead/Because"]
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+text_overrun_behavior = 3
+text = "-"
+metadata/keep_case = true
+
+[node name="LookAt" type="HBoxContainer" parent="Columns/Report/Lead"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Columns/Report/Lead/LookAt"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Look at"
+
+[node name="Value" type="Button" parent="Columns/Report/Lead/LookAt"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 0
+theme_type_variation = &"QuietButton"
+disabled = true
+text = "-"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Columns/Report"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ReportText" type="Label" parent="Columns/Report/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "No monthly report yet."
+autowrap_mode = 3
+
+[node name="DispatchColumn" type="VBoxContainer" parent="Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Heading" type="Label" parent="Columns/DispatchColumn"]
+layout_mode = 2
+theme_type_variation = &"Section"
+text = "FROM THE WIRE / DISPATCHES"
+
+[node name="Scroll" type="ScrollContainer" parent="Columns/DispatchColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="DispatchText" type="Label" parent="Columns/DispatchColumn/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "No dispatches yet."
+autowrap_mode = 3

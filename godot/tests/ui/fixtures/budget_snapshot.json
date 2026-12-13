@@ -1,0 +1,904 @@
+{
+  "opening": {
+    "actions": {
+      "set_level": {
+        "disabled_reason": "",
+        "eligible": true
+      },
+      "set_lock": {
+        "disabled_reason": "",
+        "eligible": true
+      },
+      "set_target": {
+        "disabled_reason": "",
+        "eligible": true
+      }
+    },
+    "active": {
+      "allocations": {
+        "courts": 323.48,
+        "defence": 1940.88,
+        "education": 2070.272,
+        "foreign_affairs": 517.568,
+        "healthcare": 1682.096,
+        "industry_and_jobs": 879.8656,
+        "infrastructure": 1190.4064,
+        "pensions": 1397.4336,
+        "police": 582.264,
+        "regional_development": 646.96,
+        "social_support": 672.8384,
+        "state_administration": 1035.136
+      },
+      "forecast_revenue": 12000.0,
+      "level_actual": 1.11666666666667,
+      "locks": {},
+      "proposed_by": "",
+      "proposed_turn": -1,
+      "reference": {
+        "courts": 0.025,
+        "defence": 0.15,
+        "education": 0.16,
+        "foreign_affairs": 0.04,
+        "healthcare": 0.13,
+        "industry_and_jobs": 0.068,
+        "infrastructure": 0.092,
+        "pensions": 0.108,
+        "police": 0.045,
+        "regional_development": 0.05,
+        "social_support": 0.052,
+        "state_administration": 0.08
+      },
+      "shares": {
+        "courts": 0.025,
+        "defence": 0.15,
+        "education": 0.16,
+        "foreign_affairs": 0.04,
+        "healthcare": 0.13,
+        "industry_and_jobs": 0.068,
+        "infrastructure": 0.092,
+        "pensions": 0.108,
+        "police": 0.045,
+        "regional_development": 0.05,
+        "social_support": 0.052,
+        "state_administration": 0.08
+      },
+      "source": "inherited",
+      "spending_level": 1.11666666666667,
+      "status": "active",
+      "supplements": {},
+      "targets": {
+        "courts": 0.025,
+        "defence": 0.15,
+        "education": 0.16,
+        "foreign_affairs": 0.04,
+        "healthcare": 0.13,
+        "industry_and_jobs": 0.068,
+        "infrastructure": 0.092,
+        "pensions": 0.108,
+        "police": 0.045,
+        "regional_development": 0.05,
+        "social_support": 0.052,
+        "state_administration": 0.08
+      },
+      "year": 1993
+    },
+    "debt_service": 460.8,
+    "edits": 0,
+    "government_budget": true,
+    "history": [],
+    "interest_line": {
+      "body": "Paid to lenders before anything else, and you can't move it.",
+      "money": 460.8,
+      "name": "Interest on the debt",
+      "share": 0.0343880597014925
+    },
+    "level": {
+      "actual": 1.11666666666667,
+      "current": 1.11666666666667,
+      "max": 3.0,
+      "min": 0.15,
+      "step": 0.01,
+      "target": 1.11666666666667,
+      "trend": ""
+    },
+    "lines": [
+      {
+        "actual_money": 1035.136,
+        "actual_share": 0.08,
+        "body": "Pays the civil servants who collect tax and keep records.",
+        "hover": {
+          "annoys": [
+            "The Reform Wing"
+          ],
+          "does": "Pays the civil servants who collect tax and keep records.",
+          "effects": [],
+          "reaches": []
+        },
+        "id": "state_administration",
+        "locked": false,
+        "months_left": 0,
+        "name": "State Administration",
+        "portfolio": "Interior",
+        "target_money": 1035.136,
+        "target_share": 0.08,
+        "trend": ""
+      },
+      {
+        "actual_money": 517.568,
+        "actual_share": 0.04,
+        "body": "Pays for embassies, treaty staff and foreign intelligence.",
+        "hover": {
+          "annoys": [
+            "The Circle",
+            "The Return"
+          ],
+          "does": "Pays for embassies, treaty staff and foreign intelligence.",
+          "effects": [],
+          "reaches": []
+        },
+        "id": "foreign_affairs",
+        "locked": false,
+        "months_left": 0,
+        "name": "Foreign Affairs",
+        "portfolio": "Foreign Affairs",
+        "target_money": 517.568,
+        "target_share": 0.04,
+        "trend": ""
+      },
+      {
+        "actual_money": 323.48,
+        "actual_share": 0.025,
+        "body": "Pays judges and prosecutors and keeps the courts open.",
+        "hover": {
+          "annoys": [
+            "The Circle",
+            "The Capital Bar"
+          ],
+          "does": "Pays judges and prosecutors and keeps the courts open.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "courts",
+        "locked": false,
+        "months_left": 0,
+        "name": "Courts",
+        "portfolio": "Justice",
+        "target_money": 323.48,
+        "target_share": 0.025,
+        "trend": ""
+      },
+      {
+        "actual_money": 582.264,
+        "actual_share": 0.045,
+        "body": "Pays police officers and runs the prisons.",
+        "hover": {
+          "annoys": [
+            "The Square",
+            "The Line"
+          ],
+          "does": "Pays police officers and runs the prisons.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "police",
+        "locked": false,
+        "months_left": 0,
+        "name": "Police",
+        "portfolio": "Justice",
+        "target_money": 582.264,
+        "target_share": 0.045,
+        "trend": ""
+      },
+      {
+        "actual_money": 1940.88,
+        "actual_share": 0.15,
+        "body": "Pays soldiers, guards the border and buys equipment.",
+        "hover": {
+          "annoys": [
+            "The Return",
+            "The Square",
+            "The Line"
+          ],
+          "does": "Pays soldiers, guards the border and buys equipment.",
+          "effects": [],
+          "reaches": []
+        },
+        "id": "defence",
+        "locked": false,
+        "months_left": 0,
+        "name": "Defence",
+        "portfolio": "Defense",
+        "target_money": 1940.88,
+        "target_share": 0.15,
+        "trend": ""
+      },
+      {
+        "actual_money": 1190.4064,
+        "actual_share": 0.092,
+        "body": "Builds and repairs roads, rail, water and power lines.",
+        "hover": {
+          "annoys": [
+            "The Grange"
+          ],
+          "does": "Builds and repairs roads, rail, water and power lines.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "infrastructure",
+        "locked": false,
+        "months_left": 0,
+        "name": "Infrastructure",
+        "portfolio": "Economy",
+        "target_money": 1190.4064,
+        "target_share": 0.092,
+        "trend": ""
+      },
+      {
+        "actual_money": 879.8656,
+        "actual_share": 0.068,
+        "body": "Backs factories, job schemes and credit for farmers.",
+        "hover": {
+          "annoys": [
+            "The Works",
+            "The Shop Floor"
+          ],
+          "does": "Backs factories, job schemes and credit for farmers.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Economically insecure households"
+          ]
+        },
+        "id": "industry_and_jobs",
+        "locked": false,
+        "months_left": 0,
+        "name": "Industry and Jobs",
+        "portfolio": "Economy",
+        "target_money": 879.8656,
+        "target_share": 0.068,
+        "trend": ""
+      },
+      {
+        "actual_money": 2070.272,
+        "actual_share": 0.16,
+        "body": "Pays for schools, colleges and job training.",
+        "hover": {
+          "annoys": [
+            "The Parish",
+            "The Reform Wing"
+          ],
+          "does": "Pays for schools, colleges and job training.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Economically insecure households"
+          ]
+        },
+        "id": "education",
+        "locked": false,
+        "months_left": 0,
+        "name": "Education",
+        "portfolio": "Finance",
+        "target_money": 2070.272,
+        "target_share": 0.16,
+        "trend": ""
+      },
+      {
+        "actual_money": 1682.096,
+        "actual_share": 0.13,
+        "body": "Keeps hospitals and clinics open.",
+        "hover": {
+          "annoys": [],
+          "does": "Keeps hospitals and clinics open.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "healthcare",
+        "locked": false,
+        "months_left": 0,
+        "name": "Healthcare",
+        "portfolio": "Finance",
+        "target_money": 1682.096,
+        "target_share": 0.13,
+        "trend": ""
+      },
+      {
+        "actual_money": 1397.4336,
+        "actual_share": 0.108,
+        "body": "Pays monthly pensions to older people.",
+        "hover": {
+          "annoys": [
+            "The Parish",
+            "The Works",
+            "The Nostalgics"
+          ],
+          "does": "Pays monthly pensions to older people.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "pensions",
+        "locked": false,
+        "months_left": 0,
+        "name": "Pensions",
+        "portfolio": "Finance",
+        "target_money": 1397.4336,
+        "target_share": 0.108,
+        "trend": ""
+      },
+      {
+        "actual_money": 672.8384,
+        "actual_share": 0.052,
+        "body": "Pays jobless benefit and helps families in need.",
+        "hover": {
+          "annoys": [
+            "The Works",
+            "The Left-Out",
+            "The Shop Floor"
+          ],
+          "does": "Pays jobless benefit and helps families in need.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "social_support",
+        "locked": false,
+        "months_left": 0,
+        "name": "Social Support",
+        "portfolio": "Finance",
+        "target_money": 672.8384,
+        "target_share": 0.052,
+        "trend": ""
+      },
+      {
+        "actual_money": 646.96,
+        "actual_share": 0.05,
+        "body": "Pays for local works and services in the poorer regions.",
+        "hover": {
+          "annoys": [
+            "The Grange",
+            "The Left-Out"
+          ],
+          "does": "Pays for local works and services in the poorer regions.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "regional_development",
+        "locked": false,
+        "months_left": 0,
+        "name": "Regional Development",
+        "portfolio": "Economy",
+        "target_money": 646.96,
+        "target_share": 0.05,
+        "trend": ""
+      }
+    ],
+    "money": {
+      "balance": -1400.0,
+      "debt_pct": 0.64,
+      "forecast_revenue": 12000.0,
+      "interest": 460.8,
+      "interest_share": 0.0343880597014925,
+      "measures": -0.000000000000682121026329696,
+      "pool": 12939.2,
+      "programme_spending": 12939.2,
+      "spending": 13400.0
+    },
+    "ok": true,
+    "revenue_sources": [
+      {
+        "name": "Taxes and domestic revenue",
+        "value": 12000.0
+      },
+      {
+        "name": "Customs on trade",
+        "value": 0.0
+      }
+    ],
+    "year": 1993
+  },
+  "six_months_after_raising_healthcare": {
+    "actions": {
+      "set_level": {
+        "disabled_reason": "",
+        "eligible": true
+      },
+      "set_lock": {
+        "disabled_reason": "",
+        "eligible": true
+      },
+      "set_target": {
+        "disabled_reason": "",
+        "eligible": true
+      }
+    },
+    "active": {
+      "allocations": {
+        "courts": 309.472369524533,
+        "defence": 1856.8342171472,
+        "education": 1980.62316495701,
+        "foreign_affairs": 495.155791239253,
+        "healthcare": 2247.19110897573,
+        "industry_and_jobs": 841.76484510673,
+        "infrastructure": 1138.85831985028,
+        "pensions": 1336.92063634598,
+        "police": 557.05026514416,
+        "regional_development": 618.944739049066,
+        "social_support": 643.702528611029,
+        "state_administration": 990.311582478506
+      },
+      "forecast_revenue": 12179.495720575,
+      "level_actual": 1.11666666666667,
+      "locks": {},
+      "proposed_by": "",
+      "proposed_turn": -1,
+      "reference": {
+        "courts": 0.025,
+        "defence": 0.15,
+        "education": 0.16,
+        "foreign_affairs": 0.04,
+        "healthcare": 0.13,
+        "industry_and_jobs": 0.068,
+        "infrastructure": 0.092,
+        "pensions": 0.108,
+        "police": 0.045,
+        "regional_development": 0.05,
+        "social_support": 0.052,
+        "state_administration": 0.08
+      },
+      "shares": {
+        "courts": 0.0235632183908046,
+        "defence": 0.141379310344828,
+        "education": 0.150804597701149,
+        "foreign_affairs": 0.0377011494252874,
+        "healthcare": 0.17110107421875,
+        "industry_and_jobs": 0.0640919540229885,
+        "infrastructure": 0.0867126436781609,
+        "pensions": 0.101793103448276,
+        "police": 0.0424137931034483,
+        "regional_development": 0.0471264367816092,
+        "social_support": 0.0490114942528736,
+        "state_administration": 0.0754022988505747
+      },
+      "source": "inherited",
+      "spending_level": 1.11666666666667,
+      "status": "active",
+      "supplements": {},
+      "targets": {
+        "courts": 0.0235632183908046,
+        "defence": 0.141379310344828,
+        "education": 0.150804597701149,
+        "foreign_affairs": 0.0377011494252874,
+        "healthcare": 0.18,
+        "industry_and_jobs": 0.0640919540229885,
+        "infrastructure": 0.0867126436781609,
+        "pensions": 0.101793103448276,
+        "police": 0.0424137931034483,
+        "regional_development": 0.0471264367816092,
+        "social_support": 0.0490114942528736,
+        "state_administration": 0.0754022988505747
+      },
+      "year": 1993
+    },
+    "debt_service": 468.293099231728,
+    "edits": 1,
+    "government_budget": true,
+    "history": [],
+    "interest_line": {
+      "body": "Paid to lenders before anything else, and you can't move it.",
+      "money": 468.293099231728,
+      "name": "Interest on the debt",
+      "share": 0.0347266473411284
+    },
+    "level": {
+      "actual": 1.11666666666667,
+      "current": 1.11666666666667,
+      "max": 3.0,
+      "min": 0.15,
+      "step": 0.01,
+      "target": 1.11666666666667,
+      "trend": ""
+    },
+    "lines": [
+      {
+        "actual_money": 990.311582478506,
+        "actual_share": 0.0754022988505747,
+        "body": "Pays the civil servants who collect tax and keep records.",
+        "hover": {
+          "annoys": [
+            "The Reform Wing"
+          ],
+          "does": "Pays the civil servants who collect tax and keep records.",
+          "effects": [],
+          "reaches": []
+        },
+        "id": "state_administration",
+        "locked": false,
+        "months_left": 0,
+        "name": "State Administration",
+        "portfolio": "Interior",
+        "target_money": 992.054615856397,
+        "target_share": 0.0754022988505747,
+        "trend": ""
+      },
+      {
+        "actual_money": 495.155791239253,
+        "actual_share": 0.0377011494252874,
+        "body": "Pays for embassies, treaty staff and foreign intelligence.",
+        "hover": {
+          "annoys": [
+            "The Circle",
+            "The Return"
+          ],
+          "does": "Pays for embassies, treaty staff and foreign intelligence.",
+          "effects": [],
+          "reaches": []
+        },
+        "id": "foreign_affairs",
+        "locked": false,
+        "months_left": 0,
+        "name": "Foreign Affairs",
+        "portfolio": "Foreign Affairs",
+        "target_money": 496.027307928198,
+        "target_share": 0.0377011494252874,
+        "trend": ""
+      },
+      {
+        "actual_money": 309.472369524533,
+        "actual_share": 0.0235632183908046,
+        "body": "Pays judges and prosecutors and keeps the courts open.",
+        "hover": {
+          "annoys": [
+            "The Circle",
+            "The Capital Bar"
+          ],
+          "does": "Pays judges and prosecutors and keeps the courts open.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "courts",
+        "locked": false,
+        "months_left": 0,
+        "name": "Courts",
+        "portfolio": "Justice",
+        "target_money": 310.017067455124,
+        "target_share": 0.0235632183908046,
+        "trend": ""
+      },
+      {
+        "actual_money": 557.05026514416,
+        "actual_share": 0.0424137931034483,
+        "body": "Pays police officers and runs the prisons.",
+        "hover": {
+          "annoys": [
+            "The Square",
+            "The Line"
+          ],
+          "does": "Pays police officers and runs the prisons.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "police",
+        "locked": false,
+        "months_left": 0,
+        "name": "Police",
+        "portfolio": "Justice",
+        "target_money": 558.030721419223,
+        "target_share": 0.0424137931034483,
+        "trend": ""
+      },
+      {
+        "actual_money": 1856.8342171472,
+        "actual_share": 0.141379310344828,
+        "body": "Pays soldiers, guards the border and buys equipment.",
+        "hover": {
+          "annoys": [
+            "The Return",
+            "The Square",
+            "The Line"
+          ],
+          "does": "Pays soldiers, guards the border and buys equipment.",
+          "effects": [],
+          "reaches": []
+        },
+        "id": "defence",
+        "locked": false,
+        "months_left": 0,
+        "name": "Defence",
+        "portfolio": "Defense",
+        "target_money": 1860.10240473074,
+        "target_share": 0.141379310344828,
+        "trend": ""
+      },
+      {
+        "actual_money": 1138.85831985028,
+        "actual_share": 0.0867126436781609,
+        "body": "Builds and repairs roads, rail, water and power lines.",
+        "hover": {
+          "annoys": [
+            "The Grange"
+          ],
+          "does": "Builds and repairs roads, rail, water and power lines.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "infrastructure",
+        "locked": false,
+        "months_left": 0,
+        "name": "Infrastructure",
+        "portfolio": "Economy",
+        "target_money": 1140.86280823486,
+        "target_share": 0.0867126436781609,
+        "trend": ""
+      },
+      {
+        "actual_money": 841.76484510673,
+        "actual_share": 0.0640919540229885,
+        "body": "Backs factories, job schemes and credit for farmers.",
+        "hover": {
+          "annoys": [
+            "The Works",
+            "The Shop Floor"
+          ],
+          "does": "Backs factories, job schemes and credit for farmers.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Economically insecure households"
+          ]
+        },
+        "id": "industry_and_jobs",
+        "locked": false,
+        "months_left": 0,
+        "name": "Industry and Jobs",
+        "portfolio": "Economy",
+        "target_money": 843.246423477937,
+        "target_share": 0.0640919540229885,
+        "trend": ""
+      },
+      {
+        "actual_money": 1980.62316495701,
+        "actual_share": 0.150804597701149,
+        "body": "Pays for schools, colleges and job training.",
+        "hover": {
+          "annoys": [
+            "The Parish",
+            "The Reform Wing"
+          ],
+          "does": "Pays for schools, colleges and job training.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Economically insecure households"
+          ]
+        },
+        "id": "education",
+        "locked": false,
+        "months_left": 0,
+        "name": "Education",
+        "portfolio": "Finance",
+        "target_money": 1984.10923171279,
+        "target_share": 0.150804597701149,
+        "trend": ""
+      },
+      {
+        "actual_money": 2247.19110897573,
+        "actual_share": 0.17110107421875,
+        "body": "Keeps hospitals and clinics open.",
+        "hover": {
+          "annoys": [],
+          "does": "Keeps hospitals and clinics open.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "healthcare",
+        "locked": false,
+        "months_left": 12,
+        "name": "Healthcare",
+        "portfolio": "Finance",
+        "target_money": 2368.22793968158,
+        "target_share": 0.18,
+        "trend": "up"
+      },
+      {
+        "actual_money": 1336.92063634598,
+        "actual_share": 0.101793103448276,
+        "body": "Pays monthly pensions to older people.",
+        "hover": {
+          "annoys": [
+            "The Parish",
+            "The Works",
+            "The Nostalgics"
+          ],
+          "does": "Pays monthly pensions to older people.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "pensions",
+        "locked": false,
+        "months_left": 0,
+        "name": "Pensions",
+        "portfolio": "Finance",
+        "target_money": 1339.27373140614,
+        "target_share": 0.101793103448276,
+        "trend": ""
+      },
+      {
+        "actual_money": 643.702528611029,
+        "actual_share": 0.0490114942528736,
+        "body": "Pays jobless benefit and helps families in need.",
+        "hover": {
+          "annoys": [
+            "The Works",
+            "The Left-Out",
+            "The Shop Floor"
+          ],
+          "does": "Pays jobless benefit and helps families in need.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "social_support",
+        "locked": false,
+        "months_left": 0,
+        "name": "Social Support",
+        "portfolio": "Finance",
+        "target_money": 644.835500306658,
+        "target_share": 0.0490114942528736,
+        "trend": ""
+      },
+      {
+        "actual_money": 618.944739049066,
+        "actual_share": 0.0471264367816092,
+        "body": "Pays for local works and services in the poorer regions.",
+        "hover": {
+          "annoys": [
+            "The Grange",
+            "The Left-Out"
+          ],
+          "does": "Pays for local works and services in the poorer regions.",
+          "effects": [],
+          "reaches": [
+            "Urban wage earners",
+            "Salaried middle class",
+            "Small business and traders",
+            "Rural households",
+            "Pensioners",
+            "Economically insecure households"
+          ]
+        },
+        "id": "regional_development",
+        "locked": false,
+        "months_left": 0,
+        "name": "Regional Development",
+        "portfolio": "Economy",
+        "target_money": 620.034134910248,
+        "target_share": 0.0471264367816092,
+        "trend": ""
+      }
+    ],
+    "money": {
+      "balance": -1283.52715749558,
+      "debt_pct": 0.64569609457751,
+      "forecast_revenue": 12201.5955101656,
+      "interest": 468.293099231728,
+      "interest_share": 0.0347266473411284,
+      "measures": -0.000000000000738964445190504,
+      "pool": 13156.8218871199,
+      "programme_spending": 13016.8295684295,
+      "spending": 13485.1226676612
+    },
+    "ok": true,
+    "revenue_sources": [
+      {
+        "name": "Taxes and domestic revenue",
+        "value": 12137.2544394621
+      },
+      {
+        "name": "Customs on trade",
+        "value": 0.0
+      }
+    ],
+    "year": 1993
+  }
+}

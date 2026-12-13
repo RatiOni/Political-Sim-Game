@@ -1,0 +1,131 @@
+{
+  "minister_tasks": [
+    {
+      "id": "chase_arrears",
+      "portfolio": "Finance",
+      "name": "Collect unpaid taxes",
+      "target": "",
+      "line": "Revenue rises a little while the drive runs."
+    },
+    {
+      "id": "audit_ministry",
+      "portfolio": "Finance",
+      "name": "Audit a ministry",
+      "target": "ministry",
+      "line": "The audited ministry delivers better while it runs."
+    },
+    {
+      "id": "prepare_budget",
+      "portfolio": "Finance",
+      "name": "Prepare the budget",
+      "target": "",
+      "line": "The next budget is forecast more precisely."
+    },
+    {
+      "id": "court_investors",
+      "portfolio": "Economy",
+      "name": "Court investors",
+      "target": "",
+      "line": "Growth rises a little while it runs."
+    },
+    {
+      "id": "jobs_drive",
+      "portfolio": "Economy",
+      "name": "Jobs drive in a region",
+      "target": "region",
+      "line": "Unemployment falls in that region while it runs."
+    },
+    {
+      "id": "price_watch",
+      "portfolio": "Economy",
+      "name": "Watch prices",
+      "target": "",
+      "line": "Inflation eases a little while it runs."
+    },
+    {
+      "id": "reach_region",
+      "portfolio": "Interior",
+      "name": "Reach a region",
+      "target": "region",
+      "line": "The state reaches further into that region while it runs."
+    },
+    {
+      "id": "keep_order",
+      "portfolio": "Interior",
+      "name": "Keep order",
+      "target": "",
+      "line": "Pressure eases across the country while it runs."
+    },
+    {
+      "id": "interior_backlog",
+      "portfolio": "Interior",
+      "name": "Clear the backlog",
+      "target": "",
+      "line": "The Interior ministry delivers better while it runs."
+    },
+    {
+      "id": "anti_corruption",
+      "portfolio": "Justice",
+      "name": "Fight corruption",
+      "target": "",
+      "line": "Corruption scandals come half as often while it runs."
+    },
+    {
+      "id": "courts_backlog",
+      "portfolio": "Justice",
+      "name": "Clear the courts backlog",
+      "target": "",
+      "line": "The Justice ministry delivers better while it runs."
+    },
+    {
+      "id": "border_watch",
+      "portfolio": "Defense",
+      "name": "Watch the borders",
+      "target": "",
+      "line": "Border incidents come half as often while it runs."
+    },
+    {
+      "id": "army_reform",
+      "portfolio": "Defense",
+      "name": "Reform the army",
+      "target": "",
+      "line": "After a year, the Defence ministry gains capacity, once."
+    },
+    {
+      "id": "vetrenka_line",
+      "portfolio": "Defense",
+      "name": "Hold the Vetrenka line",
+      "target": "",
+      "line": "Pressure in Vetrenka eases while it runs."
+    },
+    {
+      "id": "tend_relation",
+      "portfolio": "Foreign Affairs",
+      "name": "Tend a relation",
+      "target": "country",
+      "line": "Relations with that country improve slowly while it runs."
+    },
+    {
+      "id": "trade_missions",
+      "portfolio": "Foreign Affairs",
+      "name": "Send trade missions",
+      "target": "",
+      "line": "Trade grows a little while it runs."
+    },
+    {
+      "id": "concert_file",
+      "portfolio": "Foreign Affairs",
+      "name": "Work the Concert file",
+      "target": "",
+      "line": "Counts at most one extra month a year toward the Concert."
+    }
+  ],
+  "refusals": {
+    "no_minister": "No minister holds this post.",
+    "unknown_task": "This minister has no such task.",
+    "needs_target": "Choose what this task is aimed at."
+  },
+  "labels": {
+    "task_reaction": "A minister's standing task"
+  }
+}

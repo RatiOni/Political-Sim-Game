@@ -1,0 +1,33 @@
+{
+  "headings": {
+    "owed_to_you": "They owe you",
+    "you_owe": "You owe them"
+  },
+  "reasons": {
+    "promise_kept": "You kept a promise to them.",
+    "budget_won": "You raised the budget line they wanted.",
+    "challenge_accommodated": "You gave ground in their challenge.",
+    "lobbied": "They voted for your bill when you asked.",
+    "asked": "You asked them for a favour."
+  },
+  "actions": {
+    "call_in_vote": "Call in their favour on this vote",
+    "call_in_appointment": "Call in their favour on this appointment",
+    "ask": "Ask for a favour"
+  },
+  "refusals": {
+    "you_owe": "You owe them a favour. Repay it first.",
+    "none_owed": "They owe you nothing.",
+    "opposition": "Favours need a government to call them in.",
+    "already_owed": "{bloc} already owes you one. Call that in instead.",
+    "no_bill": "No government bill is awaiting a vote."
+  },
+  "trail": {
+    "owed_to_you": "A favour {bloc} owes you",
+    "you_owe": "A favour you owe {bloc}"
+  },
+  "digest": {
+    "unpaid_month": "{bloc} is still waiting for the favour you owe.",
+    "broken": "{bloc} has given up waiting for the favour you owe."
+  }
+}

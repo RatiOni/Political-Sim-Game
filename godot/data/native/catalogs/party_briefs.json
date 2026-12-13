@@ -1,0 +1,29 @@
+{
+  "party_briefs": [
+    {
+      "party_id": "liberal_democrats",
+      "predecessor": "Annika Roth stepped aside when the Return called her too slow on the sell-offs.",
+      "brief": "Cyrus Baran's reformers: Union-era technocrats, returnees from abroad and Vashtera's lawyers and banks. They want the market, the West and a civic idea of who is Ardenian. Annika Roth led them until the Return called her too slow on the sell-offs, and she stepped aside. The Circle wants the stabilisation programme kept; the Return wants the state's firms sold faster."
+    },
+    {
+      "party_id": "national_conservatives",
+      "predecessor": "Petar Volkan stood down when the Square and the Line could no longer agree on him.",
+      "brief": "The party of Kestrel Square, the army's friends and Anera's churchgoers. They want a strong state, Vetrenka back and the Church in its place. Petar Volkan stood down when the Square and the Line could no longer agree on him. The Square guards the party's democratic record; the Line has one issue, Vetrenka."
+    },
+    {
+      "party_id": "social_democrats",
+      "predecessor": "Ilona Vess stepped aside rather than choose between the Works and the Reform Wing.",
+      "brief": "The Zavost unions and the old ministry cadres. They want the plants kept open and a state that works. Ilona Vess stepped aside rather than choose between the Works and the Reform Wing. The Works delivers votes at a price; the Reform Wing thinks the Works already gets too much."
+    },
+    {
+      "party_id": "agrarian_union",
+      "predecessor": "Old Tomas Grear went home to his farm, worn out by the fight over a second land settlement.",
+      "brief": "The farmers who got land in the dissolution, and those who got none. They want land, credit and diesel. Old Tomas Grear went home to his farm, worn out by the fight over a second land settlement. The Grange will guard what it has; the Left-Out want the land shared again."
+    },
+    {
+      "party_id": "workers_front",
+      "predecessor": "Rosa Malenko stepped down after the Shop Floor accused her of bargaining.",
+      "brief": "The Shop Floor that can close Zavost with one strike call, and the Nostalgics who remember a state that paid wages. Rosa Malenko stepped down after the Shop Floor accused her of bargaining. The Shop Floor wants no deals with the government; the Nostalgics want the old state back."
+    }
+  ]
+}

@@ -1,0 +1,959 @@
+{
+ "aldermark": {
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwww*wwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "gggggggggggggggggggggggg",
+   "gggggggggggggggggggggggg",
+   "gggggggggggggggggggggggg",
+   "gggggggggggggggggggggggg"
+  ],
+  "legend": {
+   "w": [
+    "█",
+    "#ebe7da"
+   ],
+   "g": [
+    "█",
+    "#356b3a"
+   ],
+   "*": [
+    "♣",
+    "#356b3a"
+   ]
+  }
+ },
+ "ardenia": {
+  "rows": [
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "ccccyccccccccccccccccccc",
+   "cccy*ycccccccccccccccccc",
+   "ccccyccccccccccccccccccc",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr"
+  ],
+  "legend": {
+   "r": [
+    "█",
+    "#7a2232"
+   ],
+   "c": [
+    "█",
+    "#d8cfb4"
+   ],
+   "y": [
+    "█",
+    "#c9962e"
+   ],
+   "*": [
+    "✦",
+    "#7a2232"
+   ]
+  }
+ },
+ "azhara": {
+  "rows": [
+   "oooooooowwwwwwwwgggggggg",
+   "oooooooowwwwwwwwgggggggg",
+   "oooooooowwwwwwwwgggggggg",
+   "oooooooowwwwwwwwgggggggg",
+   "oooooooowwww*wwwgggggggg",
+   "oooooooowwwwwwwwgggggggg",
+   "oooooooowwwwwwwwgggggggg",
+   "oooooooowwwwwwwwgggggggg",
+   "oooooooowwwwwwwwgggggggg"
+  ],
+  "legend": {
+   "o": [
+    "█",
+    "#d27a2a"
+   ],
+   "w": [
+    "█",
+    "#ece8dc"
+   ],
+   "g": [
+    "█",
+    "#2f7a45"
+   ],
+   "*": [
+    "◉",
+    "#2b4f86"
+   ]
+  }
+ },
+ "beyta": {
+  "rows": [
+   "bbbbbbbbbbbbbbbbbbbbbbbb",
+   "bbbybbbbbbbbbbbbbbbbbbbb",
+   "bbbbbyybbbbbbbbbbbbbbbbb",
+   "bbbbbbbyyybbbbbbbbbbbbbb",
+   "bbbbbbbbbyyyybbbbbbbbbbb",
+   "bbbbbbbyyybbbbbbbbbbbbbb",
+   "bbbbbyybbbbbbbbbbbbbbbbb",
+   "bbbybbbbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "legend": {
+   "b": [
+    "█",
+    "#2a4f8f"
+   ],
+   "y": [
+    "█",
+    "#e0bd3a"
+   ]
+  }
+ },
+ "borynia": {
+  "rows": [
+   "bbbbbbbbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbwbbbbbbbbbbb",
+   "bbbbbbbbbbbwwwbbbbbbbbbb",
+   "yyyyyyyyyyyywyyyyyyyyyyy",
+   "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "yyyyyyyyyyyyyyyyyyyyyyyy"
+  ],
+  "legend": {
+   "b": [
+    "█",
+    "#2e5d9f"
+   ],
+   "y": [
+    "█",
+    "#e2c13a"
+   ],
+   "w": [
+    "█",
+    "#f2f0e8"
+   ]
+  }
+ },
+ "brisca": {
+  "rows": [
+   "nnnnnnnnnnwrrwnnnnnnnnnn",
+   "nnnnnnnnnnwrrwnnnnnnnnnn",
+   "nnnnnnnnnnwrrwnnnnnnnnnn",
+   "wwwwwwwwwwwrrwwwwwwwwwww",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "wwwwwwwwwwwrrwwwwwwwwwww",
+   "nnnnnnnnnnwrrwnnnnnnnnnn",
+   "nnnnnnnnnnwrrwnnnnnnnnnn",
+   "nnnnnnnnnnwrrwnnnnnnnnnn"
+  ],
+  "legend": {
+   "n": [
+    "█",
+    "#1e2d5c"
+   ],
+   "w": [
+    "█",
+    "#ece9e0"
+   ],
+   "r": [
+    "█",
+    "#b42b2b"
+   ]
+  }
+ },
+ "columbria": {
+  "rows": [
+   "nnnnnnnnnnrrrrrrrrrrrrrr",
+   "n*n*n*n*n*wwwwwwwwwwwwww",
+   "nnnnnnnnnnrrrrrrrrrrrrrr",
+   "n*n*n*n*n*wwwwwwwwwwwwww",
+   "nnnnnnnnnnrrrrrrrrrrrrrr",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "rrrrrrrrrrrrrrrrrrrrrrrr"
+  ],
+  "legend": {
+   "r": [
+    "█",
+    "#b22b2f"
+   ],
+   "w": [
+    "█",
+    "#eeebe2"
+   ],
+   "n": [
+    "█",
+    "#22336b"
+   ],
+   "*": [
+    "★",
+    "#eeebe2"
+   ]
+  }
+ },
+ "concert": {
+  "rows": [
+   "bbbbbbbbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbb*bbb*bbbbb",
+   "bbbbbbbbbbbbbbb*bbbbbbbb",
+   "bbbbbbbbbbbbb*bbbbbbbbbb",
+   "bbbbbbbbbbb*bbbbbb*bbbbb",
+   "bbbbbbbbb*bbbbbbbbbbbbbb",
+   "bbbbbbb*bbbbbbbbbbbbbbbb",
+   "bbbbb*bbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "legend": {
+   "b": [
+    "█",
+    "#22408a"
+   ],
+   "*": [
+    "✦",
+    "#e2bd3a"
+   ]
+  }
+ },
+ "drevnia": {
+  "rows": [
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "yyyyyy^yy^yy^yy^yyyyyyyy",
+   "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk"
+  ],
+  "legend": {
+   "k": [
+    "█",
+    "#1c1c1c"
+   ],
+   "y": [
+    "█",
+    "#c99a2a"
+   ],
+   "^": [
+    "▲",
+    "#9e2a24"
+   ]
+  }
+ },
+ "hanlin": {
+  "rows": [
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrr*rrrrrrrrrrrrrrrr",
+   "rrrrSrrr*rrrrrrrrrrrrrrr",
+   "rrrrrrrr*rrrrrrrrrrrrrrr",
+   "rrrrrrr*rrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr"
+  ],
+  "legend": {
+   "r": [
+    "█",
+    "#b8282a"
+   ],
+   "S": [
+    "★",
+    "#e8c23a"
+   ],
+   "*": [
+    "✦",
+    "#e8c23a"
+   ]
+  }
+ },
+ "haravan": {
+  "rows": [
+   "rrrrrggggggggggggggggggg",
+   "rrrrrggggggggggggggggggg",
+   "rrrrrggggggggggggggggggg",
+   "rrrrrggggggggggggggggggg",
+   "rrrrrggggggggg*ggggggggg",
+   "rrrrrggggggggggggggggggg",
+   "rrrrrggggggggggggggggggg",
+   "rrrrrggggggggggggggggggg",
+   "rrrrrggggggggggggggggggg"
+  ],
+  "legend": {
+   "g": [
+    "█",
+    "#2d6a45"
+   ],
+   "r": [
+    "█",
+    "#9c2b2b"
+   ],
+   "*": [
+    "✷",
+    "#f0ece0"
+   ]
+  }
+ },
+ "ilmar": {
+  "rows": [
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwww*wwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk"
+  ],
+  "legend": {
+   "r": [
+    "█",
+    "#a8282a"
+   ],
+   "w": [
+    "█",
+    "#ece9e0"
+   ],
+   "k": [
+    "█",
+    "#1a1a1a"
+   ],
+   "*": [
+    "✦",
+    "#2f7a3e"
+   ]
+  }
+ },
+ "isf": {
+  "rows": [
+   "ssssssssssssssssssssssss",
+   "ssssssssssssssssssssssss",
+   "ssssssssssssssssssssssss",
+   "ssssssssssss*sssssssssss",
+   "ssssssssssssssssssssssss",
+   "ssssssssssssssssssssssss",
+   "ssssssssssssssssssssssss",
+   "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "yyyyyyyyyyyyyyyyyyyyyyyy"
+  ],
+  "legend": {
+   "s": [
+    "█",
+    "#3d5566"
+   ],
+   "y": [
+    "█",
+    "#c9a23a"
+   ],
+   "*": [
+    "⊕",
+    "#ece9e0"
+   ]
+  }
+ },
+ "kalvia": {
+  "rows": [
+   "wwwwwwwbbwwwwwwwwwwwwwww",
+   "wwwwwwwbbwwwwwwwwwwwwwww",
+   "wwwwwwwbbwwwwwwwwwwwwwww",
+   "wwwwwwwbbwwwwwwwwwwwwwww",
+   "bbbbbbbbbbbbbbbbbbbbbbbb",
+   "wwwwwwwbbwwwwwwwwwwwwwww",
+   "wwwwwwwbbwwwwwwwwwwwwwww",
+   "wwwwwwwbbwwwwwwwwwwwwwww",
+   "wwwwwwwbbwwwwwwwwwwwwwww"
+  ],
+  "legend": {
+   "w": [
+    "█",
+    "#ece9df"
+   ],
+   "b": [
+    "█",
+    "#2c5a9a"
+   ]
+  }
+ },
+ "krasova": {
+  "rows": [
+   "RRRRRRRrrrrrrrrrrrrrrrrr",
+   "RRRRRRRrrrrrrrrrrrrrrrrr",
+   "RRR*RRRrrrrrrrrrrrrrrrrr",
+   "RRRRRRRrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk"
+  ],
+  "legend": {
+   "r": [
+    "█",
+    "#a12a22"
+   ],
+   "k": [
+    "█",
+    "#1b1b1b"
+   ],
+   "R": [
+    "█",
+    "#8a2019"
+   ],
+   "*": [
+    "★",
+    "#e0b22e"
+   ]
+  }
+ },
+ "marisca": {
+  "rows": [
+   "nnnnnnnbbbbbbbbbbbbbbbbb",
+   "nnnnnnnwwwwwwwwwwwwwwwww",
+   "nnn*nnnbbbbbbbbbbbbbbbbb",
+   "nnnnnnnwwwwwwwwwwwwwwwww",
+   "nnnnnnnbbbbbbbbbbbbbbbbb",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "bbbbbbbbbbbbbbbbbbbbbbbb",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "bbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "legend": {
+   "b": [
+    "█",
+    "#2f64a8"
+   ],
+   "w": [
+    "█",
+    "#ecebe4"
+   ],
+   "n": [
+    "█",
+    "#1d3d6b"
+   ],
+   "*": [
+    "⚓",
+    "#ecebe4"
+   ]
+  }
+ },
+ "meridian": {
+  "rows": [
+   "nnnnnnnnnnnwwnnnnnnnnnnn",
+   "nnnnnnnnnnnwwnnnnnnnnnnn",
+   "nnnnnnnnnnnwwnnnnnnnnnnn",
+   "nnnnnnnnnnnwwnnnnnnnnnnn",
+   "nnnnnnnnnnnw*nnnnnnnnnnn",
+   "nnnnnnnnnnnwwnnnnnnnnnnn",
+   "nnnnnnnnnnnwwnnnnnnnnnnn",
+   "nnnnnnnnnnnwwnnnnnnnnnnn",
+   "nnnnnnnnnnnwwnnnnnnnnnnn"
+  ],
+  "legend": {
+   "n": [
+    "█",
+    "#1b2a4e"
+   ],
+   "w": [
+    "█",
+    "#d8d6cc"
+   ],
+   "*": [
+    "✧",
+    "#1b2a4e"
+   ]
+  }
+ },
+ "merova": {
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "bbbbbbbbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbddddbbbbbbbbbb",
+   "bbbbbbbbbbbbbbbbbbbbbbbb",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "legend": {
+   "w": [
+    "█",
+    "#e2e0d6"
+   ],
+   "b": [
+    "█",
+    "#3b67a6"
+   ],
+   "d": [
+    "◆",
+    "#e2e0d6"
+   ]
+  }
+ },
+ "nordhaven": {
+  "rows": [
+   "nnnnnnwrrwnnnnnnnnnnnnnn",
+   "nnnnnnwrrwnnnnnnnnnnnnnn",
+   "nnnnnnwrrwnnnnnnnnnnnnnn",
+   "wwwwwwwrrwwwwwwwwwwwwwww",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "wwwwwwwrrwwwwwwwwwwwwwww",
+   "nnnnnnwrrwnnnnnnnnnnnnnn",
+   "nnnnnnwrrwnnnnnnnnnnnnnn",
+   "nnnnnnwrrwnnnnnnnnnnnnnn"
+  ],
+  "legend": {
+   "n": [
+    "█",
+    "#1f2f55"
+   ],
+   "w": [
+    "█",
+    "#ece9e0"
+   ],
+   "r": [
+    "█",
+    "#b0302c"
+   ]
+  }
+ },
+ "nueva_costa": {
+  "rows": [
+   "gggggggggggggggggggggggg",
+   "ggggggggggyyyygggggggggg",
+   "gggggggyyyyyyyyyyggggggg",
+   "ggggyyyyyyyyyyyyyyyygggg",
+   "ggyyyyyyyyybbyyyyyyyyygg",
+   "ggggyyyyyyyyyyyyyyyygggg",
+   "gggggggyyyyyyyyyyggggggg",
+   "ggggggggggyyyygggggggggg",
+   "gggggggggggggggggggggggg"
+  ],
+  "legend": {
+   "g": [
+    "█",
+    "#2a7a45"
+   ],
+   "y": [
+    "█",
+    "#e2c23a"
+   ],
+   "b": [
+    "●",
+    "#2b4f9a"
+   ]
+  }
+ },
+ "ozmara": {
+  "rows": [
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrcrr*rrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr"
+  ],
+  "legend": {
+   "r": [
+    "█",
+    "#b3262a"
+   ],
+   "c": [
+    "☾",
+    "#f0ebe0"
+   ],
+   "*": [
+    "✶",
+    "#f0ebe0"
+   ]
+  }
+ },
+ "qadir": {
+  "rows": [
+   "wwwwwwgggggggggggggggggg",
+   "wwwwwwgggggggggggggggggg",
+   "wwwwwwgggggggggggggggggg",
+   "wwwwwwgggggggggggggggggg",
+   "wwwwwwggggggggcg*ggggggg",
+   "wwwwwwgggggggggggggggggg",
+   "wwwwwwgggggggggggggggggg",
+   "wwwwwwgggggggggggggggggg",
+   "wwwwwwgggggggggggggggggg"
+  ],
+  "legend": {
+   "g": [
+    "█",
+    "#1f6b45"
+   ],
+   "w": [
+    "█",
+    "#ece9e0"
+   ],
+   "c": [
+    "☾",
+    "#ece9e0"
+   ],
+   "*": [
+    "✶",
+    "#ece9e0"
+   ]
+  }
+ },
+ "sahrun": {
+  "rows": [
+   "ssssssssssssssssssssssss",
+   "ssssssssssssssssssssssss",
+   "ssssssssssssssssssssssss",
+   "ssssssssssssssssssssssss",
+   "ssssssssssssssssssssssss",
+   "ssssssssssssssssssssssss",
+   "b~b~b~b~b~b~b~b~b~b~b~b~",
+   "bbbbbbbbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "legend": {
+   "s": [
+    "█",
+    "#d6b26a"
+   ],
+   "b": [
+    "█",
+    "#2f6a92"
+   ],
+   "~": [
+    "≈",
+    "#d6b26a"
+   ]
+  }
+ },
+ "selenne": {
+  "rows": [
+   "bbbbwwwwwwwwwwwwwwwwbbbb",
+   "bbbbwwwwwwwwwwwwwwwwbbbb",
+   "bbbbwwwwwwwwwwwwwwwwbbbb",
+   "bbbbwwwwwwwwwwwwwwwwbbbb",
+   "bbbbwwwwwwww*wwwwwwwbbbb",
+   "bbbbwwwwwwwwwwwwwwwwbbbb",
+   "bbbbwwwwwwwwwwwwwwwwbbbb",
+   "bbbbwwwwwwwwwwwwwwwwbbbb",
+   "bbbbwwwwwwwwwwwwwwwwbbbb"
+  ],
+  "legend": {
+   "w": [
+    "█",
+    "#eeebe2"
+   ],
+   "b": [
+    "█",
+    "#5a4f9a"
+   ],
+   "*": [
+    "✦",
+    "#5a4f9a"
+   ]
+  }
+ },
+ "solheim": {
+  "rows": [
+   "gggggggyyggggggggggggggg",
+   "gggggggyyggggggggggggggg",
+   "gggggggyyggggggggggggggg",
+   "gggggggyyggggggggggggggg",
+   "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "gggggggyyggggggggggggggg",
+   "gggggggyyggggggggggggggg",
+   "gggggggyyggggggggggggggg",
+   "gggggggyyggggggggggggggg"
+  ],
+  "legend": {
+   "g": [
+    "█",
+    "#2a5e3e"
+   ],
+   "y": [
+    "█",
+    "#d9b23a"
+   ]
+  }
+ },
+ "temirsk": {
+  "rows": [
+   "pppsssssssssssssssssssss",
+   "pppsssssssssssssssssssss",
+   "pppsssssssssssssssssssss",
+   "pppsssssssssssssssssssss",
+   "pppssssssssss*ssssssssss",
+   "pppsssssssssssssssssssss",
+   "pppsssssssssssssssssssss",
+   "pppsssssssssssssssssssss",
+   "pppsssssssssssssssssssss"
+  ],
+  "legend": {
+   "s": [
+    "█",
+    "#4f9cc8"
+   ],
+   "p": [
+    "░",
+    "#e0b43a"
+   ],
+   "*": [
+    "☀",
+    "#e0b43a"
+   ]
+  }
+ },
+ "terand": {
+  "rows": [
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkk*kkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk"
+  ],
+  "legend": {
+   "k": [
+    "█",
+    "#6b6040"
+   ],
+   "r": [
+    "█",
+    "#9a2a24"
+   ],
+   "*": [
+    "✶",
+    "#181818"
+   ]
+  }
+ },
+ "turaz": {
+  "rows": [
+   "tttttttttttttttttttttttt",
+   "tttttttttttttttttttttttt",
+   "tttttttttttttttttttttttt",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "ww~ww~ww~ww~ww~ww~ww~ww~",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "oooooooooooooooooooooooo",
+   "oooooooooooooooooooooooo",
+   "oooooooooooooooooooooooo"
+  ],
+  "legend": {
+   "t": [
+    "█",
+    "#1f7a7a"
+   ],
+   "w": [
+    "█",
+    "#ece8dc"
+   ],
+   "o": [
+    "█",
+    "#d2702c"
+   ],
+   "~": [
+    "≈",
+    "#1f7a7a"
+   ]
+  }
+ },
+ "ulgar": {
+  "rows": [
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrr*rrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkkkkkkkkkk"
+  ],
+  "legend": {
+   "r": [
+    "█",
+    "#a3231f"
+   ],
+   "k": [
+    "█",
+    "#151515"
+   ],
+   "*": [
+    "✪",
+    "#d9a92a"
+   ]
+  }
+ },
+ "union": {
+  "rows": [
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrr*rrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr"
+  ],
+  "legend": {
+   "r": [
+    "█",
+    "#6e1f1c"
+   ],
+   "y": [
+    "█",
+    "#c9962e"
+   ],
+   "*": [
+    "❂",
+    "#d9b03a"
+   ]
+  }
+ },
+ "valcourt": {
+  "rows": [
+   "bbbwwwwwwwwwwwwwwwwwwbbb",
+   "wwwbbbwwwwwwwwwwwwbbbwww",
+   "wwwwwbbbwwwwwwwwbbbwwwww",
+   "wwwwwwwwbbbwwbbbwwwwwwww",
+   "wwwwwwwwwwbbbbwwwwwwwwww",
+   "wwwwwwwwbbbwwbbbwwwwwwww",
+   "wwwwwbbbwwwwwwwwbbbwwwww",
+   "wwwbbbwwwwwwwwwwwwbbbwww",
+   "bbbwwwwwwwwwwwwwwwwwwbbb"
+  ],
+  "legend": {
+   "w": [
+    "█",
+    "#edeae0"
+   ],
+   "b": [
+    "█",
+    "#2b4a8c"
+   ]
+  }
+ },
+ "valmora": {
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwggg",
+   "wwwwwwwwwwwwwwwwwwwggggg",
+   "wwwwwwwwwwwwwwwwgggggggg",
+   "wwwwwwwwwwwwwggggggggggg",
+   "wwwwwwwwwwwggggggggggggg",
+   "wwwwwwwwgggggggggggggggg",
+   "wwwwwggggggggggggggggggg",
+   "wwwggggggggggggggggggggg"
+  ],
+  "legend": {
+   "g": [
+    "█",
+    "#4c6b3a"
+   ],
+   "w": [
+    "█",
+    "#dcd8c8"
+   ]
+  }
+ },
+ "veldoria": {
+  "rows": [
+   "ggggggggwwwwwwwwbbbbbbbb",
+   "ggggggggwwwwwwwwbbbbbbbb",
+   "ggggggggwwwwwwwwbbbbbbbb",
+   "ggggggggwwwwwwwwbbbbbbbb",
+   "ggggggggwwww*wwwbbbbbbbb",
+   "ggggggggwwwwwwwwbbbbbbbb",
+   "ggggggggwwwwwwwwbbbbbbbb",
+   "ggggggggwwwwwwwwbbbbbbbb",
+   "ggggggggwwwwwwwwbbbbbbbb"
+  ],
+  "legend": {
+   "g": [
+    "█",
+    "#2f6b3e"
+   ],
+   "w": [
+    "█",
+    "#e6e2d3"
+   ],
+   "b": [
+    "█",
+    "#2b4f86"
+   ],
+   "*": [
+    "❖",
+    "#2f6b3e"
+   ]
+  }
+ },
+ "yaskar": {
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "www^wwwww^wwwww^wwwww^ww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "legend": {
+   "w": [
+    "█",
+    "#ece9e0"
+   ],
+   "r": [
+    "█",
+    "#a8302a"
+   ],
+   "^": [
+    "▲",
+    "#2f5a8a"
+   ]
+  }
+ },
+ "zelvany": {
+  "rows": [
+   "kyyyyyyyyyyyyyyyyyyyyyyy",
+   "kkkyyyyyyyyyyyyyyyyyyyyy",
+   "kkkkkkyyyyyyyyyyyyyyyyyy",
+   "kkkkkkkkyyyyyyyyyyyyyyyy",
+   "kkkkkkkkkkyyyyyyyyyyyyyy",
+   "kkkkkkkkrrrrrrrrrrrrrrrr",
+   "kkkkkkrrrrrrrrrrrrrrrrrr",
+   "kkkrrrrrrrrrrrrrrrrrrrrr",
+   "krrrrrrrrrrrrrrrrrrrrrrr"
+  ],
+  "legend": {
+   "y": [
+    "█",
+    "#d8b232"
+   ],
+   "r": [
+    "█",
+    "#a8322a"
+   ],
+   "k": [
+    "█",
+    "#202020"
+   ]
+  }
+ }
+}

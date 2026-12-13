@@ -1,0 +1,181 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/budget_chart.gd" id="1_chart"]
+[ext_resource type="Script" path="res://scripts/ui/budget_share_chart.gd" id="2_shares"]
+
+[node name="BudgetPanel" type="PanelContainer"]
+visible = false
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Header" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Title"
+text = "BUDGET"
+autowrap_mode = 3
+
+[node name="ChartLabel" type="Label" parent="Content/Header"]
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "CHART"
+
+[node name="ChartTypeChoice" type="OptionButton" parent="Content/Header"]
+custom_minimum_size = Vector2(168, 44)
+layout_mode = 2
+fit_to_longest_item = false
+clip_text = true
+
+[node name="CloseBudgetButton" type="Button" parent="Content/Header"]
+custom_minimum_size = Vector2(96, 44)
+layout_mode = 2
+text = "Close"
+
+[node name="Rule" type="HSeparator" parent="Content"]
+layout_mode = 2
+
+[node name="FiscalHeader" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+
+[node name="RevenueFigure" type="Label" parent="Content/FiscalHeader"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.1
+clip_text = true
+text = "REVENUE —"
+
+[node name="SpendFigure" type="Label" parent="Content/FiscalHeader"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.15
+clip_text = true
+text = "SPENDING —"
+
+[node name="FreeFigure" type="Label" parent="Content/FiscalHeader"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.15
+clip_text = true
+text = "BALANCE —"
+
+[node name="DebtFigure" type="Label" parent="Content/FiscalHeader"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.65
+clip_text = true
+text = "DEBT —"
+
+[node name="InterestFigure" type="Label" parent="Content/FiscalHeader"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+text = "INTEREST —"
+
+[node name="LevelRow" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="Content/LevelRow"]
+layout_mode = 2
+text = "SPENDING LEVEL"
+
+[node name="LevelReadout" type="Label" parent="Content/LevelRow"]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+horizontal_alignment = 2
+clip_text = true
+
+[node name="BudgetTabs" type="TabContainer" parent="Content"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="SPENDING" type="VBoxContainer" parent="Content/BudgetTabs"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="SpendingChart" type="Control" parent="Content/BudgetTabs/SPENDING"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+script = ExtResource("1_chart")
+
+[node name="EnvelopeScroll" type="ScrollContainer" parent="Content/BudgetTabs/SPENDING"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BudgetRows" type="VBoxContainer" parent="Content/BudgetTabs/SPENDING/EnvelopeScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="INCOME" type="VBoxContainer" parent="Content/BudgetTabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="IncomeChart" type="Control" parent="Content/BudgetTabs/INCOME"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+script = ExtResource("1_chart")
+
+[node name="IncomeScroll" type="ScrollContainer" parent="Content/BudgetTabs/INCOME"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="IncomeRows" type="Label" parent="Content/BudgetTabs/INCOME/IncomeScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "No revenue data."
+
+[node name="OVER TIME" type="ScrollContainer" parent="Content/BudgetTabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="ShareChart" type="Control" parent="Content/BudgetTabs/OVER TIME"]
+layout_mode = 2
+tooltip_text = "How the budget was split, year by year. Hover to read a year."
+script = ExtResource("2_shares")
+
+[node name="CHART" type="ScrollContainer" parent="Content/BudgetTabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 3
+
+[node name="SplitChart" type="Control" parent="Content/BudgetTabs/CHART"]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_chart")
+
+[node name="BudgetSummary" type="Label" parent="Content"]
+layout_mode = 2
+text = "No fiscal preview available."
+autowrap_mode = 3
+
+[node name="ActionBar" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+
+[node name="BudgetActionStatus" type="Label" parent="Content/ActionBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = "Open the panel to prepare a draft."
+autowrap_mode = 3

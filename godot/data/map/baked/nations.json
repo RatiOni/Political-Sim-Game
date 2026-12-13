@@ -1,0 +1,63 @@
+{
+  "ids": [
+    "nordhaven",
+    "solheim",
+    "valcourt",
+    "zelvany",
+    "kalvia",
+    "aldermark",
+    "borynia",
+    "veldoria",
+    "krasova",
+    "temirsk",
+    "brisca",
+    "selenne",
+    "drevnia",
+    "valmora",
+    "vetrenka",
+    "ardenia",
+    "merova",
+    "ulgar",
+    "yaskar",
+    "marisca",
+    "turaz",
+    "haravan",
+    "ozmara",
+    "terand",
+    "qadir",
+    "sahrun",
+    "ilmar",
+    "azhara",
+    "beyta",
+    "columbria",
+    "nueva_costa",
+    "hanlin"
+  ],
+  "labels": {
+    "krasova": [
+      0.904,
+      0.1888
+    ],
+    "marisca": [
+      0.0513,
+      0.6787
+    ],
+    "merova": [
+      0.8817,
+      0.6663
+    ],
+    "ozmara": [
+      0.721,
+      0.8638
+    ],
+    "veldoria": [
+      0.6079,
+      0.1412
+    ]
+  },
+  "pad": [
+    96,
+    48
+  ],
+  "per_tile": 4
+}

@@ -1,0 +1,14 @@
+region_id,town,pack_cell_id,x,y,siting_reason
+vetrenka,Ostrena,8895,809,271.6,Jiraz harbour on the headland
+vetrenka,Vetrenka,8896,810.13,267.55,Separate regional town near Rasirshe
+anera,Anera,9524,840,278.23,Northern interior
+karsen,Karsen,10671,881.17,295.36,Kesla upstream of Vashtera
+orvena,Selvara,10936,820.3,303.5,Western coastal indentation
+vashtera,Vashtera,10666,857,296.41,Lani site at the river bend
+lower_kesla,Brodets,11770,857.13,317.33,Lower reach between Vashtera and Tavri
+kelvet,Tavri,12307,855.6,325.8,Last land cell before the estuary
+sela,Sela,11215,847.08,308.36,Inland approach to the lower valley
+mining_basin,Haldovo,11495,885.47,309.75,Southern rise for the fictional pit and railhead
+zavost,Duvinsk,9823,886.41,281.87,Northeastern industrial corridor
+darev,Darev,10112,902.19,286.86,Eastern approach
+kostrel,Rovets,10953,901.12,300.92,Southeastern frontier

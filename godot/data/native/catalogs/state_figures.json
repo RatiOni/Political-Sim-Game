@@ -1,0 +1,64 @@
+{
+  "state_figures": [
+    {
+      "id": "stanik",
+      "office": "President of Ardenia",
+      "name": "Marek Stanik",
+      "gender": "m",
+      "position": "Guards the constitution and the promise of Kestrel Square; elected without a party.",
+      "ideology": {
+        "economic": 0,
+        "social": 0.1
+      },
+      "ask": "Govern from the centre: no law far from the middle ground for a year.",
+      "offer": "His backing on your next constitutional bill, worth about five seats.",
+      "warm": "This government governs from the centre. I have said so.",
+      "cool": "I will send back what this Chamber passes in haste."
+    },
+    {
+      "id": "lostane",
+      "office": "Chief Justice of the Constitutional Court",
+      "name": "Vera Lostane",
+      "gender": "f",
+      "position": "The Court's independence comes before any government's convenience.",
+      "ideology": {
+        "economic": 0,
+        "social": 0.3
+      },
+      "ask": "Leave the courts alone: no emergency measures for a year.",
+      "offer": "Spares the government the worst outcome of its next court case.",
+      "warm": "The Court notes that the government has respected its rulings.",
+      "cool": "The Court will review this law. Until it rules, the law waits."
+    },
+    {
+      "id": "grast",
+      "office": "Governor of the National Bank of Ardenia",
+      "name": "Emil Grast",
+      "gender": "m",
+      "position": "Defends the bank's independence and the state's credit.",
+      "ideology": {
+        "economic": 0.4,
+        "social": 0.1
+      },
+      "ask": "Respect the bank: keep it independent and the deficit under target.",
+      "offer": "Support for the kron: cheaper borrowing or lower inflation for a year.",
+      "warm": "If the deficit holds below target, the markets will hear it from me.",
+      "cool": "If the debt outruns the economy, prices will follow, and I will say so."
+    },
+    {
+      "id": "meletian",
+      "office": "Catholicos-Patriarch of Vashtera",
+      "name": "Meletian IV",
+      "gender": "m",
+      "position": "Protects the Church's place in Anera and in the nation's life.",
+      "ideology": {
+        "economic": 0,
+        "social": -0.6
+      },
+      "ask": "Respect the faith: no secularising choice in matters of faith for a year.",
+      "offer": "Calm in Anera, and the parishes warmer to the government.",
+      "warm": "The faithful in Anera ask only to be left in peace, and they have been.",
+      "cool": "I pray for this government. I pray harder than I did."
+    }
+  ]
+}
