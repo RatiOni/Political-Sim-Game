@@ -88,6 +88,9 @@ static func open(host: Node) -> OptionsPanel:
 	panel._toggle("PauseOnMonth", "Stop the clock at the end of each month", "gameplay/pause_on_month", settings)
 	panel._toggle("PaperEachMonth", "Open the newspaper each month", "gameplay/paper_each_month", settings)
 	panel._toggle("GuideNewCampaigns", "Offer the guided first year in new campaigns", "guide/default", settings)
+	panel._levels("TouchesLevel", "My figures", NewsLevels.TOUCHES, "news/touches", settings,
+		"The Touches you panel on the dashboard: what this month did to your own figures. Big changes only drops the small ones. Decisions that need you are always shown.")
+	panel._levels("WorldLevel", "World news", NewsLevels.WORLD, "news/world", settings, "The World strip along the bottom of the dashboard: the month's headlines, at home and abroad.")
 
 	# The version sits at the right end of the Controls heading, so the panel
 	# does not grow for it.
@@ -171,6 +174,20 @@ func _toggle(node_name: String, text: String, key: String, settings: Node) -> vo
 	toggle.button_pressed = bool(settings.get_value(key))
 	toggle.toggled.connect(func(on: bool) -> void: settings.set_value(key, on))
 	body.add_child(toggle)
+
+
+## A News dropdown: items read "My figures: big changes only"; the setting keeps the id.
+func _levels(node_name: String, label: String, levels: Array, key: String, settings: Node, hint: String) -> void:
+	var pick := OptionButton.new()
+	pick.name = node_name
+	pick.custom_minimum_size = Vector2(400, 32)
+	pick.tooltip_text = hint
+	for level: Array in levels:
+		pick.add_item("%s: %s" % [label, level[1]])
+		if level[0] == String(settings.get_value(key)):
+			pick.select(pick.item_count - 1)
+	pick.item_selected.connect(func(index: int) -> void: settings.set_value(key, levels[index][0]))
+	body.add_child(pick)
 
 
 func _note(text: String) -> void:

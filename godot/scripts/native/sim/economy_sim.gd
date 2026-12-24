@@ -7,6 +7,12 @@ const ContentRepositoryScript = preload("res://scripts/native/content/content_re
 const BASE_WORKFORCE_QUALITY := 0.5
 const BASE_BUREAUCRATIC_CAPACITY := 0.75
 const WORKFORCE_GROWTH_FACTOR := 0.03
+## Each month a sector's growth moves the power of the parties aligned with it by this much per point of growth.
+const SECTOR_POWER_PER_GROWTH := 0.015
+## Capacity the institutions lose for each unit of cabinet risk (the share of ministers who are a threat).
+const CABINET_RISK_DRAG := 0.3
+## What a portfolio with no minister delivers of a law, against a minister's own quality.
+const VACANT_MINISTER_QUALITY := 0.35
 const TRADE_CUSTOMS_RATE := 0.05
 
 const FISCAL_MULTIPLIER := 0.8
@@ -69,7 +75,7 @@ static func _update_sectors(state: GameState) -> void:
 	var weighted_growth := 0.0
 	for s in econ.sectors:
 		weighted_growth += s.gdp_share * s.growth_rate
-	var workforce_bonus := (econ.workforce_quality - 0.5) * WORKFORCE_GROWTH_FACTOR
+	var workforce_bonus := workforce_growth_effect(econ)
 	var target_growth := weighted_growth + workforce_bonus + econ.structural_growth_offset
 	econ.structural_growth_rate += (target_growth - econ.structural_growth_rate) * 0.25
 
@@ -95,7 +101,17 @@ static func _update_sectors(state: GameState) -> void:
 		for fid in sector.aligned_faction_ids:
 			var faction := _faction_by_id(state, fid)
 			if faction != null:
-				faction.power = clampf(faction.power + sector.growth_rate * 0.015, 0.0, 1.0)
+				faction.power = clampf(faction.power + sector_power_pull(sector), 0.0, 1.0)
+
+
+## What the workforce's skill adds to the economy's yearly growth: below the baseline it takes away.
+static func workforce_growth_effect(econ: Economy) -> float:
+	return (econ.workforce_quality - BASE_WORKFORCE_QUALITY) * WORKFORCE_GROWTH_FACTOR
+
+
+## What a sector's growth does to each aligned party's power in a month (negative while it shrinks).
+static func sector_power_pull(sector: Economy.Sector) -> float:
+	return sector.growth_rate * SECTOR_POWER_PER_GROWTH
 
 
 static func _faction_by_id(state: GameState, faction_id: String) -> Faction:
@@ -145,9 +161,14 @@ static func demand_gap(state: GameState) -> float:
 static func natural_unemployment_for(state: GameState) -> float:
 	var econ := state.country.economy
 	return clampf(NATURAL_UNEMPLOYMENT_BASE
-		- (econ.workforce_quality - 0.5) * WORKFORCE_NATURAL_RATE_EFFECT
+		+ workforce_rate_shift(econ)
 		- (state.country.bureaucratic_capacity - BASE_BUREAUCRATIC_CAPACITY) * CAPACITY_NATURAL_RATE_EFFECT,
 		NATURAL_UNEMPLOYMENT_MIN, NATURAL_UNEMPLOYMENT_MAX)
+
+
+## What the workforce's skill does to the natural unemployment rate: above the baseline it lowers it.
+static func workforce_rate_shift(econ: Economy) -> float:
+	return -(econ.workforce_quality - BASE_WORKFORCE_QUALITY) * WORKFORCE_NATURAL_RATE_EFFECT
 
 
 static func _update_labour_market(state: GameState) -> void:
@@ -229,7 +250,7 @@ static func _implementation_quality_for(state: GameState, portfolio: String) -> 
 	var minister_component := 1.0
 	if portfolio != "":
 		var minister := _minister_for_portfolio(state, portfolio)
-		minister_component = 0.35 if minister == null else minister.implementation_quality()
+		minister_component = VACANT_MINISTER_QUALITY if minister == null else minister.implementation_quality()
 	return minister_component * _implementation_ceiling_for(state, portfolio)
 
 
@@ -237,12 +258,30 @@ static func _implementation_quality_for(state: GameState, portfolio: String) -> 
 ## dampener times the ministry's delivery factor. The trail measures a law
 ## against this ("kept" is measured against what is achievable).
 static func _implementation_ceiling_for(state: GameState, portfolio: String) -> float:
-	var capacity := state.country.bureaucratic_capacity
-	var corruption_drag := _cabinet_risk_fraction(state) * 0.3
-	var institutional_health := clampf(
-		(capacity - corruption_drag) * 0.5 + state.stability_value * 0.5, 0.0, 1.0)
-	var dampener := 0.5 + 0.5 * institutional_health
-	return dampener * _policy_delivery_factor(state, portfolio)
+	return dampener_for(institutional_health(state)) * _policy_delivery_factor(state, portfolio)
+
+
+## How sound the institutions are: capacity, less what ministers who are a threat drag off it
+## (cabinet risk), mixed half and half with stability. Every institutional law is held under the
+## dampener this sets.
+static func institutional_health(state: GameState) -> float:
+	var drag := cabinet_risk(state) * CABINET_RISK_DRAG
+	return clampf((state.country.bureaucratic_capacity - drag) * 0.5 + state.stability_value * 0.5, 0.0, 1.0)
+
+
+static func dampener_for(health: float) -> float:
+	return 0.5 + 0.5 * health
+
+
+## One portfolio's delivery, in the order it applies: what the ministry delivers (factor), the
+## ceiling the institutions leave it, the minister's own quality, and what reaches people (delivered).
+static func portfolio_delivery(state: GameState, portfolio: String) -> Dictionary:
+	var minister := _minister_for_portfolio(state, portfolio)
+	return {"factor": _policy_delivery_factor(state, portfolio),
+		"ceiling": _implementation_ceiling_for(state, portfolio),
+		"minister": "" if minister == null else minister.name,
+		"minister_quality": VACANT_MINISTER_QUALITY if minister == null else minister.implementation_quality(),
+		"delivered": _implementation_quality_for(state, portfolio)}
 
 
 static func _minister_for_portfolio(state: GameState, portfolio: String) -> Minister:
@@ -252,14 +291,20 @@ static func _minister_for_portfolio(state: GameState, portfolio: String) -> Mini
 	return null
 
 
-static func _cabinet_risk_fraction(state: GameState) -> float:
-	if state.ministers.is_empty():
-		return 0.0
+## How many ministers are a threat to the government.
+static func cabinet_threats(state: GameState) -> int:
 	var threats := 0
 	for m in state.ministers:
 		if m.threat_level() > 0.5:
 			threats += 1
-	return float(threats) / float(state.ministers.size())
+	return threats
+
+
+## The share of the cabinet that is a threat.
+static func cabinet_risk(state: GameState) -> float:
+	if state.ministers.is_empty():
+		return 0.0
+	return float(cabinet_threats(state)) / float(state.ministers.size())
 
 
 static func _policy_delivery_factor(state: GameState, portfolio: String) -> float:

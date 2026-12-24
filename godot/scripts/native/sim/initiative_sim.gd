@@ -177,6 +177,9 @@ static func reason_for(state: GameState, kind: String, country_id: String, terms
 		return line("no_country")
 	if is_running(state, kind, terms, country_id):
 		return line("running", {"label": label_for(state, kind, terms, country_id), "country": other.name if other != null else "the ISF"})
+	# A save refuses more; out of office a meeting is never kept running.
+	if state.player.in_government and state.foreign.initiatives.size() >= MAX_RUNNING:
+		return line("too_many", {"count": state.foreign.initiatives.size()})
 	match kind:
 		"meet":
 			if not state.player.in_government:

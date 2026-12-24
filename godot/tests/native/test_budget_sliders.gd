@@ -4,6 +4,7 @@ const TestSupportScript = preload("res://scripts/native/testing/test_support.gd"
 const ContentRepositoryScript = preload("res://scripts/native/content/content_repository.gd")
 const GameFactoryScript = preload("res://scripts/native/state/game_factory.gd")
 const BudgetSimScript = preload("res://scripts/native/sim/budget_sim.gd")
+const SLOT := "test_budget_small_cut"
 
 
 static func _sum(d: Dictionary) -> float:
@@ -169,6 +170,52 @@ func _test_a_cut_arrives_before_a_rise(t, content: Dictionary) -> void:
 	t.truth(_sum(b.shares) < 1.0, "the money not yet handed to the lines that gain is unspent")
 
 
+## The smallest cuts leave the gaining lines inside the snap: they arrive at once
+## while the cut line is half way, and the month must still save.
+func _test_a_small_cut_never_overspends(t, content: Dictionary) -> void:
+	var over: Array[String] = []
+	for cut: float in [0.001, 0.003, 0.005, 0.007, 0.009]:
+		for id: String in BudgetSimScript.start_shares():
+			var state := _state(content)
+			var b := state.active_budget
+			b.targets = BudgetSimScript.with_target(b.targets, {}, id, float(b.targets[id]) - cut)
+			var worst := 0.0
+			for _i in 12:
+				BudgetSimScript.monthly(state)
+				worst = maxf(worst, _sum(b.shares))
+			if worst > 1.0 + 1e-6:
+				over.append("%s -%.3f: %.6f" % [id, cut, worst])
+	t.equal(over, [] as Array[String], "no small cut spends more than the pool")
+	var saving := _state(content)
+	var line := saving.active_budget
+	line.targets = BudgetSimScript.with_target(line.targets, {}, "defence", float(line.targets["defence"]) - 0.001)
+	BudgetSimScript.monthly(saving)
+	var saved := SaveStore.save_slot(SLOT, saving)
+	t.truth(saved.get("ok", false), "a one-step cut still saves %s" % saved.get("error", ""))
+	for suffix in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists("user://saves/%s.json%s" % [SLOT, suffix]):
+			DirAccess.remove_absolute("user://saves/%s.json%s" % [SLOT, suffix])
+
+
+## Cutting a line to nothing must not leave it a rounding error below zero,
+## which a save also refuses.
+func _test_a_cut_to_nothing_stays_at_zero(t, content: Dictionary) -> void:
+	var below: Array[String] = []
+	for id: String in BudgetSimScript.start_shares():
+		for from: float in [0.001, 0.002, 0.003, 0.004]:
+			var state := _state(content)
+			var b := state.active_budget
+			b.targets = BudgetSimScript.with_target(b.targets, {}, id, from)
+			for _i in 14:
+				BudgetSimScript.monthly(state)
+			b.targets = BudgetSimScript.with_target(b.targets, {}, id, 0.0)
+			BudgetSimScript.monthly(state)
+			for key: String in b.shares:
+				if float(b.shares[key]) < 0.0:
+					below.append("%s from %.3f: %s %s" % [id, from, key, str(b.shares[key])])
+	t.equal(below, [] as Array[String], "no line ends below zero")
+
+
 func _test_the_level_eases_too(t, content: Dictionary) -> void:
 	var state := _state(content)
 	var b := state.active_budget
@@ -201,6 +248,8 @@ func _initialize() -> void:
 	_test_the_opening_budget_is_todays(t, content)
 	_test_a_month_closes_a_quarter_of_a_rise(t, content)
 	_test_a_cut_arrives_before_a_rise(t, content)
+	_test_a_small_cut_never_overspends(t, content)
+	_test_a_cut_to_nothing_stays_at_zero(t, content)
 	_test_the_level_eases_too(t, content)
 	_test_interest_comes_off_the_top(t, content)
 	quit(t.finish())

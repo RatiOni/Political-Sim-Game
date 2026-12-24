@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ardenia — Ministerial Wire"
-config/version="0.2.0-playtest.1"
+config/version="0.2.0-playtest.2"
 run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.7")
 config/icon="res://assets/icon/ardenia.png"

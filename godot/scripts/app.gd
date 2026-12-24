@@ -424,7 +424,11 @@ func _ready() -> void:
 			_resize_layout()
 			# Rows coloured from the snapshot are rebuilt in the new scheme.
 			if key == "display/color_scheme" and not snapshot.is_empty():
-				apply_snapshot(snapshot))
+				apply_snapshot(snapshot)
+			# The News levels redraw the two quiet lists at once.
+			if key.begins_with("news/") and not snapshot.is_empty():
+				_show_tiers()
+				_wire_band_news())
 	_resize_layout()
 	_sfx = get_node_or_null("/root/UiSfx")
 	if _game == null:
@@ -620,7 +624,11 @@ func _resize_layout() -> void:
 			line.set_deferred("autowrap_mode", mode)
 			line.set_deferred("clip_text", compact)
 			line.set_deferred("text_overrun_behavior", TextServer.OVERRUN_TRIM_ELLIPSIS if compact else TextServer.OVERRUN_NO_TRIMMING)
-	%RegionBrief.find_child("Details").custom_minimum_size.y = 48 if compact else 84
+	# The scroll gives up its floor (84 -> 24) to pay for the programme's parties
+	# line (54 and its gap), so the full layout still fits the 850 px it starts
+	# at; above that the scroll takes all the spare room, as before.
+	%RegionBrief.find_child("Details").custom_minimum_size.y = 48 if compact else 24
+	_fit_parties_box()
 	for name in ["Rule", "PressureHeading", "PressureValue", "Details"]:
 		%RegionBrief.find_child(name).visible = not compact
 	find_child("Layout").add_theme_constant_override("separation", 12 if compact else 16)
@@ -850,7 +858,11 @@ func _show_tiers() -> void:
 			"tag_name": String(item.get("tag_name", ""))})
 	var more := int(tiers.get("needs_more", 0)) + maxi(0, rows.size() - NeedsPanel.ROWS)
 	_needs.show_items(rows.slice(0, NeedsPanel.ROWS), more, snapshot.get("invitation", {}) if rows.is_empty() else {})
-	_touches.show_items(tiers.get("touches", []))
+	var touches_level := String(_setting("news/touches", "all"))
+	_touches.empty_text = NewsLevels.EMPTY.get(touches_level, TouchesPanel.EMPTY_TEXT)
+	# Filtered before the five-row cap, so a big change or a commitment is not cut
+	# by the small ones above it.
+	_touches.show_items(NewsLevels.touches(tiers.get("touches_all", tiers.get("touches", [])), touches_level).slice(0, Relevance.TOUCHES_ROWS))
 	_this_month.show_items(snapshot.get("this_month", []), String(snapshot.get("this_month_reason", "")),
 		snapshot.get("agenda", {}).get("moves_taken", []))
 
@@ -1277,6 +1289,28 @@ func _set_programme_status(text: String, is_list: bool) -> void:
 		label.set_deferred("uppercase", is_list)
 
 
+## The parties the programme in view helps, under its status, in a
+## box three lines tall that clips anything longer, so the brief never changes
+## size; the whole sentence is its hover.
+func _set_parties_line(sentence: String) -> void:
+	var box: Control = %RegionBrief.find_child("PartiesBox")
+	box.find_child("ProgrammeParties").text = sentence
+	box.tooltip_text = "" if sentence.is_empty() else sentence + "\nHow far each moves is on the programme's hover."
+	_fit_parties_box()
+
+
+## At 720 the brief has no room for it beside a refusal's reason (up to five
+## lines), which takes its place: the box is there only while it has a line.
+## Above 850 it is always there, and the Details scroll gives up its floor for it.
+func _fit_parties_box() -> void:
+	var box: Control = %RegionBrief.find_child("PartiesBox")
+	box.custom_minimum_size.y = 54.0 if not _is_compact() or box.find_child("ProgrammeParties").text != "" else 0.0
+
+
+func _parties_sentence(program_id: String, region: Dictionary) -> String:
+	return ProgrammeParties.sentence(ProgrammeParties.of(program_id, region, snapshot.get("factions", [])))
+
+
 func _compact_region_status(region: Dictionary) -> String:
 	return "Pressure %.0f%% · Jobless %.1f%% · Reach %.0f%%" % [
 		float(region.get("pressure", 0.0)) * 100.0,
@@ -1683,6 +1717,9 @@ func _refresh_region_panel() -> void:
 		note.text = "%s — month %d of %d, %.0f M a month." % [
 			program.get("name", "Programme"), int(program.get("months_active", 0)) + 1,
 			int(program.get("duration", 0)), float(program.get("monthly_cost", 0.0))]
+		var helps := _parties_sentence(String(program.get("program_id", "")), region)
+		if not helps.is_empty():
+			note.text += "\n" + helps
 	else:
 		note.text = "No programme running here."
 	body.add_child(note)
@@ -2227,7 +2264,8 @@ func _ministry_loads() -> Dictionary:
 
 ## The WORLD tier rotates along the bottom band.
 func _wire_band_news() -> void:
-	_ticker.show_items(OpeningBand.world(snapshot, OpeningBand.words()))
+	_ticker.show_items(NewsLevels.world(OpeningBand.world(snapshot, OpeningBand.words()), String(_setting("news/world", "shown"))),
+		int(snapshot.get("date", {}).get("turn", -1)))
 
 
 ## The full wire, opened from the ticker.
@@ -2245,7 +2283,8 @@ func _open_wire() -> void:
 	var wire_log := WireLog.new()
 	scroll.add_child(wire_log)
 	var rows: Array = snapshot.get("dispatches", []).duplicate()
-	rows.append_array(OpeningBand.world_titles(snapshot))
+	if String(_setting("news/world", "shown")) != "hidden":
+		rows.append_array(OpeningBand.world_titles(snapshot))
 	wire_log.show_rows(rows, "The wire is quiet.")
 	add_child(overlay)
 
@@ -2348,6 +2387,7 @@ func _refresh_region() -> void:
 	%RegionBrief.find_child("PressureValue").text = "—"
 	%RegionBrief.find_child("RegionMetrics").text = "No regional figures yet."
 	%RegionBrief.find_child("ProgrammeStatus").text = "Select a region to review available programmes."
+	_set_parties_line("")
 	for region in snapshot.get("regions", []):
 		if region.get("id") != selected_region_id:
 			continue
@@ -2367,6 +2407,7 @@ func _refresh_region() -> void:
 			if _is_compact():
 				active_text = "%s\n%s" % [_compact_region_status(region), active_text]
 			_set_programme_status(active_text, true)
+			_set_parties_line(_parties_sentence(String(active.get("program_id", "")), region))
 			break
 		var first_eligible := -1
 		for option in region.get("program_options", []):
@@ -2420,6 +2461,7 @@ func _on_program_choice_selected(index: int) -> void:
 func _on_program_selected(index: int) -> void:
 	_selected_program_id = ""
 	_selected_program_option = {}
+	_set_parties_line("")
 	var choice: OptionButton = %RegionBrief.find_child("ProgramChoice")
 	if index < 0 or index >= choice.item_count:
 		_update_program_controls(not snapshot.is_empty() and not _fatal)
@@ -2446,6 +2488,7 @@ func _on_program_selected(index: int) -> void:
 				if _is_compact():
 					option_text = "%s\n%s" % [_compact_region_status(region), option_text]
 				_set_programme_status(option_text, reason.is_empty())
+				_set_parties_line(_parties_sentence(program_id, region) if reason.is_empty() or not _is_compact() else "")  # at 720 a refusal's reason takes the line's place (_fit_parties_box)
 				break
 	_update_program_controls(not snapshot.is_empty() and not _fatal)
 

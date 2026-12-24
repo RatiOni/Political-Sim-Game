@@ -194,8 +194,22 @@ static func _set_relation(state: GameState, id: String, score: float) -> void:
 	(state.world_country(id).relations[state.country.id] as Country.BilateralRelation).score = score
 
 
+## A save refuses more running rows than MAX_RUNNING, so the start has to.
+func _test_no_more_run_than_a_save_holds(t) -> void:
+	var state := _state()
+	var refusal := ""
+	for other: Country in state.world:
+		var result := InitiativeSim.start(state, "improve", other.id)
+		if not result.get("ok", false) and state.foreign.initiatives.size() >= InitiativeSim.MAX_RUNNING:
+			refusal = String(result.get("error", ""))
+	t.equal(state.foreign.initiatives.size(), InitiativeSim.MAX_RUNNING, "no more run than a save holds")
+	t.equal(refusal, InitiativeSim.line("too_many", {"count": InitiativeSim.MAX_RUNNING}), "and the next is refused in words")
+	t.truth(not Array(StateValidator.validate(state)).has("too many running initiatives"), "so the campaign still saves")
+
+
 func _initialize() -> void:
 	var t = TestSupportScript.new()
+	_test_no_more_run_than_a_save_holds(t)
 	_test_start_refuses_and_accepts(t)
 	_test_improve_builds_over_months_and_pays_in_trust(t)
 	_test_an_overloaded_ministry_slows_every_row(t)

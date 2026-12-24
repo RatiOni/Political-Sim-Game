@@ -12,6 +12,7 @@ signal opened
 
 var _items: Array = []
 var _index := 0
+var _turn := -1
 var _timer := Timer.new()
 var _line: Label
 
@@ -41,9 +42,12 @@ func adopt(line: Label) -> void:
 	add_child(_line)
 
 
-func show_items(titles: Array) -> void:
-	if titles == _items:
+## A new turn takes the line back from any status notice left on it, even when
+## the items are the same ("Hidden in Options." never changes on its own).
+func show_items(titles: Array, turn := -1) -> void:
+	if titles == _items and turn == _turn:
 		return
+	_turn = turn
 	_items = titles.duplicate()
 	_index = 0
 	_show()

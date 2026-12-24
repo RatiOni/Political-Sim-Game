@@ -79,6 +79,19 @@ theme_type_variation = &"Muted"
 text = "Select a region to review available programmes."
 autowrap_mode = 3
 
+[node name="PartiesBox" type="Control" parent="Content"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+
+[node name="ProgrammeParties" type="Label" parent="Content/PartiesBox"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_type_variation = &"Muted"
+autowrap_mode = 3
+
 [node name="RegionAction" type="Button" parent="Content"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2

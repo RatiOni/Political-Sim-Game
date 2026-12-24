@@ -122,11 +122,16 @@ const DEBT_PREMIUM_SLOPE := 0.06
 const INFLATION_PREMIUM_THRESHOLD := 0.06
 const INFLATION_PREMIUM_SLOPE := 0.30
 
+## What the market asks for the state's debt, in its three pieces: the base rate,
+## the premium for debt above the line, the premium for inflation above its line.
+func market_rate_parts() -> Dictionary:
+	return {"base": BASE_INTEREST_RATE,
+		"debt": maxf(0.0, public_debt_pct - DEBT_PREMIUM_THRESHOLD) * DEBT_PREMIUM_SLOPE,
+		"inflation": maxf(0.0, inflation - INFLATION_PREMIUM_THRESHOLD) * INFLATION_PREMIUM_SLOPE}
+
 func market_interest_rate() -> float:
-	return clampf(BASE_INTEREST_RATE
-		+ maxf(0.0, public_debt_pct - DEBT_PREMIUM_THRESHOLD) * DEBT_PREMIUM_SLOPE
-		+ maxf(0.0, inflation - INFLATION_PREMIUM_THRESHOLD) * INFLATION_PREMIUM_SLOPE,
-		0.01, 0.20)
+	var parts := market_rate_parts()
+	return clampf(float(parts["base"]) + float(parts["debt"]) + float(parts["inflation"]), 0.01, 0.20)
 
 func interest_bill() -> float:
 	return public_debt_pct * gdp * effective_interest_rate

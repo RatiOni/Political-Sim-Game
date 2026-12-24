@@ -51,6 +51,7 @@
     "unknown": "That is not an initiative.",
     "no_country": "No such country.",
     "running": "{label} with {country} is already under way.",
+    "too_many": "{count} initiatives are already under way. Finish or cancel one first.",
     "no_leader": "{country} has no leader you can meet.",
     "cooldown_meet": "You met {leader} recently. Wait {months} months.",
     "lender_busy": "You are still repaying a loan from {country}.",

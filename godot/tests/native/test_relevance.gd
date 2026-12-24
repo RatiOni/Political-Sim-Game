@@ -74,6 +74,7 @@ func _build_tests(t) -> void:
 		state.campaign_meta["touches"].append(_item({"id": "t%d" % n, "source": "touch", "effects": {"approval": 0.01 * (n + 1)}}))
 	tiers = Relevance.build(state)
 	t.equal(tiers["touches"].size(), 5, "touches you shows the five largest")
+	t.truth(tiers["touches_all"].size() == 8 and tiers["touches_all"].slice(0, 5) == tiers["touches"], "and all eight stay for the news levels to filter before the cap")
 	t.truth(float(tiers["touches"][0]["effects"]["approval"]) >= float(tiers["touches"][4]["effects"]["approval"]), "largest first")
 	t.truth(tiers["world"] is Array, "world items come as a list")
 

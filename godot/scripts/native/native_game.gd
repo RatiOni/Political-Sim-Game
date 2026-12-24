@@ -726,7 +726,7 @@ static func _build_snapshot(state: GameState) -> Dictionary:
 				"why": {"loyalty": CauseLedger.explain(state, faction, "loyalty"), "support": CauseLedger.explain(state, faction, "support")},
 			})
 	var economy := {"growth": 0.0, "unemployment": 0.0, "inflation": 0.0,
-		"debt": 0.0, "revenue": 0.0, "expenditure": 0.0}
+		"debt": 0.0, "revenue": 0.0, "expenditure": 0.0, "figures": {}}
 	if state.country != null and state.country.economy != null:
 		var source: Economy = state.country.economy
 		economy = {
@@ -736,6 +736,7 @@ static func _build_snapshot(state: GameState) -> Dictionary:
 			"debt": source.public_debt_pct,
 			"revenue": source.budget.revenue if source.budget != null else 0.0,
 			"expenditure": source.budget.expenditure if source.budget != null else 0.0,
+			"figures": EconomyLedger.read_model(state),
 		}
 	var player := {"name": "", "title": "", "party_id": "",
 		"in_government": true, "approval": 0.5, "political_capital": 0.0}

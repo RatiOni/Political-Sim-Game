@@ -33,7 +33,7 @@ func _run() -> void:
 	t.equal(FrontPageCut.motif_for("election"), "ELECTION", "an election shows the hall")
 	t.equal(FrontPageCut.motif_for("vetrenka_offensive"), "WAR", "an offensive shows the front")
 	t.equal(FrontPageCut.motif_for("vetrenka_talks"), "WORLD", "talks are diplomacy, not war")
-	t.equal(FrontPageCut.motif_for("vasca_captured"), "INSURGENCY", "Vasca is the mountains")
+	t.equal(FrontPageCut.motif_for("vasca_captured"), "INSURGENCY", "Vasca's capture is an insurgency story")
 	t.equal(FrontPageCut.motif_for("world_condemn"), "WORLD", "world news is diplomacy")
 	t.equal(FrontPageCut.motif_for("world_civil_war_out"), "WAR", "a foreign civil war is war")
 	t.equal(FrontPageCut.motif_for("nonsense_key"), "QUIET", "unknown keys fall back to a quiet street")

@@ -28,6 +28,8 @@ const DEFAULTS := {
 	"gameplay/pause_on_situation": false,
 	"gameplay/pause_on_month": false,
 	"gameplay/paper_each_month": false,
+	"news/touches": "all",
+	"news/world": "shown",
 	"guide/default": true,
 	"guide/completed_year": false,
 	"welcome/dismissed": false,

@@ -378,6 +378,29 @@ func _test_the_read_model_explains_every_choice(t) -> void:
 	t.truth(not OppositionActions.read_model(_state("government"))["portfolios"][0]["eligible"], "a government names no shadow team")
 
 
+## 24 Dec: "oppose" lowers the player's whip on the bill, and the validator refused that
+## record, divided or lapsed, so every later save failed.
+func _test_a_response_still_saves(t) -> void:
+	for response: String in OppositionActions.RESPONSE_WHIP:
+		for lapses in [false, true]:
+			var when := "%s, %s" % [response, "lapsed" if lapses else "divided"]
+			var state := _state()
+			_until_bill(state)
+			t.truth(OppositionActions.respond(state, response).get("ok", false), "sanity: %s is offered" % response)
+			if lapses:
+				OppositionSim.take_office(state)
+			else:
+				_divide(state)
+			t.equal(state.law_history.size(), 1, "sanity, %s: the bill is on the record" % when)
+			var saved := SaveStore.save_slot(SLOT, state)
+			t.truth(saved.get("ok", false), "%s: the campaign saves %s" % [when, saved.get("error", "")])
+			var loaded := SaveStore.load_slot(SLOT)
+			t.truth(loaded.get("ok", false), "%s: and loads %s" % [when, loaded.get("error", "")])
+			for suffix in ["", ".bak", ".tmp"]:
+				if FileAccess.file_exists("user://saves/%s.json%s" % [SLOT, suffix]):
+					DirAccess.remove_absolute("user://saves/%s.json%s" % [SLOT, suffix])
+
+
 func _test_ai_governments_choose_from_the_saved_stream(t) -> void:
 	var first := {}
 	for seed in [1, 2, 3, 4, 5, 6, 7, 8]:
@@ -413,4 +436,5 @@ func _initialize() -> void:
 	_test_opposition_years_replay_and_stay_bounded(t)
 	_test_the_read_model_explains_every_choice(t)
 	_test_ai_governments_choose_from_the_saved_stream(t)
+	_test_a_response_still_saves(t)
 	quit(t.finish())

@@ -2,7 +2,8 @@ class_name CodexModel
 extends RefCounted
 
 ## The codex's table of contents over the lore files: seven sections in
-## reading order, each a list of {title, body}. Lore records come in three
+## reading order, then the glossary (Early Access baseline; a section whose
+## lore file is absent is left out), each a list of {title, body}. Lore records come in three
 ## shapes — {name, body} records (alone or in lists), timeline rows
 ## [date, title, body], and id → prose maps (figures "Name — prose", party
 ## origins keyed by party id) — and all three flatten to entries here.
@@ -15,6 +16,7 @@ const SECTIONS := [
 	["economy", "Economy", "economy"],
 	["parties", "Parties", "parties"],
 	["figures", "Figures", "figures"],
+	["glossary", "Glossary", "glossary"],
 ]
 ## Records that are simulation profiles, not reading.
 const SKIP_KEYS := ["bloc_profiles"]

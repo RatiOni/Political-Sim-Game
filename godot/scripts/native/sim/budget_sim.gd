@@ -185,10 +185,28 @@ static func monthly(state: GameState) -> void:
 	b.level_actual = ease_toward(b.level_actual, b.spending_level, SNAP_LEVEL)
 	for id: String in b.targets:
 		b.shares[id] = ease_toward(float(b.shares.get(id, 0.0)), float(b.targets[id]), SNAP_SHARE)
+	_spend_no_more_than_the_pool(b)
 	var total := pool(state, b.level_actual)
 	for id: String in b.shares:
 		b.allocations[id] = total * float(b.shares[id])
 	BudgetPushback.monthly(state)
+
+
+## A sliver gained snaps in at once while the line cut for it is still half way,
+## which spends past the pool and a save refuses it: the cut lines give up the
+## excess, so a small cut simply arrives early.
+static func _spend_no_more_than_the_pool(b: AnnualBudget) -> void:
+	var excess := -1.0
+	var leaving := 0.0
+	for id: String in b.shares:
+		excess += float(b.shares[id])
+		leaving += maxf(0.0, float(b.shares[id]) - float(b.targets.get(id, 0.0)))
+	if excess <= 1e-6 or leaving <= 0.0:
+		return
+	# Never more than the whole gap, or rounding can leave a line just below zero.
+	var part := minf(1.0, excess / leaving)
+	for id: String in b.shares:
+		b.shares[id] = float(b.shares[id]) - maxf(0.0, float(b.shares[id]) - float(b.targets.get(id, 0.0))) * part
 
 
 static func process_fiscal_year(state: GameState) -> void:

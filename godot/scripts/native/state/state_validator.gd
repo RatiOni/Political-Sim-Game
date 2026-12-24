@@ -301,19 +301,25 @@ static func _validate_laws(state: GameState, errors: Array[String]) -> void:
 	if state.pending_law != null and enacted_ids.has(state.pending_law.id):
 		errors.append("pending_law duplicates an enacted law '%s'" % state.pending_law.id)
 
-	var historical_enacted := {}
+	# In order: a repeal closes the enactment before it, and the law may pass again.
+	var in_force := {}
 	for i in range(state.law_history.size()):
 		var historical: Law = state.law_history[i]
 		_validate_law(historical, "law_history[%s]" % i,
-			["enacted", "rejected", "withdrawn", "lapsed"], known, faction_ids, errors)
+			["enacted", "rejected", "withdrawn", "lapsed", "repealed"], known, faction_ids, errors)
 		_validate_law_lifecycle(historical, "law_history[%s]" % i, state.turn,
 			total_seats, errors)
-		if historical != null and historical.status == "enacted":
-			historical_enacted[historical.id] = true
-			if not enacted_ids.has(historical.id):
-				errors.append("enacted history has no matching active law '%s'" % historical.id)
+		if historical == null:
+			continue
+		if historical.status == "enacted":
+			in_force[historical.id] = true
+		elif historical.status == "repealed":
+			in_force.erase(historical.id)
+	for law_id in in_force:
+		if not enacted_ids.has(law_id):
+			errors.append("enacted history has no matching active law '%s'" % law_id)
 	for law_id in enacted_ids:
-		if not historical_enacted.has(law_id):
+		if not in_force.has(law_id):
 			errors.append("enacted law has no matching history '%s'" % law_id)
 
 
@@ -346,7 +352,8 @@ static func _validate_law(law: Law, label: String, statuses: Array,
 			not faction_ids.has(faction_id)
 			or not (typeof(value) in [TYPE_INT, TYPE_FLOAT])
 			or not is_finite(float(value))
-			or float(value) < 0.0
+			# Opposing a government bill records a lean against it.
+			or float(value) < -0.50
 			or float(value) > 0.50
 		)
 		if malformed:
@@ -363,10 +370,10 @@ static func _validate_law_lifecycle(law: Law, label: String, current_turn: int,
 	if law.status == "proposed":
 		if law.enacted_turn != -1 or law.votes_for != 0 or law.votes_against != 0:
 			errors.append("%s has resolved fields before a vote" % label)
-	elif law.status in ["enacted", "rejected"]:
+	elif law.status in ["enacted", "repealed", "rejected"]:
 		if law.votes_for + law.votes_against != total_seats:
 			errors.append("%s vote totals do not match the chamber" % label)
-		if law.status == "enacted":
+		if law.status != "rejected":  # a repeal record keeps the vote that passed it
 			if law.enacted_turn < law.proposed_turn or law.enacted_turn > current_turn or law.votes_for < threshold:
 				errors.append("%s has an impossible enactment outcome" % label)
 		elif law.enacted_turn != -1 or law.votes_for >= threshold:

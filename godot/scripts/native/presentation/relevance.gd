@@ -117,7 +117,7 @@ static func build(state: GameState) -> Dictionary:
 	needs.sort_custom(func(a, b) -> bool: return _due_key(a) < _due_key(b))
 	touches.sort_custom(func(a, b) -> bool: return _weight(a) > _weight(b))
 	return {"needs": needs.slice(0, NEEDS_ROWS), "needs_more": maxi(0, needs.size() - NEEDS_ROWS),
-		"touches": touches.slice(0, TOUCHES_ROWS), "world": world}
+		"touches": touches.slice(0, TOUCHES_ROWS), "touches_all": touches, "world": world}
 
 
 static func _due_key(item: Dictionary) -> int:

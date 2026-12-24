@@ -5,6 +5,8 @@
 #   bash godot/tools/run_tests.sh --all      # both
 #   options: -j N (parallel Godots, default 1), -o DIR (logs), -t SECS (per-test limit),
 #            -f REGEX (only test paths matching it)
+# The limit is time awake: while the machine sleeps a test stands still, so that
+# time is left out (and listed at the end). godot/tools/check_runner_sleep.sh checks it.
 # A test fails on a non-zero exit, a timeout, "SCRIPT ERROR" / "Parse Error",
 # an engine "ERROR:" nobody raised on purpose, no summary line, or a summary
 # with nothing passed. APPDATA points at a scratch folder so no run
@@ -21,7 +23,7 @@ while [ $# -gt 0 ]; do
 	shift
 done
 cd "$(git rev-parse --show-toplevel)" || exit 2
-OUT="${OUT:-$(mktemp -d)}"; mkdir -p "$OUT/appdata"; : > "$OUT/results.txt"
+OUT="${OUT:-$(mktemp -d)}"; mkdir -p "$OUT/appdata"; : > "$OUT/results.txt"; : > "$OUT/sleeps.txt"
 APPDATA="$(cygpath -w "$OUT/appdata" 2>/dev/null || echo "$OUT/appdata")"
 LOCALAPPDATA="$APPDATA"
 # Each test watches the runner and whatever started it: stopping a background
@@ -55,7 +57,7 @@ run_one() {
 	local f="$1" log="$OUT/$(echo "$1" | tr '/' '_').log" start rc why=""
 	start=$(date +%s)
 	"$GODOT" --headless --path godot --script "res://${f#godot/}" > "$log" 2>&1 &
-	local pid=$! errat=0 now
+	local pid=$! errat=0 now last=$start gap
 	# Kill the whole tree (the console wrapper starts a second Godot) when the
 	# limit passes, 5 s after a script error (a test that errors before quit()
 	# would otherwise hang to the limit), or when this runner is interrupted.
@@ -63,6 +65,14 @@ run_one() {
 	rc=""
 	while kill -0 "$pid" 2>/dev/null; do
 		sleep 1; now=$(date +%s)
+		# The polls are a second apart. A far longer gap is the machine asleep: the
+		# test stood still while the clock ran, so that time is not spent against it.
+		if [ $(( now - last )) -gt 10 ]; then
+			gap=$(( now - last - 1 )); start=$(( start + gap ))
+			[ "$errat" -ne 0 ] && errat=$(( errat + gap ))
+			echo "$f: the machine slept ${gap}s" >> "$OUT/sleeps.txt"
+		fi
+		last=$now
 		if ! kill -0 "$RUNNER_PID" 2>/dev/null || ! kill -0 "$RUNNER_PARENT" 2>/dev/null; then
 			kill_tree "$pid"; kill -9 "$RUNNER_PID" 2>/dev/null; exit 130
 		fi
@@ -104,6 +114,15 @@ export -f run_one
 echo "$LIST" | xargs -P "$JOBS" -I{} bash -c 'run_one "$1"' _ {}
 
 sort -k3 "$OUT/results.txt"
-ran=$(grep -c . <<< "$LIST"); failed=$(grep -c '^FAIL' "$OUT/results.txt")
-echo "ran $ran, failed $failed; logs in $OUT"
-[ "$failed" -eq 0 ]
+[ -s "$OUT/sleeps.txt" ] && { echo "not counted against any limit (timings in these tests are not valid):"; sed 's/^/  /' "$OUT/sleeps.txt"; }
+# A run cut short (out of memory, a failed fork) leaves tests with no line at all,
+# so count the lines written, not the tests planned.
+planned=$(grep -c . <<< "$LIST"); ran=$(grep -cE '^(ok|FAIL) ' "$OUT/results.txt"); failed=$(grep -c '^FAIL' "$OUT/results.txt")
+missing=$(( planned - ran )); note=""
+if [ "$missing" -ne 0 ]; then
+	note=", NO RESULT for $missing"
+	echo "no result (the run was cut short):"
+	comm -23 <(sort <<< "$LIST") <(awk '/^(ok|FAIL) /{print $3}' "$OUT/results.txt" | sort) | sed 's/^/  /'
+fi
+echo "ran $ran, failed $failed$note; logs in $OUT"
+[ "$planned" -gt 0 ] && [ "$missing" -eq 0 ] && [ "$failed" -eq 0 ]

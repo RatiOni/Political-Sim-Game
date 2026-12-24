@@ -38,7 +38,10 @@ static func lines(snapshot: Dictionary, region: Dictionary) -> Array[String]:
 	for done in region.get("programmes_done", []):
 		var program := String((done as Dictionary).get("program_id", ""))
 		var name := String(names.get(program, {}).get("name", program.capitalize()))
-		out.append("%s finished in %s." % [name, month_year(snapshot.get("date", {}), int(done.get("month", 0)))])
+		var line := "%s finished in %s." % [name, month_year(snapshot.get("date", {}), int(done.get("month", 0)))]
+		# Who it helped here; nothing when the snapshot has no party names.
+		var moved := ProgrammeParties.sentence(ProgrammeParties.of(program, region, snapshot.get("factions", [])), true)
+		out.append(line if moved.is_empty() else "%s %s" % [line, moved])
 	# A decision taken for this region (RegionDecisions), as the game logged it.
 	for row in region.get("decisions", []):
 		out.append("%s: %s" % [month_year(snapshot.get("date", {}), int((row as Dictionary).get("turn", 0))), String(row.get("text", ""))])

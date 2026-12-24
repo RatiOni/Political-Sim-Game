@@ -52,6 +52,8 @@ func _init() -> void:
 ## (review of 4e608c6: "POLITICAL CAPITAL: PAYS …").
 var _wide := true
 var _items: Array = []
+## What the first row says when it lists nothing (News levels name their own).
+var empty_text := EMPTY_TEXT
 
 
 func set_wide(wide: bool) -> void:
@@ -70,7 +72,7 @@ func show_items(items: Array) -> void:
 		var why: Array = WHY.get(_figure(item), ["", "", ""])
 		_routes.append(_route(item, String(why[2])))
 		row.disabled = item.is_empty()
-		var title := String(item.get("title", EMPTY_TEXT if i == 0 else ""))
+		var title := String(item.get("title", empty_text if i == 0 else ""))
 		var label := row.find_child("Title", true, false) as Label
 		var tag := row.find_child("Tag", true, false) as Label
 		tag.text = String(item.get("tag", ""))

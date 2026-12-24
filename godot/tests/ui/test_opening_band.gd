@@ -9,7 +9,7 @@ const T = preload("res://scripts/native/testing/test_support.gd")
 const AppHarness = preload("res://tests/ui/app_harness.gd")
 const OPENING := {
 	"report": {"changed": "A new government takes office.", "because": "The Reckoning left no party a majority.", "look_at_region": "vetrenka"},
-	"wire": ["The Vetrenka ceasefire has held through the winter.", "Vasca's loyalists are still at large in the Anera highlands."],
+	"wire": ["The Vetrenka ceasefire has held through the winter.", "Vasca's loyalists are still at large in the Anera forests."],
 	"world": ["Krasova backs the authorities beyond the Vetrenka line."]}
 
 
