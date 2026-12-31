@@ -1,9 +1,9 @@
 extends SceneTree
 
-## Serif for headlines, names and big
-## figures; mono for numbers and controls; sentence case for prose. One-line
-## labels are still capitals (the terminal look); a one-line sentence marked
-## keep_case is not, in the dashboard and in an overlay alike.
+## UI review (2026-11-13, item l): serif for headlines, names and big
+## figures; mono for numbers and controls. Capitals are for headings only (UI
+## review fixes, 31 Dec): Title and Section labels, in the dashboard and in an
+## overlay alike; every other label and every button keeps its case.
 
 const T = preload("res://scripts/native/testing/test_support.gd")
 const AppHarness = preload("res://tests/ui/app_harness.gd")
@@ -21,20 +21,29 @@ func _run() -> void:
 	# The rule, both ways, as labels enter the tree.
 	var plain := Label.new()
 	plain.text = "Regional pressure"
+	var heading := Label.new()
+	heading.theme_type_variation = &"Section"
+	heading.text = "Regional pressure"
 	var sentence := Label.new()
+	sentence.theme_type_variation = &"Section"
 	sentence.text = "Unrest pulled it down."
 	sentence.set_meta("keep_case", true)
 	app.add_child(plain)
 	app.add_child(sentence)
+	app.add_child(heading)
 	await h.frames(2)
-	t.truth(plain.uppercase, "a one-line label is set in capitals")
-	t.truth(not sentence.uppercase, "a one-line sentence marked keep_case is not")
+	t.truth(heading.uppercase, "a heading is set in capitals")
+	t.truth(not plain.uppercase, "a plain one-line label keeps its case")
+	t.truth(not sentence.uppercase, "and so does a heading marked keep_case")
+	var budget := app.find_child("BudgetButton", true, false) as Button
+	t.equal(ButtonSkin.inner_text(budget), "Budget", "a button keeps its case too")
 	var overlay := Overlay.new()
 	var in_overlay := Label.new()
 	in_overlay.text = "Asks: a law."
 	in_overlay.set_meta("keep_case", true)
 	var label_in_overlay := Label.new()
 	label_in_overlay.text = "Section"
+	label_in_overlay.theme_type_variation = &"Section"
 	overlay.body.add_child(in_overlay)
 	overlay.body.add_child(label_in_overlay)
 	app.add_child(overlay)

@@ -54,7 +54,7 @@ func _run() -> void:
 		if not conservatives.is_empty():
 			# Ruled with the faces: beside a face at 1080 the name has 20 characters, so the
 			# 22-character name takes its short form there too.
-			var expect := "CONSERVATIVES"
+			var expect := "Conservatives"
 			t.equal(strip.shown_name(conservatives[0], name_w), expect, "%d: the short name only where the full one would be cut" % size.y)
 	h.finish()
 	quit(t.finish())

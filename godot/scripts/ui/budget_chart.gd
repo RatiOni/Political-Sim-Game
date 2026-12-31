@@ -7,7 +7,7 @@ extends Control
 ## directly, and hovering a part reads out its money and share.
 
 enum Mode { BARS, STACKED, PIE }
-const MODE_NAMES := ["BARS", "STACKED BAR", "PIE"]
+const MODE_NAMES := ["Bars", "Stacked bar", "Pie"]
 
 ## Four tones when an item brings no colour of its own.
 
@@ -108,7 +108,7 @@ func _draw_bars() -> void:
 	for i in _items.size():
 		var y := row_h * i
 		if labelled:
-			_text(Vector2(0, y + row_h * 0.5 + 5), _clip(String(_items[i]["name"]).to_upper(), label_w), UiPalette.TEXT_DIM)
+			_text(Vector2(0, y + row_h * 0.5 + 5), _clip(String(_items[i]["name"]), label_w), UiPalette.TEXT_DIM)
 			_text(Vector2(label_w + cells * CELL_PX + 4.0, y + row_h * 0.5 + 5), "%.1f%%" % _pct(i), UiPalette.TEXT)
 		var row := cell_row(float(_items[i]["value"]) / largest, cells)
 		var tone: Color = _items[i]["colour"]
@@ -127,7 +127,7 @@ func _draw_strip() -> void:
 	for i in _items.size():
 		var w := size.x * float(_items[i]["value"]) / _total
 		draw_rect(Rect2(x, 0, maxf(1.0, w - 1.0), size.y), _items[i]["colour"])
-		var label := String(_items[i]["name"]).to_upper()
+		var label := String(_items[i]["name"])
 		if _width(label) + 8.0 <= w:
 			_text(Vector2(x + 4.0, size.y * 0.5 + 5.0), label, UiPalette.PANEL)
 		x += w

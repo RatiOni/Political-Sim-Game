@@ -86,10 +86,17 @@ func _test_the_front_page_leads_with_the_most_dramatic_story(t) -> void:
 	Voice.record(state, "unheadlined_note", {}, "A plain brief.")
 	var page := Press.front_page(state, {"approval": 0.5}, {"approval": 0.52})
 	t.equal(page["masthead"], "The Vashtera Herald", "the masthead is the country's own paper")
-	t.truth(String(page["lead"]["headline"]).contains("VALMORA"), "a neighbour's civil war leads the paper")
-	t.equal(page["lead"]["headline"], String(page["lead"]["headline"]).to_upper(), "in capitals")
+	t.truth(String(page["lead"]["headline"]).contains("Valmora"), "a neighbour's civil war leads the paper")
+	t.truth(String(page["lead"]["headline"]) != String(page["lead"]["headline"]).to_upper(), "in sentence case")
+	# Nothing upper-cases a headline any more, so no template may be written in capitals.
+	var shout := RegEx.create_from_string("\\b[A-Z]{3,}\\b")
+	for key: String in Press.headlines():
+		for line: String in Press.headlines()[key]:
+			var found := shout.search(line)
+			t.truth(found == null or found.get_string() in ["ISF", "GDP"], "headline %s is not in capitals (%s)" % [key, line])
+	t.truth(shout.search("THE ARMY MOVES ON {region}") != null and shout.search("The army moves on {region}") == null, "and the check tells the two apart")
 	t.equal(page["headlines"].size(), 2, "the lesser stories follow as headlines")
-	t.truth(String(page["headlines"][0]).contains("MEROVA"), "in order of drama")
+	t.truth(String(page["headlines"][0]).contains("Merova"), "in order of drama")
 	t.equal(page["briefs"], ["A plain brief."], "and everything else runs as a brief")
 	t.equal(page["numbers"], [{"approval": 0.5}, {"approval": 0.52}], "with the month's numbers")
 	t.equal(page["dateline"], "%s %d" % [Press.MONTHS[state.month - 1], state.year], "dated with the month and year")
@@ -100,7 +107,7 @@ func _test_the_front_page_leads_with_the_most_dramatic_story(t) -> void:
 func _test_a_quiet_month_says_so(t) -> void:
 	var state := _state()
 	var page := Press.front_page(state)
-	t.equal(page["lead"]["headline"], "A QUIET MONTH IN ARDENIA", "a quiet month makes a quiet front page")
+	t.equal(page["lead"]["headline"], "A quiet month in Ardenia", "a quiet month makes a quiet front page")
 	t.truth(String(page["lead"]["body"]) != "", "with a few lines of copy")
 	t.truth(page["headlines"].is_empty() and page["briefs"].is_empty(), "and nothing else")
 
@@ -156,6 +163,8 @@ func _test_the_world_and_parliament_speak_through_the_voice(t) -> void:
 	for _m in range(4):
 		opp.turn += 1
 		OppositionSim.monthly(opp)
+		if opp.opposition.government_bill != null:
+			OppositionSim.divide_today(opp)  # its booked day
 	t.truth(opp.monthly_news.any(func(i): return i["key"] in ["vote_passed", "vote_failed"]),
 		"a government division is reported in the voice of the chamber")
 
@@ -165,7 +174,7 @@ func _test_a_government_bill_makes_the_paper(t) -> void:
 	Voice.record(state, "government_bill", {"bill": "Minimum Wage Act", "party": "National Conservatives"}, "A bill.")
 	Voice.say(state, "world_deepen", {"actor": "Merova", "actor_leader": "M", "target": "Veldoria", "target_leader": "L"})
 	var page := Press.front_page(state)
-	t.truth(String(page["lead"]["headline"]).contains("MINIMUM WAGE ACT"), "a government bill awaiting your answer leads the paper")
+	t.truth(String(page["lead"]["headline"]).contains("Minimum Wage Act"), "a government bill awaiting your answer leads the paper")
 	t.truth(Press.DRAMA["government_bill"] > Press.DRAMA["world_deepen"], "above foreign courtesies")
 
 

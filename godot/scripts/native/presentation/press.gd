@@ -51,6 +51,12 @@ static func masthead(state: GameState) -> String:
 	return state.country.paper if state.country.paper != "" else "The %s Herald" % state.country.name
 
 
+## In sentence case: the wire and the news line print it as it comes.
+static func _headline(state: GameState, key: String, salt: String, fields: Dictionary) -> String:
+	var text := _pick(state, headlines()[key], salt, fields)
+	return text.left(1).to_upper() + text.substr(1)
+
+
 static func front_page(state: GameState, before: Dictionary = {}, after: Dictionary = {}) -> Dictionary:
 	var ranked: Array = []
 	for i in range(state.monthly_news.size()):
@@ -58,7 +64,7 @@ static func front_page(state: GameState, before: Dictionary = {}, after: Diction
 		if headlines().has(String(item["key"])):
 			ranked.append([int(DRAMA.get(item["key"], UNRANKED)), i])
 	ranked.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0] or (a[0] == b[0] and a[1] < b[1]))
-	var lead := {"headline": ("a quiet month in %s" % state.country.name).to_upper(),
+	var lead := {"headline": "A quiet month in %s" % state.country.name,
 		"body": _pick(state, leads().get("quiet", [""]), "b:quiet", {}), "key": "quiet", "trend": "",
 		"quote": "", "speaker": "", "portrait": {}}
 	var used := {}
@@ -73,12 +79,12 @@ static func front_page(state: GameState, before: Dictionary = {}, after: Diction
 			var body := _pick(state, leads().get(key, [""]), "b:%s" % key, item["fields"])
 			if body.strip_edges() == "":
 				body = String(item.get("text", ""))
-			lead = {"headline": _pick(state, headlines()[key], "h:%s" % key, item["fields"]).to_upper(),
+			lead = {"headline": _headline(state, key, "h:%s" % key, item["fields"]),
 				"body": body,
 				"key": key, "trend": trend(item["fields"]), "quote": String(item["fields"].get("statement", "")),
 				"speaker": String(item["fields"].get("speaker", "")), "portrait": item["fields"].get("portrait", {})}
 		else:
-			secondary.append(_pick(state, headlines()[key], "h:%s:%d" % [key, index], item["fields"]).to_upper())
+			secondary.append(_headline(state, key, "h:%s:%d" % [key, index], item["fields"]))
 	var briefs: Array = []
 	for i in range(state.monthly_news.size()):
 		if not used.has(i):

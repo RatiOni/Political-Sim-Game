@@ -43,11 +43,14 @@ func _run() -> void:
 	t.truth(choice.get_item_tooltip(0).contains(expected), "a dropdown row says what it does (%s)" % choice.get_item_tooltip(0))
 	var option: Dictionary = app._selected_program_option
 	if not option.is_empty():
-		t.equal(choice.get_meta("effect_hover", ["", "", []])[2], option["effects_preview"], "and the chosen one hovers its coloured numbers")
+		t.equal(choice.get_meta("effect_hover", ["", "", []])[2], option["effects_preview"] + [option["record_rule"]], "and the chosen one hovers its coloured numbers, then how Records will judge it")
 	var metrics: Label = app.find_child("RegionMetrics", true, false)
 	t.truth(metrics.tooltip_text.contains("State reach is") and metrics.mouse_filter != Control.MOUSE_FILTER_IGNORE, "the region figures explain themselves on hover")
-	var status := String((app.find_child("ProgrammeStatus", true, false) as Label).text).to_lower()
+	var programme_line: Label = app.find_child("ProgrammeStatus", true, false)
+	var status := programme_line.text.to_lower().replace("\n", " ")
 	if not option.is_empty() and String(option.get("disabled_reason", "")) == "":
-		t.truth(status.contains("ministry for") and status.contains("a month") and not status.contains("m/month"), "the programme reads as a sentence (%s)" % status)
+		for said: String in programme_line.text.split("\n"):
+			t.truth(said.length() <= 31, "a line of the brief is never cut (%s)" % said)
+		t.truth(status.contains("ministry for" if not app._is_compact() else "runs ") and status.contains(" months, ") and status.contains("a month") and not status.contains("m/month"), "the programme reads as a sentence (%s)" % status)
 	h.finish()
 	quit(t.finish())

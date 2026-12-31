@@ -13,6 +13,11 @@ const ARCHIVE_LIMIT := 60
 const KEPT_AT := 0.80
 ## ...from here up to KEPT_AT it is partly kept; below it, broken.
 const PARTLY_AT := 0.30
+
+
+## The verdict rule, stated where a promise is made and not only on Records.
+static func record_rule() -> Dictionary:
+	return {"text": "Records will call this kept at %.0f%% of what it promises, partly kept at %.0f%%, broken below that" % [KEPT_AT * 100.0, PARTLY_AT * 100.0], "tone": 0}
 ## The first reading comes this far through the way to the review date.
 const FIRST_READING := 1.0 / 3.0
 ## A partly kept record is reviewed again every this many months, up to REVIEW_LIMIT reviews.
@@ -236,6 +241,8 @@ static func _sync(state: GameState, row: Dictionary) -> void:
 			TrailDemands.sync(state, row)
 		"promise":
 			RegionDecisions.sync(state, row)
+		"movement":
+			MovementsSim.sync(state, row)
 
 
 static func _judge(state: GameState, row: Dictionary) -> void:

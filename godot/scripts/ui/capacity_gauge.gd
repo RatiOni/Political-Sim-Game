@@ -55,7 +55,7 @@ func show_model(capacity: Dictionary) -> void:
 		return
 	_model = capacity.duplicate(true)
 	_label.text = String(capacity.get("text", ""))
-	EffectTooltip.attach(self, "Foreign Affairs", "What the ministry is carrying, and what it can carry.", hover_rows(capacity))
+	EffectTooltip.attach(self, "Foreign Affairs", "How much the ministry has on, and how much it can take.", hover_rows(capacity))
 	queue_redraw()
 
 

@@ -55,6 +55,8 @@ export -f kill_tree
 
 run_one() {
 	local f="$1" log="$OUT/$(echo "$1" | tr '/' '_').log" start rc why=""
+	# Its own user data: 41 files use user://, and parallel tests would share it.
+	mkdir -p "$log.appdata"; export APPDATA="$(cygpath -w "$log.appdata")" LOCALAPPDATA="$(cygpath -w "$log.appdata")"
 	start=$(date +%s)
 	"$GODOT" --headless --path godot --script "res://${f#godot/}" > "$log" 2>&1 &
 	local pid=$! errat=0 now last=$start gap

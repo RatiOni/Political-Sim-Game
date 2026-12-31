@@ -34,13 +34,13 @@ func _run() -> void:
 	var snap: Dictionary = app.snapshot.duplicate(true)
 	snap["decisions"] = []
 	snap["tiers"] = {"needs": range(4).map(_need), "needs_more": 6,
-		"touches": [{"title": "Workers' Front loyalty", "tag": "loyalty −0.03", "route": {"desk": "cabinet"}}], "world": []}
+		"touches": [{"title": "Workers' Front loyalty", "tag": "loyalty −3", "route": {"desk": "cabinet"}}], "world": []}
 	app.apply_snapshot(snap)
 	await h.frames(2)
 	t.equal(_title(needs._rows[3]), "Decision 3", "the fourth decision has a row")
 	t.equal(String(needs.find_child("More", true, false).text), "+6 more", "the rest are counted, not drawn")
 	t.truth(needs.size.is_equal_approx(size_before), "and the panel keeps its size (%s -> %s)" % [size_before, needs.size])
-	t.equal((touches._rows[0].find_child("Tag", true, false) as Label).text, "loyalty −0.03", "a touch shows its figure tag")
+	t.equal((touches._rows[0].find_child("Tag", true, false) as Label).text, "loyalty −3", "a touch shows its figure tag")
 	t.equal((touches._rows[0].find_child("Title", true, false) as Label).text, "Workers' Front loyalty", "a touch without a known effect keeps its bare title")
 
 	# A touch says why it matters and opens what it names.
@@ -97,7 +97,16 @@ func _run() -> void:
 			plain_row = row
 	t.equal((lapse_row.find_child("Detail", true, false) as Label).text, "Lapse: DS -10, stability -3", "a lapsing need shows its cost")
 	t.truth(lapse_row.tooltip_text.contains("Stability -3.0 pts, permanently") and lapse_row.tooltip_text.contains("Situation"), "and keeps its detail in the hover (%s)" % lapse_row.tooltip_text)
-	t.equal((plain_row.find_child("Detail", true, false) as Label).text, "Situation", "a need without one keeps its detail")
+	lapsing[0]["days_left"] = 12
+	lapsing[0]["decision"] = true
+	snap["tiers"]["needs"] = lapsing
+	app.apply_snapshot(snap)
+	await h.frames(2)
+	for row in needs._rows:
+		if _title(row) == "Decision 0":
+			t.equal((row.find_child("Due", true, false) as Label).text, "12 days:", "with a countdown, the days lead")
+			t.truth((row.find_child("Detail", true, false) as Label).text.begins_with("DS -10"), "and what they bring follows")
+	t.equal((plain_row.find_child("Detail", true, false) as Label).text, "in 5 days", "a need without one says its own words")
 	t.truth(needs.size.is_equal_approx(size_before), "and the panel keeps its size")
 	snap["tiers"]["needs"] = range(4).map(_need)
 
@@ -124,11 +133,12 @@ func _run() -> void:
 		elif _title(row) == "Decision 1":
 			three = row.find_child("Due", true, false)
 		elif _title(row) == "Decision 2":
-			overload = row.find_child("Due", true, false)
+			overload = row.find_child("Detail", true, false)
+			t.equal((row.find_child("Due", true, false) as Label).text, "", "a row that is not a situation shows no countdown")
 		elif _title(row) == "Decision 3":
-			plain = row.find_child("Due", true, false)
+			plain = row.find_child("Detail", true, false)
 	t.equal(five.text, "5 days left", "a need shows its days left")
-	t.equal(five.get_theme_color("font_color"), UiPalette.TEXT_DIM, "with time to spare it is dim")
+	t.equal(five.get_theme_color("font_color"), UiPalette.TEXT, "with time to spare it is plain")
 	t.equal(three.get_theme_color("font_color"), UiPalette.BAD, "three days or fewer is red")
 	t.equal(overload.text, "Ministry overloaded", "a row that is not a situation keeps its own wording, not a day count")
 	t.equal(overload.get_theme_color("font_color"), UiPalette.TEXT_DIM, "and is not red for a days_left it does not mean")
@@ -161,7 +171,7 @@ func _run() -> void:
 		t.equal(panel._frame.border_color, UiPalette.TRACK, "%s's frame is not lit when empty" % panel.name)
 	needs.show_items(range(2).map(_need), 0)
 	t.equal(needs._frame.border_color, UiPalette.BAD, "and lights red again with something in it")
-	t.truth((needs._rows[0].find_child("Title", true, false) as Label).uppercase, "with its headline back")
+	t.equal((needs._rows[0].find_child("Title", true, false) as Label).theme_type_variation, &"Headline", "with its headline back")
 
 	# The situation desk counts its deadline in days once the engine does.
 	t.equal(app._deadline_words({"days_left": 6}), "decide within 6 days", "a situation's deadline reads in days")
@@ -169,9 +179,9 @@ func _run() -> void:
 	t.equal(app._deadline_words({"months_left": 2}), "decide within 2 months", "an older row still reads in months")
 
 	# Prices are capital or a ministry's workload; standing is gone.
-	t.equal(CostLabel.text({"currency": "ministry", "portfolio": "Foreign Affairs", "added_load": 0.10}), "Foreign Affairs +0.10 load", "a workload price names the ministry")
-	t.equal(ThisMonthPanel.cost_text({"currency": "ministry", "portfolio": "Interior", "added_load": 0.12}), "+12% Interior", "a move's workload reads as a share of the ministry")
-	t.equal(ThisMonthPanel.cost_text({"currency": "ministry", "portfolio": "Interior", "added_load": 2.0}), "+200% Interior", "and a heavy one too")
+	t.equal(CostLabel.text({"currency": "ministry", "portfolio": "Foreign Affairs", "added_load": 0.10}), "Foreign Affairs workload +10%", "a workload price names the ministry")
+	t.equal(ThisMonthPanel.cost_text({"currency": "ministry", "portfolio": "Interior", "added_load": 0.12}), "Interior work +12%", "a move's workload reads as a share of the ministry")
+	t.equal(ThisMonthPanel.cost_text({"currency": "ministry", "portfolio": "Interior", "added_load": 2.0}), "Interior work +200%", "and a heavy one too")
 
 	# THIS MONTH: moves with their cost; an empty month is blank, same size.
 	var month: ThisMonthPanel = app.find_child("ThisMonthPanel", true, false)
@@ -184,7 +194,7 @@ func _run() -> void:
 	await h.frames(2)
 	t.equal(_title(month._rows[0]), "Lean on the prefects", "a move shows its label")
 	t.equal((month._rows[0].find_child("Cost", true, false) as Label).text, "12 PC", "and its cost")
-	t.equal((month._rows[1].find_child("Cost", true, false) as Label).text, "+12% Finance", "a ministry move shows the load it adds to its ministry")
+	t.equal((month._rows[1].find_child("Cost", true, false) as Label).text, "Finance work +12%", "a ministry move shows the load it adds to its ministry")
 	t.equal(month._rows[0].tooltip_text, "Lean on the prefects\nWhy it helps", "the hover names the move in full, then why it helps")
 	t.truth(month._rows[2].disabled and _title(month._rows[2]) == "", "a third blank row does nothing")
 	var asked: Array = []

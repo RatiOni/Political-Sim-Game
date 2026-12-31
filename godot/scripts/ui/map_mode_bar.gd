@@ -10,8 +10,8 @@ signal mode_chosen(mode: String)
 
 const BUTTON_SIZE := Vector2(128, 28)
 const CYCLE_SIZE := Vector2(128, 28)
-const LABELS := {"physical": "TERRAIN", "political": "POLITICAL", "pressure": "PRESSURE", "parties": "PARTIES", "jobs": "JOBS", "reach": "REACH", "hardship": "HARDSHIP"}
-## Bar order: the plain terrain map first, then
+const LABELS := {"physical": "Terrain", "political": "Political", "pressure": "Pressure", "parties": "Parties", "jobs": "Jobs", "reach": "Reach", "hardship": "Hardship"}
+## Bar order: the plain terrain map first (the physical map, 6 Nov), then
 ## the lenses. Ids MapModes does not define are skipped.
 const ORDER := ["physical", "political", "pressure", "parties", "jobs", "reach", "hardship"]
 

@@ -538,7 +538,7 @@ static func lapse_rows(state: GameState, event_id: String, target_country_id := 
 	if answer_currency(event) == "ministry":
 		var added := option_load(event, option)
 		if added > 0.0:
-			rows.push_front({"text": "%s +%.2f load" % [FOREIGN_PORTFOLIO, added], "tone": -1})
+			rows.push_front({"text": "%s workload +%d%%" % [FOREIGN_PORTFOLIO, roundi(added * 100.0)], "tone": -1})
 	elif option_cost(option) > 0.0:
 		rows.push_front({"text": "PC -%.0f" % option_cost(option), "tone": -1})
 	return rows

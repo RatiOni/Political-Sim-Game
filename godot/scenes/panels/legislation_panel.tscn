@@ -26,7 +26,7 @@ text = "Close"
 [node name="Intro" type="Label" parent="Content"]
 layout_mode = 2
 theme_type_variation = &"Muted"
-text = "Bringing a bill to the floor costs political capital. Pick one to see what it does and who will vote for it."
+text = "Pick a bill to see what it does and who votes for it. Tabling one costs political capital."
 autowrap_mode = 3
 
 [node name="Rule" type="HSeparator" parent="Content"]

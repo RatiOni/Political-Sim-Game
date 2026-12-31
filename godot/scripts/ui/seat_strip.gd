@@ -156,7 +156,7 @@ func _draw() -> void:
 
 	var y := chamber_bottom + VERDICT_GAP + _font_size
 	var carried := _coalition >= majority
-	draw_string(_font, Vector2(0, y), _fit(verdict_text(_coalition, _total).to_upper(), size.x), HORIZONTAL_ALIGNMENT_LEFT, -1,
+	draw_string(_font, Vector2(0, y), _fit(verdict_text(_coalition, _total), size.x), HORIZONTAL_ALIGNMENT_LEFT, -1,
 		_font_size, UiPalette.GOOD if carried else UiPalette.BAD)
 	y += _font_size + 7
 
@@ -310,7 +310,7 @@ func _fit(text: String, width: float) -> String:
 ## The name a legend row shows at `width`: the full name, or the short one when
 ## the full name would be trimmed.
 func shown_name(row: Dictionary, width: float) -> String:
-	var full := String(row["name"]).to_upper()
+	var full := String(row["name"])
 	if _font.get_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size).x <= width:
 		return full
-	return String(row.get("short_name", row["name"])).to_upper()
+	return String(row.get("short_name", row["name"]))

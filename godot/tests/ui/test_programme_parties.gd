@@ -109,6 +109,12 @@ func _run() -> void:
 	app._select_region("anera")
 	await h.frames(3)
 	var running: Dictionary = app._selected_region_row()
+	# At 720 its three lines keep pressure and jobless, each whole.
+	var status: Label = app.find_child("RegionBrief", true, false).find_child("ProgrammeStatus")
+	var status_lines := status.text.split("\n")
+	t.truth(status_lines.size() == 3 and status_lines[0].begins_with("Pressure ") and status_lines[0].contains("Jobless "), "720: a running programme still shows pressure and jobless (%s)" % status.text)
+	for status_line in status_lines:
+		t.truth(status.get_theme_font("font").get_string_size(status_line, HORIZONTAL_ALIGNMENT_LEFT, -1, status.get_theme_font_size("font_size")).x <= status.size.x + 1.0, "720: and '%s' is whole" % status_line)
 	var want := _expected("public_works", running, app.snapshot["factions"])
 	t.truth(not (want["helps"] as Array).is_empty() and not (want["costs"] as Array).is_empty(), "sanity: public works helps parties and costs a rival")
 	for name: String in want["helps"] + want["costs"]:

@@ -4,7 +4,7 @@
       "id": "urban_workers",
       "minimum_wage_coverage": 0.65,
       "name": "Urban wage earners",
-      "body": "Factory, transport and service workers living principally from wages.",
+      "body": "People in factory, transport and service jobs who live mainly on their wages.",
       "growth_exposure": 0.45,
       "income_indexation": 0.55,
       "job_sensitivity": 1.25,
@@ -16,7 +16,7 @@
       "id": "salaried_middle",
       "minimum_wage_coverage": 0.10,
       "name": "Salaried middle class",
-      "body": "Civil servants, teachers, professionals and office employees with regular salaries.",
+      "body": "Civil servants, teachers, professionals and office staff on a regular salary.",
       "growth_exposure": 0.5,
       "income_indexation": 0.65,
       "job_sensitivity": 0.75,
@@ -28,7 +28,7 @@
       "id": "small_business",
       "minimum_wage_coverage": 0.0,
       "name": "Small business and traders",
-      "body": "Shopkeepers, carriers, workshops and independent traders exposed to demand and credit.",
+      "body": "Shopkeepers, carriers, workshops and independent traders who live and die by demand and credit.",
       "growth_exposure": 1.1,
       "income_indexation": 0.45,
       "job_sensitivity": 0.85,
@@ -40,7 +40,7 @@
       "id": "rural_households",
       "minimum_wage_coverage": 0.20,
       "name": "Rural households",
-      "body": "Farm families and village workers dependent on land, transport and local markets.",
+      "body": "Farm families and village workers who depend on their land, on transport and on local markets.",
       "growth_exposure": 0.6,
       "income_indexation": 0.4,
       "job_sensitivity": 0.95,
@@ -52,7 +52,7 @@
       "id": "pensioners",
       "minimum_wage_coverage": 0.0,
       "name": "Pensioners",
-      "body": "Older households living on public pensions, family support and accessible clinics.",
+      "body": "Older households who get by on public pensions and family help, and need a clinic they can reach.",
       "growth_exposure": 0.05,
       "income_indexation": 0.3,
       "job_sensitivity": 0.0,
@@ -64,7 +64,7 @@
       "id": "insecure_households",
       "minimum_wage_coverage": 0.15,
       "name": "Economically insecure households",
-      "body": "The unemployed, displaced, informally employed and families without reliable income.",
+      "body": "People out of work, displaced or working off the books, and families with no reliable income.",
       "growth_exposure": 0.2,
       "income_indexation": 0.2,
       "job_sensitivity": 1.45,
@@ -73,6 +73,33 @@
       "welfare_dependence": 1.0
     }
   ],
+  "movements": {
+    "_note": "L7. Demands in order: the first row available to whoever governs is chosen. Group '' is a region-wide movement. Names (by_group, then group, then region) and demand lines are the catalogue's words; the movement's sentences are in movements.json. Every name starts with its region, and a demand line is a verb phrase that follows 'the government'.",
+    "demands": {
+      "urban_workers": [{"kind": "bill", "id": "minimum_wage_act"}, {"kind": "programme", "id": "industrial_recovery"}, {"kind": "line", "id": "industry_and_jobs"}],
+      "salaried_middle": [{"kind": "programme", "id": "school_building"}, {"kind": "line", "id": "education"}],
+      "small_business": [{"kind": "programme", "id": "public_works"}, {"kind": "line", "id": "infrastructure"}],
+      "rural_households": [{"kind": "bill", "id": "agricultural_credit_act"}, {"kind": "programme", "id": "rail_spur"}, {"kind": "line", "id": "regional_development"}],
+      "pensioners": [{"kind": "bill", "id": "pension_indexation_act"}, {"kind": "line", "id": "pensions"}, {"kind": "programme", "id": "clinic_network"}],
+      "insecure_households": [{"kind": "line", "id": "social_support"}, {"kind": "programme", "id": "housing_programme"}],
+      "": [{"kind": "programme", "id": "public_works"}, {"kind": "line", "id": "regional_development"}]
+    },
+    "blocs": {"urban_workers": "workers_front", "salaried_middle": "social_democrats", "small_business": "liberal_democrats",
+      "rural_households": "agrarian_union", "pensioners": "social_democrats", "insecure_households": "workers_front"},
+    "names": {
+      "by_group": {
+        "urban_workers": "{region} Workers' Committee",
+        "salaried_middle": "{region} Teachers' Committee",
+        "small_business": "{region} Traders' Association",
+        "rural_households": "{region} Farmers' Committee",
+        "pensioners": "{region} Pensioners' League",
+        "insecure_households": "{region} Residents' Committee"
+      },
+      "group": "{region} Residents' Committee",
+      "region": "{region} Citizens' Committee"
+    },
+    "demand_lines": {"bill": "pass the {what}", "programme": "start the {what} in {region}", "line": "raise {what} spending to {share} of the budget"}
+  },
   "regional_shares": {
     "vashtera": {
       "urban_workers": 0.25,

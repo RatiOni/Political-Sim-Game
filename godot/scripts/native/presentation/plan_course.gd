@@ -21,7 +21,8 @@ static func build(state: GameState) -> Dictionary:
 
 static func plan(state: GameState) -> Array:
 	if not state.player.in_government:
-		return [{"objective_id": "", "name": "", "state": "platform", "serving": _pledges(state)}]
+		return [{"objective_id": "", "name": "", "state": "platform", "serving": _pledges(state),
+			"shadow": _shadow(state)}]
 	var model := ReformSim.read_model(state)
 	var rows: Array = []
 	var active: Variant = model.get("active")
@@ -85,6 +86,17 @@ static func _pledges(state: GameState) -> Array:
 		var law := LawActions.catalog_law(String(p["bill_id"]))
 		out.append({"kind": "pledge", "id": String(p["bill_id"]), "name": "" if law == null else law.name, "status": String(p["status"])})
 	return out.slice(0, SERVING_SHOWN)
+
+
+## The engine's shadow programme, less the bill already before parliament: that
+## one is on the opposition desk, not being weighed.
+static func _shadow(state: GameState) -> Dictionary:
+	var shadow := OppositionSim.shadow_programme(state)
+	var pending := state.opposition.government_bill
+	if pending != null:
+		shadow["government_shortlist"] = (shadow["government_shortlist"] as Array).filter(
+			func(bill: Dictionary) -> bool: return bill["id"] != pending.id)
+	return shadow
 
 
 static func _programmes() -> Dictionary:

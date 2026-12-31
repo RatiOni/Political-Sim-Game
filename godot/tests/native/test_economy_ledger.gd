@@ -209,6 +209,11 @@ func _test_a_vacant_ministry_and_the_opposition(t) -> void:
 		if String(row["portfolio"]) == String(held["portfolio"]):
 			t.equal(String(row["minister"]), "", "a vacant ministry names nobody")
 			t.near(float(row["minister_quality"]), EconomySim.VACANT_MINISTER_QUALITY, 1e-12, "and delivers at the vacancy's quality")
+	# The ledger alone: later parts of the snapshot make the ministries themselves.
+	var fresh := Polls._state("opposition", 5)
+	var listed: Array = EconomyLedger.read_model(fresh)["delivery"]["ministries"]
+	t.equal(listed.size(), MinistriesSim.CORE_PORTFOLIOS.size(), "a new opposition campaign lists every ministry before its first month")
+	t.truth(fresh.ministries.is_empty(), "and the ledger itself creates none")
 	var opposition := Polls._state("opposition", 5)
 	NativeGameScript.next_month(opposition)
 	var delivery: Dictionary = _ledger(opposition)["delivery"]

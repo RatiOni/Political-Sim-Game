@@ -22,6 +22,8 @@ func _run() -> void:
 	var r: Dictionary = game.advance_day()
 	app._apply_day_result(r)
 	await h.frames(8)
+	await _past_election_night(h)
+	await _leave_the_table(h)
 	t.truth(not s.domestic.pending_formation.is_empty(), "real app has an unsettled election")
 	t.truth(is_instance_valid(app._politics_desk), "election opens the politics desk automatically")
 	if is_instance_valid(app._politics_desk):
@@ -53,6 +55,8 @@ func _run() -> void:
 			s.day = 28
 			app._apply_day_result(game.advance_day())
 			await h.frames(8)
+			await _past_election_night(h)
+			await _leave_the_table(h)
 			t.truth(is_instance_valid(app._politics_desk), "third election opens the politics desk")
 			if is_instance_valid(app._politics_desk):
 				var third_decline: Button = app._politics_desk.find_child("DeclineOffice", true, false)
@@ -69,6 +73,21 @@ func _run() -> void:
 						t.truth(_overlay_of_type("epilogue") != null, "epilogue appears after the third report closes")
 	h.finish()
 	quit(t.finish())
+
+## Election night comes first: close it, as Escape twice would.
+func _past_election_night(h) -> void:
+	for node in get_nodes_in_group(Overlay.GROUP):
+		if node.get("moment") != null:
+			node.close()
+	await h.frames(6)
+
+## The morning-after table comes before the desk; leaving it (Escape) opens
+## the list as before.
+func _leave_the_table(h) -> void:
+	for node in get_nodes_in_group(Overlay.GROUP):
+		if node.get("moment") != null:
+			node.close()
+	await h.frames(3)
 
 func _overlay_of_type(kind: String):
 	for node in get_nodes_in_group(Overlay.GROUP):

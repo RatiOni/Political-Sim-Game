@@ -2,79 +2,79 @@
   "country_profile": {
     "id": "ardenia",
     "name": "The shape of Ardenia",
-    "body": "Ardenia is a small country that behaves like a large one because it has never been left alone: about 13,200 square kilometres, Vetrenka included, and 6.4 million people on paper, closer to 6.0 million given who has left. It is a low, warm country of seasonal forest and savanna, drained by the Kesla to the Aster Sea. The long eastern frontier is open ground, easy to cross and hard to ignore. Its neighbours are Krasova, Veldoria, Merova and Ozmara. Its politics is chiefly the argument among the twelve regions laid across that geography."
+    "body": "Ardenia is small but has never been left alone, so it behaves like a bigger country. On paper it has 6.4 million people on about 13,200 square kilometres, Vetrenka included, though closer to 6.0 million once you allow for who has left. The Kesla drains this low, warm land of seasonal forest and savanna into the Aster Sea. It borders Krasova, Veldoria, Merova and Ozmara, and the long eastern frontier is open ground that no government can ignore, since it is easy to cross. Most of its politics is an argument among its twelve regions."
   },
   "kesla": {
     "id": "kesla",
     "name": "The Kesla",
-    "body": "The Kesla comes out of Merova in the east, passes Rovets and Karsen, bends at Vashtera and runs south past Brodets to the sea at Tavri. Ardenians locate more than places by it: above the Kesla means the north, poor, devout and Ardenian-speaking; below it means the plain, the towns and the mixed places."
+    "body": "The Kesla comes out of Merova in the east and passes Rovets and Karsen before it bends at Vashtera, then runs south past Brodets to the sea at Tavri. Ardenians use the river to say more than where a place is. Above the Kesla means the poor, devout, Ardenian-speaking north, and below it means the plain, the towns and the mixed places."
   },
   "ceasefire_line": {
     "id": "vetrenka_ceasefire_line",
     "name": "The Vetrenka ceasefire line",
-    "body": "Since autumn 1992 the Vetrenka Free Front has administered the land behind a ceasefire line Ardenia does not recognise and cannot cross. Together with the ungoverned back country of Anera, more than a tenth of the map does not answer to Vashtera."
+    "body": "Ardenia doesn't recognise the ceasefire line and can't cross it, and the Vetrenka Free Front has run the land behind it since autumn 1992. Add the ungoverned back country of Anera and more than a tenth of the map doesn't answer to Vashtera."
   },
-  "krasova": {"id": "krasova", "name": "Krasova", "body": "The largest of Ardenia's four neighbours, and the one Vashtera watches most. Krasova is the core successor state of the Kolvenian Union. It leads the Economic Union, the trade bloc of the states that stayed close to it, and it backs the authorities beyond the Vetrenka ceasefire line. Chairman Valen governs it, and every Ardenian government has to decide how close to stand."},
+  "krasova": {"id": "krasova", "name": "Krasova", "body": "Krasova is the largest of Ardenia's four neighbours and the one Vashtera watches most closely. As the core successor state of the Kolvenian Union it leads the Economic Union, a trade bloc of the states that stayed close to it, and it backs the authorities beyond the Vetrenka ceasefire line. Chairman Valen governs it, and every Ardenian government has to decide how close to stand."},
   "regions": [
     {
       "id": "vashtera",
       "name": "Vashtera Capital District",
-      "body": "The capital and the belt of dormitory towns the Union built around it hold 1.1 million people, a sixth of the country, and effectively all of its media, ministries, courts, foreign embassies and hard currency. What Vashtera decides is not what the country experiences, and every party outside it says so constantly."
+      "body": "The capital, together with the belt of dormitory towns the Union built round it, holds 1.1 million people, a sixth of the country, and effectively all of its media, ministries, courts, foreign embassies and hard currency. Parties from elsewhere never stop complaining that what Vashtera decides is a long way from what the country gets."
     },
     {
       "id": "zavost",
       "name": "Zavost",
-      "body": "The eastern industrial province was built between 1948 and 1974 for Union demand that no longer exists: steel, rail rolling stock, fertiliser and nitrogen works. Kolvenian-speakers are a plurality in its cities. Zavost has the country's highest unemployment, its largest body of skilled workers, its only real trade unions, and the border with Krasova."
+      "body": "The eastern industrial province, with its steel, rail rolling stock, fertiliser and nitrogen works, went up between 1948 and 1974 to meet Union demand that no longer exists. Its cities have a Kolvenian-speaking plurality. Zavost also has the highest unemployment in the country, the largest body of skilled workers, the only real trade unions and a border with Krasova."
     },
     {
       "id": "darev",
       "name": "Darev",
-      "body": "Darev is the republic's long eastern shoulder: dry market towns, military roads and energy installations pressed between Zavost and the Krasovan and Merovan frontiers. Vashtera calls it a strategic corridor. The people who live there call it the place every army crosses and every ministry remembers after the road has closed. Its main town is also called Darev."
+      "body": "Darev, the republic's long eastern shoulder, is a run of dry market towns, military roads and energy installations squeezed between Zavost and the Krasovan and Merovan frontiers. Vashtera calls it a strategic corridor. Locals will tell you that every army crosses it and that the ministries only remember it once the road has closed. Its main town is called Darev too."
     },
     {
       "id": "sela",
       "name": "The Sela",
-      "body": "The central plain grows grain, sunflower and sugar beet. Its 120,000 hectares of collective farmland were legally dissolved in 1991 and have been physically contested ever since. East of it the plain runs on into Kostrel. This is Agrarian Union country; it votes on credit terms, fuel prices and roads, in that order, with little visible interest in anything else. Its main town is Sela."
+      "body": "Grain, sunflower and sugar beet grow on the central plain, which runs on eastward into Kostrel. The plain's 120,000 hectares of collective farmland were dissolved in law in 1991, and people have been physically fighting over them ever since. This is Agrarian Union country. It votes on credit terms, then fuel prices, then roads, and shows little visible interest in anything else. The main town is Sela."
     },
     {
       "id": "kostrel",
       "name": "Kostrel",
-      "body": "Kostrel is the warm southern salient below Zavost and Darev: steppe pasture, orchards, vineyards and the irrigation canals the Union dug and stopped maintaining. Its growers sell fruit, wine and grain through Rovets, borrow from whoever will lend against a disputed title, and judge every government by the price of water and diesel at harvest."
+      "body": "Below Zavost and Darev lies the warm southern salient of Kostrel, with its steppe pasture, orchards, vineyards and the irrigation canals the Union dug and then stopped maintaining. Growers there sell their fruit, wine and grain through Rovets, borrow from whoever will lend against a disputed title and judge every government by what water and diesel cost at harvest."
     },
     {
       "id": "anera",
       "name": "Anera",
-      "body": "The west and north-west are forest and savanna back country: villages, cattle, orchards, monasteries and remittances. Anera is the poorest and most homogeneously Ardenian region, with the highest church attendance and the most rifles. It is Dorin Vasca's home. The capital appoints officials there; they are received politely and largely ignored. Its main town is also called Anera."
+      "body": "Anera, out west and north-west, is forest and savanna back country full of villages, cattle, orchards, monasteries and remittances. No region is poorer or more homogeneously Ardenian, and none has higher church attendance or more rifles. Dorin Vasca comes from here. Officials appointed by the capital are received politely and then largely ignored. Its main town is also called Anera."
     },
     {
       "id": "karsen",
       "name": "Karsen",
-      "body": "Karsen holds the upper Kesla and the north-central crossings over it. Its river towns hold hydro stations, garrisons and communities that can reach Vashtera in an afternoon when the road is open and not at all when it is not. Control belongs formally to the republic and practically to whoever keeps the bridge, the transformer and the depot working. Its main town is also called Karsen."
+      "body": "Karsen takes in the upper Kesla and the north-central crossings over it. Its river towns have hydro stations, garrisons and communities that are an afternoon from Vashtera when the road's open and cut off from it when the road is shut. On paper the republic is in charge, but in practice whoever keeps the bridge, the transformer and the depot working runs the place. The main town is called Karsen as well."
     },
     {
       "id": "kelvet",
       "name": "The Kelvet Coast",
-      "body": "The south-western approaches hold Tavri, the main loyalist port, the fishing fleet, customs houses and container yards. Roughly nine-tenths of Ardenia's legal trade and effectively all of its illegal trade passes here. The Falcons were born on Kelvet, and nobody who governs Ardenia gets to be squeamish about Tavri."
+      "body": "Tavri, the main loyalist port, sits on the south-western approaches with its fishing fleet, customs houses and container yards. Around nine-tenths of Ardenia's legal trade passes through here, along with effectively all of the illegal trade. The Falcons were born on Kelvet, and no Ardenian government can afford to be fussy about Tavri."
     },
     {
       "id": "orvena",
       "name": "Orvena",
-      "body": "Orvena is the loyalist western hinge between the central basin and the Vetrenka line. Smallholdings, displaced families, Selvara's small harbour and the only dependable road around the closed coast give it more strategic weight than its population suggests. Every proposal for Vetrenka begins by asking what Orvena can carry."
+      "body": "Orvena is the loyalist hinge in the west, between the central basin and the Vetrenka line. Its smallholdings and displaced families, the little harbour at Selvara and the only dependable road round the closed coast make it matter more than its population would suggest. Any proposal about Vetrenka has to start with how much Orvena can take."
     },
     {
       "id": "vetrenka",
       "name": "Vetrenka",
-      "body": "The western coastal strip is twelve per cent of the map, about seven per cent of the population, almost all of them Vetreni, and about a third of the useful coastline. It has held autonomy under three sovereigns, speaks a distinct dialect, and has shown no great attachment to Ardenia in two centuries. It is now governed by the Vetrenka Free Front. Its main town, also called Vetrenka, lies beyond the ceasefire line."
+      "body": "The western coastal strip makes up twelve per cent of the map and about seven per cent of the population, nearly all of them Vetreni, along with about a third of the useful coastline. It has held autonomy under three sovereigns, speaks its own dialect and has shown no great attachment to Ardenia in two centuries. The Vetrenka Free Front governs it now. Its main town, also called Vetrenka, lies beyond the ceasefire line."
     },
     {
       "id": "lower_kesla",
       "name": "Lower Kesla",
-      "body": "Below the Sela the Kesla spreads into a wet plain of levees, pumping stations and villages set on the slight rises. Brodets, the market town, stands at the road bridge and the railway that runs on an embankment to Tavri; the port and its customs belong to Kelvet. Most springs the river comes over the fields, and every flood asks which bank the pumps defend."
+      "body": "Below the Sela the Kesla spreads out into a wet plain of levees, pumping stations and villages perched on the slight rises. The market town of Brodets stands at the road bridge and at the railway that runs on an embankment to Tavri, though the port and its customs belong to Kelvet. The river floods the fields most springs, and every time someone has to decide which bank the pumps protect."
     },
     {
       "id": "mining_basin",
       "name": "Southern Mining Basin",
-      "body": "A shallow lobe of coal country south of the Sela and west of Kostrel, against the Ozmara frontier. The Union sank its pits in the 1950s and built Haldovo around them: a spoil ridge, rows of miners housing, a short rail branch to the main line. The seams are nearly worked out. The union, the pensioners and the town hall each want something different from the closure."
+      "body": "South of the Sela and west of Kostrel, against the Ozmara frontier, lies a shallow lobe of coal country. The Union sank its pits there in the 1950s and built Haldovo around them, with a spoil ridge, rows of miners' housing and a short rail branch to the main line. The seams are nearly worked out. On the closure, the union, the pensioners and the town hall each want something different."
     }
   ],
   "cities": [
@@ -82,85 +82,85 @@
       "id": "vashtera_city",
       "name": "Vashtera",
       "region_id": "vashtera",
-      "body": "Vashtera sits where the Kesla bends south: a Verdan-era core of yellow stucco and ministries, Kestrel Square before the Chamber, a Union ring of eleven-storey blocks, and currency kiosks on every central corner. Heat has been unreliable for two winters and the trams run when the depot has fuel. It is the whole of the state's capacity and roughly a quarter of its problems."
+      "body": "Vashtera sits where the Kesla bends south. In its Verdan-era core of yellow stucco and ministries, Kestrel Square faces the Chamber, with the Union's ring of eleven-storey blocks around it and a currency kiosk on every central corner. Heat has been unreliable for two winters and the trams run when the depot has fuel. Everything the state can do is done from here, and about a quarter of its problems are here too."
     },
     {
       "id": "duvinsk",
       "name": "Duvinsk / Duvin",
       "region_id": "zavost",
-      "body": "Zavost's principal city, about 340,000 people, is a company town for a country that no longer has the company. It was Duvin before 1938 and is officially Duvinsk now; which name a speaker chooses tells everyone in the room how they vote."
+      "body": "Zavost's principal city has about 340,000 people and is a company town whose company has gone. It was Duvin before 1938 and it's officially Duvinsk now. Whichever name someone uses tells the room how they vote."
     },
     {
       "id": "tavri",
       "name": "Tavri",
       "region_id": "kelvet",
-      "body": "The second city, about 290,000 people, is older, warmer and richer than it declares. Its Osmene-era quarter and Muslim community predate the Ardenian state; its customs house runs the country's actual balance of payments."
+      "body": "Old, warm and richer than it lets on, Tavri is the second city, with about 290,000 people. Its Osmene-era quarter and Muslim community are older than the Ardenian state, and the country's real balance of payments runs through its customs house."
     },
     {
       "id": "rovets",
       "name": "Rovets",
       "region_id": "kostrel",
-      "body": "Kostrel's market town and the south's largest, about 95,000 people: a grain and fruit exchange, a line of silos and cold stores, wine cellars cut under the old town, and the Agrarian Union's real capital."
+      "body": "Rovets, Kostrel's market town, is the south's largest at about 95,000 people. It has a grain and fruit exchange, a line of silos and cold stores and wine cellars cut under the old town, and it's the Agrarian Union's real capital."
     },
     {
       "id": "kavor",
       "name": "Kavor",
       "region_id": "anera",
-      "body": "A market town of roughly 40,000 beneath a monastery, Kavor is the last place on the western road where the government's writ is unambiguous."
+      "body": "Kavor, a market town of roughly 40,000 beneath a monastery, is the last place on the western road where the government's writ is beyond doubt."
     },
     {
       "id": "ostrena",
       "name": "Ostrena",
       "region_id": "vetrenka",
-      "body": "Vetrenka's capital is a port of roughly 55,000 that the Ardenian state has not entered since September 1992."
+      "body": "Vetrenka's capital is a port of roughly 55,000 people, and the Ardenian state hasn't entered it since September 1992."
     },
     {
       "id": "karvel",
       "name": "Karvel",
       "region_id": "karsen",
-      "body": "Karvel guards the main road to the north. It is a garrison, a livestock market and a queue of lorries waiting for floodwater, paperwork or both to clear."
+      "body": "Karvel guards the main road north. It has a garrison, a livestock market and lorries queuing until the floodwater, the paperwork or both have cleared."
     },
     {
       "id": "lestara",
       "name": "Lestara",
       "region_id": "karsen",
-      "body": "Lestara is the upper Kesla rail junction, built at the one rail bridge over the river, which gives one station master an implausible amount of influence over the capital's supplies."
+      "body": "Lestara is the upper Kesla rail junction, built at the one rail bridge over the river, and that gives a single station master an implausible amount of influence over the capital's supplies."
     },
     {
       "id": "ordel",
       "name": "Ordel",
       "region_id": "orvena",
-      "body": "Ordel is a market town swollen by families from the ceasefire districts. Warehouses, aid offices and transport cooperatives have made a temporary town into Orvena's administrative centre."
+      "body": "Families from the ceasefire districts have swollen the market town of Ordel. Its warehouses, aid offices and transport cooperatives have turned a temporary town into Orvena's administrative centre."
     },
     {
       "id": "selvara",
       "name": "Selvara",
       "region_id": "orvena",
-      "body": "Selvara's harbour is shallow, crowded and loyal. It cannot replace Tavri, but during a closure or confrontation it is the western outlet the government can still reach without crossing the Vetrenka line."
+      "body": "Selvara's harbour is shallow and crowded, and it's loyal. It can't replace Tavri, but in a closure or a confrontation it's the western outlet the government can still reach without crossing the Vetrenka line."
     },
     {
       "id": "meradin",
       "name": "Meradin",
       "region_id": "darev",
-      "body": "Meradin is Darev's frontier garrison and caravan market. The army, customs service and three languages share its main street while disagreeing about who has authority beyond it."
+      "body": "Meradin is Darev's frontier garrison and caravan market. The army, the customs service and speakers of three languages share its main street, and they don't agree on who's in charge past it."
     },
     {
       "id": "azren",
       "name": "Azren",
       "region_id": "darev",
-      "body": "Azren grew around the eastern compressor station and the workers who keep the Zovar line moving. Most jobs in the town depend on the line."
+      "body": "Azren grew up round the eastern compressor station and the workers who keep the Zovar line moving, and most jobs in town still depend on that line."
     },
     {
       "id": "brodets",
       "name": "Brodets",
       "region_id": "lower_kesla",
-      "body": "Brodets grew where the Tavri road crosses the Kesla. Its market sells the plain grain and vegetables, the municipal pumping station keeps the lower streets dry, and the railway to the port runs past on its embankment. When the river rises, the town and the villages argue over the same pumps."
+      "body": "Brodets grew where the Tavri road crosses the Kesla. Its market sells the plain's grain and vegetables, the municipal pumping station keeps the lower streets dry and the railway to the port passes on its embankment. When the river rises, town and villages argue over the same pumps."
     },
     {
       "id": "haldovo",
       "name": "Haldovo",
       "region_id": "mining_basin",
-      "body": "Haldovo is an old pit town under a long spoil ridge. Five-storey miners housing, a union hall and a rail branch to the main line make up most of it. The pit still pays the wages, the pensions fund and much of the town hall budget, and its last seams are almost gone."
+      "body": "A long spoil ridge overlooks the old pit town of Haldovo, which is mostly five-storey miners' housing, a union hall and a rail branch to the main line. The pit still pays the wages, the pensions fund and much of the town hall budget, and its last seams are nearly gone."
     }
   ]
 }

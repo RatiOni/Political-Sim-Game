@@ -1,7 +1,7 @@
 class_name GuideMarks
 extends Control
 
-## Four amber corner brackets around whatever the guide is pointing at.
+## Four corner brackets in the accent colour around whatever the guide is pointing at.
 ## No dimming and no input: the player must be able to click the target and
 ## everything else. The pulse steps through four levels (the overlay ramp),
 ## never a smooth fade; under reduced motion it holds steady at full.

@@ -23,9 +23,9 @@ func _run() -> void:
 		var desk: Button = app.find_child("WorldButton", true, false)
 		var scope: Button = app.find_child("Scope_world", true, false)
 		var home: Button = app.find_child("Scope_ardenia", true, false)
-		t.equal(CellFit.full_text(desk), "[ WORLD AFFAIRS ]", "%d: the header opens World affairs" % size.y)
-		t.equal(CellFit.full_text(scope), "[ WORLD MAP ]", "%d: the map switches to the World map" % size.y)
-		t.equal(CellFit.full_text(home), "[ ARDENIA ]", "%d: and back to Ardenia" % size.y)
+		t.equal(CellFit.full_text(desk), "[ World affairs ]", "%d: the header opens World affairs" % size.y)
+		t.equal(CellFit.full_text(scope), "[ World map ]", "%d: the map switches to the World map" % size.y)
+		t.equal(CellFit.full_text(home), "[ Ardenia ]", "%d: and back to Ardenia" % size.y)
 		for button in [desk, scope, home]:
 			t.truth(button.is_visible_in_tree() and not CellFit.elided(button), "%d: %s reads whole" % [size.y, CellFit.full_text(button)])
 		t.truth(app.get_combined_minimum_size().x <= float(size.x), "%d: the dashboard still fits the window (%.0f)" % [size.y, app.get_combined_minimum_size().x])

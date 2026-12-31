@@ -37,7 +37,7 @@ func _run() -> void:
 	var first := String(bar.get_child(0).name)
 	if MapModes.MODES.has("physical"):
 		t.equal(first, "Mode_physical", "TERRAIN leads the mode buttons")
-		t.equal((bar.get_child(0) as Button).text, "TERRAIN", "and is labelled TERRAIN")
+		t.equal((bar.get_child(0) as Button).text, "Terrain", "and is labelled Terrain")
 	else:
 		t.equal(first, "Mode_pressure", "without the terrain mode, PRESSURE leads")
 

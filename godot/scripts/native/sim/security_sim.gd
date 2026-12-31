@@ -28,6 +28,9 @@ const ROUT_COOLDOWN_MONTHS := 12
 const MAX_ROUTS := 2
 const ROUTS_KEY := "vetrenka_routs"
 const LAST_ROUT_KEY := "vetrenka_last_rout_turn"
+## The turn the desk last changed the status: it writes no history row, and the
+## office dates its frontier map by this.
+const DESK_TURN_KEY := "vetrenka_desk_turn"
 
 static func ensure(state: GameState) -> State:
 	if state.security == null:
@@ -113,20 +116,20 @@ static func reason_for(state: GameState, kind: String) -> String:
 	if s != null and s.operation != null:
 		return "An operation is already running. Finish or cancel it first."
 	if kind in ["stabilise", "reconstruct", "returns"] and status(state) not in CIVILIAN:
-		return "A settlement or state control is needed for work inside Vetrenka."
+		return "Work inside Vetrenka needs a settlement or state control."
 	if kind in ["isolate", "campaign"] and status(state) in CIVILIAN:
 		return "The region now needs civilian security and reconstruction."
 	if kind == "campaign" and routs(state) >= MAX_ROUTS:
-		return "After %d routed offensives the army will not attempt another." % MAX_ROUTS
+		return "The army has been routed %d times and will not attempt another offensive." % MAX_ROUTS
 	if kind == "campaign" and routs(state) > 0 \
 			and state.turn - int(state.campaign_meta.get(LAST_ROUT_KEY, -ROUT_COOLDOWN_MONTHS)) < ROUT_COOLDOWN_MONTHS:
-		return "The army is regrouping after its rout. Another offensive is possible %d months after it." % ROUT_COOLDOWN_MONTHS
+		return "The army is regrouping after its rout, and another offensive is possible %d months after the rout." % ROUT_COOLDOWN_MONTHS
 	if kind == "campaign" and (s == null or s.readiness < LAUNCH_READINESS):
-		return "Build army readiness to %d%% through actual Defence funding first." % roundi(LAUNCH_READINESS * 100.0)
+		return "First build army readiness up to %d%% with real Defence funding." % roundi(LAUNCH_READINESS * 100.0)
 	if kind in ["talks", "isolate"]:
 		var partner := mediator(state)
 		if partner == "" or trust(state, partner) < -0.20:
-			return "No mediator has enough trust. Improve foreign relations first."
+			return "No mediator trusts you enough yet, so improve foreign relations first."
 	return ""
 
 static func _observe_aftermath(state: GameState, s: State) -> void:
@@ -207,10 +210,10 @@ static func _monthly_step(state: GameState) -> void:
 		return
 	var op := s.operation
 	if not state.player.in_government:
-		_finish(state, "cancelled", "The new government ends your Vetrenka operation. Its ongoing operating cost stops.")
+		_finish(state, "cancelled", "The new government ends your Vetrenka operation, and its running cost stops with it.")
 		return
 	if legacy_pending(state) or status(state) != op.origin_status:
-		_finish(state, "cancelled", "A new Vetrenka decision supersedes the operation. Its ongoing cost stops.")
+		_finish(state, "cancelled", "A new Vetrenka decision replaces the operation, so its running cost stops.")
 		return
 	if op.kind == "campaign" and campaign_strength(state) < ROUT_THRESHOLD:
 		_rout(state)
@@ -237,13 +240,13 @@ static func _monthly_step(state: GameState) -> void:
 		s.displaced = minf(1.0, s.displaced + 0.020)
 		s.readiness = maxf(0.0, s.readiness - 0.010)
 		state.insurgency_pressure = minf(1.0, state.insurgency_pressure + 0.008)
-	var progress_line := "%s: %.1f of %.0f effective months; %d%% actual funding. %s" % [
+	var progress_line := "%s: %.1f of %.0f effective months, %d%% actual funding. %s" % [
 		spec.label, op.progress, spec.months, roundi(funding * 100.0),
 		"Work has stalled." if pace < 0.35 else "Work continues."]
 	if op.progress >= float(spec.months):
 		_succeed(state)
 	elif op.stalled >= MAX_STALLS or op.ticks >= MAX_MONTHS:
-		_finish(state, "withdrawn", "%s ends without its objective after %d months. Funding or delivery could not sustain it; civilian costs remain." % [spec.label, op.ticks])
+		_finish(state, "withdrawn", "%s ends after %d months without reaching its objective. Funding or delivery could not keep it going, and the civilian costs remain." % [spec.label, op.ticks])
 	else:
 		report(state, op.kind, "stalled" if pace < 0.35 else "progress", progress_line)
 
@@ -252,44 +255,46 @@ static func _succeed(state: GameState) -> void:
 	var op := s.operation
 	var region: RegionState = state.regions.get("vetrenka")
 	var line := ""
+	var before := status(state)
 	match op.kind:
 		"talks":
 			if status(state) in CIVILIAN:
 				if region != null:
 					region.pressure = maxf(0.05, region.pressure - 0.12)
-				line = "Mediators agree stronger civilian guarantees. Local pressure falls; reconstruction and returns remain unfinished."
+				line = "Mediators have agreed stronger guarantees for civilians. Local pressure falls, although reconstruction and returns are still unfinished."
 			else:
 				Arcs.run(state, "vetrenka_settle")
-				line = "Mediated talks agree autonomy under a postwar framework. Civilian services and displaced families still need support."
+				line = "Talks through a mediator have agreed autonomy under a postwar framework, but civilian services and displaced families still need help."
 			DiplomacySim.shift(state, op.mediator_id, 0.04, "Vetrenka mediation delivered")
 		"isolate":
 			s.diplomatic_leverage = minf(1.0, s.diplomatic_leverage + 0.25)
 			DiplomacySim.shift(state, "krasova", -0.08, "Vetrenka diplomatic isolation")
-			line = "Foreign partners restrict support to the separatist authorities. Future mediation has more leverage; Krasova's trust falls. No territory changes hands."
+			line = "Foreign partners are restricting support to the separatist authorities, which gives future mediation more leverage and lowers Krasova's trust. No territory changes hands."
 		"campaign":
 			Arcs.run(state, "vetrenka_won")
 			s.readiness = maxf(0.0, s.readiness - 0.12)
 			DiplomacySim.shift(state, "krasova", -0.18, "Ardenian campaign in Vetrenka")
 			DiplomacySim.shift(state, op.mediator_id, -0.06, "Civilian harm in Vetrenka")
-			line = "The limited campaign restores state control. An army occupation, civilian damage and displaced families remain; the Treasury must fund protection and returns."
+			line = "The limited campaign has restored state control. It leaves an army occupation, civilian damage and displaced families, and the Treasury has to pay for protection and returns."
 		"stabilise":
 			if region != null:
 				region.state_reach = minf(0.95, region.state_reach + 0.15)
 				region.pressure = maxf(0.05, region.pressure - 0.18)
 			state.insurgency_pressure = maxf(0.0, state.insurgency_pressure - 0.10)
-			line = "Civilian policing and local administration expand. Violence falls; housing and family returns still require separate work."
+			line = "Civilian police and local administration are expanding and violence is falling. Housing and getting families home still need separate work."
 		"reconstruct":
 			s.civilian_hardship = maxf(0.0, s.civilian_hardship - 0.25)
 			if region != null:
 				region.state_reach = minf(0.95, region.state_reach + 0.08)
 				region.unemployment = maxf(0.02, region.unemployment - 0.015)
-			line = "Clinics, utilities and housing reopen. Civilian hardship falls; completed reconstruction does not erase the war or settle every property claim."
+			line = "Clinics, utilities and housing are reopening, and civilian hardship is falling. Finishing the rebuilding does not erase the war or settle every property claim."
 		"returns":
 			s.displaced = maxf(0.0, s.displaced - 0.22)
 			s.civilian_hardship = maxf(0.0, s.civilian_hardship - 0.07)
 			if region != null:
 				region.pressure = maxf(0.05, region.pressure - 0.08)
-			line = "Displaced families receive housing and property assistance. More can return safely; remaining claims are still being processed."
+			line = "Displaced families are getting help with housing and property, so more of them can go home safely. The remaining claims are still being processed."
+	_note_desk_change(state, before)
 	_observe_aftermath(state, s)
 	_finish(state, "completed", line)
 	_occupation_cost(state, s)
@@ -310,16 +315,22 @@ static func campaign_strength(state: GameState) -> float:
 static func routs(state: GameState) -> int:
 	return int(state.campaign_meta.get(ROUTS_KEY, 0))
 
+static func _note_desk_change(state: GameState, before: String) -> void:
+	if status(state) != before:
+		state.campaign_meta[DESK_TURN_KEY] = state.turn
+
 static func _rout(state: GameState) -> void:
 	var s := ensure(state)
 	state.campaign_meta[ROUTS_KEY] = routs(state) + 1
 	state.campaign_meta[LAST_ROUT_KEY] = state.turn
 	var stability := state.stability_value
+	var before := status(state)
 	Arcs.run(state, "vetrenka_lost")
+	_note_desk_change(state, before)
 	s.readiness = maxf(0.0, s.readiness - ROUT_READINESS_LOSS)
 	DiplomacySim.shift(state, "krasova", -0.06, "Failed Ardenian offensive in Vetrenka")
 	_observe_aftermath(state, s)
-	_finish(state, "routed", "The Vetrenka offensive is routed. The army loses ground and %d points of readiness. Stability falls %d points." % [
+	_finish(state, "routed", "The Vetrenka offensive has been routed. The army has lost ground and %d points of readiness, and stability is down %d points." % [
 		roundi(ROUT_READINESS_LOSS * 100.0), roundi((stability - state.stability_value) * 100.0)])
 
 static func _finish(state: GameState, outcome: String, line: String) -> void:
@@ -339,7 +350,7 @@ static func end_with_government(state: GameState) -> void:
 	if s == null or s.operation == null:
 		return
 	remove_cost(state, s.operation.id)
-	_finish(state, "cancelled", "The government changes and your Vetrenka operation ends. Its operating cost stops.")
+	_finish(state, "cancelled", "With the change of government your Vetrenka operation ends, along with its running cost.")
 
 ## Called once the monthly economic accounts have been calculated. Explicit
 ## player cancellations still call remove_cost immediately between closes.
@@ -378,8 +389,8 @@ static func read_model(state: GameState) -> Dictionary:
 		"cancel_enabled": reason_for(state, "cancel") == "", "cancel_reason": reason_for(state, "cancel"),
 		"actual_funding_ratio": funding_ratio(state, "Defense"), "launch_readiness": LAUNCH_READINESS,
 		"status": status(state), "legacy_pending": pending,
-		"note": "The current Vetrenka decision is awaiting its report. Its result is not yet known." if pending else
-			"Actual Defence spending and leadership build readiness over months. Operations end after three stalled reports or ten months. Civilian costs survive cancellation.",
+		"note": "The current Vetrenka decision has not reported back, so its result is not known yet." if pending else
+			"Real Defence spending and leadership build readiness over several months. An operation ends after three stalled reports or ten months, and cancelling it does not take away the civilian costs.",
 		"civilian_hardship": 0.0 if s == null else s.civilian_hardship,
 		"displaced": 0.0 if s == null else s.displaced,
 		"diplomatic_leverage": 0.0 if s == null else s.diplomatic_leverage,
@@ -392,15 +403,15 @@ static func _effects(state: GameState, kind: String) -> Array:
 	var spec: Dictionary = SPECS[kind]
 	var effects := [{"text": "%s workload +%.2f until completion or cancellation" % [spec.portfolio, spec.load], "tone": -1},
 		{"text": "Treasury: %.1f M a year (%.1f M monthly) while running" % [_fiscal_base(state) * float(spec.share), _fiscal_base(state) * float(spec.share) / 12.0], "tone": -1},
-		{"text": "Needs %.0f effective funded months; stops by month %d" % [spec.months, MAX_MONTHS], "tone": 0}]
+		{"text": "Needs %.0f effective funded months and stops by month %d" % [spec.months, MAX_MONTHS], "tone": 0}]
 	match kind:
 		"campaign":
-			effects.append({"text": "Military control creates an occupation; hardship and displacement rise each fighting month. Krasova trust -0.18 on victory; mediator trust -0.06.", "tone": -1})
-			effects.append({"text": "Strength now %d%%; below %d%% the army is routed. A rout costs readiness and stability." % [
+			effects.append({"text": "Military control means an occupation, and hardship and displacement rise in every month of fighting. Krasova trust -0.18 on victory, mediator trust -0.06.", "tone": -1})
+			effects.append({"text": "Strength is now %d%%, and below %d%% the army is routed, which costs readiness and stability." % [
 				roundi(campaign_strength(state) * 100.0), roundi(ROUT_THRESHOLD * 100.0)], "tone": -1})
 		"talks", "isolate":
-			effects.append({"text": "Uses mediator trust and Foreign Affairs delivery; no political or diplomatic points. Mediation trust -0.015 at commitment; isolation -0.030.", "tone": 0})
-		"stabilise": effects.append({"text": "State reach +0.15; local pressure -0.18; insurgency -0.10 on completion", "tone": 1})
-		"reconstruct": effects.append({"text": "Civilian hardship -0.25; state reach +0.08; local unemployment -1.5 points on completion", "tone": 1})
-		"returns": effects.append({"text": "Displacement -0.22; hardship -0.07; local pressure -0.08 on completion", "tone": 1})
+			effects.append({"text": "Runs on mediator trust and Foreign Affairs delivery and costs no political or diplomatic points. Mediation trust -0.015 at commitment, isolation -0.030.", "tone": 0})
+		"stabilise": effects.append({"text": "State reach +0.15, local pressure -0.18, insurgency -0.10 on completion", "tone": 1})
+		"reconstruct": effects.append({"text": "Civilian hardship -0.25, state reach +0.08, local unemployment -1.5 points on completion", "tone": 1})
+		"returns": effects.append({"text": "Displacement -0.22, hardship -0.07, local pressure -0.08 on completion", "tone": 1})
 	return effects

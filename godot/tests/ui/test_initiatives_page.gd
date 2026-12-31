@@ -86,7 +86,7 @@ func _run() -> void:
 	t.truth(trade.text.contains("Foreign Affairs to %d%% of capacity" % roundi(float(trade_option["load_after"]) * 100.0)), "its price is the ministry's capacity it leaves, in the gauge's unit (%s)" % trade.text)
 	var spec: Array = trade.get_meta("effect_hover", ["", "", []])
 	var rows: Array = spec[2]
-	t.truth(rows.any(func(r: Dictionary) -> bool: return String(r["text"]).begins_with("Foreign Affairs load")), "the hover states the ministry's load")
+	t.truth(rows.any(func(r: Dictionary) -> bool: return String(r["text"]).begins_with("Foreign Affairs workload")), "the hover states the ministry's load")
 	t.truth(rows.any(func(r: Dictionary) -> bool: return String(r["text"]).contains("trust") and int(r["tone"]) == 1), "the trust it earns is green")
 	t.truth(rows.any(func(r: Dictionary) -> bool: return String(r["text"]).contains("hold on") and int(r["tone"]) == 0), "the shift in a power's hold is neutral")
 	t.truth(rows.any(func(r: Dictionary) -> bool: return int(r["tone"]) == -1) or rows.size() >= 4, "and the hover carries the whole list")

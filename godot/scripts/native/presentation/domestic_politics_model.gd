@@ -32,6 +32,7 @@ static func build(state: GameState) -> Dictionary:
 			option.reason = DomesticPoliticsActions.promise_reason(state, cp, offer)
 			option.cost = DomesticPolitics.MEETING_COST
 			option.enabled = String(option.reason) == "" and (d == null or d.pending_formation.is_empty())
+			option.effects_preview = _promise_preview(state, cp, offer)
 			row.offers.append(option)
 		counterparts.append(row)
 	var regions: Array[Dictionary] = []
@@ -40,9 +41,11 @@ static func build(state: GameState) -> Dictionary:
 	ids.sort()
 	for id in ids:
 		var reason := DomesticPolitics.campaign_reason(state, String(id))
+		var local := float(Elections.local_support(state, state.regions[id]).get(state.player.faction_id, 0.0))
 		regions.append({"id": id, "name": String(profiles.get(id, {}).get("name", String(id).capitalize())),
 			"cost": DomesticPolitics.CAMPAIGN_COST, "reason": reason, "enabled": reason == "",
-			"access": Elections.access(state.regions[id]), "local_support": float(Elections.local_support(state, state.regions[id]).get(state.player.faction_id, 0.0))})
+			"access": Elections.access(state.regions[id]), "local_support": local,
+			"effects_preview": _campaign_preview(state, state.regions[id], local)})
 	var record: Array[String] = []
 	for r in state.election_history:
 		if d != null and not d.pending_formation.is_empty() and int(d.pending_formation.get("history_index", -1)) == state.election_history.find(r):
@@ -86,7 +89,34 @@ static func build(state: GameState) -> Dictionary:
 		"campaigns": [] if d == null else d.campaigns.duplicate(true),
 		# L9: the term's verdicts that will move the coming count, largest first, and where.
 		"verdicts_felt": VerdictReactor.preview(state),
-		"explanation": "Choose a priority, campaign in accessible regions, and bargain with named party or bloc representatives. Promises change loyalty only when delivered or broken."}
+		"explanation": "Pick a priority, campaign in the regions you can reach and bargain with named people from parties or blocs. A promise moves loyalty only once you keep it or break it."}
+
+
+## What a promise is worth kept and broken, before it is made.
+static func _promise_preview(state: GameState, cp: Dictionary, offer: Dictionary) -> Array:
+	var rows: Array = [
+		{"text": "If kept: loyalty %+.0f, approval %+.1f pts" % [DomesticPolitics.KEPT_LOYALTY * 100.0, DomesticPolitics.KEPT_APPROVAL * 100.0], "tone": 1},
+		{"text": "If broken: loyalty %+.0f, approval %+.1f pts" % [DomesticPolitics.BROKEN_LOYALTY * 100.0, DomesticPolitics.BROKEN_APPROVAL * 100.0], "tone": -1}]
+	if String(cp.get("wing_id", "")) != "" and state.player.in_government:
+		rows.append({"text": "If kept, the bloc owes you a favour", "tone": 1})
+	if String(offer.kind) in DomesticPolitics.GOVERNMENT_ONLY_PROMISES:
+		rows.append({"text": "If you leave office it lapses, with no penalty", "tone": 0})
+	elif not state.player.in_government and state.opposition.pledge_for(String(offer.target)).is_empty():
+		rows.append({"text": "Goes on your manifesto", "tone": 0})
+	return rows
+
+
+## What a regional campaign would do here today.
+static func _campaign_preview(state: GameState, region: RegionState, local: float) -> Array:
+	if Elections.access(region) <= 0.0:
+		return []
+	var gain := DomesticPolitics.campaign_gain(state, region)
+	var rows: Array = [{"text": "Your support here %+.1f pts (%.1f%% → %.1f%%)" % [gain * 100.0, local * 100.0, (local + gain) * 100.0], "tone": 1}]
+	if is_zero_approx(gain):
+		rows = [{"text": "Your support here is at its ceiling of %.0f%%" % (DomesticPolitics.LOCAL_CEILING * 100.0), "tone": 0}]
+	if state.domestic != null:
+		rows.append_array(DomesticPolitics.campaign_promise_rows(state, state.domestic.priority_bill_id))
+	return rows
 
 
 ## One Record line per programme that ran to completion, oldest first.

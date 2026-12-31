@@ -34,7 +34,7 @@ func _run() -> void:
 	var back: Vector3 = (convert.material as ShaderMaterial).get_shader_parameter("ground")
 	t.truth(back.is_equal_approx(Vector3(keep.r, keep.g, keep.b)), "and switching back restores it")
 	convert.free()
-	for path in ["res://scripts/ui/ascii/event_flash.gd", "res://scripts/ui/ascii/title_reveal.gd"]:
+	for path in ["res://scripts/ui/ascii/title_reveal.gd"]:
 		var source := FileAccess.get_file_as_string(path)
 		t.truth(not source.is_empty(), "%s is readable" % path)
 		t.truth(RegEx.create_from_string(r"Color\(\s*[0-9.]+\s*,").search(source) == null, "%s has no fixed colours" % path.get_file())

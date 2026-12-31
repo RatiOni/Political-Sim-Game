@@ -80,7 +80,7 @@ func apply_snapshot(model: Dictionary) -> void:
 		for row: Dictionary in rows:
 			var button := Button.new()
 			button.name = "Security_%s" % String(row.kind)
-			button.text = "%s / %s +%.2f load / %.1f M monthly" % [row.label, PortfolioName.of(row.portfolio), float(row.load), float(row.annual_cost) / 12.0]
+			button.text = "%s · %s workload +%d%% · %.1f M a month" % [row.label, PortfolioName.of(row.portfolio), roundi(float(row.load) * 100.0), float(row.annual_cost) / 12.0]
 			button.custom_minimum_size.y = 30
 			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

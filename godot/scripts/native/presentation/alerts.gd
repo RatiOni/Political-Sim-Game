@@ -30,7 +30,7 @@ static func rows(state: GameState) -> Array:
 			var ministry: MinistryState = state.ministries[portfolio]
 			var load := ministry.workload / maxf(ministry.capacity, 0.001)
 			if load > MINISTRY_OVERLOAD:
-				out.append(_row("Ministry", "%s at %.0f%% load" % [PortfolioName.of(portfolio), load * 100.0],
+				out.append(_row("Ministry", "%s workload at %.0f%%" % [PortfolioName.of(portfolio), load * 100.0],
 					"fund it, appoint a stronger minister, or wait", 0 if load > 1.0 else Relevance.DAYS_PER_MONTH, {"desk": "cabinet"}))
 	var escalation: Dictionary = EscalationSim.read_model(state)
 	var incident: Variant = escalation.get("incident")

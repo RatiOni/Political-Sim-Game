@@ -35,7 +35,7 @@ func _run() -> void:
 			break
 		names.append(choice.get_item_text(i))
 	var targets: Array = app.snapshot["initiatives"]["targets"]
-	t.equal(names, targets.map(func(r: Dictionary) -> String: return str(r["name"]).to_upper()), "the blocs and the ISF sit above the countries, in the read model's order")
+	t.equal(names, targets.map(func(r: Dictionary) -> String: return str(r["name"])), "the blocs and the ISF sit above the countries, in the read model's order")
 	t.equal(names.size(), 4, "four of them")
 	t.truth(choice.get_item_count() > names.size() + 1 and not choice.is_item_separator(names.size() + 1), "and the countries follow")
 	t.truth(str(choice.get_item_metadata(choice.selected)) not in ["isf", "concert", "meridian", "union"], "a fresh desk still opens on a country")

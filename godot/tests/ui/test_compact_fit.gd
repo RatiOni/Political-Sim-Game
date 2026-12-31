@@ -92,6 +92,6 @@ func _run() -> void:
 	app._open_budget()
 	await h.frames(3)
 	var spend: Label = app.find_child("SpendFigure", true, false)
-	t.truth(spend.text.begins_with("SPENDING") and spend.text.contains(","), "the desk's figures are this year's, grouped like the left column (%s)" % spend.text)
+	t.truth(spend.text.begins_with("Spending") and spend.text.contains(","), "the desk's figures are this year's, grouped like the left column (%s)" % spend.text)
 	h.finish()
 	quit(t.finish())

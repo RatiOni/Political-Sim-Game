@@ -5,13 +5,14 @@ extends RefCounted
 ## it from the snapshot. The app keeps when the desk is open; this keeps the
 ## spending-level draft and everything the desk shows.
 
-const STATUS := "Money moves over the coming months; cuts arrive first."
+const STATUS := "Money moves over the coming months, and cuts arrive first."
 
 ## Below zero: no draft.
 var level_draft := -1.0
 var level_preview: Dictionary = {}
 ## The last drawn view; 0 redraws on the next refresh.
 var view_key := 0
+var _ledger_key := -1  # no economy hashes to -1, so the first draw always runs
 
 var _app: Node
 var _panel: Control
@@ -25,6 +26,10 @@ func _init(app: Node, panel: Control) -> void:
 ## The level slider and the chart choice are built here; the close button
 ## stays the app's.
 func build() -> void:
+	# The tabs are found by their node names; what they say is in sentence case.
+	var tabs: TabContainer = _panel.find_child("BudgetTabs")
+	for i in tabs.get_tab_count():
+		tabs.set_tab_title(i, String(tabs.get_tab_control(i).name).to_lower().capitalize().replace(" Time", " time"))
 	var level_slider := CellSlider.new()
 	level_slider.name = "LevelSlider"
 	level_slider.show_readout = false
@@ -58,10 +63,12 @@ func set_status(message: String) -> void:
 
 func refresh(snapshot: Dictionary) -> void:
 	var model: Dictionary = snapshot.get("budget", {})
-	var key := [model, level_draft, level_preview].hash()
+	var economy: Dictionary = snapshot.get("economy", {})
+	var key := [model, level_draft, level_preview, economy].hash()
 	if key == view_key:
 		return
 	view_key = key
+	_show_ledger(economy)
 	var actions: Dictionary = model.get("actions", {})
 	var rows: VBoxContainer = _panel.find_child("BudgetRows")
 	if not model.get("ok", false):
@@ -119,21 +126,21 @@ func _on_lock_toggled(on: bool, line_id: String) -> void:
 func _display_money(model: Dictionary) -> void:
 	var money: Dictionary = model.get("money", {})
 	var fmt: Callable = _app._money
-	_panel.find_child("RevenueFigure").text = "REVENUE %s M" % fmt.call(money.get("forecast_revenue", 0.0))
-	_panel.find_child("SpendFigure").text = "SPENDING %s M" % fmt.call(money.get("spending", 0.0))
+	_panel.find_child("RevenueFigure").text = "Revenue %s M" % fmt.call(money.get("forecast_revenue", 0.0))
+	_panel.find_child("SpendFigure").text = "Spending %s M" % fmt.call(money.get("spending", 0.0))
 	var balance := float(money.get("balance", 0.0))
 	var free_label: Label = _panel.find_child("FreeFigure")
-	free_label.text = ("SURPLUS +%s M" if balance >= 0.0 else "DEFICIT %s M") % fmt.call(balance)
+	free_label.text = ("Surplus +%s M" if balance >= 0.0 else "Deficit %s M") % fmt.call(balance)
 	free_label.add_theme_color_override("font_color", UiPalette.GOOD if balance >= 0.0 else UiPalette.BAD)
 	free_label.tooltip_text = "Revenue %s M, less spending %s M, which includes %s M of debt interest." % [
 		fmt.call(money.get("forecast_revenue", 0.0)), fmt.call(money.get("spending", 0.0)), fmt.call(money.get("interest", 0.0))]
 	free_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	var debt: Label = _panel.find_child("DebtFigure")
-	debt.text = "DEBT %.0f%%" % (float(money.get("debt_pct", 0.0)) * 100.0)
+	debt.text = "Debt %.0f%%" % (float(money.get("debt_pct", 0.0)) * 100.0)
 	debt.tooltip_text = "Public debt is %.0f%% of the economy's yearly output." % (float(money.get("debt_pct", 0.0)) * 100.0)
 	debt.mouse_filter = Control.MOUSE_FILTER_PASS
 	var interest: Label = _panel.find_child("InterestFigure")
-	interest.text = "INTEREST %s M" % fmt.call(money.get("interest", 0.0))
+	interest.text = "Interest %s M" % fmt.call(money.get("interest", 0.0))
 	interest.tooltip_text = "Debt interest takes %.0f%% of spending. It is paid before any department, so more debt leaves less for all of them." % (float(money.get("interest_share", 0.0)) * 100.0)
 	interest.mouse_filter = Control.MOUSE_FILTER_PASS
 	# One colour per line on every chart: the share chart's, by sorted id.
@@ -148,6 +155,22 @@ func _display_money(model: Dictionary) -> void:
 	strip.mode = BudgetChart.Mode.STACKED
 	strip.set_items(chart_rows)
 	(_panel.find_child("SplitChart") as BudgetChart).set_items(chart_rows)
+
+
+## The LEDGER tab (Awaiting 10a): the economy's unseen figures, there once the engine writes them.
+func _show_ledger(economy: Dictionary) -> void:
+	# Its own key: a spending draft redraws the desk, not the ledger.
+	if economy.hash() == _ledger_key:
+		return
+	_ledger_key = economy.hash()
+	var sections := LedgerText.sections(economy, _app._money)
+	var tabs: TabContainer = _panel.find_child("BudgetTabs")
+	var tab := tabs.get_tab_idx_from_control(_panel.find_child("LEDGER"))
+	# Leave the tab before it goes: a hidden current tab would land on whichever the engine picks.
+	if sections.is_empty() and tabs.current_tab == tab:
+		tabs.current_tab = 0
+	tabs.set_tab_hidden(tab, sections.is_empty())
+	LedgerView.fill(_panel.find_child("LedgerBody"), sections)
 
 
 func _sync_level_control(model: Dictionary) -> void:
@@ -165,7 +188,7 @@ func _sync_level_control(model: Dictionary) -> void:
 	slider.editable = bool(propose.get("eligible", false))
 	var reason := str(propose.get("disabled_reason", ""))
 	slider.tooltip_text = reason if reason != "" else "How much the state spends, as a share of revenue. A change arrives over the coming months."
-	_panel.find_child("LevelReadout").text = "%.1f%% OF REVENUE" % (shown * 100.0)
+	_panel.find_child("LevelReadout").text = "%.1f%% of revenue" % (shown * 100.0)
 	var settled: Variant = level_preview.get("balance_at_level", null)
 	if settled != null:
 		_panel.find_child("BudgetSummary").text = "At %.0f%% of revenue, the year would end with a balance of %s M." % [shown * 100.0, _app._money(settled)]
@@ -214,8 +237,8 @@ func _display_income(model: Dictionary) -> void:
 	var lines: Array[String] = []
 	for source: Dictionary in sources:
 		var value := float(source.get("value", 0.0))
-		lines.append("%s  %+.0f M  %.1f%%" % [str(source.get("name", "")).to_upper(), value,
+		lines.append("%s  %+.0f M  %.1f%%" % [str(source.get("name", "")), value,
 			100.0 * value / total if total > 0.0 else 0.0])
-	lines.append("TOTAL REVENUE  %.0f M" % total)
-	lines.append("DEBT INTEREST, PAID FIRST  %.0f M" % float(model.get("debt_service", 0.0)))
+	lines.append("Total revenue  %.0f M" % total)
+	lines.append("Debt interest, paid first  %.0f M" % float(model.get("debt_service", 0.0)))
 	_panel.find_child("IncomeRows").text = "\n".join(lines)

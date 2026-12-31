@@ -196,6 +196,8 @@ static func wings_on(state: GameState, bill_id: String) -> Dictionary:
 	for row in _rows(state):
 		if int(row.get("spent_turn", -1)) < 0 and bill_id != "" and String(row.get("called_on", "")) == bill_id:
 			out[String(row.wing_id)] = FAVOUR_LEAN
+	# L10: in opposition, blocs courted away from the government lean against its bills.
+	out.merge(OppositionSim.courted_leans(state, bill_id), true)
 	return out
 
 

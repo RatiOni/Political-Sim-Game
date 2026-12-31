@@ -8,8 +8,8 @@ extends SceneTree
 ##   focus back on the row, and nothing on the dashboard changes size.
 ## - Politics card: the mood line opens the list; a bloc's list leads with who
 ##   leads it (L2); the card keeps its height.
-## - Cabinet desk: the loyalty column and the dossier open the same list; the
-##   column keeps its width.
+## - Cabinet desk: the loyalty column and the file's loyalty meter open the
+##   same list; the column keeps its width.
 
 const T = preload("res://scripts/native/testing/test_support.gd")
 const AppHarness = preload("res://tests/ui/app_harness.gd")
@@ -163,7 +163,7 @@ func _run() -> void:
 	app._resize_layout()
 	await h.frames(3)
 
-	# 2. The Cabinet desk: the loyalty column and the dossier.
+	# 2. The Cabinet desk: the loyalty column and the minister's file.
 	await app._go_to_desk("cabinet")
 	await h.frames(3)
 	var cabinet: Control = app.find_child("CabinetPanel", true, false)
@@ -185,9 +185,9 @@ func _run() -> void:
 	for cell: Label in cells:
 		t.equal(cell.custom_minimum_size.x, float(CabinetDesk.COLUMNS[1][1]), "the loyalty column keeps its width")
 	t.equal(cabinet.get_global_rect(), cabinet_rect, "and the desk keeps its size")
-	var dossier: Label = cabinet.find_child("IncumbentDossier", true, false)
+	var meter: Control = cabinet.find_child("Incumbent", true, false).find_child("FileLoyalty", true, false)
 	t.truth(cabinet._selected_row().get("incumbent") is Dictionary, "sanity: the selected post has a minister")
-	t.truth(dossier != null and dossier.has_meta("cause_list"), "the selected minister's dossier opens the same list")
+	t.truth(meter != null and meter.has_meta("cause_list"), "the selected minister's loyalty meter opens the same list")
 	if not cells.is_empty():
 		CauseList.pin(cells[0])
 		await h.frames(1)

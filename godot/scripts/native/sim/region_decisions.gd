@@ -19,6 +19,11 @@ const HANDLERS := ["kesla_freight_first", "kesla_villages_first", "kesla_resettl
 	"haldovo_winter", "haldovo_managed_closure", "haldovo_let_close"]
 const CONDITIONS := ["kesla_spring_rising", "haldovo_seams_failing"]
 
+
+## Whether taking this answer opens a promise on Records (letting a pit close promises nothing).
+static func opens_record(handler_id: String) -> bool:
+	return handler_id in HANDLERS and handler_id != "haldovo_let_close"
+
 const KESLA := "lower_kesla"
 const PORT := "kelvet"
 const BASIN := "mining_basin"
@@ -189,7 +194,7 @@ static func _flood(state: GameState, handler_id: String, id: String) -> String:
 		_strain(state, id, "rural_households", "service", RESETTLE_SERVICE * q, RESETTLE_MONTHS)
 		_strain(state, id, "rural_households", "hardship", -RESETTLE_HARDSHIP * q, RESETTLE_MONTHS)
 		_strain(state, id, "insecure_households", "hardship", -RESETTLE_HARDSHIP * q, RESETTLE_MONTHS)
-		paid = " %.0f M is paid to move the lowest farms to the rises." % (RESETTLE_MONTHLY * RESETTLE_PAY_MONTHS)
+		paid = " Moving the lowest farms up to the rises costs %.0f M." % (RESETTLE_MONTHLY * RESETTLE_PAY_MONTHS)
 	var held := "the rail embankment into %s" % KESLA_TOWN if freight_first else "the village dykes"
 	var lost := "the villages flood" if freight_first else "the line to Tavri is cut for %d months" % FREIGHT_MONTHS
 	var line := "Spring flood: the crews hold %s (%.0f%% of it holds) and %s.%s" % [held, q * 100.0, lost, paid]
@@ -217,7 +222,7 @@ static func _winter(state: GameState, id: String) -> String:
 	var source := "haldovo_winter:%d" % state.turn
 	_book(state, source, "Haldovo pit wages through the winter", WINTER_MONTHLY, WINTER_MONTHS)
 	_strain(state, id, "urban_workers", "hardship", -WINTER_WAGES, WINTER_MONTHS)
-	var line := "The %s pit is paid to work one more winter: %.0f M over %d months keeps the miners' wages. The question comes back next autumn." % [
+	var line := "The %s pit gets money to work one more winter. That is %.0f M over %d months to keep the miners paid, and the question comes back next autumn." % [
 		BASIN_TOWN, WINTER_MONTHLY * WINTER_MONTHS, WINTER_MONTHS]
 	_log(state, id, line)
 	var who: Array = [{"kind": "region", "id": id}, {"kind": "group", "id": "urban_workers", "side": "gains"}]
@@ -240,7 +245,7 @@ static func _closure(state: GameState, id: String, scheme: bool) -> String:
 	var line: String
 	if scheme:
 		_book(state, source, "Haldovo pit closure: early pensions and retraining", CLOSURE_MONTHLY, OBLIGATION_MONTHS)
-		line = "The %s pit closes under a scheme: early pensions and retraining for %d months, %.0f M in all. It holds only while the pensions and jobs lines are funded." % [
+		line = "A scheme closes the %s pit with early pensions and retraining for %d months, %.0f M in all. It only holds while the pensions and jobs lines stay funded." % [
 			BASIN_TOWN, OBLIGATION_MONTHS, CLOSURE_MONTHLY * OBLIGATION_MONTHS]
 		var who: Array = [{"kind": "region", "id": id}, {"kind": "group", "id": "pensioners", "side": "gains"},
 			{"kind": "group", "id": "urban_workers", "side": "gains"}, {"kind": "group", "id": "salaried_middle", "side": "loses"}]
@@ -249,7 +254,7 @@ static func _closure(state: GameState, id: String, scheme: bool) -> String:
 		row["reading"] = {"turn": state.turn, "share": Trail.NO_READING, "by_region": {}, "by_group": {}, "months": 0,
 			"pensions": 0.0, "retraining": 0.0}
 	else:
-		line = "The company closes the %s pit with no scheme. The miners, the pensioners and the town hall carry it." % BASIN_TOWN
+		line = "The company is closing the %s pit with no scheme, and the cost falls on the miners, the pensioners and the town hall." % BASIN_TOWN
 	_log(state, id, line)
 	return line
 
@@ -318,7 +323,7 @@ static func _report(source: String, reading: Dictionary) -> String:
 		return "Pensions were paid at %s of the promise and retraining at %s." % [
 			TrailText.share_text(float(reading.pensions)), TrailText.share_text(float(reading.retraining))]
 	if source.begins_with("haldovo_winter:"):
-		return "The wages were paid for %d of %d months." % [int(reading.months), WINTER_MONTHS]
+		return "Wages were paid for %d of the %d months." % [int(reading.months), WINTER_MONTHS]
 	return "The crews held %s of the bank they chose." % TrailText.share_text(float(reading.share))
 
 
@@ -331,11 +336,11 @@ static func preview_rows(state: GameState, handler_id: String, subject_row: Dict
 	match handler_id:
 		"kesla_freight_first":
 			return [
-				{"text": "The line to Tavri stays open: %.0f%% of the embankment holds" % (q * 100.0), "tone": 1},
+				{"text": "The Tavri line stays open, with %.0f%% of the embankment holding" % (q * 100.0), "tone": 1},
 				{"text": "Rural families in Lower Kesla: services -%.0f, hardship +%.0f for %d months" % [VILLAGE_SERVICE * 100.0, VILLAGE_HARDSHIP * 100.0, FLOOD_MONTHS], "tone": -1}]
 		"kesla_villages_first", "kesla_resettle":
 			var out: Array = [
-				{"text": "The villages are defended: %.0f%% of the dykes hold" % (q * 100.0), "tone": 1},
+				{"text": "The villages are defended and %.0f%% of the dykes hold" % (q * 100.0), "tone": 1},
 				{"text": "The line to Tavri is cut for %d months: unemployment +%.1f pts in Lower Kesla, +%.1f in Kelvet" % [FREIGHT_MONTHS, FREIGHT_JOBS * 100.0, PORT_JOBS * 100.0], "tone": -1}]
 			if handler_id == "kesla_resettle":
 				out.append({"text": "Costs %.0f M (%.0f M a month for %s)" % [RESETTLE_MONTHLY * RESETTLE_PAY_MONTHS, RESETTLE_MONTHLY, OptionPreview.months(RESETTLE_PAY_MONTHS)], "tone": -1})
@@ -345,14 +350,14 @@ static func preview_rows(state: GameState, handler_id: String, subject_row: Dict
 			return [
 				{"text": "Costs %.0f M (%.0f M a month for %s)" % [WINTER_MONTHLY * WINTER_MONTHS, WINTER_MONTHLY, OptionPreview.months(WINTER_MONTHS)], "tone": -1},
 				{"text": "Miners keep their wages: hardship -%.0f for the winter" % (WINTER_WAGES * 100.0), "tone": 1},
-				{"text": "The pit question returns next autumn", "tone": 0}]
+				{"text": "The pit question comes back next autumn", "tone": 0}]
 		"haldovo_managed_closure":
 			var p := line_funding(state, PENSION_LINE)
 			var r := line_funding(state, RETRAIN_LINE)
 			return [
 				{"text": "Costs %.0f M (%.0f M a month for %s)" % [CLOSURE_MONTHLY * OBLIGATION_MONTHS, CLOSURE_MONTHLY, OptionPreview.months(OBLIGATION_MONTHS)], "tone": -1},
 				{"text": "Unemployment in the Basin +%.1f pts, less up to %.1f for retraining" % [CLOSURE_JOBS * 100.0, RETRAIN_JOBS * 100.0], "tone": -1},
-				{"text": "Pensions and retraining are paid as far as their lines are funded (today %.0f%% and %.0f%%)" % [p * 100.0, r * 100.0], "tone": 0},
+				{"text": "Pensions and retraining are only paid as far as their lines are funded (today %.0f%% and %.0f%%)" % [p * 100.0, r * 100.0], "tone": 0},
 				{"text": "Town hall staff: hardship +%.0f for %d months" % [TOWN_HARDSHIP * 100.0, OBLIGATION_MONTHS], "tone": -1}]
 		"haldovo_let_close":
 			return [

@@ -10,15 +10,15 @@ const OPPOSITION_SCALE := 10.0
 const GRADE_FLOORS := [["A", 0.10], ["B", 0.035], ["C", -0.035], ["D", -0.10]]
 
 const HEADLINES := {
-	"government": {"A": "A government that changed the country's fortunes.",
-		"B": "A sound term, better than most expected.",
-		"C": "An ordinary term: nothing won, nothing squandered.",
-		"D": "A disappointing term; the country is not better off.",
-		"E": "A failed term, remembered for what went wrong."},
-	"opposition": {"A": "A formidable opposition, a government in waiting.",
-		"B": "A credible opposition that kept the government honest.",
-		"C": "An opposition that held its ground.",
-		"D": "A muddled opposition that rarely landed a blow.",
+	"government": {"A": "A government that turned the country's fortunes around.",
+		"B": "A solid term, and better than most people expected.",
+		"C": "An ordinary term in which nothing was won or thrown away.",
+		"D": "A disappointing term that left the country no better off.",
+		"E": "A failed term, and what people remember is what went wrong."},
+	"opposition": {"A": "A formidable opposition that looked ready to govern.",
+		"B": "A credible opposition, which kept the government honest.",
+		"C": "An opposition that did not give ground.",
+		"D": "A muddled opposition that hardly ever landed a blow.",
 		"E": "An opposition in disarray."},
 }
 

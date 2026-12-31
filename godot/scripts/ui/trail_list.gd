@@ -57,10 +57,18 @@ func select(id: int) -> void:
 	selected.emit(_selected)
 
 
-## Open this commitment, never toggling it shut (a link from another desk).
+## Open this commitment, never toggling it shut (a link from another desk or
+## Find). A kept filter must not hide it.
 func open(id: int) -> void:
+	_kind = ""
+	_filter.select(0)
+	_who = ""
+	if _who_filter.item_count > 0:
+		_who_filter.select(0)
 	if id != _selected:
 		select(id)
+	else:
+		_rebuild()
 
 
 func _rebuild() -> void:

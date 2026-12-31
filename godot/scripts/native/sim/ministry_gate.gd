@@ -41,7 +41,7 @@ static func reason(state: GameState, portfolio: String, added: float) -> String:
 	var after := (float(m["workload"]) + added) / float(m["capacity"])
 	if after <= 1.0:
 		return ""
-	return "%s would reach %d%% load. Fund it, appoint a stronger minister, or wait." % [portfolio, roundi(after * 100.0)]
+	return "%s would reach %d%% workload. Fund it, appoint a stronger minister, or wait." % [portfolio, roundi(after * 100.0)]
 
 
 ## Snapshot contract: {portfolio: {load, capacity, workload}}.

@@ -235,6 +235,10 @@ static func _open_fiscal_year(state: GameState, active: AnnualBudget) -> void:
 static func enact_ai_budget(state: GameState) -> void:
 	var active := ensure_budget_state(state)
 	active.targets = ai_targets(state)
+	# L7: a movement line the AI met holds its share through the reversal window.
+	for floor_row: Dictionary in MovementsSim.ai_line_floors(state):
+		if float(active.targets.get(floor_row.id, 0.0)) < float(floor_row.share):
+			active.targets = with_target(active.targets, {}, String(floor_row.id), float(floor_row.share))
 	active.source = "government_ai"
 
 

@@ -28,7 +28,7 @@ func _run() -> void:
 	for value in terms.values():
 		target += float(value)
 	target = clampf(target, 0.05, 0.95)
-	var expected := clampf(state.player.approval + (target - state.player.approval) * 0.05, 0.0, 1.0)
+	var expected := clampf(state.player.approval + (target - state.player.approval) * StabilitySimScript.APPROVAL_RESPONSE, 0.0, 1.0)
 	StabilitySimScript.update_approval(state)
 	t.near(state.player.approval, expected, 1e-12, "update_approval moves toward the sum of its named terms")
 

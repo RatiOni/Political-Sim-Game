@@ -227,6 +227,8 @@ func _check_pan(map: Control, capital: Vector2) -> void:
 	t.equal(map.map_to_local(Vector2.ZERO).y, 0.0, "panning is clamped at the top edge")
 	var ring: PackedVector2Array = map.polygons["vashtera"]
 	t.truth(Geometry2D.is_point_in_polygon(map.map_to_local(capital), ring), "polygons follow the pan")
+	var outline: Array = JSON.parse_string(FileAccess.get_file_as_string(ArdeniaMap.BORDERS_PATH))["outlines"]["vashtera"][0]
+	t.truth(ring[0].distance_to(map.map_to_local(Vector2(outline[0], outline[1]))) < 0.01, "and sit on the outline")
 	map.select_region("karsen")
 	var north: float = map.map_to_local(Vector2.ZERO).y
 	map.select_region("kelvet")

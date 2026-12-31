@@ -28,6 +28,10 @@ const DEFAULTS := {
 	"gameplay/pause_on_situation": false,
 	"gameplay/pause_on_month": false,
 	"gameplay/paper_each_month": false,
+	# Options > Messages, one per advance_day `why` tag (world news uses news/world).
+	"messages/vote": "pause",
+	"messages/situation": "pause",
+	"messages/incident": "pause",
 	"news/touches": "all",
 	"news/world": "shown",
 	"guide/default": true,

@@ -48,7 +48,7 @@ func _run() -> void:
 		and is_equal_approx(saved.get_value("audio", "volume"), 0.5), "audio settings persist")
 	var control := SoundControl.new()
 	root.add_child(control)
-	_check(control.mute_button.button_pressed and control.mute_button.text == "MUTE", "the control reflects mute")
+	_check(control.mute_button.button_pressed and control.mute_button.text == "Mute", "the control reflects mute")
 	ambience.set_muted(false)
 	_check(not control.mute_button.button_pressed and is_equal_approx(control.slider.value, 0.5), "controls follow settings changes")
 	control.slider.value = 0.3

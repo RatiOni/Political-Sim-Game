@@ -30,6 +30,14 @@ var _record := VBoxContainer.new()
 var _explanation := Label.new()
 var _close_button := Button.new()
 var _updating := false
+var _bill_pending := false
+
+
+## A promise button: while it cannot be pressed its hover is plain words, still
+## wrapped and with the terms they use explained.
+class OfferButton extends CellButton:
+	func _make_custom_tooltip(for_text: String) -> Object:
+		return EffectTooltip.make("", for_text, [])
 
 func _init() -> void:
 	name = "DomesticPoliticsDesk"
@@ -91,17 +99,19 @@ func _init() -> void:
 	_record.name = "PoliticalRecord"
 	body.add_child(_record)
 
-## `factions` (the snapshot's party rows) gives each card its party's seats.
-func apply_snapshot(model: Dictionary, factions: Array = []) -> void:
+## `factions` (the snapshot's party rows) gives each card its party's seats;
+## `bill_pending` says whether a favour has a vote to act on.
+func apply_snapshot(model: Dictionary, factions: Array = [], bill_pending := false) -> void:
 	_factions = factions
-	var key := [model, factions].hash()
+	_bill_pending = bill_pending
+	var key := [model, factions, bill_pending].hash()
 	if key == _key:
 		return
 	_key = key
 	var old_region := _selected_id(_region)
 	_model = model.duplicate(true)
 	_close_button.disabled = not (model.get("formation", {}) as Dictionary).is_empty()
-	_close_button.tooltip_text = "Choose the next government before continuing." if _close_button.disabled else "Close politics"
+	_close_button.tooltip_text = "Choose the next government before you carry on." if _close_button.disabled else "Close politics"
 	_updating = true
 	_explanation.text = String(model.get("explanation", ""))
 	_fill_choice(_priority, model.get("priorities", []), String(model.get("priority_bill_id", "")), "Choose a priority")
@@ -116,13 +126,27 @@ func apply_snapshot(model: Dictionary, factions: Array = []) -> void:
 	if promises.is_empty():
 		_promises.add_child(_line("No commitments made."))
 	for row: Dictionary in promises:
-		_promises.add_child(_line("%s — %s: %s (%d months remaining)" % [row.get("counterpart_name", "Counterpart"), String(row.get("status", "open")).capitalize(), row.get("label", ""), int(row.get("months_left", 0))]))
+		var left := int(row.get("months_left", 0))
+		_promises.add_child(_line("%s — %s: %s%s (%d month%s remaining)" % [row.get("counterpart_name", "Counterpart"), String(row.get("status", "open")).capitalize(), row.get("label", ""), promise_progress(row), left, "" if left == 1 else "s"]))
 	_clear(_record)
 	var record: Array = model.get("record", [])
 	if record.is_empty():
 		_record.add_child(_line("No election or promise verdict recorded yet."))
 	for item in record:
 		_record.add_child(_line(String(item)))
+
+## How far an open promise has got, as the ledger counted it at the last close.
+static func promise_progress(row: Dictionary) -> String:
+	if String(row.get("status", "")) != "open":
+		return ""
+	var done := int(row.get("progress", 0))
+	match String(row.get("kind", "")):
+		"campaign":
+			# Only the region brief's campaigns count, not a platform pledge's.
+			return ", %d of %d regional campaigns counted" % [done, int(row.get("threshold", 0))]
+		"budget":
+			return ", %d of %d funded months counted" % [done, DomesticPolitics.REQUIRED_FUNDING_MONTHS]
+	return ""
 
 func _fill_choice(choice: OptionButton, rows: Array, selected_id: String, placeholder: String) -> void:
 	choice.clear()
@@ -150,13 +174,16 @@ func _refresh_campaign() -> void:
 	var id := _selected_id(_region)
 	_campaign.disabled = true
 	_campaign.text = "Choose a region"
-	_campaign.tooltip_text = ""
+	var why := ""
+	var preview: Array = []
 	for row: Dictionary in _model.get("regions", []):
 		if String(row.get("id", "")) == id:
 			_campaign.text = "Campaign in %s — %.0f political capital" % [row.get("name", id), float(row.get("cost", 0.0))]
 			_campaign.disabled = not bool(row.get("enabled", false))
-			_campaign.tooltip_text = String(row.get("reason", ""))
+			why = String(row.get("reason", ""))
+			preview = row.get("effects_preview", [])
 			break
+	EffectTooltip.attach(_campaign, "", why, preview)
 
 func _campaign_pressed() -> void:
 	var id := _selected_id(_region)
@@ -171,7 +198,7 @@ func _refresh_people() -> void:
 	for row: Dictionary in _model.get("counterparts", []):
 		_people.add_child(_person_card(row))
 	if _people.get_child_count() == 0:
-		_people.add_child(_line("No one to bargain with."))
+		_people.add_child(_line("There is nobody to bargain with."))
 
 
 func _person_card(row: Dictionary) -> Control:
@@ -237,21 +264,97 @@ func _person_card(row: Dictionary) -> Control:
 	buttons.name = "Offers"
 	buttons.add_theme_constant_override("separation", 8)
 	for offer: Dictionary in offers:
-		var button := CellButton.new()
+		var button := OfferButton.new()
 		button.name = "Offer_" + String(offer.get("id", ""))
 		button.text = "%s · %.0f PC" % [offer_verb(String(offer.get("kind", ""))), float(offer.get("cost", 0.0))]
 		button.custom_minimum_size = Vector2(0, 28)
 		button.disabled = not bool(offer.get("enabled", false))
-		var why := String(offer.get("reason", ""))
-		button.tooltip_text = "%s.\nKept, it raises their loyalty %d points; broken, it costs %d.%s" % [String(offer.get("label", "")),
-			roundi(DomesticPolitics.KEPT_LOYALTY * 100.0), roundi(-DomesticPolitics.BROKEN_LOYALTY * 100.0), "" if why == "" else "\n" + why]
+		# What keeping and breaking it would do: coloured rows while it can be made,
+		# the same words under the reason while it cannot.
+		var preview: Array = offer.get("effects_preview", [])
+		var words := PackedStringArray([String(offer.get("reason", ""))])
+		if button.disabled:
+			words.append_array(PackedStringArray(preview.map(func(r: Dictionary) -> String: return String(r["text"]))))
+		EffectTooltip.attach(button, String(offer.get("label", "")), "\n".join(words).strip_edges(), preview)
 		var offer_id := String(offer.get("id", ""))
 		button.pressed.connect(func(): action_requested.emit("promise", {"counterpart_id": id, "offer_id": offer_id}))
 		buttons.add_child(button)
 		# Fitted once in the tree, where the game font is known.
 		button.ready.connect(func() -> void: CellFit.fit(button), CONNECT_ONE_SHOT)
 	card.add_child(buttons)
+	if row.get("favours") is Dictionary:
+		card.add_child(_favour_row(String(row.get("wing_id", "")), row["favours"]))
 	return outer
+
+
+## L3: where you stand with this bloc, and the two favour moves on the pending
+## government bill. One line of one height on every bloc card; the refusals are
+## the engine's own.
+func _favour_row(wing_id: String, favours: Dictionary) -> Control:
+	var line := HBoxContainer.new()
+	line.name = "Favours"
+	line.add_theme_constant_override("separation", 8)
+	var where := _sentence_line("FavourState", favour_state(favours), true)
+	where.tooltip_text = favour_why(favours)
+	where.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(where)
+	var ask: Dictionary = favours.get("ask", {})
+	var owed: Variant = favours.get("owed_to_you")
+	# While a government is being formed the engine refuses every move.
+	var forming := not (_model.get("formation", {}) as Dictionary).is_empty()
+	var why := "They owe you nothing."
+	if owed is Dictionary:
+		if owed.get("called_in", false):
+			why = "Already called in on this bill."
+		elif String(owed.get("reason_if_not", "")) != "":
+			why = String(owed["reason_if_not"])
+		else:
+			# With no bill up, the ask's refusal is the engine's "no bill" line.
+			why = "" if _bill_pending else String(ask.get("reason", ""))
+	var ask_why := "" if ask.get("enabled", false) else String(ask.get("reason", ""))
+	if forming:
+		why = "Choose a government first."
+		ask_why = why
+	line.add_child(_favour_button("CallInButton", "Call in favour", why, String(favours.get("call_in_label", "")), "favour_call_in", wing_id))
+	line.add_child(_favour_button("AskButton", String(ask.get("label", "Ask for a favour")), ask_why,
+		"They lean towards the bill, but you owe them, so their loyalty falls %.1f points a month until you repay it.\nIf it is still unpaid after %d months, the favour is broken and their loyalty drops %.0f points more." % [Favours.UNPAID_COST * 100.0, Favours.UNPAID_MONTHS, Favours.BROKEN_COST * 100.0],
+		"favour_ask", wing_id))
+	return line
+
+
+## Disabled with `why` when there is one, else hovering `hint`.
+func _favour_button(node_name: String, text: String, why: String, hint: String, kind: String, wing_id: String) -> CellButton:
+	var button := CellButton.new()
+	button.name = node_name
+	button.text = text
+	button.custom_minimum_size = Vector2(0, 28)
+	button.disabled = why != ""
+	button.tooltip_text = why if why != "" else hint
+	button.pressed.connect(func(): action_requested.emit(kind, {"wing_id": wing_id}))
+	button.ready.connect(func() -> void: CellFit.fit(button), CONNECT_ONE_SHOT)
+	return button
+
+
+## "They owe you since March 1993 · You owe them since May 1993, for this bill".
+static func favour_state(favours: Dictionary) -> String:
+	var parts := PackedStringArray()
+	for spec in [["owed_to_you", ", called in on this bill"], ["you_owe", ", for this bill"]]:
+		var item: Variant = favours.get(spec[0])
+		if item is Dictionary:
+			parts.append("%s since %s%s" % [item.get("heading", ""), item.get("since", ""), spec[1] if item.get("called_in", false) else ""])
+	return "No favour owed." if parts.is_empty() else " · ".join(parts)
+
+
+## The hover on that line: how each favour came about, and what is left to repay.
+static func favour_why(favours: Dictionary) -> String:
+	var lines := PackedStringArray()
+	for key in ["owed_to_you", "you_owe"]:
+		var item: Variant = favours.get(key)
+		if item is Dictionary:
+			var months := int(item.get("months_left", -1))
+			var left := " %d month%s left to repay." % [months, "" if months == 1 else "s"] if months >= 0 else ""
+			lines.append("%s: %s%s" % [item.get("heading", ""), item.get("reason", ""), left])
+	return "No favour owed." if lines.is_empty() else "\n".join(lines)
 
 
 ## The party's own colour for a face, from the snapshot's faction rows.
@@ -347,7 +450,7 @@ func _refresh_formation() -> void:
 	_formation.add_child(_line("%s  Turnout %.1f%%." % [formation.get("count", ""), float(formation.get("turnout", 0.0)) * 100.0]))
 	var options: Array = formation.get("options", [])
 	if options.is_empty():
-		_formation.add_child(_line("No player-led majority is available. Remain in opposition to continue."))
+		_formation.add_child(_line("You cannot lead a majority. Stay in opposition to carry on."))
 	for option: Dictionary in options:
 		var button := Button.new()
 		button.name = "CoalitionOption"

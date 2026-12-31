@@ -45,7 +45,7 @@ func _run() -> void:
 	t.equal(ButtonSkin.ink(primary), UiPalette.TEXT_FAINT, "a disabled primary inks faint")
 	t.truth(ButtonSkin.ink(danger) != UiPalette.BAD, "a danger button at rest is not red")
 	t.equal(ButtonSkin.label_text(pip), "3", "a speed pip draws a bare digit")
-	t.equal(ButtonSkin.label_text(plain), "[ SAVE ]", "a button draws bracketed caps")
+	t.equal(ButtonSkin.label_text(plain), "[ Save ]", "a button draws its words in brackets, in their own case")
 	for b in skinned:
 		t.equal(b.get_combined_minimum_size(), before[b], "%s keeps its size" % b.text)
 	var fired := [false]

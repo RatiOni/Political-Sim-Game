@@ -19,7 +19,6 @@ const PIGEON := Color(0.42, 0.42, 0.46)
 const BUS := Color(0.86, 0.72, 0.32)
 const TRAM := Color(0.66, 0.20, 0.16)
 const PALE := Color(0.88, 0.86, 0.78)
-const STOP_SPACING := 160.0
 
 
 static func draw(l: RegionLife, s: RegionScene, t: float) -> void:
@@ -40,7 +39,6 @@ static func draw(l: RegionLife, s: RegionScene, t: float) -> void:
 	_feeder(l, s, t)
 	_couple(l, s, t)
 	_night_shift(l, s, t)
-	_night_car(l, s, t)
 	_water(l, s, t)
 	RegionLocals.draw(l, s, t)
 	_snowfall(l, s, t)
@@ -80,17 +78,25 @@ static func ember(l: RegionLife, x: float, y: float, k: float) -> void:
 		l.canvas.draw_rect(Rect2(l.origin + Vector2(roundf(x) - 1, roundf(y) - 1) * l.px, Vector2(3, 3) * l.px), Color(1.0, 0.5, 0.2, 0.18), true)
 
 
-## Draws on the far lane (+1) or near lane (-1) between stops: travel, dwell,
-## travel. Returns the vehicle's rear x and whether it is dwelling.
-static func stop_and_go(s: RegionScene, t: float, speed: float, dwell: float, phase: float, length: float) -> Array:
-	var travel := STOP_SPACING / speed
-	var c := travel + dwell
-	var k := floorf((t + phase) / c)
-	var within := fposmod(t + phase, c)
-	var loop := STOP_SPACING * ceilf((s.cols + 80.0) / STOP_SPACING)
-	var along := k * STOP_SPACING + minf(within, travel) * speed
-	var x := fposmod(30.0 - length - 2.0 + along, loop) - 40.0
-	return [x, within > travel]
+## How far a lane has moved by `t`, and whether it is standing. A lane with buses
+## or a tram in it goes from stop to stop and waits behind them; a lane without
+## rolls on.
+static func along(s: RegionScene, lane: int, t: float) -> Array:
+	var stops := not s.bus_slots.is_empty() if lane == 0 else s.trams_run()
+	if not stops:
+		return [t * 22.0 + s.roll(355 + lane) * 160.0, false]
+	var travel := RegionScene.STOPS_APART / (20.0 if lane == 0 else 14.0)
+	var cycle := travel + (4.0 if lane == 0 else 5.0)
+	var u := t + s.roll(350 + lane) * cycle
+	var e := minf(fposmod(u, cycle) / travel, 1.0)
+	return [(floorf(u / cycle) + e * e * (3.0 - 2.0 * e)) * RegionScene.STOPS_APART, e >= 1.0]
+
+
+## The left edge of the vehicle in `slot` of a lane: the far lane runs right,
+## the near one left, and slot 0 halts with its nose at a stop.
+static func lane_x(s: RegionScene, lane: int, t: float, slot: int) -> float:
+	var d := float(along(s, lane, t)[0]) + slot * RegionScene.SLOT
+	return fposmod(74.0 + d if lane == 0 else 116.0 - d, s.road_loop()) - 80.0
 
 
 # --- sky -------------------------------------------------------------------
@@ -103,24 +109,24 @@ static func _sky(l: RegionLife, s: RegionScene, t: float) -> void:
 	var sat := fposmod(t + s.roll(5) * 70.0, 70.0)
 	if sat < 26.0:
 		var k := sat / 26.0
-		l._blk(lerpf(s.cols * 0.2, s.cols * 0.75, k), lerpf(s.horizon * 0.10, s.horizon * 0.40, k), 1, 1, Color(0.85, 0.88, 0.95, 0.75 * a))
+		l._aloft(s, lerpf(s.cols * 0.2, s.cols * 0.75, k), lerpf(s.horizon * 0.10, s.horizon * 0.40, k), Color(0.85, 0.88, 0.95, 0.75 * a))
 	# A night flight: red and green wingtips, a white strobe.
 	var fl := fposmod(t + s.roll(6) * 110.0, 110.0)
 	if fl < 34.0:
 		var px := lerpf(s.cols + 10.0, -10.0, fl / 34.0)
 		var py := s.horizon * 0.28 + sin(fl * 0.05) * 2.0
 		if fposmod(t, 1.2) < 0.6:
-			l._blk(px, py, 1, 1, Color(1, 0.25, 0.2, a))
-			l._blk(px + 3, py, 1, 1, Color(0.3, 1, 0.4, a))
+			l._aloft(s, px, py, Color(1, 0.25, 0.2, a))
+			l._aloft(s, px + 3, py, Color(0.3, 1, 0.4, a))
 		if fposmod(t, 1.7) < 0.12:
-			l._blk(px + 1, py - 1, 1, 1, Color(1, 1, 1, a))
+			l._aloft(s, px + 1, py - 1, Color(1, 1, 1, a))
 	# A shooting star, once every four minutes or so.
 	var sh := fposmod(t + s.roll(7) * 240.0, 240.0)
 	if sh < 0.7:
 		var k := sh / 0.7
 		var head := Vector2(s.cols * (0.2 + s.roll(8) * 0.6), s.horizon * 0.1) + Vector2(-34, 16) * k
 		for i in 7:
-			l._blk(head.x + i * 2.0, head.y - i, 1, 1, Color(1, 1, 0.9, (1.0 - i / 7.0) * (1.0 - k * 0.6) * a))
+			l._aloft(s, head.x + i * 2.0, head.y - i, Color(1, 1, 0.9, (1.0 - i / 7.0) * (1.0 - k * 0.6) * a))
 
 
 static func _snowfall(l: RegionLife, s: RegionScene, t: float) -> void:
@@ -167,13 +173,14 @@ static func _homecoming(l: RegionLife, s: RegionScene, t: float) -> void:
 	var dark := Color(0.05, 0.06, 0.08, minf(1.0, (l.night - 0.25) * 2.5))
 	for i in s.lit_windows.size():
 		var w := s.lit_windows[i]
-		var r := s.roll(w.x, w.y, 5)
-		if r < 0.25:
-			continue
-		var on_at := 17.0 + r * 4.0
-		var off_at := fposmod(22.0 + s.roll(w.x, w.y, 6) * 5.0, 24.0)
-		if not between(l.hour, on_at, off_at):
+		if gone_to_bed(l, s, w):
 			l._blk(w.x - 2, w.y - 3, 4, 6, dark)
+
+
+## Whether nobody is up behind a window at this hour; a quarter never sleep.
+static func gone_to_bed(l: RegionLife, s: RegionScene, w: Vector2i) -> bool:
+	var r := s.roll(w.x, w.y, 5)
+	return r >= 0.25 and not between(l.hour, 17.0 + r * 4.0, fposmod(22.0 + s.roll(w.x, w.y, 6) * 5.0, 24.0))
 
 
 ## A cat on a lit window sill: sits, washes, lies down, goes in, comes back.
@@ -250,10 +257,20 @@ static func _washing(l: RegionLife, s: RegionScene, t: float) -> void:
 
 # --- the street ------------------------------------------------------------
 
+## Open country the map runs a railway through (`ardenia_world.json` routes).
+const RAIL_COUNTRY := ["sela", "lower_kesla", "zavost", "mining_basin"]
+
+
+## Whether a railway runs along the far horizon (`RegionTown.open_country` lays it).
+static func has_line(s: RegionScene) -> bool:
+	return s.id in RAIL_COUNTRY or (s.legacies.has("depot") and s.water_top < 0 and s.river_top < 0)
+
+
 ## A goods or passenger train along the far horizon, every minute and a
-## quarter, in country with open land. Clipped behind the street.
+## quarter, where the map has a line: the regions on the two main lines, and
+## any region once a rail spur is finished there. Clipped behind the street.
 static func _distant_train(l: RegionLife, s: RegionScene, t: float) -> void:
-	if not s.land in [RegionScene.Land.PLAIN, RegionScene.Land.STEPPE, RegionScene.Land.INDUSTRY, RegionScene.Land.FRONTIER, RegionScene.Land.FOOTHILL]:
+	if not has_line(s):
 		return
 	var cyc := fposmod(t + s.roll(340) * 75.0, 75.0)
 	if cyc > 40.0:
@@ -261,13 +278,20 @@ static func _distant_train(l: RegionLife, s: RegionScene, t: float) -> void:
 	var x := lerpf(-90.0, s.cols + 10.0, cyc / 40.0)
 	var y := float(s.horizon) - 1.0
 	var body := Color(0.10, 0.10, 0.12)
-	l._behind(s, x + 72, y - 5, 12, 5, body)
-	l._behind(s, x + 80, y - 7, 2, 2, body)
+	l._far_off(s, x + 72, y - 5, 12, 4, body)
+	for wheel: float in [73.0, 76.0, 80.0, 82.0]:
+		l._far_off(s, x + wheel, y - 1, 1, 1, body)
+	l._far_off(s, x + 80, y - 7, 2, 2, body)
 	for car in 6:
-		l._behind(s, x + car * 12.0, y - 4, 11, 4, body.lightened(0.05))
+		l._far_off(s, x + car * 12.0, y - 4, 11, 3, body.lightened(0.05))
+		for wheel: float in [1.0, 3.0, 7.0, 9.0]:
+			l._far_off(s, x + car * 12.0 + wheel, y - 1, 1, 1, body)
 		if l.night > 0.4 and car % 2 == 0:
 			for k in 3:
-				l._behind(s, x + car * 12.0 + 2 + k * 3, y - 3, 1, 1, Color(1, 0.8, 0.45, 0.8))
+				l._far_off(s, x + car * 12.0 + 2 + k * 3, y - 3, 1, 1, Color(1, 0.8, 0.45, 0.8))
+	var stack := clampi(int(x) + 81, 0, s.cols - 1)
+	if x + 81.0 < 0.0 or x + 81.0 >= s.cols or not s.near_land.is_empty() and s.near_land[stack] == 1:   # row 0 of the band: something tall stands there
+		return
 	for i in 5:
 		var age := fposmod(t * 0.5 + i / 5.0, 1.0)
 		l.canvas.draw_circle(l.origin + Vector2(x + 81 - age * 22.0, y - 8 - age * 10.0) * l.px, (1.0 + age * 3.0) * l.px, Color(0.6, 0.6, 0.62, 0.25 * (1.0 - age)))
@@ -287,22 +311,21 @@ static func _steam(l: RegionLife, s: RegionScene, t: float) -> void:
 ## Buses work the far lane and trams the near rails, each stopping at the
 ## stops: travel, dwell, travel. Waiting passengers board while it stands.
 static func _transit(l: RegionLife, s: RegionScene, t: float) -> void:
-	if s.stops.is_empty() or s.trouble > 0.65:
+	if s.stops.is_empty() or s.trouble > RegionScene.BARRICADE:
 		return
-	var buses := 1 + int(s.population * s.development * 2.0)
-	for i in buses:
-		var r: Array = stop_and_go(s, t, 20.0, 4.0, i * 13.0 + s.roll(i, 350) * 9.0, 34.0)
-		var x: float = r[0]
+	var at_stop := bool(along(s, 0, t)[1])
+	for slot in s.bus_slots:
+		var x := lane_x(s, 0, t, slot)
 		var y := float(s.road_top + 3)
 		l._blk(x, y - 6, 34, 10, BUS)
 		l._blk(x, y + 2, 34, 2, BUS.darkened(0.35))
 		for wx in range(2, 31, 4):
-			var lit := Color(1.0, 0.86, 0.55, 0.95) if l.night > 0.4 else Color(0.20, 0.26, 0.30)
+			var lit := RegionLife.CABIN_LIT if l.night > 0.4 else Color(0.20, 0.26, 0.30)
 			l._blk(x + wx, y - 5, 3, 3, lit)
 		l._blk(x + 33, y - 1, 1, 2, Color(1.0, 0.92, 0.7))
 		for wx in [x + 4.0, x + 26.0]:
 			l._blk(wx, y + 3, 3, 3, Color(0.04, 0.04, 0.05))
-		if bool(r[1]):
+		if at_stop:
 			l._blk(x + 30, y - 4, 2, 7, Color(0.12, 0.12, 0.14))   # the door open
 	for sx in s.stops:
 		var waiting := 1 + int(s.roll(sx, 351) * 3.0)
@@ -311,16 +334,15 @@ static func _transit(l: RegionLife, s: RegionScene, t: float) -> void:
 			if board > 0.85 and k > 0:
 				continue
 			figure(l, sx - 4.0 - k * 4.0, float(s.ground + 3), RegionLife.COATS[(sx + k) % RegionLife.COATS.size()])
-	if s.tram():
-		var r: Array = stop_and_go(s, t, 14.0, 5.0, 40.0 + s.roll(353) * 9.0, 60.0)
-		var x := s.cols - float(r[0]) - 60.0
+	if s.trams_run():
+		var x := lane_x(s, 1, t, 0)
 		var y := float(s.road_top + 3 + int(s.road_h * 0.45))
 		for car in 2:
 			var cx := x + car * 31.0
 			l._blk(cx, y - 7, 30, 9, TRAM)
 			l._blk(cx, y - 7, 30, 2, PALE)
 			for wx in range(2, 27, 5):
-				l._blk(cx + wx, y - 4, 3, 3, Color(1.0, 0.86, 0.55, 0.9) if l.night > 0.4 else Color(0.20, 0.26, 0.30))
+				l._blk(cx + wx, y - 4, 3, 3, RegionLife.CABIN_LIT if l.night > 0.4 else Color(0.20, 0.26, 0.30))
 			l._blk(cx + 3, y + 2, 3, 2, Color(0.04, 0.04, 0.05))
 			l._blk(cx + 24, y + 2, 3, 2, Color(0.04, 0.04, 0.05))
 		var pole := x + 20.0
@@ -436,7 +458,7 @@ static func _night_shift(l: RegionLife, s: RegionScene, t: float) -> void:
 	if l.night < 0.5 or not s.works_running:
 		return
 	var gate := -1.0
-	if s.landmark == "works":
+	if s.landmark in ["works", "headframe"]:
 		gate = s.landmark_x - 74.0
 	else:
 		for b in s.buildings:
@@ -451,24 +473,6 @@ static func _night_shift(l: RegionLife, s: RegionScene, t: float) -> void:
 	l._blk(gate - 1, foot - 11, 4, 1, Color(0.85, 0.55, 0.12))   # hard hat
 
 
-## Now and then a late car, headlights throwing light down the road.
-static func _night_car(l: RegionLife, s: RegionScene, t: float) -> void:
-	if l.night < 0.6:
-		return
-	var cyc := fposmod(t, 23.0)
-	if cyc > 9.0:
-		return
-	var x := lerpf(s.cols + 20.0, -40.0, cyc / 9.0)
-	var y := float(s.road_top + 3 + int(s.road_h * 0.45))
-	l._blk(x, y, 16, 5, Color(0.12, 0.13, 0.16))
-	l._blk(x + 4, y - 3, 8, 3, Color(0.16, 0.17, 0.20))
-	l._blk(x, y + 1, 1, 2, Color(1.0, 0.95, 0.75))
-	for k in 4:
-		var w := 6.0 + k * 3.0
-		l.canvas.draw_rect(Rect2(l.origin + Vector2(roundf(x - w - k * 4.0), roundf(y + 1 - k * 0.5)) * l.px, Vector2(w, 2 + k) * l.px), Color(1.0, 0.9, 0.6, 0.12 - k * 0.025), true)
-	l._blk(x + 15, y + 1, 1, 2, Color(1.0, 0.2, 0.15))
-
-
 # --- water -----------------------------------------------------------------
 
 ## A ferry crossing with lit cabins and a wake, wakes behind the small boats,
@@ -478,9 +482,10 @@ static func _water(l: RegionLife, s: RegionScene, t: float) -> void:
 		return
 	var depth := float(s.h - s.water_top)
 	var cyc := fposmod(t + s.roll(410) * 60.0, 60.0)
-	if cyc < 45.0:
+	if cyc < 45.0 and not s.river_taken and s.land in [RegionScene.Land.BASIN, RegionScene.Land.TRADE]:   # the river at the capital, and the port
 		var x := lerpf(-50.0, s.cols + 10.0, cyc / 45.0)
-		var y := s.water_top + depth * 0.62
+		# In the port it keeps outside the boats tied up along the quay.
+		var y := s.water_top + (maxf(depth * 0.62, depth - 8.0) if s.land == RegionScene.Land.TRADE else depth * 0.62)
 		l._blk(x, y, 40, 4, Color(0.80, 0.78, 0.72))
 		l._blk(x + 2, y + 4, 36, 1, Color(0.40, 0.12, 0.10))
 		l._blk(x + 8, y - 4, 24, 4, Color(0.70, 0.68, 0.62))
@@ -493,10 +498,11 @@ static func _water(l: RegionLife, s: RegionScene, t: float) -> void:
 			l._blk(x - 2 - k * 3.0, y + 5 + k * 0.4, 2, 1, Color(0.8, 0.85, 0.9, a))
 		if cyc < 2.0:
 			l.canvas.draw_circle(l.origin + Vector2(x + 24, y - 11 - cyc * 4.0) * l.px, (1.0 + cyc) * l.px, Color(0.9, 0.9, 0.9, 0.4))   # the horn
-	for b in s.boats:
-		var bx := fposmod(float(b["x"]) + t * 1.5, s.cols + 40.0) - 20.0
+	for i in s.boats.size():
+		var at := RegionLife.boat_at(s, i, t)
+		var stern := at.x - 2.0 if at.y > 0.0 else at.x + float(s.boats[i]["w"]) + 1.0
 		for k in 6:
-			l._blk(bx - 2 - k * 2.0, s.water_top + depth * 0.45 + 3, 1, 1, Color(0.8, 0.85, 0.9, 0.25 * (1.0 - k / 6.0)))
+			l._blk(stern - k * 2.0 * at.y, s.water_top + depth * 0.45 + 3, 1, 1, Color(0.8, 0.85, 0.9, 0.25 * (1.0 - k / 6.0)))
 	# The fisherman.
 	var fx := s.cols * (0.62 + s.roll(420) * 0.2)
 	var quay := float(s.water_top)

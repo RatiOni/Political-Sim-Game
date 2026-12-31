@@ -42,13 +42,13 @@ func ink() -> Color:
 
 
 func label_text() -> String:
-	return "[ %s ]" % text.to_upper()
+	return "[ %s ]" % text
 
 
 ## What to draw when label_text() is wider than the control: never a glyph cut
 ## in half. Buttons keep their brackets and end in an ellipsis.
 func fitted_text(font: Font, px: int, avail: float) -> String:
-	var inner := text.to_upper()
+	var inner := text
 	while inner.length() > 0:
 		inner = inner.substr(0, inner.length() - 1).strip_edges()
 		var s := "[ %s…]" % inner

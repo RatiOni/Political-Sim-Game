@@ -14,7 +14,7 @@ static func resolve(state: GameState, event_id: String, option_id: String) -> Di
 	var option := EventsSim.option_by_id(event, option_id)
 	if option.is_empty():
 		return _error("That is not one of the choices.")
-	var reason := option_reason(state, option, situation.target_country_id, event)
+	var reason := option_reason(state, option, situation.target_country_id, event, situation.subject)
 	if reason != "":
 		return _error(reason)
 	EventsSim.charge_answer(state, event, option)
@@ -26,10 +26,15 @@ static func resolve(state: GameState, event_id: String, option_id: String) -> Di
 	return {"ok": true, "message": message}
 
 
-static func option_reason(state: GameState, option: Dictionary, target := "", event: Dictionary = {}) -> String:
+static func option_reason(state: GameState, option: Dictionary, target := "", event: Dictionary = {}, subject: Dictionary = {}) -> String:
 	var gate := EventsSim.gate_reason(state, option, target)
 	if gate != "":
 		return gate
+	# L7: a movement that cannot be championed disables the option, so its cost is never charged.
+	if str(option.get("on_apply", "")) == "movement_champion":
+		gate = MovementsSim.champion_reason(state, str(subject.get("movement_id", "")))
+		if gate != "":
+			return gate
 	var cost := EventsSim.option_cost(option)
 	if EventsSim.answer_currency(event) == "pc" and state.player.political_capital < cost:
 		return "Requires %.0f political capital." % cost
@@ -46,7 +51,7 @@ static func read_model(state: GameState) -> Array:
 			continue
 		var options: Array = []
 		for option in event.get("options", []):
-			var reason := option_reason(state, option, situation.target_country_id, event)
+			var reason := option_reason(state, option, situation.target_country_id, event, situation.subject)
 			var currency := EventsSim.answer_currency(event)
 			var row := {
 				"id": String(option.get("id", "")),
@@ -59,6 +64,8 @@ static func read_model(state: GameState) -> Array:
 				"preview": OptionPreview.lines(state, option, situation.target_country_id, event, situation.subject),
 				"effects_preview": OptionPreview.rows(state, option, situation.target_country_id, event, situation.subject),
 			}
+			if RegionDecisions.opens_record(str(option.get("on_apply", ""))):
+				row["record_rule"] = Trail.record_rule()
 			if currency == "ministry":
 				row["portfolio"] = EventsSim.FOREIGN_PORTFOLIO
 				row["added_load"] = EventsSim.option_load(event, option)

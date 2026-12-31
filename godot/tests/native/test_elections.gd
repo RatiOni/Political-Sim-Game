@@ -207,7 +207,7 @@ func _test_the_election_is_reported(t) -> void:
 	state.turn = Elections.TERM_MONTHS - 1
 	NativeGameScript.close_month(state)
 	var winner: Faction = _faction(state, state.ruling_faction_id)
-	t.truth(String(state.front_page["lead"]["headline"]).contains(winner.name.to_upper()), "the election leads the paper")
+	t.truth(String(state.front_page["lead"]["headline"]).contains(winner.name), "the election leads the paper")
 	t.truth(state.monthly_digest.any(func(l: String) -> bool: return l.begins_with("GENERAL ELECTION")), "the report carries the result")
 	t.truth(state.monthly_digest.any(func(l: String) -> bool: return l.begins_with("Regions:") and l.contains("Vashtera")),
 		"and a line of regional results")

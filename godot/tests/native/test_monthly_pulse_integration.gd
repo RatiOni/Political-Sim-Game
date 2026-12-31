@@ -90,6 +90,7 @@ static func _run_reference_rollover(state: GameState) -> void:
 	SecuritySim.after_economy(state)
 	RegionsSimScript.simulate(state)
 	HouseholdsSimScript.simulate(state)
+	MovementsSim.monthly(state)
 	CabinetSim.monthly(state)
 	var domestic_notes := DomesticPolitics.monthly(state)
 	var trail_notes := Trail.monthly(state)
@@ -136,6 +137,7 @@ static func _run_reference_rollover(state: GameState) -> void:
 	# The close's last two steps: the cause ledger opens arrivals (L1), bloc leaders retune (L2).
 	CauseLedger.sync(state)
 	BlocLeaders.update(state)
+	ReplayRecord.record(state)  # then the replay's record of the month
 	if not formation_pending:
 		NativeGameScript.run_beats(state)
 

@@ -3,6 +3,10 @@ extends SceneTree
 const TestSupportScript = preload("res://scripts/native/testing/test_support.gd")
 const AppHarness = preload("res://tests/ui/app_harness.gd")
 
+
+class Held extends Control:
+	signal finished
+
 const REPORT := {"turn": 48, "year": 1997, "role": "government", "grade": "B", "score": 0.62,
 	"headline": "A government that held its ground",
 	"reasons": ["Approval ended above an ordinary government's.", "Households were steadier than most.", "Stability held."]}
@@ -147,5 +151,16 @@ func _run() -> void:
 		t.truth(window.encloses((ending.find_child("ContinueButton", true, false) as Control).get_global_rect()), "%d: Continue is still on screen (%s)" % [size.y, (ending.find_child("ContinueButton", true, false) as Control).get_global_rect()])
 		ending.queue_free()
 		await h.frames(2)
+
+	# A verdict that falls due under a moment opens when it ends, not a day later.
+	var held := Held.new()
+	app._stage.show_moment(held)
+	await h.frames(2)
+	app.apply_snapshot(app.snapshot.merged({"latest_term_report": REPORT.merged({"turn": 96}, true), "term_reports": [REPORT]}, true))
+	await h.frames(2)
+	t.truth(not _overlays().any(func(n: Node) -> bool: return n is TermReport), "a verdict waits behind a moment")
+	held.finished.emit()
+	await h.frames(4)
+	t.truth(_overlays().any(func(n: Node) -> bool: return n is TermReport), "and opens when the moment ends")
 	h.finish()
 	quit(t.finish())

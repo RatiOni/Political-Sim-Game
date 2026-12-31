@@ -1,6 +1,6 @@
 extends SceneTree
 
-## At 1280x720 the Situation desk must show the deadline
+## Event audit: at 1280x720 the Situation desk must show the deadline
 ## and what happens if you do nothing in a fixed block with every effect,
 ## the first option whole on screen and the rest (verb, cost
 ## and main trade-off) in the options' scroll. Real events: Vetrenka's
@@ -41,21 +41,21 @@ func _run() -> void:
 	# The lapse block: the default's name on its own
 	# line, then every effect, at both sizes; the schemer hint short at 720.
 	var five := {"label": "Refuse", "preview": ["Growth -0.1 pts", "Krasova relations -5", "c", "d", "e"]}
-	t.equal(app.situation_lapse(five, true), "Refuse.\nGrowth -0.1 pts · Krasova relations -5 · c · d · e", "at 720 the block keeps every effect")
-	t.equal(app.situation_lapse(five, false), "Refuse.\nGrowth -0.1 pts · Krasova relations -5 · c · d · e", "and at 1080")
-	t.equal(app.situation_lapse({"label": "Decline", "preview": [], "description": "Turn the offer down."}, true), "Decline.\nTurn the offer down.", "no effects: the description")
+	t.equal(app.situation_lapse(five, true), "If you do nothing, your answer is \"Refuse\".\nGrowth -0.1 pts · Krasova relations -5 · c · d · e", "at 720 the block keeps every effect")
+	t.equal(app.situation_lapse(five, false), "If you do nothing, your answer is \"Refuse\".\nGrowth -0.1 pts · Krasova relations -5 · c · d · e", "and at 1080")
+	t.equal(app.situation_lapse({"label": "Decline", "preview": [], "description": "Turn the offer down."}, true), "If you do nothing, your answer is \"Decline\".\nTurn the offer down.", "no effects: the description")
 	var sure := {"label": "Let it play out", "preview": ["The minister is not finished. Expect to hear from them again in 12 months."]}
-	t.equal(app.situation_lapse(sure, true), "Let it play out.\nThe minister returns in 12 months.", "the schemer hint is short at 720")
+	t.equal(app.situation_lapse(sure, true), "If you do nothing, your answer is \"Let it play out\".\nThe minister returns in 12 months.", "the schemer hint is short at 720")
 	t.truth(app.situation_lapse(sure, false).contains("not finished"), "and whole at 1080")
 	var maybe := {"label": "Let it play out", "preview": ["The minister may not be finished. You could hear from them again in 1 month."]}
-	t.equal(app.situation_lapse(maybe, true), "Let it play out.\nMinister may return in 1 month.", "the uncertain hint too")
-	# Good effects green, bad red, neutral in the line's colour; signs kept.
+	t.equal(app.situation_lapse(maybe, true), "If you do nothing, your answer is \"Let it play out\".\nMinister may return in 1 month.", "the uncertain hint too")
+	# Item 2: good effects green, bad red, neutral in the line's colour; signs kept.
 	t.truth(EffectText.part_code({"text": "Growth +0.5 pts", "tone": 1}) == "[color=#%s]Growth +0.5 pts[/color]" % UiPalette.GOOD.to_html(false), "a good effect is green")
 	t.truth(EffectText.part_code({"text": "Debt +1.0% of GDP", "tone": -1}).contains(UiPalette.BAD.to_html(false)), "a bad one red")
 	t.equal(EffectText.part_code({"text": "Follow-up", "tone": 0}), "Follow-up", "a neutral one plain")
 	t.equal(EffectText.part_code({"text": "[x]", "tone": 0}), "[lb]x]", "brackets in a line are not read as markup")
 	var toned := {"label": "Refuse", "preview": ["Growth -0.1 pts", "Krasova relations +5"], "effects_preview": [{"text": "Growth -0.1 pts", "tone": -1}, {"text": "Krasova relations +5", "tone": 1}]}
-	t.equal(app.situation_lapse_parts(toned, false), {"head": "Refuse.\n", "parts": [{"text": "Growth -0.1 pts", "tone": -1}, {"text": "Krasova relations +5", "tone": 1}]}, "the lapse block takes the engine's tones")
+	t.equal(app.situation_lapse_parts(toned, false), {"head": "If you do nothing, your answer is \"Refuse\".\n", "parts": [{"text": "Growth -0.1 pts", "tone": -1}, {"text": "Krasova relations +5", "tone": 1}]}, "the lapse block takes the engine's tones")
 	t.equal(app.situation_trade_off_parts(toned), [{"text": "Growth -0.1 pts", "tone": -1}, {"text": "Krasova relations +5", "tone": 1}], "and so does the trade-off line")
 	t.equal(app.situation_trade_off_parts({"label": "Wait", "preview": [], "description": "Say nothing."}), [{"text": "Say nothing.", "tone": 0}], "a line without effects is plain")
 	var game: Node = root.get_node("NativeGame")
@@ -88,7 +88,10 @@ func _run() -> void:
 				if option.get("is_default", false):
 					default_label = String(option["label"])
 			t.truth(_on_screen(panel.find_child("SituationMeta", true, false)) and String(panel.find_child("SituationMeta", true, false).text).contains("within"), "%s: the deadline is on screen" % tag)
-			t.truth(_on_screen(lapse) and lapse.plain().begins_with("If you do nothing: %s" % default_label), "%s: and what doing nothing means (%s)" % [tag, lapse.plain()])
+			t.truth(_on_screen(lapse) and lapse.plain().begins_with("If you do nothing, your answer is \"%s\"." % default_label), "%s: and what doing nothing means (%s)" % [tag, lapse.plain()])
+			var title: Label = panel.find_child("SituationTitle", true, false)
+			t.truth(_on_screen(title) and title.text == String(row["title"]) and title.get_theme_font_size("font_size") > 20, "%s: the story's name heads the screen" % tag)
+			t.truth(lapse.get_global_rect().position.y >= (panel.find_child("SituationScroll", true, false) as Control).get_global_rect().end.y, "%s: under the answers" % tag)
 			var font := lapse.get_theme_font("normal_font")
 			var px := lapse.get_theme_font_size("normal_font_size")
 			var head := lapse.plain().get_slice("\n", 0)

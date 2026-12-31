@@ -57,7 +57,16 @@ func _run() -> void:
 				apart = apart and not (boxes[i] as Rect2).intersects(boxes[j])
 		t.truth(apart, "no two names overprint at %s (%d named)" % [panel, boxes.size()])
 		if panel == Vector2(1260, 650):
-			t.truth(world.named.size() >= 25, "at the dashboard's size nearly every country is named (%d)" % world.named.size())
+			# At the dashboard's size every country is named, and the two that
+			# had no name until the map was zoomed in,
+			# Vetrenka and Solheim, keep theirs, and their neighbours theirs.
+			var unnamed := world._ids.filter(func(id: String) -> bool: return not world.named.has(id))
+			t.equal(unnamed, [] as Array[String], "every country is named at the fit view")
+			for _step in 8:
+				for id in ["borynia", "veldoria", "vetrenka", "ardenia", "solheim", "valcourt"]:
+					t.truth(world.named.has(id), "%s is named at zoom %.2f" % [id, world._zoom])
+				world.zoom_at(panel / 2.0, 1.25)
+				await _frames(2)
 		world.queue_free()
 		await _frames(1)
 

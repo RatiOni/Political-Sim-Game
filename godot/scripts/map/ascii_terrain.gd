@@ -13,9 +13,11 @@ const REFRESH_SECONDS := 0.2
 ## Every glyph is drawn at exactly this many screen pixels, whatever the
 ## zoom: crisp, legible characters, with more of them as the map grows.
 const GLYPH_PX := Vector2(6, 8)
-## Tiles of mirrored, dimmed surroundings drawn around the grid so a panel
-## wider than the map shows more sea and frontier instead of empty bands.
+## Tiles of the real country round the grid (SURROUNDS), drawn dimmed so a
+## panel wider than the map shows what lies there instead of empty bands.
 const PAD := Vector2i(96, 48)
+## Terrain kind per tile of the grid and PAD (tools/build_lorvaury.gd).
+const SURROUNDS := "res://data/map/baked/surrounds.png"
 ## Pixel art first: each sprite pixel is this many
 ## glyph pixels on screen, so the map reads as chunky pixel art.
 const PIXEL_SCALE := 2.0
@@ -70,27 +72,23 @@ func build(map: ArdeniaMap, tiles: Dictionary) -> void:
 	var kinds: PackedByteArray = tiles["kinds"]
 	var variants: PackedByteArray = tiles["variants"]
 	var grid := TileBaker.GRID
-	var home_count := map._geo.region_ids.size() if map._geo != null else MapBaker.FOREIGN_REGION
+	var around := (load(SURROUNDS) as Texture2D).get_image()
 	_base = Image.create_empty(grid.x + PAD.x * 2, grid.y + PAD.y * 2, false, Image.FORMAT_RGBA8)
 	for y in _base.get_height():
 		for x in _base.get_width():
-			# Outside the grid, mirror it back in; Ardenia's own land never
-			# repeats, so mirrored home cells are drawn as foreign ground.
-			var sx := _reflect(x - PAD.x, grid.x)
-			var sy := _reflect(y - PAD.y, grid.y)
-			var i := sy * grid.x + sx
-			var region := TileBaker.region_at_tile(tiles, Vector2i(sx, sy))
-			var inside := x - PAD.x == sx and y - PAD.y == sy
-			var home := region != MapBaker.FOREIGN_REGION and (inside or region >= home_count)
-			var kind := kinds[i]
-			if not inside and (kind == MapDetails.KIND_FARM or kind == MapDetails.KIND_FALLOW):
-				# Mirrored fields would read as stray stripes beyond the frontier.
-				kind = MapDetails.KIND_GRASS
-			if x < PAD.x:
-				# The only sea is west: open water all the way out.
-				kind = 0
-				home = true
-			_base.set_pixel(x, y, Color8(kind, (variants[i] * 64 + TileBaker.cell_hash(Vector2i(sx, sy))) % 256, 0, 255 if home else 0))
+			var cell := Vector2i(x, y) - PAD
+			var kind := around.get_pixel(x, y).r8
+			var home := kind <= MapDetails.KIND_SHALLOWS
+			var variant := 0
+			if TileBaker.in_grid(cell):
+				# The grid keeps its own land; only the depth of its water
+				# comes from what lies past the frame.
+				var i := cell.y * grid.x + cell.x
+				if not home or kinds[i] > MapDetails.KIND_SHALLOWS:
+					kind = kinds[i]
+				home = TileBaker.region_at_tile(tiles, cell) != MapBaker.FOREIGN_REGION
+				variant = variants[i] * 64
+			_base.set_pixel(x, y, Color8(kind, (variant + TileBaker.cell_hash(cell)) % 256, 0, 255 if home else 0))
 	MapDetails.dress(_base, tiles, PAD)
 	var mat := material as ShaderMaterial
 	mat.set_shader_parameter("domestic_relief", true)
@@ -237,14 +235,6 @@ static func _mark(image: Image, cell: Vector2i, code: int) -> void:
 			code = 0
 	c.b8 = code
 	image.set_pixelv(at, c)
-
-
-static func _reflect(v: int, n: int) -> int:
-	if v < 0:
-		v = -v - 1
-	if v >= n:
-		v = 2 * n - v - 1
-	return clampi(v, 0, n - 1)
 
 
 ## The pixel look on any terrain material: sprites on land, glyph waves left

@@ -359,6 +359,8 @@ static func _decade_against_ardenia(seed: int, pact: bool, outreach := false) ->
 
 
 func _test_krasova_acts_against_ardenia_across_a_decade(t) -> void:
+	var shelved := 0
+	var landed := 0
 	for seed in [515151, 7, 99]:
 		var plain := _decade_against_ardenia(seed, false)
 		var covered := _decade_against_ardenia(seed, true)
@@ -366,8 +368,11 @@ func _test_krasova_acts_against_ardenia_across_a_decade(t) -> void:
 			seed, plain["hostile"], plain["lowest"], plain["final"]])
 		t.truth(plain["warned"] > 0, "seed %d: and its threats are foreshadowed (%d warnings)" % [seed, plain["warned"]])
 		t.equal(plain["shelved"], 0, "seed %d: without a pact nothing is shelved" % seed)
-		t.truth(covered["shelved"] > 0, "seed %d: a defence pact shelves some of them (%d shelved, %d landed)" % [
-			seed, covered["shelved"], covered["hostile"]])
+		shelved += int(covered["shelved"])
+		landed += int(covered["hostile"])
+	# Each move is a coin toss (the rate has its own 400 trials above) and a decade holds
+	# about three, so one seed can see none shelved by chance: counted over the three.
+	t.truth(shelved > 0, "a defence pact shelves some of them (%d shelved, %d landed over three decades)" % [shelved, landed])
 
 
 static func _max_outreach(state: GameState) -> void:

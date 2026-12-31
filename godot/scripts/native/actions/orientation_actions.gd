@@ -96,9 +96,9 @@ static func consent_reason(state: GameState, verb: String, country_id: String) -
 		return ""
 	var in_union: bool = country_id in state.foreign.members.get("union", [])
 	if verb in ["impose_sanctions", "condemn"] and in_union:
-		return "The Union withholds its consent: you cannot turn on a fellow member."
+		return "The Union will not consent to you turning on a fellow member."
 	if verb == "defense_pact" and not in_union:
-		return "The Union withholds its consent to a defence pact outside the bloc."
+		return "The Union will not consent to a defence pact outside the bloc."
 	return ""
 
 
@@ -107,7 +107,7 @@ static func _standing_reason(state: GameState, verb: String) -> String:
 	match verb:
 		"isf_renegotiate":
 			if not bool(f.isf.get("suspended", false)):
-				return "The ISF programme is not suspended; there is nothing to renegotiate."
+				return "There is nothing to renegotiate, since the ISF programme is not suspended."
 		"union_leave":
 			if not f.reached.has("union_observer"):
 				return "Ardenia is not part of the Union."
@@ -124,10 +124,10 @@ static func _condition_reason(state: GameState, verb: String) -> String:
 			if not f.reached.has("concert_application"):
 				return "Apply for association first."
 			if f.western_qualifying_months < QUALIFYING_MONTHS_FOR_AGREEMENT:
-				return "The Concert wants %d months of budget discipline; Ardenia has %d." % [
+				return "The Concert wants %d months of budget discipline and Ardenia has managed %d." % [
 					QUALIFYING_MONTHS_FOR_AGREEMENT, f.western_qualifying_months]
 			if not OrientationSim.bank_independent(state):
-				return "The Concert requires an independent central bank."
+				return "The Concert insists on an independent central bank."
 		"meridian_guarantee":
 			if not f.reached.has("meridian_partnership"):
 				return "Join the Meridian partnership first."
@@ -136,7 +136,7 @@ static func _condition_reason(state: GameState, verb: String) -> String:
 				return "The partnership must run %d months before a guarantee (%d so far)." % [
 					PARTNERSHIP_MONTHS_FOR_GUARANTEE, held]
 			if not ForeignSim.vetrenka_resolved(state):
-				return "Meridian will not guarantee a country with an active territorial dispute."
+				return "Meridian will not give a guarantee to a country with a live territorial dispute."
 		"union_observer":
 			if f.union_left_turn >= 0 and state.turn - f.union_left_turn < UNION_REJOIN_MONTHS:
 				return "Krasova will not readmit Ardenia for %d more months." % [
@@ -214,7 +214,7 @@ static func _renegotiate(state: GameState) -> String:
 	isf["suspended"] = false
 	OrientationSim.release_tranche(state, "ISF disbursement after renegotiation")
 	var targets := OrientationSim.isf_targets(state)
-	return "The ISF agrees new terms and releases the held tranche. From the next review it wants a deficit under %.1f%% and inflation under %.1f%%." % [
+	return "The ISF has agreed new terms and released the tranche it was holding. From the next review on, it wants the deficit under %.1f%% and inflation under %.1f%%." % [
 		float(targets["deficit"]) * 100.0, float(targets["inflation"]) * 100.0]
 
 
@@ -226,7 +226,7 @@ static func _leave_union(state: GameState) -> String:
 	f.union_left_turn = state.turn
 	if not was_member:
 		DiplomacySim.shift(state, "krasova", OBSERVER_EXIT_COST, "Ardenia gave up its Union seat.")
-		return "Ardenia gives up its observer seat in the Krasovan Economic Union. Krasova notes the date."
+		return "Ardenia is giving up its observer seat in the Krasovan Economic Union, and Krasova makes a note of the date."
 	state.modifiers = state.modifiers.filter(func(m: Modifier) -> bool: return m.source_id != "union_member")
 	state.stability_value = maxf(0.0, state.stability_value - EXIT_STABILITY_COST)
 	var shock := OrientationSim.timed_modifier("union_exit_%d" % state.turn, "Union exit", "gdp_growth",
@@ -234,7 +234,7 @@ static func _leave_union(state: GameState) -> String:
 	shock.decay_duration = EXIT_GROWTH_DECAY
 	state.modifiers.append(shock)
 	DiplomacySim.shift(state, "krasova", EXIT_RELATIONS_COST, "Ardenia walked out of the Union.")
-	return "Ardenia walks out of the Krasovan Economic Union. Tariffs return overnight, and Krasova calls it betrayal."
+	return "Ardenia has walked out of the Krasovan Economic Union. The tariffs are back overnight, and Krasova is calling it betrayal."
 
 
 static func memberships(state: GameState) -> Dictionary:

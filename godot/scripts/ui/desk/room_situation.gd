@@ -20,39 +20,36 @@ const ROWS := [[260.0, 0.72], [312.0, 0.96], [376.0, 1.24]]
 const BOARDS := [Rect2(12, 66, 130, 152), Rect2(498, 66, 130, 152)]
 const CLOCK := Vector2(78, 44)
 
-const GLASS := Color(0.09, 0.12, 0.20)
-const GRID := Color(0.18, 0.24, 0.34)
+## A crisis room under the ministry: petrol-green panelling, a brown carpet, the
+## screens the only bright things in it. No window, so no day or night.
+const WALL := Color(0.36, 0.52, 0.54)
+const PANELLING := Color(0.20, 0.34, 0.36)
+const CARPET := Color(0.34, 0.24, 0.19)
+const SHADOW := Color(0.07, 0.11, 0.12)
+const UNLIT := Color(0.12, 0.18, 0.20)
+const GLASS := Color(0.07, 0.14, 0.26)
+const GRID := Color(0.16, 0.28, 0.42)
 const TRACE := Color(0.88, 0.85, 0.74)
-const CONSOLE := Color(0.22, 0.23, 0.25)
+const CONSOLE := Color(0.56, 0.54, 0.46)
 const SCREEN_GLOW := Color(0.22, 0.32, 0.46)
 const UNIFORMS := [Color(0.50, 0.46, 0.36), Color(0.66, 0.64, 0.58), Color(0.36, 0.38, 0.27), Color(0.56, 0.50, 0.38)]
-const LAND := Color(0.12, 0.17, 0.28)
+const LAND := Color(0.14, 0.34, 0.36)
 
-## The country's silhouette, normalised to the screen's map area.
+## The country as the map draws it: the national border (`baked/borders.json`),
+## the Kesla, the Vetrenka ceasefire line and the twelve towns
+## (`ardenia_world.json`), each normalised to the border's own box.
 const OUTLINE := [
-	Vector2(0.04, 0.50), Vector2(0.12, 0.30), Vector2(0.10, 0.16), Vector2(0.24, 0.10),
-	Vector2(0.32, 0.20), Vector2(0.44, 0.04), Vector2(0.56, 0.14), Vector2(0.66, 0.06),
-	Vector2(0.80, 0.12), Vector2(0.84, 0.30), Vector2(0.96, 0.38), Vector2(0.90, 0.56),
-	Vector2(0.94, 0.72), Vector2(0.80, 0.80), Vector2(0.74, 0.96), Vector2(0.60, 0.86),
-	Vector2(0.48, 0.96), Vector2(0.40, 0.84), Vector2(0.26, 0.90), Vector2(0.18, 0.74),
-	Vector2(0.08, 0.70),
+	Vector2(0.202, 0.000), Vector2(0.170, 0.072), Vector2(0.122, 0.101), Vector2(0.076, 0.157), Vector2(0.040, 0.171), Vector2(0.017, 0.163), Vector2(0.000, 0.181), Vector2(0.019, 0.222), Vector2(0.050, 0.239), Vector2(0.072, 0.238), Vector2(0.096, 0.260), Vector2(0.133, 0.330), Vector2(0.132, 0.383), Vector2(0.109, 0.429), Vector2(0.115, 0.489), Vector2(0.165, 0.600), Vector2(0.156, 0.634), Vector2(0.131, 0.647), Vector2(0.114, 0.796), Vector2(0.160, 0.839), Vector2(0.170, 0.894), Vector2(0.192, 0.899), Vector2(0.191, 0.925), Vector2(0.209, 0.935), Vector2(0.214, 0.960), Vector2(0.240, 0.953), Vector2(0.260, 0.885), Vector2(0.283, 0.881), Vector2(0.288, 0.910), Vector2(0.302, 0.917), Vector2(0.356, 0.889), Vector2(0.388, 0.900), Vector2(0.410, 0.949), Vector2(0.483, 0.944), Vector2(0.532, 0.954), Vector2(0.545, 0.999), Vector2(0.575, 0.997), Vector2(0.593, 0.928), Vector2(0.649, 0.947), Vector2(0.663, 0.933), Vector2(0.668, 0.886), Vector2(0.704, 0.873), Vector2(0.713, 0.849), Vector2(0.751, 0.824), Vector2(0.779, 0.827), Vector2(0.819, 0.754), Vector2(0.847, 0.784), Vector2(0.880, 0.770), Vector2(0.871, 0.718), Vector2(0.851, 0.697), Vector2(0.863, 0.642), Vector2(0.892, 0.643), Vector2(0.909, 0.581), Vector2(0.935, 0.595), Vector2(0.938, 0.535), Vector2(0.960, 0.513), Vector2(0.941, 0.451), Vector2(0.957, 0.405), Vector2(0.986, 0.399), Vector2(1.000, 0.340), Vector2(0.984, 0.292), Vector2(0.942, 0.262), Vector2(0.943, 0.232), Vector2(0.902, 0.211), Vector2(0.846, 0.261), Vector2(0.836, 0.220), Vector2(0.825, 0.216), Vector2(0.791, 0.214), Vector2(0.780, 0.234), Vector2(0.744, 0.238), Vector2(0.711, 0.209), Vector2(0.701, 0.225), Vector2(0.665, 0.222), Vector2(0.650, 0.241), Vector2(0.629, 0.224), Vector2(0.607, 0.229), Vector2(0.580, 0.197), Vector2(0.557, 0.222), Vector2(0.526, 0.190), Vector2(0.504, 0.225), Vector2(0.458, 0.198), Vector2(0.431, 0.204), Vector2(0.403, 0.148), Vector2(0.382, 0.139), Vector2(0.322, 0.161), Vector2(0.287, 0.094), Vector2(0.245, 0.126), Vector2(0.235, 0.085), Vector2(0.275, 0.033), Vector2(0.259, 0.011), Vector2(0.226, 0.027),
 ]
-## Internal boundaries between the regions, drawn faint.
-const BORDERS := [
-	[Vector2(0.32, 0.20), Vector2(0.36, 0.44), Vector2(0.18, 0.74)],
-	[Vector2(0.36, 0.44), Vector2(0.58, 0.46), Vector2(0.66, 0.06)],
-	[Vector2(0.58, 0.46), Vector2(0.60, 0.86)],
-	[Vector2(0.36, 0.44), Vector2(0.40, 0.84)],
-]
-## The river, wandering south-east to the coast.
-const RIVER := [Vector2(0.20, 0.18), Vector2(0.28, 0.34), Vector2(0.42, 0.52), Vector2(0.50, 0.70), Vector2(0.48, 0.96)]
-## The ceasefire line, drawn dashed across the east.
-const LINE := [Vector2(0.70, 0.10), Vector2(0.72, 0.40), Vector2(0.80, 0.60), Vector2(0.86, 0.76)]
-const CITIES := [Vector2(0.46, 0.40), Vector2(0.22, 0.56), Vector2(0.64, 0.30), Vector2(0.54, 0.80), Vector2(0.82, 0.46)]
-## Inland points a marker may sit on; a situation keeps its own by seed.
+const RIVER := [Vector2(0.955, 0.656), Vector2(0.893, 0.604), Vector2(0.826, 0.606), Vector2(0.819, 0.589), Vector2(0.759, 0.576), Vector2(0.720, 0.533), Vector2(0.648, 0.578), Vector2(0.609, 0.572), Vector2(0.584, 0.491), Vector2(0.552, 0.499), Vector2(0.510, 0.546), Vector2(0.526, 0.587), Vector2(0.478, 0.669), Vector2(0.530, 0.728), Vector2(0.483, 0.972)]
+## The ceasefire line, drawn dashed across the north-west.
+const LINE := [Vector2(0.245, 0.128), Vector2(0.247, 0.400), Vector2(0.220, 0.464), Vector2(0.170, 0.464), Vector2(0.117, 0.480)]
+## Vashtera first, then Vetrenka, Anera, Karsen, Selvara, Brodets, Tavri, Sela, Haldovo, Duvinsk, Darev, Rovets.
+const CITIES := [Vector2(0.510, 0.546), Vector2(0.104, 0.175), Vector2(0.363, 0.312), Vector2(0.720, 0.533), Vector2(0.192, 0.637), Vector2(0.511, 0.815), Vector2(0.498, 0.924), Vector2(0.424, 0.700), Vector2(0.757, 0.718), Vector2(0.765, 0.359), Vector2(0.902, 0.423), Vector2(0.893, 0.604)]
+## Where a marker may sit: beside a town, never on it. A situation keeps its own by seed.
 const SITES := [
-	Vector2(0.30, 0.40), Vector2(0.52, 0.30), Vector2(0.70, 0.36), Vector2(0.44, 0.62),
-	Vector2(0.62, 0.70), Vector2(0.26, 0.66), Vector2(0.78, 0.56), Vector2(0.56, 0.48),
+	Vector2(0.34, 0.36), Vector2(0.74, 0.40), Vector2(0.86, 0.46), Vector2(0.45, 0.74),
+	Vector2(0.72, 0.68), Vector2(0.24, 0.66), Vector2(0.68, 0.50), Vector2(0.55, 0.60),
 ]
 
 
@@ -75,7 +72,7 @@ static func data_from(snapshot: Dictionary) -> Dictionary:
 
 static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 	var urgent := bool(d.get("urgent", false))
-	v.ceiling(VANISH, DeskView.INK, DeskView.WALL.darkened(0.62), DeskView.METAL.darkened(0.62), 64.0)
+	v.ceiling(VANISH, PANELLING.darkened(0.45), PANELLING.darkened(0.25), DeskView.METAL.darkened(0.3), 64.0)
 	_ceiling(v, t)
 	_wall(v)
 	for i in BOARDS.size():
@@ -94,7 +91,7 @@ static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 # --- architecture -----------------------------------------------------------
 
 static func _ceiling(v: DeskView, t: float) -> void:
-	v.rect(v.left, 0, v.right - v.left, 34, DeskView.INK)
+	v.rect(v.left, 0, v.right - v.left, 34, PANELLING.darkened(0.45))
 	# Ceiling lights in perspective: three rows of panels, breathing softly.
 	for row in 3:
 		var y := 4.0 + row * 9.0
@@ -120,31 +117,31 @@ static func _ceiling(v: DeskView, t: float) -> void:
 
 
 static func _wall(v: DeskView) -> void:
-	v.rect(v.left, 38, v.right - v.left, FLOOR - 38, DeskView.WALL.darkened(0.55))
+	v.rect(v.left, 38, v.right - v.left, FLOOR - 38, PANELLING)
 	# Acoustic panelling in a fine grid.
 	for x in range(int(v.left), int(v.right), 32):
-		v.line(Vector2(x, 42), Vector2(x, FLOOR - 4), DeskView.WALL.darkened(0.25), 1.5)
+		v.line(Vector2(x, 42), Vector2(x, FLOOR - 4), WALL.darkened(0.25), 1.5)
 	for y in [104.0, 166.0]:
-		v.line(Vector2(v.left, y), Vector2(v.right, y), DeskView.WALL.darkened(0.25), 1.5)
+		v.line(Vector2(v.left, y), Vector2(v.right, y), WALL.darkened(0.25), 1.5)
 	# The skirting and a rail of conduit just above it.
-	v.rect(v.left, FLOOR - 6, v.right - v.left, 6, DeskView.WALL.darkened(0.1))
+	v.rect(v.left, FLOOR - 6, v.right - v.left, 6, WALL.darkened(0.1))
 	v.line(Vector2(v.left, FLOOR - 10), Vector2(v.right, FLOOR - 10), DeskView.METAL.darkened(0.35), 1.5)
 
 
 static func _floor(v: DeskView) -> void:
-	v.rect(v.left, FLOOR, v.right - v.left, 420 - FLOOR, DeskView.WALL.darkened(0.7))
+	v.rect(v.left, FLOOR, v.right - v.left, 420 - FLOOR, CARPET)
 	# Floor tiles in perspective: rows close up toward the wall, seams run
 	# to the vanishing point above the screen.
 	var y := FLOOR
 	var step := 6.0
 	while y < 420.0:
-		v.line(Vector2(v.left, y), Vector2(v.right, y), DeskView.STONE.darkened(0.48), 1.5)
+		v.line(Vector2(v.left, y), Vector2(v.right, y), CARPET.darkened(0.25), 1.5)
 		y += step
 		step *= 1.32
 	for k in range(-14, 15):
 		var bottom := Vector2(320 + k * 64.0, 420)
 		var top := VANISH.lerp(bottom, (FLOOR - VANISH.y) / (420.0 - VANISH.y))
-		v.line(top, bottom, DeskView.STONE.darkened(0.48), 1.5)
+		v.line(top, bottom, CARPET.darkened(0.25), 1.5)
 
 
 # --- the wall screen ---------------------------------------------------------
@@ -179,9 +176,6 @@ static func _screen(v: DeskView, t: float, markers: Array) -> void:
 	v.poly(land, LAND)
 	for i in n:
 		v.line(_on_map(OUTLINE[i]), _on_map(OUTLINE[(i + 1) % n]), TRACE, 2.0)
-	for b in BORDERS:
-		for i in b.size() - 1:
-			_dashed(v, _on_map(b[i]), _on_map(b[i + 1]), DeskView.STONE.lightened(0.15), 5)
 	for i in RIVER.size() - 1:
 		v.line(_on_map(RIVER[i]), _on_map(RIVER[i + 1]), GRID.lightened(0.45), 1.5)
 	for i in LINE.size() - 1:
@@ -215,7 +209,7 @@ static func _markers(v: DeskView, t: float, markers: Array) -> void:
 		for c in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
 			v.line(at + c * r, at + c * r - Vector2(c.x * 3, 0), ring, 1.5)
 			v.line(at + c * r, at + c * r - Vector2(0, c.y * 3), ring, 1.5)
-		v.rect(at.x - 4.5, at.y - 4.5, 9, 9, DeskView.INK)
+		v.rect(at.x - 4.5, at.y - 4.5, 9, 9, SHADOW)
 		v.rect(at.x - 3.5, at.y - 3.5, 7, 7, tone)
 		# A callout: leader line to a small block of data rows.
 		var side := 1.0 if at.x < SCREEN.end.x - 70 else -1.0
@@ -240,14 +234,14 @@ static func _alarm(v: DeskView, t: float, urgent: bool) -> void:
 	# The alarm lamp's housing over the screen; lit about once a second.
 	var c := Vector2(320, 40)
 	v.rect(c.x - 7, c.y - 3, 14, 7, CONSOLE)
-	v.rect(c.x - 4, c.y - 1, 8, 4, DeskView.ALARM if urgent and fmod(t, 1.0) < 0.5 else DeskView.WALL)
+	v.rect(c.x - 4, c.y - 1, 8, 4, DeskView.ALARM if urgent and fmod(t, 1.0) < 0.5 else UNLIT)
 
 
 # --- boards and the clock ----------------------------------------------------
 
 static func _board(v: DeskView, t: float, b: Rect2, which: int) -> void:
 	v.rect(b.position.x - 3, b.position.y - 3, b.size.x + 6, b.size.y + 6, CONSOLE.darkened(0.3))
-	v.rect(b.position.x, b.position.y, b.size.x, b.size.y, DeskView.INK)
+	v.rect(b.position.x, b.position.y, b.size.x, b.size.y, SHADOW)
 	var x0 := b.position.x + 6
 	var w := b.size.x - 12
 	# 1. Meters: horizontal bars easing toward slowly drifting values.
@@ -263,7 +257,7 @@ static func _board(v: DeskView, t: float, b: Rect2, which: int) -> void:
 		var cx := x0 + (k % 8) * (w / 8.0)
 		var cy := gy + floorf(k / 8.0) * 8
 		var lit := sin(t * 0.2 + k * 1.31 + which * 4.1) > 0.25
-		v.rect(cx, cy, 8, 4, DeskView.LAMP.darkened(0.25) if lit else DeskView.WALL)
+		v.rect(cx, cy, 8, 4, DeskView.LAMP.darkened(0.25) if lit else UNLIT)
 	# 3. A trace that scrolls slowly left.
 	var ty := b.position.y + 108.0
 	v.line(Vector2(x0, ty - 16), Vector2(x0 + w, ty - 16), DeskView.METAL.darkened(0.35), 1.5)
@@ -292,15 +286,12 @@ static func _clock(v: DeskView, t: float) -> void:
 	for k in 12:
 		var a := TAU * k / 12.0
 		var dir := Vector2(cos(a), sin(a))
-		v.line(c + dir * 9.5, c + dir * 12.0, DeskView.INK, 1.5)
-	var minute := TAU * fmod(t / 60.0, 1.0) - PI * 0.5
-	var hour := TAU * (0.12 + t / 3600.0) - PI * 0.5
-	v.line(c, c + Vector2(cos(minute), sin(minute)) * 10.0, DeskView.INK, 1.5)
-	v.line(c, c + Vector2(cos(hour), sin(hour)) * 6.5, DeskView.INK, 2.0)
+		v.line(c + dir * 9.5, c + dir * 12.0, SHADOW, 1.5)
+	v.clock_hands(c, 9.5, SHADOW)
 	# A date counter on the right, its last digit ticking.
 	for k in 6:
 		var on := k < 5 or int(t * 0.5) % 2 == 0
-		v.rect(546 + k * 9, 42, 6, 9, DeskView.LAMP.darkened(0.2) if on else DeskView.WALL)
+		v.rect(546 + k * 9, 42, 6, 9, DeskView.LAMP.darkened(0.2) if on else UNLIT)
 
 
 # --- people and consoles ------------------------------------------------------
@@ -334,7 +325,7 @@ static func _console_row(v: DeskView, t: float, r: int) -> void:
 		# The long desk: a dark sloped face under a lit top edge.
 		v.rect(x0, y - 4 * s, x1 - x0, 12 * s, CONSOLE.darkened(0.45))
 		v.rect(x0, y - 4 * s, x1 - x0, 2.5 * s, DeskView.METAL.lightened(0.05))
-		v.rect(x0, y + 8 * s, x1 - x0, 3 * s, DeskView.INK)
+		v.rect(x0, y + 8 * s, x1 - x0, 3 * s, SHADOW)
 		# Monitors, then the officers in front of them, stepping out from the aisle.
 		var k := 0
 		var x: float = inner + side * pitch * 0.55
@@ -371,10 +362,10 @@ static func _station(v: DeskView, t: float, x: float, y: float, s: float, id: in
 static func _foreground(v: DeskView, t: float) -> void:
 	# Nearest us: a cable run along the floor, the duty desk's corner with a
 	# telephone, a stack of papers and a lamp, and a runner crossing.
-	v.rect(v.left, 404, v.right - v.left, 16, DeskView.INK)
+	v.rect(v.left, 404, v.right - v.left, 16, SHADOW)
 	v.line(Vector2(v.left, 404), Vector2(v.right, 404), DeskView.METAL.darkened(0.2), 2.0)
 	for x in range(int(v.left), int(v.right), 20):
-		v.rect(x, 406, 10, 3, DeskView.WALL)
+		v.rect(x, 406, 10, 3, UNLIT)
 	v.rect(v.right - 120, 396, 130, 24, CONSOLE.darkened(0.2))
 	v.rect(v.right - 120, 396, 130, 2.5, DeskView.METAL.lightened(0.1))
 	v.rect(v.right - 104, 388, 14, 8, DeskView.METAL.darkened(0.3))           # telephone
@@ -394,7 +385,7 @@ static func _near_floor(v: DeskView) -> void:
 	if v.bottom <= 420.0:
 		return
 	var h := v.bottom - 420.0
-	v.rect(v.left, 420, v.right - v.left, h, DeskView.WALL.darkened(0.78))
+	v.rect(v.left, 420, v.right - v.left, h, CARPET.darkened(0.2))
 	var y := 428.0
 	var step := 22.0
 	while y < v.bottom:

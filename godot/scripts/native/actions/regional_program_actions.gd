@@ -24,6 +24,7 @@ static func options_for(state: GameState, region_id: String, content: Dictionary
 			"eligible": reason.is_empty(),
 			"disabled_reason": reason,
 			"effects_preview": preview(state, region_id, definition),
+			"record_rule": Trail.record_rule(),
 		})
 	return rows
 
@@ -106,7 +107,7 @@ static func _disabled_reason(state: GameState, region_id: String, _program_id: S
 	if state == null or state.player == null or state.country == null:
 		return "No campaign is active."
 	if not state.player.in_government:
-		return "Regional programmes can only be launched from government."
+		return "Only a government can launch regional programmes."
 	if not state.regions.has(region_id) or not (state.regions[region_id] is RegionState):
 		return "Unknown region."
 	for active in state.regional_programs:

@@ -38,6 +38,8 @@ const PALETTES := {
 var _tween: Tween
 ## Picture rows a smooth source is pixelled to (see `set_accent`); 0 = as drawn.
 var _pixel_rows := 0
+## One of those picture pixels, in the control's own units.
+var pixel_size := 1.0
 
 
 static func cover(target: Control, palette: String = "night") -> AsciiConvert:
@@ -111,7 +113,9 @@ func _align() -> void:
 	var full := get_viewport().get_final_transform() * get_global_transform_with_canvas()
 	_param("grid_origin", grid_origin(full, size, GlyphBank.PICTURE_CELL))
 	if _pixel_rows > 0:
-		_param("pixel", maxf(2.0, floorf(size.y * full.get_scale().x / _pixel_rows)))
+		var block := maxf(2.0, floorf(size.y * full.get_scale().x / _pixel_rows))
+		pixel_size = block / full.get_scale().x
+		_param("pixel", block)
 
 
 func _param(key: String, value: Variant) -> void:

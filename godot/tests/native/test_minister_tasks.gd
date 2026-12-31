@@ -15,8 +15,34 @@ const WEAK := 0.3
 ## A load far past any ministry's capacity, for the refusal and the delivery checks.
 const OVERLOAD := 5.0
 const LONG_RUN_MONTHS := 144
-## Tasks whose effect is a cut in an event's weight: their figure falls.
+## Tasks that make an event come less often: their figure falls.
 const FALLS := ["anti_corruption", "border_watch"]
+## Months of approaches asked for when counting border warnings.
+const WARNING_MONTHS := 600
+
+## The events the long run below plays with. Its two runs part with every random
+## draw, so an event added to the game would move them: they play only the events
+## the bound was set against, and a new one never reaches them.
+const LONG_RUN_EVENTS := [
+	"labour_unrest_spreads", "border_incident", "cabinet_corruption_expose", "bumper_harvest",
+	"currency_speculators_circle", "rivals_scandal", "trade_route_disruption", "bank_run", "strike_wave",
+	"general_strike", "budget_windfall", "defection_drama", "government_policy_retreat",
+	"opposition_alternative_tested", "opposition_by_election", "corruption_expose_media", "corruption_trial",
+	"judicial_crisis", "media_empire", "spy_scandal", "refugee_crisis", "integration_debate",
+	"student_movement", "faith_and_state", "natural_disaster", "assassination_scare",
+	"party_leadership_challenge", "vetrenka_friction", "vetrenka_crossroads", "vetrenka_settled",
+	"vetrenka_talks_fail", "vetrenka_retaken", "vetrenka_rout", "vetrenka_partition", "vetrenka_normalised",
+	"vetrenka_backlash", "vasca_stirs", "vasca_crackdown_works", "vasca_crackdown_fails", "vasca_amnesty_holds",
+	"vasca_regroups", "vasca_emboldened", "vasca_last_stand", "a_schemer_stirs", "a_schemer_confronted",
+	"a_schemer_moves", "a_schemer_triumphant", "isf_review_crisis", "concert_delegation", "union_invitation",
+	"union_pressure", "western_aid_strings", "aid_conditions_due", "neighbour_coup", "sanctions_coalition",
+	"arms_offer", "rival_interests", "approach_alignment_offer", "approach_alignment_warning",
+	"approach_alignment_demand", "approach_trade_offer", "approach_trade_warning", "governor_caps_land",
+	"approach_trade_demand", "approach_quiet_offer", "approach_quiet_warning", "approach_quiet_demand",
+	"approach_territory_offer", "approach_territory_warning", "approach_territory_demand",
+	"approach_opposition_support", "approach_opposition_meeting", "approach_opposition_warning",
+	"approach_crisis_border", "approach_crisis_trade", "approach_crisis_war", "kesla_spring_flood",
+	"movement_formed", "movement_formed_opposition", "haldovo_pit_failing"]
 
 
 static func _state(role := "government") -> GameState:
@@ -132,7 +158,7 @@ static func _figure(state: GameState, task_id: String, target: String) -> float:
 		"anti_corruption":
 			return PolicyConsequences.event_chance(state, EventsSim.event_by_id("cabinet_corruption_expose"))
 		"border_watch":
-			return PolicyConsequences.event_chance(state, EventsSim.event_by_id("border_incident"))
+			return float(_approaches(state).count("border_incident"))
 		"army_reform":
 			var m := CabinetActions._minister_for(state, _portfolio_of(task_id))
 			if not m.task.is_empty():
@@ -151,6 +177,26 @@ static func _figure(state: GameState, task_id: String, target: String) -> float:
 			MinisterTasks.after_qualifying_month(state)
 			return float(state.foreign.western_qualifying_months)
 	return 0.0
+
+
+## The approach ApproachSim books in each of WARNING_MONTHS months ("" for
+## none), every month asked with nothing waiting and no cooldown running.
+## `spent` collects what each month used up: the approach turn and cooldowns.
+static func _approaches(state: GameState, spent: Array = []) -> Array[String]:
+	var out: Array[String] = []
+	var start := state.turn
+	for i in range(WARNING_MONTHS):
+		state.turn = ApproachSim.QUIET_MONTHS + 1 + i
+		state.foreign.approach_last_turn = 0
+		state.event_fire_history.clear()
+		state.pending_situations.clear()
+		state.campaign_meta.erase(Agenda.KEY)
+		ApproachSim.monthly(state, [])
+		spent.append([state.foreign.approach_last_turn, state.event_fire_history.keys()])
+		var booked := Agenda._beats(state)
+		out.append("" if booked.is_empty() else String(booked[0]["data"]["event_id"]))
+	state.turn = start
+	return out
 
 
 static func _direction(task_id: String) -> float:
@@ -189,6 +235,25 @@ func _test_each_task_moves_its_figure(t) -> void:
 			continue
 		var weak := _run(id, WEAK, "on") - _run(id, WEAK, "off")
 		t.truth(absf(weak) < absf(strong), "%s: a weak minister's effect is smaller than a strong one's (%.6f, %.6f)" % [id, weak, strong])
+
+
+## The watch takes border warnings away, the share the engine says, and leaves
+## every other approach as it was.
+func _test_the_watch_only_stops_warnings(t) -> void:
+	var plain_spent := []
+	var plain := _approaches(_state(), plain_spent)
+	var s := _state()
+	_set_task_for(s, "border_watch", STRONG)
+	var watched_spent := []
+	var watched := _approaches(s, watched_spent)
+	t.truth(watched_spent == plain_spent, "a stopped warning still spends the month and the cooldown")
+	t.truth(plain.count("border_incident") > 0, "sanity: border warnings come with no watch")
+	t.truth(range(plain.size()).all(func(i: int) -> bool:
+		return watched[i] == plain[i] or (plain[i] == "border_incident" and watched[i] == "")),
+		"the watch stops border warnings and changes no other approach")
+	var kept := float(watched.count("border_incident")) / maxf(1.0, plain.count("border_incident"))
+	var share := MinisterTasks.event_factor(s, "border_incident")
+	t.near(kept, share, 0.1, "and lets through the share the task says (%.2f of %.2f)" % [kept, share])
 
 
 func _test_the_levels_are_the_engines(t) -> void:
@@ -437,6 +502,12 @@ func _test_revolving_door(t) -> void:
 	t.near(fresh.player.approval, 0.5, EPS, "nor does replacing the starting cabinet")
 
 
+## The events sim keeps its own index of the catalogue, so it is cleared with it.
+static func _use_content(content: Dictionary) -> void:
+	ContentRepository._shipped_cache = content
+	EventsSim._by_id = {}
+
+
 ## min and max of each figure over a long run, with tasks on or none. A minister
 ## holds one task, so with tasks each holds its portfolio's tasks in turn, a
 ## year each: every task runs, each for four years of the twelve.
@@ -468,8 +539,14 @@ func _test_long_run_bound(t) -> void:
 	# Each figure's tolerance is the level of the task that moves it most directly.
 	var tolerance := {"growth": "court_investors", "inflation": "price_watch", "unemployment": "jobs_drive",
 		"debt": "chase_arrears", "approval": "keep_order"}
+	var shipped := ContentRepository.load_all()
+	var pinned := shipped.duplicate(true)
+	var catalog: Dictionary = pinned["catalogs"]["events"]
+	catalog["events"] = catalog["events"].filter(func(e: Dictionary) -> bool: return e["id"] in LONG_RUN_EVENTS)
+	_use_content(pinned)
 	var none := _long_run(false)
 	var all := _long_run(true)
+	_use_content(shipped)
 	for k in tolerance:
 		var tol := absf(float(MinisterTasks.LEVELS[tolerance[k]]))
 		t.truth(float(all[k][0]) >= float(none[k][0]) - tol and float(all[k][1]) <= float(none[k][1]) + tol,
@@ -481,6 +558,7 @@ func _initialize() -> void:
 	var t = TestSupportScript.new()
 	t.truth(not ContentRepository.load_all().has("error"), "content loads for minister task tests")
 	_test_each_task_moves_its_figure(t)
+	_test_the_watch_only_stops_warnings(t)
 	_test_the_levels_are_the_engines(t)
 	_test_each_task_holds_its_load(t)
 	_test_an_overloaded_ministry_refuses(t)

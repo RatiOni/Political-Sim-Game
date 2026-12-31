@@ -95,7 +95,7 @@ var _labels := MapLabels.new()
 var _notice := Label.new()
 var _geo: MapGeometry
 var _tiles: Dictionary = {}
-var _outlines: Dictionary = {}
+var _rings: Dictionary = {}  # region -> its outline in map coordinates, built once
 ## Each region's traced outline, thinned, with its triangles: id ->
 ## [PackedVector2Array normalised to the map, PackedInt32Array].
 var _shapes: Dictionary = {}
@@ -110,13 +110,18 @@ var _country := Rect2()
 var _tilesets: Dictionary = {}
 var _day_textures: Dictionary = {}
 var _dusk_textures: Dictionary = {}
-var _lines: Dictionary = {}
+## Painted lines and routes: [routes?, tile_px, night, front] -> texture. One takes
+## 0.2 to 0.6 s to paint, so each level keeps its own and `_paint_ahead` paints in
+## the background, one at a time. Changed roads show the old picture until then.
+var _pictures := {}
+var _shows := {}  # a picture's key -> the `_routes_state` it was painted from
+var _ahead := []  # [key, task, the finished image, its state]; empty when idle
 ## Whether the Vetrenka ceasefire line is drawn (read by tests).
 var front := true
 var _covered: Dictionary = {}
 ## Rail lines a barricade cuts: no track drawn, no trains.
 var _locked_rails: Dictionary = {}
-var _routes_key := []
+var _routes_state := 0
 var _dusk := false
 var _warned_ids: Dictionary = {}
 var _growth_started := false
@@ -271,8 +276,12 @@ func _load() -> bool:
 	if _geo == null or _tiles.is_empty() or not (borders is Dictionary) or not (borders.get("outlines") is Dictionary):
 		push_error("ArdeniaMap: map data unavailable")
 		return false
-	_outlines = borders["outlines"]
-	_shapes = _region_shapes(_outlines)
+	for id in borders["outlines"]:
+		var ring := PackedVector2Array()
+		for p in borders["outlines"][id]:
+			ring.append(Vector2(float(p[0]), float(p[1])))
+		_rings[String(id)] = ring
+	_shapes = _region_shapes(borders["outlines"])
 	if not _fill_terrain():
 		push_error("ArdeniaMap: the tile file holds no Ardenian cells")
 		return false
@@ -352,6 +361,7 @@ func atlas_texture() -> Texture2D:
 func _process(_delta: float) -> void:
 	if unavailable:
 		return
+	_paint_ahead()
 	if DayCycle.is_night() != _dusk:
 		set_dusk(not _dusk)
 	var amount := 1.0 - DayCycle.daylight()
@@ -391,13 +401,8 @@ func _shade(amount: float) -> void:
 
 
 func _apply_lines() -> void:
-	for night in [false, true]:
-		var key := Vector3i(tile_px, int(night), int(front))
-		if not _lines.has(key):
-			lines_builds += 1
-			_lines[key] = ImageTexture.create_from_image(MapLines.build(_tiles, _geo, _palette(night), tile_px, front))
-	lines_rect.texture = _lines[Vector3i(tile_px, 0, int(front))]
-	lines_night.texture = _lines[Vector3i(tile_px, 1, int(front))]
+	lines_rect.texture = _picture(_key(false, tile_px, false))
+	lines_night.texture = _picture(_key(false, tile_px, true))
 	for rect in [lines_rect, lines_night]:
 		rect.size = Vector2(MapLines.canvas_size(tile_px))
 	trains.tile_px = tile_px
@@ -410,18 +415,70 @@ static func _palette(night: bool) -> PackedColorArray:
 
 
 func _apply_routes() -> void:
-	var key := [tile_px, _covered.hash(), _locked_rails.hash()]
-	if key == _routes_key:
-		return
-	_routes_key = key
-	routes_builds += 1
+	_routes_state = [_covered, _locked_rails].hash()
+	routes_rect.texture = _picture(_key(true, tile_px, false))
+	routes_night.texture = _picture(_key(true, tile_px, true))
 	for rect: TextureRect in [routes_rect, routes_night]:
-		var image := MapLines.routes(_geo, _palette(rect == routes_night), tile_px, _covered, _locked_rails, _tiles)
-		if rect.texture is ImageTexture and Vector2i(rect.texture.get_size()) == image.get_size():
-			(rect.texture as ImageTexture).update(image)
+		rect.size = rect.texture.get_size()
+
+
+func _key(routes: bool, px: int, night: bool) -> Array:
+	return [routes, px, night, 0 if routes else int(front)]
+
+
+func _picture(key: Array) -> Texture2D:
+	if not _pictures.has(key) and not _ahead.is_empty() and _ahead[0] == key:
+		_finish_ahead()  # half painted already: wait for the rest
+	if not _pictures.has(key):
+		if key[0]:
+			routes_builds += 1
 		else:
-			rect.texture = ImageTexture.create_from_image(image)
-		rect.size = Vector2(image.get_size())
+			lines_builds += 1
+		_keep(key, _paint(key, _geo, _tiles, _covered, _locked_rails), _routes_state)
+	return _pictures[key]
+
+
+static func _paint(key: Array, geo: MapGeometry, tiles: Dictionary, covered: Dictionary, locked: Dictionary) -> Image:
+	if key[0]:
+		return MapLines.routes(geo, _palette(key[2]), key[1], covered, locked, tiles)
+	return MapLines.build(tiles, geo, _palette(key[2]), key[1], bool(key[3]))
+
+
+## The worker reads `_geo`, `_tiles`, `_covered` and `_locked_rails` while the
+## game runs: replace those whole, never change them in place. `_layout` paints
+## the first level on the main thread, which fills the lists MapLines keeps.
+func _paint_ahead() -> void:
+	if not _ahead.is_empty():
+		if WorkerThreadPool.is_task_completed(_ahead[1]):
+			_finish_ahead()
+		return
+	for px in [tile_px] + LEVELS:
+		for kind in 4:
+			var key := _key(kind > 1, px, kind % 2 == 1)
+			if not _pictures.has(key) or (key[0] and _shows[key] != _routes_state):
+				var done: Array[Image] = []
+				var paint := _paint.bind(key, _geo, _tiles, _covered, _locked_rails)
+				_ahead = [key, WorkerThreadPool.add_task(func() -> void: done.append(paint.call())), done, _routes_state]
+				return
+
+
+func _finish_ahead() -> void:
+	WorkerThreadPool.wait_for_task_completion(_ahead[1])
+	_keep(_ahead[0], _ahead[2][0], _ahead[3])
+	var key: Array = _ahead[0]
+	_ahead = []
+	if key[0] and key[1] == tile_px:
+		_apply_routes()  # the map is showing this one
+
+
+func _keep(key: Array, image: Image, state: int) -> void:
+	_shows[key] = state
+	_pictures[key] = ImageTexture.create_from_image(image)
+
+
+func _exit_tree() -> void:
+	if not _ahead.is_empty():
+		_finish_ahead()
 
 
 func screen_transform() -> Transform2D:
@@ -501,12 +558,13 @@ func _place() -> void:
 	_labels.blocked.clear()
 	for button in [zoom_in_button, zoom_out_button, dusk_button]:
 		_labels.blocked.append(Rect2(_base + button.position * _screen_scale, button.size * _screen_scale).grow(4))
+	# map_to_local as one transform: a call for each of the outlines' 54,000
+	# points cost about 30 ms on every frame of a camera glide.
+	var step := canvas_extent() / _screen_scale
+	var to_local := Transform2D(Vector2(step.x, 0), Vector2(0, step.y), map_to_local(Vector2.ZERO))
 	polygons.clear()
-	for id in _outlines:
-		var ring := PackedVector2Array()
-		for p in _outlines[id]:
-			ring.append(map_to_local(Vector2(float(p[0]), float(p[1]))))
-		polygons[String(id)] = ring
+	for id: String in _rings:
+		polygons[id] = to_local * (_rings[id] as PackedVector2Array)
 	_redraw()
 
 

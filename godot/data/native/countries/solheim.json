@@ -10,7 +10,7 @@
     "trade_oriented"
   ],
   "meta": {
-    "short_description": "A prosperous social-democratic model nation: high taxes, a broad welfare state, deep institutions, and a consensual political culture. Wealthy, trusted, and admired — the standard others measure themselves against.",
+    "short_description": "A prosperous social-democratic model nation with high taxes, a broad welfare state, deep institutions and a consensual political culture. It is wealthy, trusted and admired, and others measure themselves against it.",
     "difficulty": "easy",
     "stability_value": 0.85,
     "strengths": [
@@ -200,7 +200,7 @@
     {
       "id": "universal_welfare_act",
       "name": "Universal Welfare Act",
-      "description": "The cornerstone social settlement: universal healthcare, education, and income support.",
+      "description": "The social settlement everything else rests on, with universal healthcare, education and income support.",
       "tier": "constitutional",
       "portfolio": "Finance",
       "votes_for": 74,

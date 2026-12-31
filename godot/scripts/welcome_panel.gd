@@ -10,9 +10,9 @@ const KEY := "welcome/dismissed"
 ## channel is chosen.
 const FEEDBACK := ""
 const PARAGRAPHS := [
-	["Early Access", "This is an early build. Things will change, break and be rebalanced, and saves may not carry over between versions."],
-	["What this is", "A political sandbox. It is 1993, and Ardenia is a fragile state the Union left behind. You can govern it or oppose its government. Before a law changes anyone's life, it has to get past the blocs in parliament, the money, the ministries and the regions. Losing office does not end the game: you carry on from opposition."],
-	["How time passes", "Press Next to go to the next date on the calendar; the button shows which date that is. You can also let the clock run and pause it whenever you like. The dashboard shows the state of the country and what is waiting for you. Table a bill, win the votes for it, then watch it reach the regions. Every promise you make and every law you pass goes on the trail of commitments, and people remember them."],
+	["Early Access", "This is an early build, so expect things to change, break and get rebalanced. Your saves might not carry over between versions."],
+	["What this is", "A political sandbox set in 1993. Ardenia is the fragile state the Union left behind, and you can either govern it or oppose whoever does. A law has to get past the blocs in parliament, the money, the ministries and the regions before it changes anyone's life. Losing office doesn't end the game, because you carry on from opposition."],
+	["How time passes", "The Next button takes you to the next date on the calendar and shows you which date that is. Or you can let the clock run and pause it whenever you like. On the dashboard you'll find the state of the country and whatever is waiting for you. Table a bill, win the votes and watch it reach the regions. Every promise you make and every law you pass goes on the trail of commitments, and people remember them."],
 ]
 
 

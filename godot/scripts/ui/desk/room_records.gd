@@ -13,10 +13,16 @@ extends RefCounted
 ## months, budgets and elections in the snapshot's history).
 
 const SHADE := Color(0.22, 0.36, 0.26)
-## Oak and buckram: kept off the rust end of the palette, which is the alarm.
-const OAK := Color(0.40, 0.37, 0.33)
-const RUNNER := Color(0.1, 0.1, 0.09)
-const POOL := Color(0.19, 0.16, 0.11)
+## A vaulted reading room: pale stone overhead, oak shelves, boxes in buckram
+## of every department's colour, a red runner down the flags.
+const OAK := Color(0.52, 0.36, 0.22)
+const RUNNER := Color(0.52, 0.16, 0.14)
+const POOL := Color(0.80, 0.72, 0.54)
+const VAULT := Color(0.74, 0.69, 0.57)
+const PLASTER := Color(0.86, 0.80, 0.66)
+const FLAGS := Color(0.64, 0.60, 0.52)
+const SHADOW := Color(0.20, 0.15, 0.11)
+const BUCKRAM := [Color(0.66, 0.54, 0.36), Color(0.30, 0.44, 0.36), Color(0.82, 0.78, 0.66), Color(0.54, 0.22, 0.18), Color(0.26, 0.36, 0.50), Color(0.44, 0.30, 0.20)]
 const CONE := Color(1.0, 0.86, 0.6, 0.04)
 ## The room in its own 3-D units, projected by `_p`: x across the aisle,
 ## y up (eye height 0), z away from the viewer.
@@ -32,7 +38,7 @@ const LEVELS := 10
 const LEVEL_H := 26.0
 const CAT_Y := -28.0          # the catwalk deck
 const CAT_W := 38.0
-const MAN := 44.0             # a person's height in room units
+const MAN := 80.0             # a person's height in room units
 ## History that fills the whole archive (records, weighted).
 const FULL := 260.0
 ## Shelves the archive inherited before the campaign began.
@@ -50,13 +56,17 @@ static func data_from(snapshot: Dictionary) -> Dictionary:
 
 static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 	var fill := INHERITED + (1.0 - INHERITED) * clampf(float(d.get("fill", 0.0)), 0.0, 1.0)
-	v.rect(v.left, v.top, v.right - v.left, v.bottom - v.top, DeskView.INK)
+	v.rect(v.left, v.top, v.right - v.left, v.bottom - v.top, SHADOW)
 	_vault(v)
 	_back_wall(v, t)
 	_floor(v)
 	_pools(v, t)
 	for side: float in [-1.0, 1.0]:
 		_stacks(v, side, fill)
+	# Night comes down the aisle; the lamps and the desk under them stay lit.
+	v.dusk(0.5)
+	if v.daylight < 0.5:
+		_pools(v, t)
 	_lamps(v, t)
 	_ladder(v, t, -1.0, 2.75, 0.0)
 	_far_people(v, t)
@@ -119,13 +129,13 @@ static func _ease_cycle(t: float, period: float) -> float:
 ## The barrel vault over the aisle: transverse ribs at each bay and
 ## longitudinal ribs running straight to the vanishing point.
 static func _vault(v: DeskView) -> void:
-	v.rect(v.left, v.top, v.right - v.left, VP.y - v.top, DeskView.WALL.darkened(0.7))
-	var rib := DeskView.STONE.darkened(0.2)
+	v.rect(v.left, v.top, v.right - v.left, VP.y - v.top, VAULT)
+	var rib := PLASTER.lightened(0.3)
 	for k in 9:
 		var a := PI * (k + 0.5) / 9.0
 		var x := -HALF * cos(a)
 		var y := TOP_Y + (CROWN_Y - TOP_Y) * sin(a)
-		v.line(_p(x, y, NEAR_Z), _p(x, y, BACK_Z), DeskView.STONE.darkened(0.6), 1.5)
+		v.line(_p(x, y, NEAR_Z), _p(x, y, BACK_Z), VAULT.darkened(0.18), 1.5)
 	for z in BAYS:
 		var prev := _p(-HALF, TOP_Y, z)
 		for s in range(1, 17):
@@ -152,9 +162,9 @@ static func _back_wall(v: DeskView, t: float) -> void:
 	for s in range(0, 17):
 		var a := PI * s / 16.0
 		pts.append(_p(HALF * cos(a), TOP_Y + (CROWN_Y - TOP_Y) * sin(a), z))
-	v.poly(pts, DeskView.WALL.darkened(0.35))
+	v.poly(pts, PLASTER)
 	# The tall window, its light a cold dim grey, mullioned and arched.
-	var glass := Color(0.42, 0.46, 0.52)
+	var glass := v.sky_tone(0.55)
 	var win := PackedVector2Array([_p(-70, -40, z), _p(70, -40, z)])
 	for s in range(0, 13):
 		var a := PI * s / 12.0
@@ -163,7 +173,7 @@ static func _back_wall(v: DeskView, t: float) -> void:
 	var lo := _p(-70, -40, z)
 	var hi := _p(70, 220, z)
 	v.accent(lo.x, hi.y, hi.x - lo.x, lo.y - hi.y)   # the grey light beyond
-	var bar := DeskView.WALL.darkened(0.5)
+	var bar := PLASTER.lightened(0.35)
 	for x: float in [-35.0, 0.0, 35.0]:
 		v.line(_p(x, -40, z), _p(x, 150 + 70 * sin(acos(x / 70.0)), z), bar, 2.0)
 	for y: float in [10.0, 60.0, 110.0, 150.0]:
@@ -172,7 +182,7 @@ static func _back_wall(v: DeskView, t: float) -> void:
 	# Doors either side, one with a small lit exit plate.
 	for x: float in [-190.0, 130.0]:
 		_face(v, x, x + 60, FLOOR_Y, -40, z, OAK.darkened(0.55))
-		_face(v, x + 6, x + 54, FLOOR_Y, -46, z, DeskView.INK)
+		_face(v, x + 6, x + 54, FLOOR_Y, -46, z, OAK.darkened(0.25))
 	var ex := _p(150, -28, z)
 	v.rect(ex.x, ex.y, 5, 2, DeskView.ALARM)
 	var pulse := 0.85 + 0.15 * sin(t * 0.5)
@@ -182,7 +192,7 @@ static func _back_wall(v: DeskView, t: float) -> void:
 
 ## The floor: stone tiles in perspective with a runner down the aisle.
 static func _floor(v: DeskView) -> void:
-	v.rect(v.left, VP.y, v.right - v.left, v.bottom - VP.y, DeskView.WALL.darkened(0.6))
+	v.rect(v.left, VP.y, v.right - v.left, v.bottom - VP.y, FLAGS)
 	var zs: Array = [0.58, 0.68, 0.8, 0.95, 1.13, 1.36, 1.65, 2.0, 2.45, 3.0, 3.65, 4.3]
 	# On a tall frame the floor runs on toward us, below the core picture.
 	var nearer := 0
@@ -194,17 +204,17 @@ static func _floor(v: DeskView) -> void:
 	for x in range(-int(HALF), int(HALF), 52):
 		for k in zs.size() - 1:
 			if posmod(col + k - nearer, 2) == 0:
-				_flat(v, x, x + 52, FLOOR_Y, zs[k], zs[k + 1], _dim(DeskView.STONE.darkened(0.7), zs[k]))
+				_flat(v, x, x + 52, FLOOR_Y, zs[k], zs[k + 1], _dim(FLAGS.darkened(0.22), zs[k]))
 		col += 1
-	var joint := DeskView.STONE.darkened(0.3)
+	var joint := FLAGS.darkened(0.3)
 	for x in range(-int(HALF), int(HALF) + 1, 52):
-		v.line(_p(x, FLOOR_Y, near), _p(x, FLOOR_Y, BACK_Z), DeskView.STONE.darkened(0.35), 1.5)
+		v.line(_p(x, FLOOR_Y, near), _p(x, FLOOR_Y, BACK_Z), FLAGS.darkened(0.32), 1.5)
 	for z in zs:
 		v.line(_p(-HALF, FLOOR_Y, z), _p(HALF, FLOOR_Y, z), _dim(joint.darkened(0.25), z), 1.5)
 	# The runner, worn darker, with a border line each side.
 	_flat(v, -44, 44, FLOOR_Y, near, BACK_Z, RUNNER)
 	for x: float in [-38.0, 38.0]:
-		v.line(_p(x, FLOOR_Y, near), _p(x, FLOOR_Y, BACK_Z), OAK.darkened(0.2), 1.5)
+		v.line(_p(x, FLOOR_Y, near), _p(x, FLOOR_Y, BACK_Z), Color(0.86, 0.66, 0.26), 1.5)
 
 
 ## One run of stacks. Each bay and level carries a row of box spines facing
@@ -212,8 +222,8 @@ static func _floor(v: DeskView) -> void:
 static func _stacks(v: DeskView, side: float, fill: float) -> void:
 	var face := side * HALF
 	var lip := side * (HALF - 12.0)
-	_side(v, face, FLOOR_Y, TOP_Y, NEAR_Z, BACK_Z, DeskView.WALL.darkened(0.78))
-	var tones := [DeskView.STONE.darkened(0.15), OAK, DeskView.PAPER.darkened(0.45), DeskView.STONE.lightened(0.05), OAK.darkened(0.3), DeskView.WOOD]
+	_side(v, face, FLOOR_Y, TOP_Y, NEAR_Z, BACK_Z, OAK.darkened(0.58))
+	var tones := BUCKRAM
 	for b in BAYS.size() - 1:
 		var z0: float = BAYS[b]
 		var z1: float = BAYS[b + 1]
@@ -229,12 +239,12 @@ static func _stacks(v: DeskView, side: float, fill: float) -> void:
 					var zb := lerpf(z0, z1, (s + 0.92) / spines)
 					var hh := LEVEL_H * (0.62 + 0.25 * _order(n * 7 + s * 3))
 					var tone: Color = tones[(n + s) % tones.size()]
-					_side(v, face, y0, y0 + hh, za, zb, _dim(tone.darkened(0.3), za))
+					_side(v, face, y0, y0 + hh, za, zb, _dim(tone, za))
 					var mid := _p(face, y0 + hh * 0.62, (za + zb) * 0.5)
 					if absf(_p(face, 0, za).x - _p(face, 0, zb).x) > 5.0:
 						v.rect(mid.x - 1, mid.y, 2, 2.5, _dim(DeskView.PAPER.lightened(0.2), za * 0.8))
 			# The shelf plank: its top surface and its front lip.
-			_quad(v, _p(face, y0, z0), _p(lip, y0, z0), _p(lip, y0, z1), _p(face, y0, z1), _dim(DeskView.STONE.darkened(0.62), z0))
+			_quad(v, _p(face, y0, z0), _p(lip, y0, z0), _p(lip, y0, z1), _p(face, y0, z1), _dim(OAK.darkened(0.15), z0))
 			v.line(_p(lip, y0, z0), _p(lip, y0, z1), _dim(DeskView.METAL.lightened(0.1), z0), 1.5)
 		# The upright at the front of each bay.
 		v.line(_p(lip, FLOOR_Y, z0), _p(lip, TOP_Y, z0), _dim(DeskView.METAL.darkened(0.05), z0), 2.5)
@@ -343,7 +353,7 @@ static func _trolley(v: DeskView, t: float) -> void:
 		_face(v, bx, bx + 8, -118, -118 + hh, z, _dim([DeskView.PAPER.darkened(0.3), OAK, DeskView.STONE][k % 3], z))
 		_face(v, bx, bx + 8, -96, -96 + hh * 0.8, z, _dim([DeskView.STONE.lightened(0.1), DeskView.PAPER.darkened(0.4)][k % 2], z))
 	for x: float in [x0 + 4, x1 - 4]:
-		v.disc(_p(x, FLOOR_Y + 4, z), 4.0 / z, DeskView.INK)
+		v.disc(_p(x, FLOOR_Y + 4, z), 4.0 / z, SHADOW)
 
 
 ## Boxes waiting on the floor by the right-hand stacks.
@@ -397,8 +407,13 @@ static func _card_index(v: DeskView, t: float) -> void:
 			_face(v, dx + 11, dx + 13, dy + 2, dy + 4, dz, DeskView.METAL.lightened(0.3))
 	# A box of cards on top.
 	_face(v, -200, -170, top, top + 10, z + 0.06, OAK)
-	var foot := _p(-102, FLOOR_Y, 1.06)
-	v.figure(foot.x, foot.y, Color(0.40, 0.32, 0.26), "point" if open > 0.5 else "stand", t, MAN / 1.06, DeskView.SKIN)
+	var foot := _p(-96, FLOOR_Y, 1.06)
+	var coat := Color(0.40, 0.32, 0.26)
+	var u := MAN / 1.06 / 18.0
+	v.figure(foot.x, foot.y, coat, "stand", t, MAN / 1.06, DeskView.SKIN)
+	if open > 0.5:                                          # a hand in the drawer
+		v.rect(foot.x - 7 * u, foot.y - 12 * u, 6 * u, 1.6 * u, coat.darkened(0.12))
+		v.rect(foot.x - 8.4 * u, foot.y - 12 * u, 1.6 * u, 1.6 * u, DeskView.SKIN)
 
 
 ## The reading desk: the archivist, the open volume, and the lamp — the
@@ -413,7 +428,7 @@ static func _reading_desk(v: DeskView, t: float) -> void:
 	var wood := OAK
 	# The archivist, seated behind the desk; now and then they lean in.
 	var lean := 1.5 if sin(t * 0.4) > 0.85 else 0.0
-	var seat := _p(112 + o, top + 2, zb + 0.12)
+	var seat := _p(138 + o, FLOOR_Y + 14, zb + 0.12)          # on a high stool, clear of the volumes
 	v.figure(seat.x, seat.y + lean, Color(0.30, 0.33, 0.28), "sit", t, MAN / (zb + 0.12), DeskView.SKIN)
 	_flat(v, x0, x1, top, zf, zb, wood.darkened(0.35))
 	_face(v, x0, x1, top - 6, top, zf, wood.darkened(0.15))
@@ -449,10 +464,10 @@ static func _reading_desk(v: DeskView, t: float) -> void:
 	v.rect(head.x - 32, head.y, 54, 4, DeskView.LAMP * Color(pulse, pulse, pulse))
 	# The empty reading chair on our side of the desk.
 	var cz := 0.78
-	_face(v, 150 + o, 196 + o, top + 2, top + 30, cz, wood.darkened(0.62))
-	_face(v, 154 + o, 192 + o, top + 6, top + 26, cz, wood.darkened(0.45))
-	for x: float in [150.0 + o, 190.0 + o]:
-		_face(v, x, x + 6, FLOOR_Y, top + 2, cz, wood.darkened(0.65))
+	_face(v, 154 + o, 188 + o, top - 22, top + 6, cz, wood.darkened(0.62))
+	_face(v, 158 + o, 184 + o, top - 18, top + 2, cz, wood.darkened(0.45))
+	for x: float in [154.0 + o, 183.0 + o]:
+		_face(v, x, x + 5, FLOOR_Y, top - 22, cz, wood.darkened(0.65))
 
 
 ## Warm pools of light on the floor under the pendants and a faint cone down
@@ -474,7 +489,7 @@ static func _pools(v: DeskView, t: float) -> void:
 static func _porter(v: DeskView, t: float) -> void:
 	var s := _ease_cycle(t + 20.0, 54.0)
 	var moving := s > 0.0 and s < 1.0
-	var z := 0.8
+	var z := 0.72
 	var foot := _p(lerpf(-170.0, 150.0, s), FLOOR_Y, z)
 	var h := MAN / z
 	var u := h / 18.0

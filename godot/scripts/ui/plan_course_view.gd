@@ -7,17 +7,22 @@ extends VBoxContainer
 ## bearing is a fixed line with its poles at the ends and one mark, its
 ## reading beside it, and a [ WHY ] button that pins what moved it. Not a
 ## slider: the line takes no focus. The view keeps no state of its own.
+## Out of office your programme (pledges, then claims) stands beside the
+## government's: the bills it is weighing and the laws passed (L10).
 ##
 ## Reads snapshot.plan_course = {plan: [{objective_id, name, state ("active",
 ## the outcome, or "platform" in opposition), score_start, score_now, serving:
-## [{kind, id, name, status}]}], course: [{id, name, p, lean, pole, reading,
-## movers: [{label, amount, share}]}]} (share is a whole
-## percent), and the bearing names from bearings.json.
+## [{kind, id, name, status}], shadow (opposition only): {claims: [{signal,
+## label}], government_shortlist: [{id, name}], government_laws: [{id,
+## name}]}}], course: [{id, name, p, lean, pole, reading, movers: [{label,
+## amount, share}]}]} (L5 and L10; share is a whole percent), and
+## the bearing names from bearings.json.
 
 const BEARING_HEIGHT := 52.0
 const PLAN_ROW := 28.0
 const SERVING_ROW := 22.0
 const MAX_SERVING := 6
+const MAX_LAWS := 6
 const LINE_WIDTH := 320.0
 const WHY_SIZE := Vector2(88, 28)
 
@@ -41,17 +46,78 @@ func refresh(snapshot: Dictionary) -> void:
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
-	_heading("Your programme")
-	if plan.is_empty():
-		_plain("No objective yet.")
-	for objective: Dictionary in plan.slice(0, 3):
-		add_child(_plan_row(objective))
-		for item: Dictionary in (objective.get("serving", []) as Array).slice(0, MAX_SERVING):
-			add_child(_serving_row(item))
-	_heading("The country's course")
+	var shadow: Variant = (plan[0] as Dictionary).get("shadow") if not plan.is_empty() else null
+	if shadow is Dictionary:
+		var columns := HBoxContainer.new()
+		columns.name = "ShadowColumns"
+		columns.add_theme_constant_override("separation", 24)
+		add_child(columns)
+		var yours := _column(columns, "YourProgramme")
+		yours.size_flags_stretch_ratio = 1.7  # its pledge rows are the wider ones
+		_programme(plan, yours, true)
+		_claims(shadow.get("claims", []), yours)
+		_government(shadow, _column(columns, "GovernmentProgramme"))
+	else:
+		_programme(plan, self)
+	_heading("The country's course", self)
 	var names := bearing_names()
 	for bearing: Dictionary in course.slice(0, 3):
 		add_child(_bearing_row(bearing, names))
+
+
+## `narrow`: beside the government's programme, where the pledge names need the width.
+func _programme(plan: Array, parent: Node, narrow := false) -> void:
+	_heading("Your programme", parent)
+	if plan.is_empty():
+		_plain("No objective yet.", parent)
+	for objective: Dictionary in plan.slice(0, 3):
+		parent.add_child(_plan_row(objective))
+		for item: Dictionary in (objective.get("serving", []) as Array).slice(0, MAX_SERVING):
+			parent.add_child(_serving_row(item, narrow))
+
+
+func _claims(claims: Array, parent: Node) -> void:
+	if claims.is_empty():
+		_plain("No claim yet.", parent)
+	for claim: Dictionary in claims:
+		var line := _name_line(String(claim.get("label", "")))
+		line.name = "Claim_%s" % String(claim.get("signal", ""))
+		parent.add_child(line)
+
+
+## A name that may be trimmed at 1280x720, so its hover says it in full.
+func _name_line(text: String) -> Label:
+	var line := _cell(text, 0.0)
+	line.mouse_filter = Control.MOUSE_FILTER_PASS
+	return line
+
+
+## The government's side, names only: what it is weighing, then the newest laws.
+func _government(shadow: Dictionary, parent: Node) -> void:
+	_heading("Government's programme", parent)
+	var weighing: Array = shadow.get("government_shortlist", [])
+	_plain("Weighing", parent, "WeighingHead")
+	if weighing.is_empty():
+		_plain("No bill in view.", parent)
+	for bill: Dictionary in weighing:
+		parent.add_child(_name_line(String(bill.get("name", ""))))
+	var passed: Array = shadow.get("government_laws", [])
+	_plain("Laws passed", parent, "PassedHead")
+	if passed.is_empty():
+		_plain("No law passed yet.", parent)
+	for i in range(passed.size() - 1, maxi(-1, passed.size() - 1 - MAX_LAWS), -1):
+		parent.add_child(_name_line(String((passed[i] as Dictionary).get("name", ""))))
+	if passed.size() > MAX_LAWS:
+		_plain("and %d earlier" % (passed.size() - MAX_LAWS), parent)
+
+
+func _column(row: Node, node_name: String) -> VBoxContainer:
+	var box := VBoxContainer.new()
+	box.name = node_name
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override("separation", 6)
+	row.add_child(box)
+	return box
 
 
 ## Bearing id -> {name, low, high} from bearings.json; empty while it is absent.
@@ -99,20 +165,22 @@ func _plan_row(objective: Dictionary) -> Control:
 	return row
 
 
-func _serving_row(item: Dictionary) -> Control:
+func _serving_row(item: Dictionary, narrow := false) -> Control:
 	var row := HBoxContainer.new()
 	row.name = "Serving_%s" % String(item.get("id", ""))
 	row.custom_minimum_size.y = SERVING_ROW
 	row.add_theme_constant_override("separation", 8)
 	var indent := Control.new()
-	indent.custom_minimum_size.x = 96.0
+	indent.custom_minimum_size.x = 16.0 if narrow else 96.0
 	row.add_child(indent)
 	var status := String(item.get("status", ""))
 	row.add_child(TrailRow.mark(status))
-	var name_label := _cell(String(item.get("name", "")), 0.0)
+	var name_label := _name_line(String(item.get("name", "")))
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(name_label)
-	var word := _cell(status.replace("_", " "), TrailRow.STATUS_WIDTH)
+	var word := _cell(status.replace("_", " "), 0.0 if narrow else TrailRow.STATUS_WIDTH)
+	if narrow:
+		word.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING  # as wide as its word
 	word.name = "ServingStatus"
 	word.add_theme_color_override("font_color", TrailRow.colour(status))
 	row.add_child(word)
@@ -180,19 +248,19 @@ class Bearing extends Control:
 		draw_string(font, Vector2(size.x - w, size.y), high, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiPalette.TEXT_DIM)
 
 
-func _heading(text: String) -> void:
+func _heading(text: String, parent: Node) -> void:
 	var label := Label.new()
 	label.text = text
 	label.theme_type_variation = &"Section"
-	add_child(label)
+	parent.add_child(label)
 
 
-func _plain(text: String) -> void:
+func _plain(text: String, parent: Node, node_name := "PlanEmpty") -> void:
 	var label := Label.new()
-	label.name = "PlanEmpty"
+	label.name = node_name
 	label.text = text
 	label.theme_type_variation = &"Muted"
-	add_child(label)
+	parent.add_child(label)
 
 
 static func _cell(text: String, width: float) -> Label:

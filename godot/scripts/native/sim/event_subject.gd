@@ -57,15 +57,17 @@ static func needs(event: Dictionary) -> bool:
 	return id in MINISTER_EVENTS or id in SCHEMER_EVENTS or id in RegionDecisions.EVENTS or id in ["defection_drama", "judicial_crisis", "labour_unrest_spreads", "approach_trade_demand", "governor_caps_land"]
 
 
-## A named minister who has since left the cabinet.
+## A named minister who has since left the cabinet, or a movement no longer asking.
 static func gone(state: GameState, subject: Dictionary) -> bool:
+	if subject.has("movement_id"):
+		return String(MovementsSim.find(state, String(subject["movement_id"])).get("status", "")) != "live"
 	return subject.has("minister_id") and minister(state, subject) == null
 
 
 ## What the text can name. Unknown keys stay as written.
 static func fields(subject: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["minister", "portfolio", "deputy", "party", "law", "clause", "faction", "grievance", "sector", "duty", "region", "town"]:
+	for key in ["minister", "portfolio", "deputy", "party", "law", "clause", "faction", "grievance", "sector", "duty", "region", "town", "movement", "demand"]:
 		if subject.has(key):
 			out[key] = String(subject[key])
 	return out
@@ -86,13 +88,13 @@ static func run(state: GameState, handler_id: String, subject: Dictionary) -> St
 			if m == null:
 				return ""
 			CauseLedger.set_value(state, m, "loyalty", minf(0.95, m.loyalty + DEFEND_LOYALTY), CauseLedger.cause("gave", "minister_defended", m.id, m.name))
-			return "%s keeps the %s portfolio and owes you for it." % [m.name, m.portfolio]
+			return "%s hangs on to the %s portfolio and is in your debt." % [m.name, m.portfolio]
 		"expose_resign":
 			var m := minister(state, subject)
 			if m == null:
 				return ""
 			state.ministers.erase(m)
-			return "%s resigns; the %s portfolio is vacant." % [m.name, m.portfolio]
+			return "%s has resigned, leaving the %s portfolio vacant." % [m.name, m.portfolio]
 		"defector_joins_us":
 			return _move_seat(state, subject, _faction(state, state.player.faction_id))
 		"defector_joins_rival":
@@ -111,13 +113,17 @@ static func run(state: GameState, handler_id: String, subject: Dictionary) -> St
 static func preview_rows(state: GameState, handler_id: String, subject: Dictionary) -> Array:
 	if handler_id in RegionDecisions.HANDLERS:
 		return RegionDecisions.preview_rows(state, handler_id, subject)
+	if handler_id in MovementsSim.HANDLERS:
+		return MovementsSim.preview_rows(state, handler_id, subject)
+	if handler_id.begins_with("by_election_"):
+		return OppositionSim.by_election_preview(state, handler_id)
 	match handler_id:
 		"expose_defend":
 			if minister(state, subject) != null:
-				return [{"text": "%s stays in post and owes you for it" % String(subject["minister"]), "tone": 0}]
+				return [{"text": "%s keeps the job and is in your debt" % String(subject["minister"]), "tone": 0}]
 		"expose_resign":
 			if minister(state, subject) != null:
-				return [{"text": "%s resigns; the %s portfolio falls vacant" % [String(subject["minister"]), String(subject["portfolio"])], "tone": 0}]
+				return [{"text": "%s resigns and the %s portfolio falls vacant" % [String(subject["minister"]), String(subject["portfolio"])], "tone": 0}]
 		"defector_joins_us", "defector_joins_rival":
 			var to := _faction(state, state.player.faction_id) if handler_id == "defector_joins_us" else _rival(state, String(subject.get("party_id", "")))
 			var from := _faction(state, String(subject.get("party_id", "")))
@@ -125,11 +131,11 @@ static func preview_rows(state: GameState, handler_id: String, subject: Dictiona
 				return [{"text": "One seat moves from the %s to the %s" % [from.name, to.name], "tone": 1 if to.id == state.player.faction_id else 0}]
 		"governor_cap_accept":
 			if subject.has("region_id"):
-				return [{"text": "Land claims in %s go at half pace for %d months" % [String(subject.region), GOVERNOR_CAP_MONTHS], "tone": -1},
+				return [{"text": "Land claims in %s move at half speed for %d months" % [String(subject.region), GOVERNOR_CAP_MONTHS], "tone": -1},
 					{"text": "Unrest in %s -%.0f" % [String(subject.region), GOVERNOR_PRESSURE * 100.0], "tone": 1}]
 		"governor_cap_overrule":
 			if subject.has("region_id"):
-				return [{"text": "Land claims in %s go on at full pace" % String(subject.region), "tone": 1},
+				return [{"text": "Land claims in %s carry on at full pace" % String(subject.region), "tone": 1},
 					{"text": "Unrest in %s +%.0f" % [String(subject.region), GOVERNOR_PRESSURE * 100.0], "tone": -1}]
 		"trade_terms_yield":
 			if subject.has("duty_m"):
@@ -157,7 +163,7 @@ static func preview_rows(state: GameState, handler_id: String, subject: Dictiona
 				for id in fragment.get(key, {}):
 					negated[id] = -float(fragment[key][id])
 				undone[key] = negated
-			var out: Array = [{"text": "The %s clause is struck from the %s" % [String(subject["clause"]), String(subject["law"])], "tone": 0}]
+			var out: Array = [{"text": "The %s clause comes out of the %s" % [String(subject["clause"]), String(subject["law"])], "tone": 0}]
 			out.append_array(OptionPreview.rows(state, {"effects": undone}, ""))
 			return out
 	return []
@@ -213,7 +219,7 @@ static func _move_seat(state: GameState, subject: Dictionary, to: Faction) -> St
 		return ""
 	from.seats -= 1
 	to.seats += 1
-	return "%s leaves the %s and takes a seat with the %s." % [String(subject.get("deputy", "The deputy")), from.name, to.name]
+	return "%s walks out of the %s to sit with the %s." % [String(subject.get("deputy", "The deputy")), from.name, to.name]
 
 
 ## The grievance the unrest is about. The labour party's own worst one when it
@@ -336,7 +342,7 @@ static func strike_clause(state: GameState, law_id: String, clause_id: String) -
 	law.ideology_economic = clampf(law.ideology_economic - float(shift.get("economic", 0.0)), -1.0, 1.0)
 	law.ideology_social = clampf(law.ideology_social - float(shift.get("social", 0.0)), -1.0, 1.0)
 	law.clause_ids.erase(clause_id)
-	return "The %s clause is struck from the %s; the rest of the law stands." % [String(clause.get("name", clause_id)), law.name]
+	return "The %s clause comes out of the %s, and the rest of the law stands." % [String(clause.get("name", clause_id)), law.name]
 
 
 ## The governed region with the most rural families still waiting for land,
@@ -367,9 +373,9 @@ static func _governor(state: GameState, handler_id: String, subject: Dictionary)
 		return ""
 	if handler_id == "governor_cap_overrule":
 		region.pressure = clampf(region.pressure + GOVERNOR_PRESSURE, 0.0, 1.0)
-		return "The government overrules the governor of %s; land claims go on at full pace." % String(subject.region)
+		return "The government has overruled the governor of %s, so land claims carry on at full pace." % String(subject.region)
 	var caps: Dictionary = state.campaign_meta.get(PolicyConsequences.LAND_CAP_KEY, {})
 	caps[region.id] = state.turn + GOVERNOR_CAP_MONTHS
 	state.campaign_meta[PolicyConsequences.LAND_CAP_KEY] = caps
 	region.pressure = clampf(region.pressure - GOVERNOR_PRESSURE, 0.0, 1.0)
-	return "The governor of %s caps this year's land claims at half; the district calms." % String(subject.region)
+	return "The governor of %s has capped this year's land claims at half, and the district has calmed down." % String(subject.region)

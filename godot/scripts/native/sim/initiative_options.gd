@@ -96,7 +96,7 @@ static func preview_rows(state: GameState, kind: String, terms: String, country_
 		s = InitiativeSim.spec(kind, terms)
 	if added > 0.0:
 		var now := float(gate["load"])
-		rows.append({"text": "Foreign Affairs load %d%% to %d%%" % [roundi(now * 100.0), roundi(float(after["load"]) * 100.0)],
+		rows.append({"text": "Foreign Affairs workload %d%% to %d%%" % [roundi(now * 100.0), roundi(float(after["load"]) * 100.0)],
 			"tone": -1 if float(after["load"]) > 1.0 else 0})
 		if float(after["pace"]) < 1.0:
 			rows.append({"text": "Every initiative slows to %d%%" % roundi(float(after["pace"]) * 100.0), "tone": -1})

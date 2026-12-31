@@ -143,7 +143,7 @@ static func preview(state: GameState, diagnosis: Dictionary) -> Array:
 		out.append({"text": "%s workload %+.2f for %d months" % [MinistryGate.REFORM_PORTFOLIO, MinistryGate.REFORM_LOAD, MinistryGate.REFORM_MONTHS], "tone": -1})
 	var score := float(diagnosis["score"])
 	out.append({"text": "Political capital %+.0f if this problem falls from %d%% to %d%%, after at least %d months" % [ACHIEVED_CAPITAL, roundi(score * 100.0), roundi(maxf(ACHIEVED_FLOOR, score * ACHIEVED_SHARE) * 100.0), MIN_MONTHS], "tone": 1})
-	out.append({"text": "No direct effect: your laws, budget and moves must ease it", "tone": 0})
+	out.append({"text": "No effect by itself, so your laws, budget and moves have to ease it", "tone": 0})
 	return out
 
 

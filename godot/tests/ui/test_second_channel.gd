@@ -1,6 +1,6 @@
 extends SceneTree
 
-## No signal carried by colour
+## U5 (the Basic accessibility tier, 18 Nov): no signal carried by colour
 ## alone. The assembly strip and the World desk's balance bar mark each
 ## boundary between parties or powers with a divider that stands out from the
 ## colours in greyscale, and the map's ramps darken step by step, so each reads
@@ -34,11 +34,7 @@ func _run() -> void:
 
 	# The map's ramps read as a ramp in greyscale.
 	t.truth(not _monotonic([Color("#808080"), Color("#828282"), Color("#808080")]), "sanity: a flat ramp fails the check")
-	# "reach" waits on a redrawn ramp: its middle greens share a luminance,
-	# so it is checked here once its ramp is redrawn.
 	for mode: String in MapModes.RAMPS:
-		if mode == "reach":
-			continue
 		t.truth(_monotonic(MapModes.RAMPS[mode]), "the %s ramp darkens or lightens step by step" % mode)
 
 	# The assembly strip: one divider per boundary between parties, bright against the seats.

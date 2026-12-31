@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/opposition_panel.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="2"]
 
 [node name="OppositionPanel" type="PanelContainer"]
 visible = false
@@ -61,7 +62,7 @@ text = "Build your platform"
 [node name="PlatformNote" type="Label" parent="Content/Scroll/BodyMargin/Body"]
 layout_mode = 2
 theme_type_variation = &"Muted"
-text = "Up to three pledges. Voters will hold you to them."
+text = "You can make up to three pledges, and voters will hold you to them."
 
 [node name="Pledge1" type="HBoxContainer" parent="Content/Scroll/BodyMargin/Body"]
 custom_minimum_size = Vector2(0, 44)
@@ -187,6 +188,128 @@ custom_minimum_size = Vector2(128, 44)
 layout_mode = 2
 disabled = true
 text = "Amend"
+clip_text = true
+
+[node name="ClaimsHeading" type="Label" parent="Content/Scroll/BodyMargin/Body"]
+layout_mode = 2
+theme_type_variation = &"Section"
+text = "YOUR CLAIMS"
+
+[node name="Claim1" type="HBoxContainer" parent="Content/Scroll/BodyMargin/Body"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="ClaimName1" type="Label" parent="Content/Scroll/BodyMargin/Body/Claim1"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+text = "—"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="ClaimBar1" type="Control" parent="Content/Scroll/BodyMargin/Body/Claim1"]
+custom_minimum_size = Vector2(160, 22)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("2")
+label_text = ""
+
+[node name="Claim2" type="HBoxContainer" parent="Content/Scroll/BodyMargin/Body"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="ClaimName2" type="Label" parent="Content/Scroll/BodyMargin/Body/Claim2"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+text = "—"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="ClaimBar2" type="Control" parent="Content/Scroll/BodyMargin/Body/Claim2"]
+custom_minimum_size = Vector2(160, 22)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("2")
+label_text = ""
+
+[node name="Claim3" type="HBoxContainer" parent="Content/Scroll/BodyMargin/Body"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="ClaimName3" type="Label" parent="Content/Scroll/BodyMargin/Body/Claim3"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+text = "—"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="ClaimBar3" type="Control" parent="Content/Scroll/BodyMargin/Body/Claim3"]
+custom_minimum_size = Vector2(160, 22)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("2")
+label_text = ""
+
+[node name="CounterLine" type="Label" parent="Content/Scroll/BodyMargin/Body"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_type_variation = &"Muted"
+text = ""
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CourtHeading" type="Label" parent="Content/Scroll/BodyMargin/Body"]
+layout_mode = 2
+theme_type_variation = &"Section"
+text = "GOVERNMENT BLOCS"
+
+[node name="CourtRow" type="HBoxContainer" parent="Content/Scroll/BodyMargin/Body"]
+layout_mode = 2
+
+[node name="CourtChoice" type="OptionButton" parent="Content/Scroll/BodyMargin/Body/CourtRow"]
+tooltip_text = "A bloc of a governing party"
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+fit_to_longest_item = false
+
+[node name="CourtButton" type="Button" parent="Content/Scroll/BodyMargin/Body/CourtRow"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+disabled = true
+text = "Court"
+clip_text = true
+
+[node name="CourtState" type="Label" parent="Content/Scroll/BodyMargin/Body"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+text = ""
+clip_text = true
+text_overrun_behavior = 3
+mouse_filter = 1
+
+[node name="CallRow" type="HBoxContainer" parent="Content/Scroll/BodyMargin/Body"]
+layout_mode = 2
+
+[node name="CallConfidenceButton" type="Button" parent="Content/Scroll/BodyMargin/Body/CallRow"]
+custom_minimum_size = Vector2(216, 44)
+layout_mode = 2
+disabled = true
+text = "Call in: confidence"
+clip_text = true
+
+[node name="CallBillButton" type="Button" parent="Content/Scroll/BodyMargin/Body/CallRow"]
+custom_minimum_size = Vector2(216, 44)
+layout_mode = 2
+disabled = true
+text = "Call in: this bill"
 clip_text = true
 
 [node name="ShadowHeading" type="Label" parent="Content/Scroll/BodyMargin/Body"]

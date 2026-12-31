@@ -62,30 +62,16 @@ static func _draw_title(panel: PanelContainer) -> void:
 		HORIZONTAL_ALIGNMENT_LEFT, -1, size, UiPalette.TEXT_DIM)
 
 
-## Control-room type is all caps. Display-only (`Label.uppercase`), so the
-## text the code and tests read stays as written. Hooks the tree so rows
-## built at runtime (vitals, dispatches) get it too.
-## Buttons have no display-only caps, and the app rewrites their text as
-## state changes, so their lower case is raised just before every frame is
-## drawn: after all processing, so a rewrite never reaches the screen.
-static func capitalise_buttons(root: Node) -> void:
+## Keeps every button in the cell skin, just before each frame is drawn: after
+## all processing, so a restyle never reaches the screen.
+static func skin_buttons(root: Node) -> void:
 	ButtonSkin.adopt(root)
-	var raise := func() -> void:
+	var tend := func() -> void:
 		for node in root.find_children("*", "BaseButton", true, false):
 			if node.has_meta("cell_skin"):
 				ButtonSkin.tend(node as Button)
-			if node is OptionButton:
-				var option := node as OptionButton
-				for i in option.item_count:
-					var item := option.get_item_text(i)
-					if item != item.to_upper():
-						option.set_item_text(i, item.to_upper())
-			elif node is Button:
-				var button := node as Button
-				if button.text != button.text.to_upper():
-					button.text = button.text.to_upper()
-	RenderingServer.frame_pre_draw.connect(raise)
-	root.tree_exiting.connect(func() -> void: RenderingServer.frame_pre_draw.disconnect(raise), CONNECT_ONE_SHOT)
+	RenderingServer.frame_pre_draw.connect(tend)
+	root.tree_exiting.connect(func() -> void: RenderingServer.frame_pre_draw.disconnect(tend), CONNECT_ONE_SHOT)
 
 
 static func capitalise(root: Node) -> void:
@@ -101,9 +87,10 @@ static func _on_node_added(node: Node) -> void:
 		_capitalise_label(node as Label)
 
 
-## Labels are set in capitals; prose is not. A wrapping label is prose, and
-## capitals slow reading over more than a line, so it keeps its own case. So
-## does a one-line sentence marked `keep_case` (sentence-case
-## prose), such as a trimmed trade-off or a report line.
+## Capitals are for headings only (UI review of 31 Dec 2026):
+## a one-line Title or Section label. Everything
+## else keeps the case it is written in. Display-only (`Label.uppercase`), so
+## the text the code and tests read stays as written; the tree hook reaches
+## rows built at runtime.
 static func _capitalise_label(label: Label) -> void:
-	label.uppercase = label.autowrap_mode == TextServer.AUTOWRAP_OFF and not label.get_meta("keep_case", false)
+	label.uppercase = UiPalette.is_heading(label)

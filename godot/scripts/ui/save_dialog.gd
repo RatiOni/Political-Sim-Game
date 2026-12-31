@@ -82,7 +82,7 @@ func _pick(slot: String, info: Dictionary) -> void:
 			return
 	elif mode == "load" and unsaved:
 		var prompt := ConfirmPrompt.ask(_host, "Load this save?",
-			"Progress since your last save will be lost.",
+			"You'll lose any progress since your last save.",
 			[["load", "Load"], ["cancel", "Cancel"]])
 		var answer: String = await prompt.chosen
 		if answer != "load":

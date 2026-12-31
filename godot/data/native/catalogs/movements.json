@@ -1,0 +1,33 @@
+{
+  "_note": "L7 words. A {field} is filled in by MovementsSim. {movement} is the movement's name, which can end in an apostrophe, so no line adds 's to it. {demand} is a verb phrase that follows 'the government' (household_groups.json, movements.demand_lines). log: the region log and the monthly report. trail: a government's promise row. messages: what a choice says back. reasons: shown beside a champion button that cannot be used.",
+  "log": {
+    "formed": "{movement} has formed, and it wants the government to {demand}.",
+    "faded": "{movement} has faded as hardship eased.",
+    "ignored": "{movement} was ignored, and the deadline passed with its demand unmet.",
+    "met": "The demand of {movement} has been met.",
+    "refused": "The demand of {movement} was refused."
+  },
+  "trail": {
+    "title": "Demand of {movement}",
+    "claim": "{movement} demands that the government {demand}.",
+    "met_reversed": "The demand was met, then reversed.",
+    "faded": "The movement faded as hardship eased.",
+    "ignored": "The deadline passed with the demand unmet.",
+    "refused": "The demand was turned down.",
+    "met_left": "The demand was met before you left office.",
+    "office_left": "You left office before the demand was met."
+  },
+  "messages": {
+    "meet": "You promise to {demand}, and it only counts once it's done.",
+    "refuse": "You turn down {movement}.",
+    "champion": "You take up the cause of {movement}."
+  },
+  "reasons": {
+    "only_opposition": "Only the opposition can champion a movement.",
+    "not_live": "That movement is over or its demand is met.",
+    "already_met": "The government has already met this demand.",
+    "other_champion": "You are already championing another movement.",
+    "already_champion": "You are already championing this movement.",
+    "needs_capital": "Requires {cost} political capital."
+  }
+}

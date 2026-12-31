@@ -19,7 +19,9 @@ const TRACK := Color(0.07, 0.07, 0.07)
 const SMOKE := Color(0.10, 0.09, 0.09)
 const EMBER := Color(1.0, 0.45, 0.15)
 const BANNER := Color(0.20, 0.32, 0.58)
-const FLAG_A: Array[Color] = [Color(0.20, 0.45, 0.30), Color(0.90, 0.88, 0.80), Color(0.75, 0.22, 0.20)]
+## Two capitals that are nobody's in our world: ochre, green, ochre; and a pale
+## band across blue.
+const FLAG_A: Array[Color] = [Color(0.82, 0.58, 0.20), Color(0.16, 0.38, 0.30), Color(0.82, 0.58, 0.20)]
 const FLAG_B := Color(0.18, 0.30, 0.62)
 const HULL := Color(0.42, 0.14, 0.12)
 const CABIN := Color(0.64, 0.62, 0.57)
@@ -163,9 +165,7 @@ static func war(img: Image, s: RegionScene) -> void:
 		glow(img, fx + 3, s.ground - 6, int(18.0 * float(f["size"])), EMBER, 0.35)
 		plume(img, s, fx + 3, s.ground - 14, s.ground - 20, 0.35)
 	plume(img, s, int(s.cols * 0.82), s.ground - 30, s.ground - 40, 0.30)
-	# The line itself: dashes along the near kerb, the full width.
-	for dx in range(0, s.cols, 9):
-		fill(img, dx, s.front, 5, 2, UiPalette.BAD)
+	tape(img, s, 0, s.cols)   # the line itself, along the near kerb
 	# The tank, facing left, on the far lane.
 	var tx := int(s.cols * 0.58)
 	var ty := s.road_top + 6
@@ -186,21 +186,41 @@ static func war(img: Image, s: RegionScene) -> void:
 	fill(img, tx + 31, ty + 2, 3, 3, PAPER.darkened(0.3))      # a hull number
 
 
-## The mountains: one window lit high on the ridge where no one should be,
-## and a patrol truck idling on the road below.
+## The ceasefire line along the near kerb: red and white tape from post to post.
+static func tape(img: Image, s: RegionScene, x0: int, x1: int) -> void:
+	for x in range(x0, x1):
+		var sag := 1 if posmod(x, 26) > 6 and posmod(x, 26) < 20 else 0
+		fill(img, x, s.front - 5 + sag, 1, 2, UiPalette.BAD if posmod(x, 8) < 5 else PAPER)
+	for x in range(x0, x1, 26):
+		fill(img, x, s.front - 7, 2, 10, RegionBake.IRON.lightened(0.45))
+
+
+## The back country: a hut at the forest edge with one window lit where no one
+## should be, a thread of cooking smoke over it, and a patrol truck idling on
+## the road below. Props go over the finished still, so the hut stands where
+## the street's roofs leave the most open country, at the foot of the trees.
 static func insurgency(img: Image, s: RegionScene) -> void:
 	var best := int(s.cols * 0.8)
-	for x in range(int(s.cols * 0.68), int(s.cols * 0.95)):
-		if sky_bottom(s, x) < sky_bottom(s, best):
+	var room := -1
+	for x in range(int(s.cols * 0.68), int(s.cols * 0.95) - 16):
+		var low := s.ground
+		for k in 16:
+			low = mini(low, s.front_top[x + k] if x + k < s.front_top.size() else s.ground)
+		if low > room:
+			room = low
 			best = x
-	var y := sky_bottom(s, best) + 3
-	fill(img, best - 6, y, 13, 7, RegionBake.RIDGE_NEAR.darkened(0.3))
+	var base := mini(room - 2, s.horizon + 24)
+	var wall := Color(0.16, 0.13, 0.10)
+	fill(img, best + 1, base - 6, 12, 6, wall)
+	fill(img, best + 1, base - 6, 12, 1, wall.lightened(0.15))
 	for i in 4:
-		fill(img, best - 7 + i * 2, y - 1 - i, 15 - i * 4, 1, RegionBake.ROOF.darkened(0.5))
-	fill(img, best + 3, y - 5, 2, 4, RegionBake.RIDGE_NEAR.darkened(0.3))
-	glow(img, best, y + 3, 10, RegionBake.LIT, 0.45)
-	fill(img, best - 1, y + 2, 3, 3, RegionBake.LIT)
-	RegionBake.dot(img, best, y + 2, RegionBake.LIT.darkened(0.4))
+		var w := 4 + i * 4
+		fill(img, best + 7 - w / 2, base - 10 + i, w, 1, s.roof.darkened(0.25) if i % 2 == 0 else s.roof)
+	glow(img, best + 4, base - 4, 10, RegionBake.LIT, 0.45)
+	fill(img, best + 3, base - 5, 3, 3, RegionBake.LIT)
+	RegionBake.dot(img, best + 4, base - 4, RegionBake.LIT.darkened(0.4))
+	fill(img, best + 8, base - 4, 2, 4, RegionBake.DARK_GLASS)
+	plume(img, s, best + 10, base - 10, 15, 0.3)
 	# The patrol: a canvas-backed truck, headlights on, a soldier at the tailgate.
 	var tx := int(s.cols * 0.30)
 	var ty := s.road_top + int(s.road_h * 0.45) + 1
@@ -265,7 +285,10 @@ static func cabinet(img: Image, s: RegionScene) -> void:
 static func scandal(img: Image, s: RegionScene) -> Array[Vector2i]:
 	var b := civic(s)
 	var door := int(b["x"]) + int(b["w"]) / 2
-	clear_street(s, door - 40, door + 40)
+	# Everybody has stopped to look: nobody walks through the pack or past the van.
+	for p in s.people:
+		p["idle"] = true
+	clear_street(s, door - 40, door + 64)
 	# Two television lights on stands, washing the doorway cold white.
 	glow(img, door, s.ground - 8, 18, RegionBake.LIT_COOL, 0.55)
 	for lx in [door - 32, door + 30]:
@@ -299,7 +322,7 @@ static func scandal(img: Image, s: RegionScene) -> Array[Vector2i]:
 	fill(img, vx, vy - 8, 28, 10, VAN)
 	fill(img, vx, vy - 8, 28, 1, VAN.lightened(0.2))
 	fill(img, vx + 22, vy - 5, 5, 3, RegionBake.DARK_GLASS.lightened(0.2))
-	fill(img, vx + 2, vy - 4, 10, 3, BANNER)
+	fill(img, vx + 2, vy - 7, 9, 7, BANNER)
 	RegionDetails.text(img, vx + 3, vy - 6, "TV", PAPER)
 	for wx in [vx + 3, vx + 20]:
 		fill(img, wx, vy + 1, 4, 3, TRACK)
@@ -322,8 +345,8 @@ static func world(img: Image, s: RegionScene) -> void:
 				fill(img, fx + 1, q - 39 + band * 3, 13, 3, FLAG_A[band])
 		else:
 			fill(img, fx + 1, q - 39, 13, 9, FLAG_B)
-			fill(img, fx + 5, q - 39, 2, 9, RegionBake.GOLD)
-			fill(img, fx + 1, q - 35, 13, 2, RegionBake.GOLD)
+			for row in 9:
+				fill(img, fx + 1 + row, q - 39 + row, 5, 1, PAPER)
 	# The ship: a red hull, a white bridge aft, containers forward.
 	var sx := int(s.cols * 0.06)
 	var wl := s.water_top + 15
@@ -333,10 +356,15 @@ static func world(img: Image, s: RegionScene) -> void:
 		fill(img, sx + inset, wl - 8 + row, len - inset * 2 - (8 - row), 1, HULL.darkened(0.06 * row))
 	fill(img, sx, wl - 9, len - 8, 1, PAPER.darkened(0.2))
 	fill(img, sx + 10, wl - 4, len - 22, 1, PAPER.darkened(0.45))
-	for c in 12:
-		var tier := 1 + int(s.roll(c, 411) * 2.5)
-		for tr in tier:
-			fill(img, sx + 26 + c * 7, wl - 14 - tr * 5, 6, 4, CRATES[(c + tr * 3) % CRATES.size()])
+	for c in 5:   # a box is as high as a man and longer than a car
+		for tr in 1 + int(s.roll(c, 411) * 1.9):
+			var at := Vector2i(sx + 26 + c * 17, wl - 18 - tr * 9)
+			var tone := CRATES[(c + tr * 3) % CRATES.size()]
+			fill(img, at.x, at.y, 16, 9, tone)
+			fill(img, at.x, at.y, 16, 1, tone.lightened(0.25))
+			for rib in range(2, 16, 3):
+				fill(img, at.x + rib, at.y + 2, 1, 6, tone.darkened(0.22))
+			fill(img, at.x + 15, at.y, 1, 9, tone.darkened(0.4))
 	fill(img, sx + 6, wl - 26, 16, 17, CABIN)
 	fill(img, sx + 4, wl - 28, 20, 2, CABIN.lightened(0.1))
 	for wy in [wl - 24, wl - 19, wl - 14]:
@@ -346,18 +374,20 @@ static func world(img: Image, s: RegionScene) -> void:
 	fill(img, sx + 12, wl - 34, 4, 1, PAPER)
 
 
-## The works and a hoarding with the month's step chart, rising or falling.
 ## The works and a hoarding with the month's step chart, rising or falling,
-## lit from its top rail like the shopfronts below it.
+## lit from its top rail like the shopfronts below it. It stands past the works,
+## clear of the hall and its flag.
 static func economy(img: Image, s: RegionScene, rising: bool) -> void:
 	var bw := 58
 	var bh := 30
-	var bx := int(s.cols * 0.06)
+	var bx := s.cols - bw - 6
 	var by := s.ground - 64
 	for lx in [bx + 8, bx + bw - 10]:
 		fill(img, lx, by + bh, 2, s.ground - by - bh, RegionBake.IRON.lightened(0.2))
 	fill(img, bx - 1, by - 1, bw + 2, bh + 2, RegionBake.IRON.lightened(0.3))
 	RegionBake.gradient(img, bx, by, bw, by + bh, BOARD_FACE, BOARD_FACE.darkened(0.45), 5)
+	for x in range(bx - 1, mini(bx + bw + 1, s.front_top.size())):   # what moves in the distance passes behind it
+		s.front_top[x] = mini(s.front_top[x], by - 1)
 	for k in 3:   # lamps on the hoarding's top rail
 		fill(img, bx + 8 + k * 20, by - 3, 3, 2, RegionLife.LAMP)
 	var c := RISE if rising else FALL

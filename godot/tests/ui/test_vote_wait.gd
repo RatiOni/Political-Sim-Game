@@ -30,7 +30,7 @@ func _run() -> void:
 	t.truth(model["pending"] is Dictionary, "the bill is tabled")
 	var date := String(model["pending"].get("vote_date_text", ""))
 	t.truth(date != "", "the snapshot dates the vote")
-	t.equal(vote.text, "VOTE ON %s" % date.to_upper(), "the button names the day")
+	t.equal(vote.text, "Vote on %s" % date, "the button names the day")
 	t.truth(vote.disabled, "and cannot be pressed during the wait")
 	var status: Label = panel.find_child("LegislationStatus", true, false)
 	vote.pressed.emit()

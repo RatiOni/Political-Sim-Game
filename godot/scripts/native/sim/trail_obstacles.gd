@@ -9,7 +9,7 @@ extends RefCounted
 const DESKS := ["budget", "legislation", "cabinet", "region", "diplomacy"]
 ## A region below this reach is one where enforcement is weak.
 const LOW_REACH := 0.5
-const NOTHING := "Nothing in particular is holding it back. It takes time to show."
+const NOTHING := "Nothing in particular is in its way, and it just takes time to show."
 
 
 static func for_row(state: GameState, row: Dictionary) -> Array:

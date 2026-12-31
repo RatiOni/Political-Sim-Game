@@ -46,8 +46,9 @@ static func national_pressure(state: GameState) -> float:
 		total += weight
 	return weighted / total if total > 0.0 else 0.0
 
-## Share of the gap to its target approval closes each month.
-const APPROVAL_RESPONSE := 0.05
+## Share of the gap to its target approval closes each month: half of it in six
+## months (DECISIONS, 21 Dec, pace of consequences).
+const APPROVAL_RESPONSE := 0.109
 
 static func update_approval(state: GameState) -> void:
 	if state.player == null or state.country == null or state.country.economy == null:

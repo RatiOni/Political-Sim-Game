@@ -140,7 +140,7 @@ func _run() -> void:
 	# U4.1: a third tab draws the shares over time and moves nothing.
 	var tabs: TabContainer = app.find_child("BudgetTabs", true, false)
 	var desk_size: Vector2 = app.find_child("BudgetPanel", true, false).size
-	t.equal(tabs.get_tab_title(2), "OVER TIME", "a third tab shows the budget over time")
+	t.equal(tabs.get_tab_title(2), "Over time", "a third tab shows the budget over time")
 	var share_chart: BudgetShareChart = app.find_child("ShareChart", true, false)
 	var history: Dictionary = app._game.snapshot()
 	var year_rows: Array = []

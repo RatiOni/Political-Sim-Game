@@ -36,7 +36,7 @@ static var MARSHES: Array = _shapes("marshes")
 static var PARKS: Array = _shapes("parks")
 ## Old fortresses.
 static var FORTS: Array[Vector2] = _points("forts")
-## Union apartment belts and industrial estates: [centre, building variant].
+## Union apartment belts and industrial estates: [centre, building variant, reach in tiles].
 static var ESTATES: Array = _estates()
 
 
@@ -65,7 +65,21 @@ static func _points(key: String) -> Array[Vector2]:
 static func _estates() -> Array:
 	var out: Array = []
 	for row: Array in _geo.details.get("estates", []):
-		out.append([Vector2(float(row[0]), float(row[1])), int(row[2])])
+		var reach := Vector2i(int(row[3]), int(row[4])) if row.size() > 4 else Vector2i(3, 2)
+		out.append([Vector2(float(row[0]), float(row[1])), int(row[2]), reach])
+	return out
+
+
+## Every estate plot, water or not: cell -> building variant.
+static func estate_plots() -> Dictionary:
+	var out := {}
+	for estate in ESTATES:
+		var centre := cell_of(estate[0])
+		var reach: Vector2i = estate[2]
+		for dy in range(-reach.y, reach.y + 1):
+			for dx in range(-reach.x, reach.x + 1):
+				if dx != 0 and (dx + dy) % 2 == 0:
+					out[centre + Vector2i(dx, dy)] = int(estate[1])
 	return out
 
 const VILLAGE_SPACING := 5
@@ -196,6 +210,11 @@ static func _in_any(cell: Vector2, shapes: Array) -> bool:
 	return false
 
 
+## Reed marsh: open pools among the reeds, so nothing is built there.
+static func in_marsh(cell: Vector2i) -> bool:
+	return _in_any(Vector2(cell), MARSHES)
+
+
 ## Dress the shader's data image (R kind, G variant) in place. `offset` is
 ## where grid cell (0, 0) sits in the image.
 static func dress(image: Image, tiles: Dictionary, offset: Vector2i) -> void:
@@ -273,18 +292,15 @@ static func dress(image: Image, tiles: Dictionary, offset: Vector2i) -> void:
 				c.g8 = variant
 			image.set_pixelv(cell + offset, c)
 	# Union apartment belts and industrial estates, kept clear of water.
-	for estate in ESTATES:
-		var centre := cell_of(estate[0])
-		for dy in range(-2, 3):
-			for dx in range(-3, 4):
-				var at := centre + Vector2i(dx, dy)
-				if not is_home(tiles, at) or is_water(kind_at(tiles, at)) or dx == 0 or (dx + dy) % 2 != 0:
-					continue
-				var c := image.get_pixelv(at + offset)
-				if is_water(c.r8):
-					continue
-				c.b8 = int(estate[1])
-				image.set_pixelv(at + offset, c)
+	var plots := estate_plots()
+	for at: Vector2i in plots:
+		if not is_home(tiles, at) or is_water(kind_at(tiles, at)):
+			continue
+		var c := image.get_pixelv(at + offset)
+		if is_water(c.r8):
+			continue
+		c.b8 = plots[at]
+		image.set_pixelv(at + offset, c)
 
 
 static func _shape_depth(cell: Vector2, shapes: Array) -> float:

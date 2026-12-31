@@ -12,6 +12,7 @@ const KEY_ROWS := [
 	["save", "Save into the current slot"],
 	["load", "Choose a save to load"],
 	["back", "Close a desk, or open this menu"],
+	["explain", "Read the focused control's hint"],
 ]
 
 
@@ -46,7 +47,7 @@ static func open(host: Node) -> OptionsPanel:
 			scale.select(scale.item_count - 1)
 	scale.item_selected.connect(func(index: int) -> void: settings.set_value("display/ui_scale", SettingsScript.UI_SCALES[index]))
 	panel.body.add_child(scale)
-	panel._note("Larger scales need a larger window; Ardenia uses the largest that fits.")
+	panel._note("Bigger scales need a bigger window, so Ardenia picks the largest one that fits.")
 	var text_size := OptionButton.new()
 	text_size.name = "TextSize"
 	text_size.custom_minimum_size = Vector2(400, 32)
@@ -84,13 +85,18 @@ static func open(host: Node) -> OptionsPanel:
 	autosave.toggled.connect(func(on: bool) -> void: settings.set_value("gameplay/autosave", on))
 	panel.body.add_child(autosave)
 	panel._toggle("PauseOnSituation", "Stop the clock for every situation", "gameplay/pause_on_situation", settings)
-	(panel.body.get_child(panel.body.get_child_count() - 1) as Control).tooltip_text = "Off, the clock stops only for major situations."
+	(panel.body.get_child(panel.body.get_child_count() - 1) as Control).tooltip_text = "With this off, major situations follow their own setting below."
+	for row: Array in NewsLevels.KINDS:
+		# What can lapse is never quiet.
+		var stops: Array = NewsLevels.STOPS if row[0] == "vote" else NewsLevels.STOPS.slice(0, 2)
+		panel._levels("%sStops" % String(row[0]).capitalize(), row[1], stops, "messages/%s" % row[0], settings,
+			"This sets what the clock does on a day like this. Whatever needs your decision will still be waiting in Needs you.")
 	panel._toggle("PauseOnMonth", "Stop the clock at the end of each month", "gameplay/pause_on_month", settings)
 	panel._toggle("PaperEachMonth", "Open the newspaper each month", "gameplay/paper_each_month", settings)
 	panel._toggle("GuideNewCampaigns", "Offer the guided first year in new campaigns", "guide/default", settings)
 	panel._levels("TouchesLevel", "My figures", NewsLevels.TOUCHES, "news/touches", settings,
-		"The Touches you panel on the dashboard: what this month did to your own figures. Big changes only drops the small ones. Decisions that need you are always shown.")
-	panel._levels("WorldLevel", "World news", NewsLevels.WORLD, "news/world", settings, "The World strip along the bottom of the dashboard: the month's headlines, at home and abroad.")
+		"The Touches you panel on the dashboard shows what this month did to your own figures, and Big changes only leaves out the small ones. You will always see the decisions that need you.")
+	panel._levels("WorldLevel", "World news", NewsLevels.WORLD, "news/world", settings, "The World strip runs along the bottom of the dashboard with the month's headlines from home and abroad.")
 
 	# The version sits at the right end of the Controls heading, so the panel
 	# does not grow for it.
@@ -111,6 +117,7 @@ static func open(host: Node) -> OptionsPanel:
 	panel._key_row("speeds", "%s – %s" % [Keys.label("speed_1"), Keys.label("speed_5")], "Set the clock speed")
 	for row in KEY_ROWS:
 		panel._key_row(row[0], Keys.label(row[0]), row[1])
+	panel._key_row("find", Keys.every("find"), "Find anything by name")
 
 	var done := CellButton.new()
 	done.name = "DoneButton"

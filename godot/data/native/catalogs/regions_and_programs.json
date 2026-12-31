@@ -32,7 +32,7 @@
       },
       "issue_id": "administrative_overload",
       "issue_name": "Administrative overload",
-      "issue_body": "The capital has the strongest institutions and the least patient public."
+      "issue_body": "The capital has the strongest institutions, and it has the least patient public."
     },
     "zavost": {
       "name": "Zavost",
@@ -53,7 +53,7 @@
       },
       "issue_id": "industrial_reckoning",
       "issue_name": "Industrial reckoning",
-      "issue_body": "Idle plants, unpaid wages and run-down company towns. Zavost judges the new order by whether it brings jobs."
+      "issue_body": "Plants stand idle, wages go unpaid and the company towns are run down. Zavost judges the new order by whether it brings jobs."
     },
     "sela": {
       "name": "Sela",
@@ -74,7 +74,7 @@
       },
       "issue_id": "land_settlement",
       "issue_name": "The land settlement",
-      "issue_body": "Farm titles, old collective land and access to the Kesla corridor are being settled together. Any settlement creates winners and losers."
+      "issue_body": "Farm titles, the old collective land and access to the Kesla corridor are all being settled at once, so any settlement will leave winners and losers."
     },
     "kostrel": {
       "name": "Kostrel",
@@ -95,7 +95,7 @@
       },
       "issue_id": "orchard_credit",
       "issue_name": "Water and credit",
-      "issue_body": "Kostrel's orchards depend on Union-era irrigation that nobody maintains. Banks will not lend against disputed land titles, so growers sell for cash at the Rovets gates."
+      "issue_body": "Nobody maintains the Union-era irrigation that Kostrel's orchards depend on. Because banks won't lend against disputed land titles, growers sell for cash at the Rovets gates."
     },
     "anera": {
       "name": "Anera",
@@ -116,7 +116,7 @@
       },
       "issue_id": "absent_state",
       "issue_name": "The absent state",
-      "issue_body": "In the back country the state means a tax notice, an understaffed police post and an unrepaired road. Local loyalties fill the gap."
+      "issue_body": "Out in the back country the state amounts to a tax notice, an understaffed police post and a road nobody repairs, and local loyalties fill the gap."
     },
     "kelvet": {
       "name": "Kelvet",
@@ -137,7 +137,7 @@
       },
       "issue_id": "customs_capture",
       "issue_name": "Customs capture",
-      "issue_body": "Trade keeps the coast running, but some cargo moves under official protection. Customs reform threatens the people who profit from it."
+      "issue_body": "The coast runs on trade, though some cargo moves under official protection, and the people who profit from that have reason to fear customs reform."
     },
     "vetrenka": {
       "name": "Vetrenka",
@@ -158,7 +158,7 @@
       },
       "issue_id": "unsettled_ceasefire",
       "issue_name": "The unsettled ceasefire",
-      "issue_body": "The fighting has stopped, but no border or peace has been agreed. Vashtera's rules do not apply there."
+      "issue_body": "The fighting has stopped without any agreed border or peace, and Vashtera's rules don't apply there."
     },
     "karsen": {
       "name": "Karsen",
@@ -179,7 +179,7 @@
       },
       "issue_id": "highland_corridor",
       "issue_name": "The Karsen road",
-      "issue_body": "Karsen's road and its bridges over the Kesla link the north to the capital. Flooded roads, thin services and local brokers make that link fragile."
+      "issue_body": "The north reaches the capital by Karsen's road and its bridges over the Kesla. Flooded roads, thin services and local brokers make that a fragile link."
     },
     "orvena": {
       "name": "Orvena",
@@ -200,7 +200,7 @@
       },
       "issue_id": "western_lifeline",
       "issue_name": "The western lifeline",
-      "issue_body": "Orvena links the separatist coast with the country's core. Displaced families, military traffic and the last western port compete for the same roads."
+      "issue_body": "Orvena joins the separatist coast to the country's core, and displaced families, military traffic and the last western port all compete for its roads."
     },
     "darev": {
       "name": "Darev",
@@ -221,7 +221,7 @@
       },
       "issue_id": "eastern_frontier",
       "issue_name": "The eastern frontier",
-      "issue_body": "Darev's border districts lie beyond the industrial belt. Smuggling and neglected market towns make foreign pressure a local problem."
+      "issue_body": "Past the industrial belt lie Darev's border districts, where smuggling and neglected market towns turn foreign pressure into a local problem."
     },
     "lower_kesla": {
       "name": "Lower Kesla",
@@ -243,7 +243,7 @@
       },
       "issue_id": "kesla_floodplain",
       "issue_name": "The floodplain",
-      "issue_body": "The lower Kesla floods most springs. Brodets lives off its bridge, its market and the railway to Tavri; the villages on the rises live off the fields between the levees. Both need the same pumps."
+      "issue_body": "The lower Kesla floods most springs. Brodets makes its living from the bridge, the market and the railway to Tavri, and the villages on the rises make theirs from the fields between the levees, so both need the same pumps."
     },
     "mining_basin": {
       "name": "Southern Mining Basin",
@@ -265,84 +265,84 @@
       },
       "issue_id": "last_seams",
       "issue_name": "The last seams",
-      "issue_body": "Haldovo's pit is nearly worked out. The union wants the wages kept, the pensioners want their fund honoured, and the town hall fears the bill for the pit housing."
+      "issue_body": "With Haldovo's pit nearly worked out, the union wants the wages kept, the pensioners want their fund honoured and the town hall fears the bill for the pit housing."
     }
   },
   "regional_issues": {
     "administrative_overload": {
       "name": "Administrative overload",
-      "body": "The capital has the strongest institutions and the least patient public."
+      "body": "The capital has the strongest institutions, and it has the least patient public."
     },
     "industrial_reckoning": {
       "name": "Industrial reckoning",
-      "body": "Idle plants, unpaid wages and run-down company towns. Zavost judges the new order by whether it brings jobs."
+      "body": "Plants stand idle, wages go unpaid and the company towns are run down. Zavost judges the new order by whether it brings jobs."
     },
     "land_settlement": {
       "name": "The land settlement",
-      "body": "Farm titles, old collective land and access to the Kesla corridor are being settled together. Any settlement creates winners and losers."
+      "body": "Farm titles, the old collective land and access to the Kesla corridor are all being settled at once, so any settlement will leave winners and losers."
     },
     "orchard_credit": {
       "name": "Water and credit",
-      "body": "Kostrel's orchards depend on Union-era irrigation that nobody maintains. Banks will not lend against disputed land titles, so growers sell for cash at the Rovets gates."
+      "body": "Nobody maintains the Union-era irrigation that Kostrel's orchards depend on. Because banks won't lend against disputed land titles, growers sell for cash at the Rovets gates."
     },
     "absent_state": {
       "name": "The absent state",
-      "body": "In the back country the state means a tax notice, an understaffed police post and an unrepaired road. Local loyalties fill the gap."
+      "body": "Out in the back country the state amounts to a tax notice, an understaffed police post and a road nobody repairs, and local loyalties fill the gap."
     },
     "customs_capture": {
       "name": "Customs capture",
-      "body": "Trade keeps the coast running, but some cargo moves under official protection. Customs reform threatens the people who profit from it."
+      "body": "The coast runs on trade, though some cargo moves under official protection, and the people who profit from that have reason to fear customs reform."
     },
     "unsettled_ceasefire": {
       "name": "The unsettled ceasefire",
-      "body": "The fighting has stopped, but no border or peace has been agreed. Vashtera's rules do not apply there."
+      "body": "The fighting has stopped without any agreed border or peace, and Vashtera's rules don't apply there."
     },
     "highland_corridor": {
       "name": "The Karsen road",
-      "body": "Karsen's road and its bridges over the Kesla link the north to the capital. Flooded roads, thin services and local brokers make that link fragile."
+      "body": "The north reaches the capital by Karsen's road and its bridges over the Kesla. Flooded roads, thin services and local brokers make that a fragile link."
     },
     "western_lifeline": {
       "name": "The western lifeline",
-      "body": "Orvena links the separatist coast with the country's core. Displaced families, military traffic and the last western port compete for the same roads."
+      "body": "Orvena joins the separatist coast to the country's core, and displaced families, military traffic and the last western port all compete for its roads."
     },
     "eastern_frontier": {
       "name": "The eastern frontier",
-      "body": "Darev's border districts lie beyond the industrial belt. Smuggling and neglected market towns make foreign pressure a local problem."
+      "body": "Past the industrial belt lie Darev's border districts, where smuggling and neglected market towns turn foreign pressure into a local problem."
     },
     "kesla_floodplain": {
       "name": "The floodplain",
-      "body": "The lower Kesla floods most springs. Brodets lives off its bridge, its market and the railway to Tavri; the villages on the rises live off the fields between the levees. Both need the same pumps."
+      "body": "The lower Kesla floods most springs. Brodets makes its living from the bridge, the market and the railway to Tavri, and the villages on the rises make theirs from the fields between the levees, so both need the same pumps."
     },
     "last_seams": {
       "name": "The last seams",
-      "body": "Haldovo's pit is nearly worked out. The union wants the wages kept, the pensioners want their fund honoured, and the town hall fears the bill for the pit housing."
+      "body": "With Haldovo's pit nearly worked out, the union wants the wages kept, the pensioners want their fund honoured and the town hall fears the bill for the pit housing."
     },
     "postwar_framework": {
       "name": "Making the framework real",
-      "body": "The shooting has stopped under an agreed formula. Return of the displaced, policing and shared administration must now work in villages that trusted neither side."
+      "body": "An agreed formula has stopped the shooting. Now the return of the displaced, policing and shared administration have to work in villages that trusted neither side."
     },
     "occupation_and_return": {
       "name": "Occupation and return",
-      "body": "The army has retaken the region before civil government could follow. Security, displaced families and reconstruction compete for an administration built in war."
+      "body": "The army retook the region before civil government could follow, and now security, displaced families and reconstruction compete for an administration built in war."
     },
     "worsened_ceasefire": {
       "name": "A line moved by defeat",
-      "body": "The failed offensive pushed the line further inland and strengthened the separatists. Border communities live with the cost of the government's mistake."
+      "body": "The failed offensive pushed the line further inland and made the separatists stronger, and border communities are paying for the government's mistake."
     },
     "hardened_partition": {
       "name": "The permanent temporary line",
-      "body": "Crossings and customs posts have made the ceasefire line permanent in practice but not in law. That settlement is now a political grievance."
+      "body": "With its crossings and customs posts, the ceasefire line is permanent in practice though not in law, and that has become a political grievance."
     },
     "contested_partition": {
       "name": "The partition backlash",
-      "body": "The line has hardened, but the country has not accepted the deal. Veterans, displaced families and the opposition are organising to reverse it."
+      "body": "The line has hardened but the country hasn't accepted the deal, and veterans, displaced families and the opposition are organising to undo it."
     }
   },
   "regional_programs": {
     "industrial_recovery": {
       "name": "Industrial recovery package",
       "short_name": "Industrial recovery",
-      "body": "Payroll support, plant repairs and credit guarantees for employers who keep production and apprenticeships in the region.",
+      "body": "Employers who keep production and apprenticeships in the region get payroll support, plant repairs and credit guarantees.",
       "portfolio": "Economy",
       "duration": 12,
       "monthly_cost": 110.0,
@@ -410,7 +410,7 @@
     "public_works": {
       "name": "Regional public-works programme",
       "short_name": "Public works",
-      "body": "Repair transport, power and municipal infrastructure through local contracts. Jobs come first; a stronger state presence takes longer.",
+      "body": "Local contracts go out to repair transport, power and municipal infrastructure. Jobs come first, and a stronger state presence follows more slowly.",
       "portfolio": "Economy",
       "duration": 18,
       "monthly_cost": 140.0,
@@ -447,7 +447,7 @@
     "customs_enforcement": {
       "name": "Kelvet customs clean-up",
       "short_name": "Customs clean-up",
-      "body": "Rotate officers, audit bonded warehouses and put the port manifests under one chain of command. State reach grows; protected traders lose out.",
+      "body": "Rotate officers, audit bonded warehouses and put the port manifests under one chain of command, which extends state reach at the protected traders' expense.",
       "portfolio": "Justice",
       "duration": 12,
       "monthly_cost": 55.0,
@@ -479,7 +479,7 @@
     "security_stabilisation": {
       "name": "Security stabilisation operation",
       "short_name": "Security operation",
-      "body": "Concentrate police, courts and intelligence against armed networks. Tension rises at launch, then falls as state reach grows.",
+      "body": "Turn police, courts and intelligence on the armed networks. Tension goes up at launch and comes down as state reach grows.",
       "portfolio": "Interior",
       "duration": 8,
       "monthly_cost": 90.0,
@@ -514,7 +514,7 @@
     "clinic_network": {
       "name": "Rural clinic network",
       "short_name": "Clinic network",
-      "body": "Opens clinics in district towns, each with a doctor and an ambulance. Fewer people go without care.",
+      "body": "Clinics open in district towns, each with a doctor and an ambulance, so fewer people go without care.",
       "portfolio": "Interior",
       "duration": 14,
       "monthly_cost": 60.0,
@@ -533,7 +533,7 @@
         "agrarian_union": 0.015
       },
       "allowed_regions": ["sela", "kostrel", "anera", "karsen", "orvena", "darev", "lower_kesla", "mining_basin"],
-      "fit_note": "Clinics go to rural regions and the pit towns; the capital, the coast and the industrial towns already have hospitals.",
+      "fit_note": "Clinics are for rural regions and the pit towns, since the capital, the coast and the industrial towns already have hospitals.",
       "blocked_controls": [
         "separatist"
       ]
@@ -541,7 +541,7 @@
     "school_building": {
       "name": "School building drive",
       "short_name": "School drive",
-      "body": "Rebuilds village schools and pays teachers to stay. The region develops slowly but for good.",
+      "body": "Village schools are rebuilt and teachers paid to stay. The region develops slowly but for good.",
       "portfolio": "Finance",
       "duration": 24,
       "monthly_cost": 80.0,
@@ -568,7 +568,7 @@
     "port_modernisation": {
       "name": "Port modernisation",
       "short_name": "Port works",
-      "body": "Dredges the harbour, replaces the cranes and adds a container quay. More trade, more dock jobs.",
+      "body": "A dredged harbour, new cranes and a container quay bring more trade and more dock jobs.",
       "portfolio": "Economy",
       "duration": 18,
       "monthly_cost": 120.0,
@@ -595,7 +595,7 @@
     "border_post": {
       "name": "Frontier border posts",
       "short_name": "Border posts",
-      "body": "Builds staffed crossing posts and patrol roads on the frontier. Smugglers push back at first; then the state holds the border.",
+      "body": "Staffed crossing posts and patrol roads are built on the frontier. The smugglers push back at first, then the state holds the border.",
       "portfolio": "Defense",
       "duration": 10,
       "monthly_cost": 50.0,
@@ -649,7 +649,7 @@
     "land_survey": {
       "name": "Cadastral land survey",
       "short_name": "Land survey",
-      "body": "Measures every plot and gives owners clear titles. Disputes flare at first; once done, banks will lend on the land.",
+      "body": "Surveyors measure every plot and owners get clear titles. Disputes flare at first, and once it's done the banks will lend on the land.",
       "portfolio": "Justice",
       "duration": 12,
       "monthly_cost": 40.0,

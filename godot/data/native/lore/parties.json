@@ -1,47 +1,47 @@
 {
   "party_origins": {
-    "liberal_democrats": "Cyrus Baran's project, and the closest thing the transition has to an establishment: reform-minded Union-era technocrats, diaspora returnees and Awakening moderates who never trusted Vasca. Market reform, integration westward, and a civic rather than ethnic idea of who counts as Ardenian.",
-    "national_conservatives": "The Awakening's respectable afterlife. Founded by nationalists who broke with Vasca before the shooting started, they inherited his voters without his baggage. Hawkish on the old Union, and defined above all by Vetrenka: for this party, non-recognition is not a policy position but an article of faith.",
-    "social_democrats": "The reform wing of the old Ardenian Dravist Party, rebranded and re-legitimised. Not nostalgic for the Union, but unwilling to pretend those decades were only darkness — a great many of their voters remember full employment more vividly than they remember the purges. Mixed economy, welfare state, and a deep distrust of anything described as shock therapy.",
-    "workers_front": "The people the last three years left behind twice: too late for the Union's privileges, too poor for the new economy's opportunities. Industrial workers from the sectors that died with Union demand. Not organised nostalgia for Dravism exactly — mostly, simply, aggrieved, and unrepresented by anyone else in the chamber.",
-    "agrarian_union": "Decollectivisation's constituency. When the collective farms were broken up, the question of who actually got the land turned into a politics of its own: local, transactional, allergic to ideology, and far more interested in credit terms and road budgets than in whatever the larger parties are shouting about this week."
+    "liberal_democrats": "Cyrus Baran built this party, the closest thing the transition has to an establishment. It gathers reform-minded technocrats from the Union years, returning diaspora and Awakening moderates who never trusted Vasca, and it wants market reform, integration westward and a civic rather than ethnic idea of who counts as Ardenian.",
+    "national_conservatives": "The respectable successor to the Awakening. Its founders were nationalists who broke with Vasca before the shooting started, and they inherited his voters without his baggage. It's hawkish about the old Union and defines itself above all by Vetrenka, where refusing to recognise the separatists is a matter of faith.",
+    "social_democrats": "These are the old Ardenian Dravist Party's reform wing, rebranded and re-legitimised. They aren't nostalgic for the Union, but they won't pretend those decades were all bad, and a great many of their voters remember full employment more clearly than the purges. The party wants a mixed economy and a welfare state, and anything called shock therapy makes it deeply suspicious.",
+    "workers_front": "The last three years left these people behind twice over. They came too late for the Union's privileges and are too poor to use what the new economy offers. Most are industrial workers from sectors that died along with Union demand. It's not quite an organised longing for Dravism. Mostly its people are aggrieved, and nobody else in the chamber represents them.",
+    "agrarian_union": "This is the party of decollectivisation. When the collective farms were broken up, who actually got the land became a politics of its own. The party is local and works deal by deal. It has no time for ideology and cares far more about credit terms and road budgets than about whatever the bigger parties are shouting about this week."
   },
   "blocs": [
     {
       "id": "ld_circle",
       "parent_id": "liberal_democrats",
       "name": "The Circle",
-      "body": "The technocrats around Baran himself are credible abroad and disliked at home. They want the stabilisation programme and believe competence will eventually become a constituency."
+      "body": "The technocrats closest to Baran have credibility abroad and few friends at home. They want the stabilisation programme and believe competence will win voters round in the end."
     },
     {
       "id": "ld_return",
       "parent_id": "liberal_democrats",
       "name": "The Return",
-      "body": "Diaspora money and diaspora certainty: hardest on the Union, softest on the market, and impatient for the country they remember to be restored in stone as well as policy."
+      "body": "These members bring diaspora money and plenty of confidence. Nobody is harder on the Union or friendlier to the market, and they want the country they remember back, its buildings as well as its laws."
     },
     {
       "id": "ld_bar",
       "parent_id": "liberal_democrats",
       "name": "The Capital Bar",
-      "body": "Vashtera lawyers, importers and the new banks, interested in government chiefly as a source of licences."
+      "body": "Vashtera lawyers, importers and the new banks, interested in government mainly as somewhere to get licences from."
     },
     {
       "id": "nc_square",
       "parent_id": "national_conservatives",
       "name": "The Square",
-      "body": "Kestrel Square veterans who are genuinely democratic and genuinely nationalist. They regard the republic as the achievement for which their dead friends paid."
+      "body": "Veterans of Kestrel Square who are genuinely democratic and genuinely nationalist. To them the republic is what their dead friends paid for."
     },
     {
       "id": "nc_line",
       "parent_id": "national_conservatives",
       "name": "The Line",
-      "body": "Irredentists with army connections, for whom Vetrenka is the only issue and Doncic's silence is a standing invitation."
+      "body": "Irredentists with connections in the army. Vetrenka is the only issue for them, and they take Doncic's silence as an open invitation."
     },
     {
       "id": "nc_parish",
       "parent_id": "national_conservatives",
       "name": "The Parish",
-      "body": "Anera and the Church: the current that would have to decide what to do if Dorin Vasca ever walked back into public life."
+      "body": "The wing of Anera and the Church. If Dorin Vasca ever came back into public life, it would have to decide what to do."
     },
     {
       "id": "sd_works",
@@ -53,31 +53,31 @@
       "id": "sd_reform",
       "parent_id": "social_democrats",
       "name": "The Reform Wing",
-      "body": "Former ministry cadres who know how the state functions and are among the few people in the Chamber capable of administering it. A breach with the Works would cost the government its majority."
+      "body": "Former ministry cadres who know how the state works, and some of the few people in the Chamber who are able to run it. If they fell out with the Works, the government would lose its majority."
     },
     {
       "id": "ag_grange",
       "parent_id": "agrarian_union",
       "name": "The Grange",
-      "body": "Those who received land when the collectives dissolved. They will trade on questions outside land, credit and diesel, and do not pretend otherwise."
+      "body": "People who got land when the collectives dissolved. They'll trade on questions outside land, credit and diesel, and don't pretend otherwise."
     },
     {
       "id": "ag_leftout",
       "parent_id": "agrarian_union",
       "name": "The Left-Out",
-      "body": "Those who did not receive land in the dissolution, angrier than the Grange and available to whoever promises a second settlement."
+      "body": "People who got no land in the dissolution. They're angrier than the Grange and will go with whoever promises a second settlement."
     },
     {
       "id": "wf_shopfloor",
       "parent_id": "workers_front",
       "name": "The Shop Floor",
-      "body": "Genuine industrial militancy with the organisational reach to call a general strike in Zavost."
+      "body": "Real industrial militants, organised well enough to call a general strike in Zavost."
     },
     {
       "id": "wf_nostalgics",
       "parent_id": "workers_front",
       "name": "The Nostalgics",
-      "body": "The residue of the Dravist old guard: the party's seats shared with the Shop Floor, and a memory of a state that paid wages."
+      "body": "What's left of the Dravist old guard. They share the party's seats with the Shop Floor and remember a state that paid wages."
     }
   ],
   "bloc_profiles": {

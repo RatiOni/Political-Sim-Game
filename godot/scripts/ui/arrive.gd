@@ -2,7 +2,7 @@ class_name Arrive
 extends RefCounted
 
 ## How new information enters the screen: it types on over a beat instead of
-## snapping into existence, and the panel's heading glows amber for a moment so
+## snapping into existence, and the panel's heading glows in the accent colour for a moment so
 ## the eye is pulled to it. Text that has not changed is never re-animated.
 
 const TYPE_SECONDS := 0.9
@@ -30,7 +30,7 @@ static func set_text(label: Label, text: String) -> void:
 	type_on(label)
 
 
-## Briefly lights a heading amber, then lets it settle back.
+## Briefly lights a heading in the accent colour, then lets it settle back.
 static func glow(heading: Label) -> void:
 	if heading == null or not heading.is_inside_tree():
 		return

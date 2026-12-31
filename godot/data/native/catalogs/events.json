@@ -3,7 +3,7 @@
     {
       "id": "labour_unrest_spreads",
       "title": "Labour Unrest Spreads",
-      "description": "Strikes are spreading, called by {faction}. Their complaint: {grievance}. The Interior Ministry wants a decision.",
+      "description": "Strikes called by {faction} are spreading, and the Interior Ministry wants a decision. The complaint: {grievance}.",
       "category": "Faction",
       "condition": "has_serious_grievance",
       "chance": 0.15,
@@ -11,7 +11,7 @@
         {
           "id": "crackdown",
           "label": "Crack down on the unrest",
-          "description": "Send riot police to clear the demonstrations.",
+          "description": "Use riot police to break up the demonstrations.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -51,7 +51,7 @@
         {
           "id": "negotiate",
           "label": "Negotiate with organisers",
-          "description": "Meet the strike leaders and offer paid concessions.",
+          "description": "Sit down with the strike leaders and offer concessions that cost money.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -122,7 +122,7 @@
       "approach": {"kind": "warning"},
       "major": true,
       "title": "{leader} blames Ardenia for shots on the line",
-      "description": "A patrol exchanged fire across the ceasefire line last night. No one was killed. {leader} says Ardenia fired first.",
+      "description": "Last night a patrol traded fire across the ceasefire line. Nobody died, but {leader} says Ardenia fired first.",
       "category": "Diplomatic",
       "condition": "any_cool_relation",
       "chance": 0.1,
@@ -130,7 +130,7 @@
         {
           "id": "protest_formally",
           "label": "Formal protest",
-          "description": "Send a formal protest note through diplomatic channels.",
+          "description": "Lodge a formal protest through diplomatic channels.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -153,7 +153,7 @@
         {
           "id": "escalate",
           "label": "Name them from the podium",
-          "description": "Accuse the neighbour in parliament of arming the separatists.",
+          "description": "Tell parliament the neighbour is arming the separatists.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -178,7 +178,7 @@
         {
           "id": "de_escalate",
           "label": "Seek private de-escalation",
-          "description": "Hold private talks with the neighbour and make no public statement.",
+          "description": "Talk to the neighbour in private and say nothing in public.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -208,7 +208,7 @@
     {
       "id": "cabinet_corruption_expose",
       "title": "{minister} Accused of Corruption",
-      "description": "A newspaper says {minister}, the {portfolio} minister, used the office for personal gain. Other papers are taking up the story.",
+      "description": "According to one newspaper, {minister} used the post of {portfolio} minister for personal gain, and other papers have picked the story up.",
       "category": "Cabinet",
       "condition": "any_disloyal_minister",
       "chance": 0.1,
@@ -216,7 +216,7 @@
         {
           "id": "defend",
           "label": "Stand by the minister",
-          "description": "Back the minister in public.",
+          "description": "Say publicly that you back the minister.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -252,7 +252,7 @@
         {
           "id": "quiet_resignation",
           "label": "Ask for a quiet resignation",
-          "description": "Ask the minister to resign before the story grows.",
+          "description": "Ask the minister to resign before the story gets bigger.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -288,7 +288,7 @@
         {
           "id": "launch_inquiry",
           "label": "Launch an independent inquiry",
-          "description": "Appoint an independent panel to investigate.",
+          "description": "Have an independent panel look into it.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -319,7 +319,7 @@
     {
       "id": "bumper_harvest",
       "title": "Bumper Harvest",
-      "description": "A strong harvest has left the country with a modest food surplus. The Economy Ministry must decide what to do with it.",
+      "description": "The harvest was strong enough to leave a modest food surplus, and the Economy Ministry has to decide what happens to it.",
       "category": "Economic",
       "condition": "always",
       "chance": 0.06,
@@ -327,7 +327,7 @@
         {
           "id": "stockpile",
           "label": "Stockpile it",
-          "description": "Hold the surplus in state reserves.",
+          "description": "Put the surplus into state reserves.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -348,7 +348,7 @@
         {
           "id": "export",
           "label": "Export the surplus",
-          "description": "Sell the surplus abroad.",
+          "description": "Sell it to buyers abroad.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -371,7 +371,7 @@
         {
           "id": "subsidize",
           "label": "Subsidise consumer prices",
-          "description": "Use the surplus to cut food prices.",
+          "description": "Use it to bring food prices down.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -402,7 +402,7 @@
     {
       "id": "currency_speculators_circle",
       "title": "Currency Speculators Circle",
-      "description": "Investors are betting against the currency, expecting inflation or debt to force the government's hand. The Finance Ministry wants a decision.",
+      "description": "Investors are betting against the currency in the expectation that inflation or debt will force the government's hand. The Finance Ministry wants a decision.",
       "category": "Economic",
       "condition": "price_or_debt_alarm",
       "chance": 0.12,
@@ -410,7 +410,7 @@
         {
           "id": "rate_hike",
           "label": "Raise interest rates sharply",
-          "description": "Raise interest rates to defend the currency.",
+          "description": "Defend the currency with higher interest rates.",
           "effects": {
             "gdp_growth_delta": -0.006,
             "unemployment_delta": 0.0,
@@ -431,7 +431,7 @@
         {
           "id": "capital_controls",
           "label": "Impose capital controls",
-          "description": "Restrict the movement of money out of the country.",
+          "description": "Limit how much money can leave the country.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -455,7 +455,7 @@
         {
           "id": "do_nothing",
           "label": "Ride it out",
-          "description": "Leave the markets alone.",
+          "description": "Stay out of the markets' way.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -483,7 +483,7 @@
     {
       "id": "rivals_scandal",
       "title": "A Rival's Scandal",
-      "description": "An opposition politician has been caught in an embarrassing scandal. You decide how to respond.",
+      "description": "An opposition politician has been caught in an embarrassing scandal.",
       "category": "Faction",
       "condition": "has_opposition",
       "chance": 0.08,
@@ -491,7 +491,7 @@
         {
           "id": "press_advantage",
           "label": "Press the political advantage",
-          "description": "Push the story hard in the press.",
+          "description": "Make sure the press runs hard with the story.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -516,7 +516,7 @@
         {
           "id": "stay_above_it",
           "label": "Stay out of it",
-          "description": "Say nothing about the scandal.",
+          "description": "Keep quiet about the scandal.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -559,7 +559,7 @@
     {
       "id": "trade_route_disruption",
       "title": "Trade Route Disruption",
-      "description": "The Union-era trade routes run the wrong way for an independent country, and one has just closed. Trade with your largest partner is disrupted.",
+      "description": "The Union-era trade routes run the wrong way for an independent country. Now one has closed, disrupting trade with your largest partner.",
       "category": "Economic",
       "condition": "has_active_trade",
       "chance": 0.09,
@@ -567,7 +567,7 @@
         {
           "id": "absorb_cost",
           "label": "Absorb the cost domestically",
-          "description": "Subsidise the affected industries from the budget.",
+          "description": "Pay the affected industries a subsidy from the budget.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -590,7 +590,7 @@
         {
           "id": "pass_to_consumers",
           "label": "Let prices move",
-          "description": "Let higher costs pass on to consumer prices.",
+          "description": "Let the extra cost show up in shop prices.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -620,7 +620,7 @@
     {
       "id": "bank_run",
       "title": "Run on the Provincial Bank",
-      "description": "Depositors are queueing outside one of the country's larger banks. If the panic spreads, other banks are at risk.",
+      "description": "Depositors are queueing outside one of the country's larger banks, and if the panic spreads, other banks are at risk too.",
       "category": "Economic",
       "condition": "fiscal_strain",
       "chance": 0.08,
@@ -628,7 +628,7 @@
         {
           "id": "guarantee",
           "label": "Guarantee all deposits",
-          "description": "Have the treasury guarantee every account at the bank.",
+          "description": "Put the treasury behind every account at the bank.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -664,7 +664,7 @@
         {
           "id": "arrange_rescue",
           "label": "Arrange a private rescue",
-          "description": "Press the big banks to take over their failing rival.",
+          "description": "Lean on the big banks to take over their failing rival.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -689,7 +689,7 @@
         {
           "id": "let_it_fail",
           "label": "Let it fail",
-          "description": "Let the bank collapse and depositors take the loss.",
+          "description": "Let the bank go under and leave depositors with the loss.",
           "effects": {
             "gdp_growth_delta": -0.005,
             "unemployment_delta": 0.0,
@@ -713,7 +713,7 @@
         {
           "id": "stake_reputation",
           "label": "Stake your reputation on the numbers",
-          "description": "Use your years running monetary policy to defend the bank's accounts on television.",
+          "description": "Go on television and vouch for the bank's accounts, drawing on your years running monetary policy.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -758,7 +758,7 @@
     {
       "id": "strike_wave",
       "title": "Strike Wave",
-      "description": "Strikes are spreading from factory to factory because wages are not keeping up with prices. The unions think the government is weak.",
+      "description": "Wages aren't keeping up with prices, so strikes are spreading from one factory to the next. The unions think the government is weak.",
       "category": "Economic",
       "condition": "labour_pressure",
       "chance": 0.1,
@@ -766,7 +766,7 @@
         {
           "id": "wage_deal",
           "label": "Negotiate a wage deal",
-          "description": "Agree a pay settlement paid from the budget.",
+          "description": "Settle on a pay deal and fund it from the budget.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -790,7 +790,7 @@
         {
           "id": "hold_firm",
           "label": "Hold firm",
-          "description": "Refuse any concessions, at the risk of a general strike.",
+          "description": "Offer no concessions and risk a general strike.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -818,7 +818,7 @@
         {
           "id": "send_police",
           "label": "Clear the picket lines",
-          "description": "Send police to clear the pickets, at the risk of a general strike.",
+          "description": "Use police to clear the pickets and risk a general strike.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -846,7 +846,7 @@
         {
           "id": "one_of_their_own",
           "label": "Speak to them as one of their own",
-          "description": "Use your union past and meet the strikers in person.",
+          "description": "Go and meet the strikers yourself, as an old union hand.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -894,7 +894,7 @@
       "id": "general_strike",
       "major": true,
       "title": "General Strike",
-      "description": "The unions have called a general strike. Ports, railways and factories have stopped.",
+      "description": "The unions have called a general strike, and it has stopped the ports, the railways and the factories.",
       "category": "Economic",
       "condition": "never",
       "chance": 0.0,
@@ -902,7 +902,7 @@
         {
           "id": "capitulate",
           "label": "Concede the unions' demands",
-          "description": "Pay what the unions demand.",
+          "description": "Give the unions what they want.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -926,7 +926,7 @@
         {
           "id": "wait_out",
           "label": "Wait them out",
-          "description": "Make no concessions and wait for the strike to end.",
+          "description": "Concede nothing and sit the strike out.",
           "effects": {
             "gdp_growth_delta": -0.008,
             "unemployment_delta": 0.0,
@@ -962,7 +962,7 @@
         {
           "id": "emergency_powers",
           "label": "Declare essential-services orders",
-          "description": "Order the ports and power stations back to work by decree.",
+          "description": "Use a decree to order the ports and power stations back to work.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -987,7 +987,7 @@
         {
           "id": "martial_ports",
           "label": "Put the ports under military control",
-          "description": "Send soldiers to run the docks.",
+          "description": "Have soldiers run the docks.",
           "effects": {
             "gdp_growth_delta": 0.002,
             "unemployment_delta": 0.0,
@@ -1036,7 +1036,7 @@
     {
       "id": "budget_windfall",
       "title": "Revenue Windfall",
-      "description": "Mid-year figures show the treasury has collected more than forecast. Every minister has a plan for the money.",
+      "description": "The mid-year figures show the treasury has collected more than forecast, and every minister has a plan for the money.",
       "category": "Economic",
       "condition": "budget_surplus",
       "chance": 0.07,
@@ -1044,7 +1044,7 @@
         {
           "id": "pay_down_debt",
           "label": "Pay down debt",
-          "description": "Use it to repay debt.",
+          "description": "Put the money towards the debt.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1065,7 +1065,7 @@
         {
           "id": "public_works",
           "label": "Announce public works",
-          "description": "Spend it on building projects.",
+          "description": "Put it into building projects.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1101,7 +1101,7 @@
         {
           "id": "tax_rebate",
           "label": "A one-off tax rebate",
-          "description": "Return the money to taxpayers.",
+          "description": "Hand the money back to taxpayers.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1132,7 +1132,7 @@
     {
       "id": "defection_drama",
       "title": "{deputy} Quits the {party}",
-      "description": "{deputy} has quit the {party} live on the evening news. The {party} is furious, and every other party wants the seat.",
+      "description": "{deputy} used the evening news to quit the {party}, live on air. The {party} is furious and every other party has its eye on the seat.",
       "category": "Political",
       "condition": "has_opposition",
       "chance": 0.06,
@@ -1140,7 +1140,7 @@
         {
           "id": "woo_defector",
           "label": "Court the defector",
-          "description": "Welcome the deputy, and the seat moves to your party.",
+          "description": "Take the deputy in and your party gets the seat.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1164,7 +1164,7 @@
         {
           "id": "stay_out",
           "label": "Stay out of it",
-          "description": "Take no side, and let the largest other party take the seat.",
+          "description": "Take no side and leave the seat to the largest other party.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1192,7 +1192,7 @@
     {
       "id": "government_policy_retreat",
       "title": "The Government Retreats",
-      "description": "After weeks of pressure, the government has dropped one of its main proposals. In opposition you cannot give orders, but you can decide how to use the retreat.",
+      "description": "Weeks of pressure have made the government drop one of its main proposals. In opposition you can't give orders, but how you use the retreat is up to you.",
       "category": "Opposition",
       "condition": "government_in_retreat",
       "chance": 0.08,
@@ -1200,7 +1200,7 @@
         {
           "id": "claim_victory",
           "label": "Claim the retreat as your victory",
-          "description": "Send your front bench on air to say your party forced the reversal.",
+          "description": "Put your front bench on air to say your party forced the reversal.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1221,7 +1221,7 @@
         {
           "id": "publish_alternative",
           "label": "Publish the alternative",
-          "description": "Set out what your party would do instead.",
+          "description": "Say what your party would do in its place.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1235,14 +1235,18 @@
           },
           "relation_deltas": {},
           "pc_cost": 8,
-          "follow_up": null,
+          "follow_up": {
+            "event_id": "opposition_alternative_tested",
+            "delay": 2,
+            "chance": 1.0
+          },
           "on_apply": "opposition_offers_alternative",
           "requires": null
         },
         {
           "id": "let_pass",
           "label": "Let them own it",
-          "description": "Say little and leave voters to judge.",
+          "description": "Say little and let voters make up their own minds.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1268,9 +1272,67 @@
       "portfolio": null
     },
     {
+      "id": "opposition_alternative_tested",
+      "title": "Your Alternative Is Tested",
+      "description": "Government economists have been through your published alternative line by line. Defend the costings in public, or put them right quietly first.",
+      "category": "Opposition",
+      "condition": "never",
+      "chance": 0.0,
+      "stale_after": 1,
+      "options": [
+        {
+          "id": "stand_by_costings",
+          "label": "Stand by the costings",
+          "description": "Stand up for every figure in public, which only works if voters already trust your party.",
+          "effects": {
+            "gdp_growth_delta": 0.0,
+            "unemployment_delta": 0.0,
+            "inflation_delta": 0.0,
+            "budget_revenue_delta": 0.0,
+            "budget_expenditure_delta": 0.0,
+            "faction_loyalty_deltas": {},
+            "faction_power_deltas": {},
+            "modifiers": [],
+            "one_time_debt_pct_delta": 0.0
+          },
+          "relation_deltas": {},
+          "pc_cost": 4,
+          "follow_up": null,
+          "on_apply": "opposition_alternative_holds",
+          "requires": null
+        },
+        {
+          "id": "revise_quietly",
+          "label": "Revise it quietly",
+          "description": "Fix the weak sums without a public fight, at a small cost in credibility.",
+          "effects": {
+            "gdp_growth_delta": 0.0,
+            "unemployment_delta": 0.0,
+            "inflation_delta": 0.0,
+            "budget_revenue_delta": 0.0,
+            "budget_expenditure_delta": 0.0,
+            "faction_loyalty_deltas": {},
+            "faction_power_deltas": {},
+            "modifiers": [],
+            "one_time_debt_pct_delta": 0.0
+          },
+          "relation_deltas": {},
+          "pc_cost": 0,
+          "follow_up": null,
+          "on_apply": "opposition_alternative_revised",
+          "requires": null
+        }
+      ],
+      "default_option_id": "revise_quietly",
+      "once": false,
+      "cooldown": 0,
+      "audience": "opposition",
+      "portfolio": null
+    },
+    {
       "id": "opposition_by_election",
       "title": "A By-Election Opening",
-      "description": "A vacant seat has led to an unexpected by-election. You decide how much of your party's money and staff to put into it.",
+      "description": "A seat has fallen vacant and there's a by-election nobody expected. How much of your party's money and staff goes into it is your call.",
       "category": "Opposition",
       "condition": "by_election_opening",
       "chance": 0.06,
@@ -1278,7 +1340,7 @@
         {
           "id": "national_push",
           "label": "Turn it into a national referendum",
-          "description": "Flood the district with organisers and campaign on the government's record.",
+          "description": "Pour organisers into the district and campaign on the government's record.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1299,7 +1361,7 @@
         {
           "id": "local_push",
           "label": "Run a disciplined local campaign",
-          "description": "Run a local candidate and keep the party leader away.",
+          "description": "Pick a local candidate and keep the party leader away.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1320,7 +1382,7 @@
         {
           "id": "stand_down",
           "label": "Save resources",
-          "description": "Save the money for the general election.",
+          "description": "Keep the money for the general election.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1348,7 +1410,7 @@
     {
       "id": "corruption_expose_media",
       "title": "The Procurement Files",
-      "description": "A newspaper has published documents suggesting that ministry contracts went to officials' friends for years. The story is not going away.",
+      "description": "Documents published by one newspaper suggest that for years ministry contracts went to friends of officials, and the story isn't going away.",
       "category": "Political",
       "condition": "weak_state",
       "chance": 0.08,
@@ -1356,7 +1418,7 @@
         {
           "id": "full_inquiry",
           "label": "Order a full public inquiry",
-          "description": "Order a public inquiry that will lead to a trial.",
+          "description": "Set up a public inquiry that will end in a trial.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1384,7 +1446,7 @@
         {
           "id": "sack_officials",
           "label": "Sack the named officials",
-          "description": "Fire the officials named in the papers.",
+          "description": "Dismiss the officials the papers named.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1456,7 +1518,7 @@
         {
           "id": "prosecute_yourself",
           "label": "Take the brief yourself",
-          "description": "Use your years as a high court lawyer to present the evidence to the country yourself.",
+          "description": "As a former high court lawyer, lay the evidence before the country yourself.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1508,7 +1570,7 @@
     {
       "id": "corruption_trial",
       "title": "The Procurement Trial Verdict",
-      "description": "The inquiry you ordered has ended in court. Senior officials are going to prison, including two appointed by your government.",
+      "description": "Your inquiry has ended up in court. Senior officials are going to prison, two of them appointed by your government.",
       "category": "Political",
       "condition": "never",
       "chance": 0.0,
@@ -1516,7 +1578,7 @@
         {
           "id": "accept_verdict",
           "label": "Accept the verdict",
-          "description": "Accept the verdict in public.",
+          "description": "Say publicly that you accept the verdict.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1555,7 +1617,7 @@
         {
           "id": "pardon_quietly",
           "label": "Arrange quiet pardons",
-          "description": "Pardon the convicted officials.",
+          "description": "Give the convicted officials a pardon.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1602,7 +1664,7 @@
       "id": "judicial_crisis",
       "major": true,
       "title": "Court Strikes Down Part of the {law}",
-      "description": "The high court has struck down the {clause} clause of the {law}. Comply, or fight the ruling.",
+      "description": "The high court has struck down the {clause} clause of the {law}. You can go along with that or fight it.",
       "category": "Political",
       "condition": "has_clause_law",
       "chance": 0.05,
@@ -1610,7 +1672,7 @@
         {
           "id": "comply",
           "label": "Obey the ruling",
-          "description": "Accept the ruling and strike the clause from the law.",
+          "description": "Accept the ruling and take the clause out of the law.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1633,7 +1695,7 @@
         {
           "id": "attack_court",
           "label": "Denounce the court",
-          "description": "Attack the judges in public as unelected.",
+          "description": "Go after the judges in public for being unelected.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1672,7 +1734,7 @@
         {
           "id": "take_deal",
           "label": "Take his friendly coverage",
-          "description": "Accept his offer of friendlier coverage.",
+          "description": "Take him up on the friendlier coverage.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1710,7 +1772,7 @@
         {
           "id": "decline",
           "label": "Decline",
-          "description": "Turn the offer down.",
+          "description": "Say no to the offer.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1739,7 +1801,7 @@
       "id": "spy_scandal",
       "approach": {"kind": "warning"},
       "title": "{leader} denies everything",
-      "description": "A foreign agent was caught inside the Defence Ministry. The handler answers to {country}. {leader} says it is a lie. You decide how public to make this.",
+      "description": "A foreign agent was caught inside the Defence Ministry, and the handler answers to {country}. {leader} says it's a lie. You choose how public to make it.",
       "category": "Diplomatic",
       "condition": "any_bad_relation",
       "chance": 0.07,
@@ -1747,7 +1809,7 @@
         {
           "id": "expel_diplomats",
           "label": "Expel their diplomats",
-          "description": "Expel their embassy staff in public.",
+          "description": "Publicly expel staff from their embassy.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1772,7 +1834,7 @@
         {
           "id": "quiet_protest",
           "label": "Keep it quiet",
-          "description": "Lodge a private protest and swap the agent for a prisoner.",
+          "description": "Protest in private and trade the agent for a prisoner.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1795,7 +1857,7 @@
         {
           "id": "double_agent",
           "label": "Turn the agent",
-          "description": "Use the agent to pass false information.",
+          "description": "Turn the agent into a channel for false information.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1839,7 +1901,7 @@
       "id": "refugee_crisis",
       "major": true,
       "title": "Refugees at the Border",
-      "description": "A civil war next door has sent thousands of refugee families to your border. The border guards want orders.",
+      "description": "Thousands of families fleeing the civil war next door have reached your border, and the guards there want orders.",
       "category": "Diplomatic",
       "condition": "neighbour_in_civil_war",
       "chance": 0.3,
@@ -1848,7 +1910,7 @@
         {
           "id": "open_borders",
           "label": "Open the border",
-          "description": "Let the refugees in.",
+          "description": "Open the border to the refugees.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1877,7 +1939,7 @@
         {
           "id": "camps",
           "label": "Border camps",
-          "description": "House the refugees in camps at the border.",
+          "description": "Put the refugees in camps along the border.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1898,7 +1960,7 @@
         {
           "id": "close_border",
           "label": "Seal the border",
-          "description": "Turn the refugees back.",
+          "description": "Send the refugees back.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -1945,7 +2007,7 @@
     {
       "id": "integration_debate",
       "title": "The Integration Question",
-      "description": "The refugees you admitted are settling in. Parliament is now debating their work permits, schooling and citizenship.",
+      "description": "The refugees you let in are settling, and parliament has started to debate their work permits, schooling and citizenship.",
       "category": "Diplomatic",
       "condition": "never",
       "chance": 0.0,
@@ -1953,7 +2015,7 @@
         {
           "id": "full_integration",
           "label": "Fast-track work permits",
-          "description": "Give the refugees work permits quickly.",
+          "description": "Get the refugees work permits fast.",
           "effects": {
             "gdp_growth_delta": 0.002,
             "unemployment_delta": 0.0,
@@ -1978,7 +2040,7 @@
         {
           "id": "slow_path",
           "label": "Go step by step",
-          "description": "Grant rights slowly, with reviews and quotas.",
+          "description": "Hand out rights a step at a time, with reviews and quotas.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2006,7 +2068,7 @@
     {
       "id": "student_movement",
       "title": "The Students Are Marching",
-      "description": "University students are marching over unemployment. Some of their demands are impossible; others are overdue.",
+      "description": "Unemployment has put university students on the march. Some of what they want is impossible and some of it is overdue.",
       "category": "Social",
       "condition": "high_unemployment",
       "chance": 0.06,
@@ -2014,7 +2076,7 @@
         {
           "id": "meet_leaders",
           "label": "Meet the student leaders",
-          "description": "Meet the student leaders and grant one demand.",
+          "description": "Sit down with the student leaders and grant one of their demands.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2081,7 +2143,7 @@
     {
       "id": "faith_and_state",
       "title": "Faith and State",
-      "description": "A row over religious symbols in public schools has become a national argument. Every party wants the government to take a side.",
+      "description": "What began as a row over religious symbols in public schools is now a national argument, and every party wants the government to pick a side.",
       "category": "Social",
       "condition": "always",
       "chance": 0.04,
@@ -2089,7 +2151,7 @@
         {
           "id": "secular_line",
           "label": "Hold a firm secular line",
-          "description": "Ban religious symbols in state schools.",
+          "description": "Ban religious symbols from state schools.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2113,7 +2175,7 @@
         {
           "id": "tradition_line",
           "label": "Defend tradition",
-          "description": "Keep religious symbols in state schools.",
+          "description": "Let religious symbols stay in state schools.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2137,7 +2199,7 @@
         {
           "id": "local_choice",
           "label": "Let local councils decide",
-          "description": "Let each local council decide.",
+          "description": "Leave it to each local council.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2165,7 +2227,7 @@
     {
       "id": "natural_disaster",
       "title": "The River Breaks Its Banks",
-      "description": "A week of rain has flooded three districts. Farms, mills and homes are lost.",
+      "description": "Three districts are under water after a week of rain, and farms, mills and homes are lost.",
       "category": "Wildcard",
       "condition": "always",
       "chance": 0.03,
@@ -2173,7 +2235,7 @@
         {
           "id": "full_mobilisation",
           "label": "Full national mobilisation",
-          "description": "Send army engineers and build emergency housing.",
+          "description": "Get army engineers out and put up emergency housing.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2209,7 +2271,7 @@
         {
           "id": "standard_relief",
           "label": "Standard relief",
-          "description": "Fund the routine relief effort.",
+          "description": "Pay for the usual relief effort.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2237,7 +2299,7 @@
     {
       "id": "assassination_scare",
       "title": "A Shot Outside the Assembly",
-      "description": "A gunman was tackled metres from a cabinet minister this morning. Nobody was hurt. The security services want sweeping new powers by tonight.",
+      "description": "A gunman was tackled this morning just metres from a cabinet minister. Nobody was hurt, but the security services are asking for sweeping new powers by tonight.",
       "category": "Wildcard",
       "condition": "shaky_government",
       "chance": 0.05,
@@ -2245,7 +2307,7 @@
         {
           "id": "security_crackdown",
           "label": "Grant the sweeping powers",
-          "description": "Give the security services the powers they ask for.",
+          "description": "Hand the security services what they're asking for.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2270,7 +2332,7 @@
         {
           "id": "measured_review",
           "label": "Review security",
-          "description": "Review the security failures without granting new powers.",
+          "description": "Look into what went wrong, but grant no new powers.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2291,7 +2353,7 @@
         {
           "id": "soldiers_composure",
           "label": "A soldier's composure",
-          "description": "Walk the same route tomorrow as if nothing happened.",
+          "description": "Take the same route tomorrow as though nothing happened.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2336,7 +2398,7 @@
     {
       "id": "party_leadership_challenge",
       "title": "A Challenge From Within",
-      "description": "The leading wing of your own party has lost patience with you. A letter with many signatures is circulating. Tonight's party meeting will decide whether you still lead them.",
+      "description": "Your party's leading wing has run out of patience with you, and a letter with a lot of signatures is going round. Tonight's party meeting decides whether you're still their leader.",
       "category": "Political",
       "condition": "restless_own_party",
       "chance": 0.5,
@@ -2344,7 +2406,7 @@
         {
           "id": "face_down",
           "label": "Face them down",
-          "description": "Go to the meeting alone and refuse to step aside.",
+          "description": "Face the meeting alone and refuse to step aside.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2365,7 +2427,7 @@
         {
           "id": "accommodate",
           "label": "Bend toward the wing",
-          "description": "Adopt half of the wing's platform as your own.",
+          "description": "Take on half of the wing's platform.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2386,7 +2448,7 @@
         {
           "id": "purge",
           "label": "Purge the ringleaders",
-          "description": "Deselect and demote the ringleaders.",
+          "description": "Demote the ringleaders and deselect them.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2429,7 +2491,7 @@
     {
       "id": "vetrenka_friction",
       "title": "Another Week on the Line",
-      "description": "Shots were fired across the Vetrenka ceasefire line this week, and a Krasovan 'peacekeeping' convoy used a road it has no right to use. The Foreign Ministry asks how strongly to object.",
+      "description": "This week brought shooting across the Vetrenka ceasefire line and a Krasovan 'peacekeeping' convoy on a road it has no right to use. The Foreign Ministry wants to know how strongly to object.",
       "category": "Diplomatic",
       "condition": "vetrenka_friction_due",
       "chance": 0.4,
@@ -2437,7 +2499,7 @@
         {
           "id": "absorb",
           "label": "Absorb it",
-          "description": "Record the violation and take no action.",
+          "description": "Note the violation and do nothing about it.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2460,7 +2522,7 @@
         {
           "id": "protest",
           "label": "Protest through the mediators",
-          "description": "File a formal protest with the monitors and foreign embassies.",
+          "description": "Lodge a formal protest with the monitors and the foreign embassies.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2483,7 +2545,7 @@
         {
           "id": "respond",
           "label": "Respond in kind",
-          "description": "Return fire, close the road and hold the convoy at a checkpoint for a day.",
+          "description": "Shoot back, shut the road and keep the convoy at a checkpoint for a day.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2517,7 +2579,7 @@
       "id": "vetrenka_crossroads",
       "major": true,
       "title": "Someone Offers to Mediate",
-      "description": "The international monitors want to agree a framework for Vetrenka. They have hinted that they will discuss one without Ardenia if it refuses. The chamber must decide.",
+      "description": "The international monitors want a framework for Vetrenka, and they've hinted that if Ardenia refuses they'll discuss one without it. The chamber has to decide.",
       "category": "Diplomatic",
       "condition": "vetrenka_crossroads_ready",
       "chance": 0.5,
@@ -2525,7 +2587,7 @@
         {
           "id": "settlement",
           "label": "Enter the peace process",
-          "description": "Open talks on Vetrenka with the mediators.",
+          "description": "Start talking to the mediators about Vetrenka.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2550,7 +2612,7 @@
         {
           "id": "reassert",
           "label": "Prepare to retake the region",
-          "description": "Reject the framework and mobilise the army to retake Vetrenka.",
+          "description": "Throw out the framework and mobilise the army to take Vetrenka back.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2577,7 +2639,7 @@
         {
           "id": "formalise",
           "label": "Freeze the line",
-          "description": "Treat the ceasefire line as an administrative boundary without recognising it.",
+          "description": "Run the ceasefire line as an administrative boundary, without recognising it.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2612,7 +2674,7 @@
       "report": true,
       "major": true,
       "title": "The Framework Is Initialled",
-      "description": "The Vetrenka talks have produced a framework. The shooting stops and displaced people get a process for return. Both sides can claim victory at home.",
+      "description": "Talks on Vetrenka have ended in a framework. The shooting stops, displaced people get a way to return and each side can claim victory at home.",
       "category": "Diplomatic",
       "condition": "never",
       "chance": 0.0,
@@ -2671,7 +2733,7 @@
       "report": true,
       "major": true,
       "title": "The Talks Collapse",
-      "description": "The Vetrenka talks have collapsed over the wording of one paragraph. Three months of work, and nothing to show for it.",
+      "description": "The wording of one paragraph has sunk the Vetrenka talks, and three months of work has come to nothing.",
       "category": "Diplomatic",
       "condition": "never",
       "chance": 0.0,
@@ -2679,7 +2741,7 @@
         {
           "id": "walk_away",
           "label": "Walk out and blame them",
-          "description": "Leave the talks and publicly blame the other side.",
+          "description": "Walk out of the talks and blame the other side in public.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2728,7 +2790,7 @@
       "report": true,
       "major": true,
       "title": "The Flag Over Vetrenka",
-      "description": "Ardenian troops hold Vetrenka's regional capital. The separatist command has withdrawn, and a third of the population left with it.",
+      "description": "Ardenian troops are holding Vetrenka's regional capital. The separatist command has pulled out, and a third of the population has gone with it.",
       "category": "Diplomatic",
       "condition": "never",
       "chance": 0.0,
@@ -2736,7 +2798,7 @@
         {
           "id": "garrison",
           "label": "Hold and govern",
-          "description": "Garrison the region and govern it.",
+          "description": "Put troops in the region and run it.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2786,7 +2848,7 @@
       "report": true,
       "major": true,
       "title": "The Offensive Breaks",
-      "description": "The offensive has collapsed. Krasovan aircraft joined the fighting, and the ceasefire line is now further inland than before.",
+      "description": "The offensive has fallen apart. Krasovan aircraft joined the fighting and the ceasefire line now sits further inland than it did.",
       "category": "Diplomatic",
       "condition": "never",
       "chance": 0.0,
@@ -2794,7 +2856,7 @@
         {
           "id": "accept_ceasefire",
           "label": "Accept the ceasefire",
-          "description": "Accept the ceasefire on the terms offered.",
+          "description": "Take the ceasefire on the terms offered.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2844,7 +2906,7 @@
       "id": "vetrenka_partition",
       "report": true,
       "title": "A Line on the Map, Quietly",
-      "description": "The Vetrenka line has become a border in all but name. Customs posts are permanent and new maps show a dotted line. Nationalists call it a second February Intervention.",
+      "description": "In all but name, the Vetrenka line is a border now, with permanent customs posts and a dotted line on the new maps. Nationalists are calling it a second February Intervention.",
       "category": "Diplomatic",
       "condition": "never",
       "chance": 0.0,
@@ -2852,7 +2914,7 @@
         {
           "id": "let_it_stand",
           "label": "Let it stand",
-          "description": "Accept the line and make no statement.",
+          "description": "Go along with the line and say nothing.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2902,7 +2964,7 @@
       "id": "vetrenka_normalised",
       "report": true,
       "title": "The Crossing Opens on Schedule",
-      "description": "Five months on, the Vetrenka crossing runs to a timetable. Lorries queue and families visit on day permits. Organised opposition has faded.",
+      "description": "The Vetrenka crossing has been running to a timetable for five months. Lorries queue there, families visit on day permits and the organised opposition has faded.",
       "category": "Diplomatic",
       "condition": "never",
       "chance": 0.0,
@@ -2910,7 +2972,7 @@
         {
           "id": "say_nothing",
           "label": "Let it settle",
-          "description": "Make no statement about the line.",
+          "description": "Say nothing about the line.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2941,7 +3003,7 @@
     {
       "id": "vetrenka_backlash",
       "title": "\"Who Gave It Away?\"",
-      "description": "A nationalist campaign asks one question about Vetrenka: who gave it away? Veterans' groups and some of your own voters have joined it.",
+      "description": "Nationalists are campaigning on a single question, 'Who gave Vetrenka away?' Veterans' groups have joined, and so have some of your own voters.",
       "category": "Domestic",
       "condition": "never",
       "chance": 0.0,
@@ -2949,7 +3011,7 @@
         {
           "id": "ride_it_out",
           "label": "Ride it out",
-          "description": "Take the attacks without answering them.",
+          "description": "Let the attacks come and don't answer.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -2988,7 +3050,7 @@
         {
           "id": "defend_the_line",
           "label": "Defend the line in public",
-          "description": "Argue for the line: it ended the shooting and brought the soldiers home.",
+          "description": "Make the case that the line stopped the shooting and brought the soldiers home.",
           "effects": {
             "faction_loyalty_deltas": {
               "national_conservatives": -0.04,
@@ -3028,7 +3090,7 @@
     {
       "id": "vasca_stirs",
       "title": "The West Is Talking Again",
-      "description": "Raiders took weapons from a customs post in the Anera back country. A recording in the markets sounds like Dorin Vasca. The Interior Ministry will neither confirm nor deny it.",
+      "description": "Raiders have made off with weapons from a customs post in the Anera back country, and a recording going round the markets sounds like Dorin Vasca. The Interior Ministry won't confirm or deny it.",
       "category": "Political",
       "condition": "vasca_stirring",
       "chance": 0.22,
@@ -3036,7 +3098,7 @@
         {
           "id": "crackdown",
           "label": "Send the security services west",
-          "description": "Sweep the Anera forests and arrest the network.",
+          "description": "Sweep the Anera forests and round up the network.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3061,7 +3123,7 @@
         {
           "id": "amnesty",
           "label": "Offer terms to the rank and file",
-          "description": "Offer amnesty to fighters who surrender by spring, but not to Vasca.",
+          "description": "Offer an amnesty to fighters who surrender by spring, but not to Vasca.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3086,7 +3148,7 @@
         {
           "id": "downplay",
           "label": "Dismiss it",
-          "description": "Leave it to the district police as a criminal matter.",
+          "description": "Treat it as a crime and leave it with the district police.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3109,7 +3171,7 @@
         {
           "id": "lead_it",
           "label": "Go west and run it yourself",
-          "description": "Lead the operation in the west yourself.",
+          "description": "Run the operation in the west in person.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3157,7 +3219,7 @@
     {
       "id": "vasca_crackdown_works",
       "title": "They Took Him Near the Border",
-      "description": "Soldiers stopped Dorin Vasca at a roadblock near the border. He gave a false name, then went with them without a fight.",
+      "description": "Soldiers at a roadblock near the border have caught Dorin Vasca. He gave a false name and then went with them without a fight.",
       "category": "Political",
       "condition": "never",
       "chance": 0.0,
@@ -3165,7 +3227,7 @@
         {
           "id": "public_trial",
           "label": "Open trial",
-          "description": "Put Vasca on public trial.",
+          "description": "Try Vasca in open court.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3205,7 +3267,7 @@
         {
           "id": "quiet_detention",
           "label": "Hold him quietly",
-          "description": "Detain Vasca without trial.",
+          "description": "Hold Vasca without putting him on trial.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3236,7 +3298,7 @@
     {
       "id": "vasca_crackdown_fails",
       "title": "The Sweep Comes Back Empty",
-      "description": "Three weeks of raids brought two hundred arrests, but not Vasca. The raids angered families across the west, and recruitment in the forests is rising.",
+      "description": "Two hundred people were arrested in three weeks of raids, but Vasca wasn't one of them. Families across the west are angry and more recruits are heading into the forests.",
       "category": "Political",
       "condition": "never",
       "chance": 0.0,
@@ -3273,7 +3335,7 @@
         {
           "id": "pull_back",
           "label": "Pull back",
-          "description": "Return the units to barracks.",
+          "description": "Send the units back to barracks.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3318,7 +3380,7 @@
     {
       "id": "vasca_amnesty_holds",
       "title": "They Come Out of the Forests",
-      "description": "Through the spring, Vasca's fighters came out of the forests to take the amnesty. Those left are few, and no longer an army.",
+      "description": "All spring, Vasca's fighters walked out of the forests to take the amnesty. The few still there aren't an army any more.",
       "category": "Political",
       "condition": "never",
       "chance": 0.0,
@@ -3326,7 +3388,7 @@
         {
           "id": "formalise",
           "label": "Write the amnesty into law",
-          "description": "Make the amnesty permanent law.",
+          "description": "Write the amnesty into permanent law.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3366,7 +3428,7 @@
         {
           "id": "let_it_lie",
           "label": "Leave the amnesty as it is",
-          "description": "Leave the amnesty as it is.",
+          "description": "Change nothing about the amnesty.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3394,7 +3456,7 @@
     {
       "id": "vasca_regroups",
       "title": "He Used the Winter",
-      "description": "The amnesty took Vasca's casual supporters but not his core. His men are raiding customs posts again, and they know when the patrols change.",
+      "description": "Vasca's casual supporters took the amnesty and his core didn't. His men are raiding customs posts again, and they know when the patrols change.",
       "category": "Political",
       "condition": "never",
       "chance": 0.0,
@@ -3402,7 +3464,7 @@
         {
           "id": "hold_the_line",
           "label": "Contain them",
-          "description": "Send more troops to guard the district boundaries and customs posts.",
+          "description": "Put more troops on the district boundaries and customs posts.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3429,7 +3491,7 @@
         {
           "id": "second_offer",
           "label": "Offer him terms directly",
-          "description": "Negotiate with Vasca directly.",
+          "description": "Open direct talks with Vasca.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3464,7 +3526,7 @@
     {
       "id": "vasca_emboldened",
       "title": "A Government That Does Not Look",
-      "description": "The Anera districts have stopped sending tax receipts, and two district administrators have resigned. Vasca now openly admits the recordings are his.",
+      "description": "No tax receipts are coming in from the Anera districts, two district administrators have resigned, and Vasca no longer hides that the recordings are his.",
       "category": "Political",
       "condition": "never",
       "chance": 0.0,
@@ -3472,7 +3534,7 @@
         {
           "id": "belated_action",
           "label": "Send in the security services",
-          "description": "Send the security services west now.",
+          "description": "Move the security services west straight away.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3500,7 +3562,7 @@
         {
           "id": "keep_ignoring",
           "label": "Leave it to the local police",
-          "description": "Keep treating it as a local police matter.",
+          "description": "Go on treating it as a job for local police.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3551,7 +3613,7 @@
       "id": "vasca_last_stand",
       "major": true,
       "title": "The Compound at Drevna",
-      "description": "The security services have found Dorin Vasca in a farm compound outside Drevna. He has thirty or forty men with him.",
+      "description": "The security services have tracked Dorin Vasca to a farm compound outside Drevna, where he has thirty or forty men with him.",
       "category": "Political",
       "condition": "never",
       "chance": 0.0,
@@ -3559,7 +3621,7 @@
         {
           "id": "storm_it",
           "label": "Take the compound",
-          "description": "Storm the compound before dawn.",
+          "description": "Go in before dawn and take the compound.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3609,7 +3671,7 @@
         {
           "id": "let_it_lie",
           "label": "Watch and wait",
-          "description": "Keep the compound under watch and take no action.",
+          "description": "Watch the compound and do nothing more.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3639,7 +3701,7 @@
     {
       "id": "a_schemer_stirs",
       "title": "A Minister Is Counting Votes",
-      "description": "Your whips say {minister}, your {portfolio} minister, is meeting deputies in private. There is no proof yet, but the whips think {minister} is planning a challenge.",
+      "description": "The whips report that {minister}, your {portfolio} minister, has been meeting deputies in private. They can't prove anything yet, but they think {minister} is planning a challenge.",
       "category": "Political",
       "condition": "schemer_plotting",
       "chance": 0.45,
@@ -3647,7 +3709,7 @@
         {
           "id": "confront",
           "label": "Confront them privately",
-          "description": "Call the minister in alone and tell them you know about the meetings.",
+          "description": "Get the minister in alone and say you know about the meetings.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3672,7 +3734,7 @@
         {
           "id": "wait",
           "label": "Let it play out",
-          "description": "Say nothing and have the whips watch who the minister meets.",
+          "description": "Keep quiet and have the whips note who the minister sees.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3704,7 +3766,7 @@
     {
       "id": "a_schemer_confronted",
       "title": "The Minister Denies Everything",
-      "description": "{minister} denied everything, but said many colleagues share their doubts. They want something in return for staying loyal.",
+      "description": "{minister} denied everything but said plenty of colleagues have the same doubts, and wants something in return for staying loyal.",
       "category": "Political",
       "condition": "never",
       "chance": 0.0,
@@ -3712,7 +3774,7 @@
         {
           "id": "buy_off",
           "label": "Pay their price",
-          "description": "Give the minister the brief they ask for.",
+          "description": "Give the minister the portfolio they're after.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3733,7 +3795,7 @@
         {
           "id": "demand_resignation",
           "label": "Demand their resignation",
-          "description": "Force the minister to resign in public.",
+          "description": "Make the minister resign publicly.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3776,7 +3838,7 @@
     {
       "id": "a_schemer_moves",
       "title": "The Numbers Are Real",
-      "description": "The plot is now plain: a list of deputies, a date and a candidate. The candidate is {minister}.",
+      "description": "Nobody is hiding the plot now. There's a list of deputies, a date and a candidate, and the candidate is {minister}.",
       "category": "Political",
       "condition": "never",
       "chance": 0.0,
@@ -3784,7 +3846,7 @@
         {
           "id": "crush_late",
           "label": "Sack the plotters",
-          "description": "Sack the minister and every deputy on the list.",
+          "description": "Get rid of the minister and every deputy on the list.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3805,7 +3867,7 @@
         {
           "id": "expose",
           "label": "Brief the press",
-          "description": "Brief the press on the plot yourself.",
+          "description": "Tell the press about the plot yourself.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3841,7 +3903,7 @@
         {
           "id": "too_late",
           "label": "Let the challenge come",
-          "description": "Accept that you cannot stop the challenge.",
+          "description": "Admit the challenge can't be stopped.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3874,7 +3936,7 @@
       "id": "a_schemer_triumphant",
       "major": true,
       "title": "Your Minister Has the Numbers",
-      "description": "{minister} has the signatures for a leadership challenge. The press has the story.",
+      "description": "{minister} has enough signatures to challenge your leadership, and the press has got hold of the story.",
       "category": "Political",
       "condition": "never",
       "chance": 0.0,
@@ -3882,7 +3944,7 @@
         {
           "id": "concede_ground",
           "label": "Give the rebels their policy",
-          "description": "Give the rebels the policy they want and keep your post for now.",
+          "description": "Let the rebels have their policy and hang on to your post for now.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3907,7 +3969,7 @@
         {
           "id": "fight_it_out",
           "label": "Make them do it in the open",
-          "description": "Refuse any deal and force a public leadership vote.",
+          "description": "Make no deal and force a leadership vote in the open.",
           "effects": {
             "gdp_growth_delta": 0.0,
             "unemployment_delta": 0.0,
@@ -3953,197 +4015,199 @@
     },
     {
       "id": "isf_review_crisis", "approach": {"seat": "concert", "kind": "demand"}, "title": "{leader} backs the Fund",
-      "description": "Ardenia failed the ISF's quarterly review and the next payment is suspended. {leader} says the Concert stands with the Fund.",
+      "description": "Ardenia has failed the ISF's quarterly review, so the next payment is on hold. {leader} says the Concert stands with the Fund.",
       "category": "Economic", "condition": "never", "chance": 0.0, "stale_after": 1,
       "options": [
-        {"id": "renegotiate", "label": "Renegotiate the programme", "description": "Accept stricter targets to get the loan payment back.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "isf_crisis_renegotiate", "requires": {"orientation_verb": "isf_renegotiate"}},
-        {"id": "spending_freeze", "label": "Announce a spending freeze", "description": "Freeze government spending for a year.", "effects": {"faction_loyalty_deltas": {"@labour": -0.05, "@business": 0.03}, "modifiers": [{"id": "isf_spending_freeze", "target": "budget_expenditure", "magnitude": -40.0, "ramp_duration": 1, "hold_duration": 12, "decay_duration": 0, "institutional": true}]}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-        {"id": "blame_the_fund", "label": "Blame the Fund", "description": "Blame the ISF in public for the failure.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.04, "@reform": -0.03}}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+        {"id": "renegotiate", "label": "Renegotiate the programme", "description": "Agree to tougher targets and get the loan payment back.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "isf_crisis_renegotiate", "requires": {"orientation_verb": "isf_renegotiate"}},
+        {"id": "spending_freeze", "label": "Announce a spending freeze", "description": "Hold government spending flat for a year.", "effects": {"faction_loyalty_deltas": {"@labour": -0.05, "@business": 0.03}, "modifiers": [{"id": "isf_spending_freeze", "target": "budget_expenditure", "magnitude": -40.0, "ramp_duration": 1, "hold_duration": 12, "decay_duration": 0, "institutional": true}]}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+        {"id": "blame_the_fund", "label": "Blame the Fund", "description": "Tell the public the ISF is to blame for the failure.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.04, "@reform": -0.03}}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
       ],
       "default_option_id": "blame_the_fund", "once": false, "cooldown": 0, "audience": "government", "portfolio": "Finance"
     },
     {
       "id": "concert_delegation", "approach": {"seat": "concert", "kind": "offer"}, "title": "{leader} sends a delegation",
-      "description": "{leader} wants a procurement law, an independent court and a balanced budget. In return, the Concert will say Ardenia is reforming.",
+      "description": "{leader} is asking for a procurement law, an independent court and a balanced budget. Deliver them and the Concert will say Ardenia is reforming.",
       "category": "Diplomatic", "condition": "concert_delegation_due", "chance": 0.05, "target": "__western__",
       "options": [
-        {"id": "embrace", "label": "Promise every reform", "description": "Promise all of the reforms in public.", "effects": {"faction_loyalty_deltas": {"@labour": -0.03, "@reform": 0.04}}, "relation_deltas": {"__western__": 0.04}, "pc_cost": 0, "follow_up": null, "on_apply": "concert_embrace", "requires": null},
-        {"id": "push_back", "label": "Push back on sovereignty", "description": "Reject the list as foreign interference.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.04}}, "relation_deltas": {"__western__": -0.05}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-        {"id": "note_politely", "label": "Thank them, promise nothing", "description": "Thank the delegation and promise nothing.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+        {"id": "embrace", "label": "Promise every reform", "description": "Publicly promise every one of the reforms.", "effects": {"faction_loyalty_deltas": {"@labour": -0.03, "@reform": 0.04}}, "relation_deltas": {"__western__": 0.04}, "pc_cost": 0, "follow_up": null, "on_apply": "concert_embrace", "requires": null},
+        {"id": "push_back", "label": "Push back on sovereignty", "description": "Call the list foreign interference and reject it.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.04}}, "relation_deltas": {"__western__": -0.05}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+        {"id": "note_politely", "label": "Thank them, promise nothing", "description": "Thank the delegation and commit to nothing.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
       ],
       "default_option_id": "note_politely", "once": false, "cooldown": 24, "audience": "government", "portfolio": "Foreign Affairs"
     },
     {
       "id": "union_invitation", "approach": {"seat": "krasova", "kind": "offer"}, "title": "{leader} invites Ardenia in",
-      "description": "{leader} offers Ardenia observer status in the Economic Union.",
+      "description": "There's an offer from {leader} to give Ardenia observer status in the Economic Union.",
       "category": "Diplomatic", "condition": "union_invites", "chance": 0.05, "target": "__union_anchor__",
       "options": [
-        {"id": "accept_observer", "label": "Take the observer's seat", "description": "Join the Economic Union as an observer.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "union_accept", "requires": {"orientation_verb": "union_observer"}},
-        {"id": "play_both_sides", "label": "Show the letter to the West", "description": "Show the invitation to the Concert.", "effects": {"faction_loyalty_deltas": {"@reform": 0.02}}, "relation_deltas": {"__union_anchor__": -0.05}, "pc_cost": 0, "follow_up": null, "on_apply": "union_play_west", "requires": null},
-        {"id": "decline", "label": "Decline", "description": "Send the Economic Union a polite refusal.", "effects": {}, "relation_deltas": {"__union_anchor__": -0.03}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+        {"id": "accept_observer", "label": "Take the observer's seat", "description": "Go into the Economic Union as an observer.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "union_accept", "requires": {"orientation_verb": "union_observer"}},
+        {"id": "play_both_sides", "label": "Show the letter to the West", "description": "Let the Concert see the invitation.", "effects": {"faction_loyalty_deltas": {"@reform": 0.02}}, "relation_deltas": {"__union_anchor__": -0.05}, "pc_cost": 0, "follow_up": null, "on_apply": "union_play_west", "requires": null},
+        {"id": "decline", "label": "Decline", "description": "Politely tell the Economic Union no.", "effects": {}, "relation_deltas": {"__union_anchor__": -0.03}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
       ],
       "default_option_id": "decline", "once": false, "cooldown": 36, "audience": "government", "portfolio": "Foreign Affairs"
     },
     {
       "id": "union_pressure", "approach": {"seat": "krasova", "kind": "demand"}, "title": "{leader} tells Ardenia how to vote",
-      "description": "The Economic Union has a vote coming. {leader} has told Ardenia which way to go.",
+      "description": "There's a vote coming up in the Economic Union, and {leader} has told Ardenia which way to go.",
       "category": "Diplomatic", "condition": "union_member_pressed", "chance": 0.08, "target": "__union_anchor__",
       "options": [
-        {"id": "resist", "label": "Vote with conscience", "description": "Vote as Ardenia sees fit.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.04}}, "relation_deltas": {"__union_anchor__": -0.08}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-        {"id": "threaten_exit", "label": "Threaten to leave", "description": "Remind the Economic Union that Ardenia can leave it.", "effects": {"faction_loyalty_deltas": {"@reform": 0.03}}, "relation_deltas": {"__union_anchor__": -0.12}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-        {"id": "comply", "label": "Vote as asked", "description": "Vote as the Economic Union asks.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.04}}, "relation_deltas": {"__union_anchor__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": "union_comply", "requires": null}
+        {"id": "resist", "label": "Vote with conscience", "description": "Vote however Ardenia thinks best.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.04}}, "relation_deltas": {"__union_anchor__": -0.08}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+        {"id": "threaten_exit", "label": "Threaten to leave", "description": "Point out to the Economic Union that Ardenia is free to leave.", "effects": {"faction_loyalty_deltas": {"@reform": 0.03}}, "relation_deltas": {"__union_anchor__": -0.12}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+        {"id": "comply", "label": "Vote as asked", "description": "Cast the vote the Economic Union wants.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.04}}, "relation_deltas": {"__union_anchor__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": "union_comply", "requires": null}
       ],
       "default_option_id": "comply", "once": false, "cooldown": 18, "audience": "government", "portfolio": "Foreign Affairs"
     },
     {
       "id": "western_aid_strings", "approach": {"seat": "concert", "kind": "offer"}, "title": "{leader} offers aid, with conditions",
-      "description": "{leader} will help cut Ardenia's debt. The reforms attached are due in six months.",
+      "description": "{leader} is offering to help cut Ardenia's debt, with reforms attached that fall due in six months.",
       "category": "Economic", "condition": "western_aid_offered", "chance": 0.05, "target": "__western__",
       "options": [
-        {"id": "accept_aid", "label": "Take the money", "description": "Accept the aid and its conditions.", "effects": {}, "relation_deltas": {"__western__": 0.03}, "pc_cost": 0, "follow_up": {"event_id": "aid_conditions_due", "delay": 6, "chance": 1.0}, "on_apply": null, "requires": null},
-        {"id": "decline", "label": "Refuse the aid", "description": "Refuse the aid and its conditions.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+        {"id": "accept_aid", "label": "Take the money", "description": "Take the aid, conditions and all.", "effects": {}, "relation_deltas": {"__western__": 0.03}, "pc_cost": 0, "follow_up": {"event_id": "aid_conditions_due", "delay": 6, "chance": 1.0}, "on_apply": null, "requires": null},
+        {"id": "decline", "label": "Refuse the aid", "description": "Turn down the aid along with its conditions.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
       ],
       "default_option_id": "decline", "once": false, "cooldown": 36, "audience": "government", "portfolio": "Finance"
     },
     {
       "id": "aid_conditions_due", "approach": {"seat": "concert", "kind": "demand"}, "title": "{leader} wants the reforms",
-      "description": "{leader} says the donors want pension rises suspended, the state holding company audited and the customs service purged.",
+      "description": "According to {leader}, the donors want pension rises put on hold, an audit of the state holding company and a purge of the customs service.",
       "category": "Economic", "condition": "association_conditions_due", "chance": 0.05, "target": "__western__",
       "options": [
-        {"id": "deliver", "label": "Deliver the conditions", "description": "Carry out the reforms the donors asked for.", "effects": {"one_time_debt_pct_delta": -0.004, "faction_loyalty_deltas": {"@labour": -0.05, "@business": 0.03}}, "relation_deltas": {"__western__": 0.04}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-        {"id": "stall", "label": "Stall", "description": "Set up a working group instead of acting.", "effects": {"one_time_debt_pct_delta": -0.002}, "relation_deltas": {"__western__": -0.06}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+        {"id": "deliver", "label": "Deliver the conditions", "description": "Go through with the donors' reforms.", "effects": {"one_time_debt_pct_delta": -0.004, "faction_loyalty_deltas": {"@labour": -0.05, "@business": 0.03}}, "relation_deltas": {"__western__": 0.04}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+        {"id": "stall", "label": "Stall", "description": "Set up a working group rather than act.", "effects": {"one_time_debt_pct_delta": -0.002}, "relation_deltas": {"__western__": -0.06}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
       ],
       "default_option_id": "stall", "once": false, "cooldown": 36, "audience": "government", "portfolio": "Finance"
     },
     {
       "id": "neighbour_coup",
       "major": true, "title": "Tanks at a Neighbour's Parliament",
-      "description": "Soldiers have seized the parliament of a fragile neighbour. Every embassy wants to know Ardenia's position.",
+      "description": "Soldiers have taken over parliament in a fragile neighbouring country, and every embassy is asking where Ardenia stands.",
       "category": "Diplomatic", "condition": "neighbour_coup_ripe", "chance": 0.06, "target": "__fragile__",
       "options": [
-        {"id": "recognise", "label": "Recognise the new authorities", "description": "Recognise the military government.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.02, "@reform": -0.04}}, "relation_deltas": {"__fragile__": 0.05}, "pc_cost": 0, "follow_up": null, "on_apply": "coup_recognise", "requires": null},
-        {"id": "condemn", "label": "Condemn the coup", "description": "Condemn the coup in public.", "effects": {"faction_loyalty_deltas": {"@reform": 0.04}}, "relation_deltas": {"__fragile__": -0.08}, "pc_cost": 4, "follow_up": null, "on_apply": "coup_condemn", "requires": null},
-        {"id": "wait_and_see", "label": "Wait and see", "description": "Say nothing until it is clear who is in charge.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "coup_wait", "requires": null}
+        {"id": "recognise", "label": "Recognise the new authorities", "description": "Give the military government recognition.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.02, "@reform": -0.04}}, "relation_deltas": {"__fragile__": 0.05}, "pc_cost": 0, "follow_up": null, "on_apply": "coup_recognise", "requires": null},
+        {"id": "condemn", "label": "Condemn the coup", "description": "Denounce the coup in public.", "effects": {"faction_loyalty_deltas": {"@reform": 0.04}}, "relation_deltas": {"__fragile__": -0.08}, "pc_cost": 4, "follow_up": null, "on_apply": "coup_condemn", "requires": null},
+        {"id": "wait_and_see", "label": "Wait and see", "description": "Stay silent until you know who's in charge.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "coup_wait", "requires": null}
       ],
       "default_option_id": "wait_and_see", "once": false, "cooldown": 24, "audience": "government", "portfolio": "Foreign Affairs"
     },
     {
       "id": "sanctions_coalition", "approach": {"seat": "concert", "kind": "demand"}, "title": "{leader} is counting votes",
-      "description": "{leader} is building a coalition to sanction another state and wants to know if Ardenia will join.",
+      "description": "{leader} is lining up countries to sanction another state and is asking whether Ardenia will be one of them.",
       "category": "Diplomatic", "condition": "sanctions_coalition_forming", "chance": 0.03, "target": "__concert_foe__",
       "options": [
-        {"id": "join", "label": "Join the coalition", "description": "Join the Concert's sanctions.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "sanctions_join", "requires": {"diplomacy_verb": "impose_sanctions"}},
-        {"id": "speak_against", "label": "Speak against sanctions", "description": "Oppose the sanctions in public.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.02}}, "relation_deltas": {"__concert_foe__": 0.05}, "pc_cost": 0, "follow_up": null, "on_apply": "sanctions_oppose", "requires": null},
-        {"id": "abstain", "label": "Abstain", "description": "Stay out of the vote.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "sanctions_abstain", "requires": null}
+        {"id": "join", "label": "Join the coalition", "description": "Sign up to the Concert's sanctions.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "sanctions_join", "requires": {"diplomacy_verb": "impose_sanctions"}},
+        {"id": "speak_against", "label": "Speak against sanctions", "description": "Speak out against the sanctions.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.02}}, "relation_deltas": {"__concert_foe__": 0.05}, "pc_cost": 0, "follow_up": null, "on_apply": "sanctions_oppose", "requires": null},
+        {"id": "abstain", "label": "Abstain", "description": "Sit the vote out.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "sanctions_abstain", "requires": null}
       ],
       "default_option_id": "abstain", "once": false, "cooldown": 24, "audience": "government", "portfolio": "Foreign Affairs"
     },
     {
       "id": "arms_offer", "approach": {"kind": "offer"}, "title": "{leader} offers arms",
-      "description": "{leader} offers rifles, radios and armoured cars on easy terms. Defence wants them. Finance does not want the debt.",
+      "description": "{leader} has rifles, radios and armoured cars to offer on easy terms. Defence would like them, but Finance doesn't want the debt.",
       "category": "Security", "condition": "arms_offer_open", "chance": 0.05, "target": "__warmest__",
       "options": [
-        {"id": "buy", "label": "Accept the arms", "description": "Buy the equipment on credit for the army.", "effects": {"one_time_debt_pct_delta": 0.003, "faction_loyalty_deltas": {"@nationalist": 0.05}}, "relation_deltas": {"__warmest__": 0.05}, "pc_cost": 0, "follow_up": null, "on_apply": "arms_buy", "requires": null},
-        {"id": "decline", "label": "Decline", "description": "Turn the offer down.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+        {"id": "buy", "label": "Accept the arms", "description": "Get the army the equipment on credit.", "effects": {"one_time_debt_pct_delta": 0.003, "faction_loyalty_deltas": {"@nationalist": 0.05}}, "relation_deltas": {"__warmest__": 0.05}, "pc_cost": 0, "follow_up": null, "on_apply": "arms_buy", "requires": null},
+        {"id": "decline", "label": "Decline", "description": "Say no to the offer.", "effects": {}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
       ],
       "default_option_id": "decline", "once": false, "cooldown": 30, "audience": "government", "portfolio": "Defense"
     },
     {
       "id": "rival_interests", "approach": {"kind": "demand"}, "title": "{leader} lists {country}'s \"interests\"",
-      "description": "{leader} has sent a note: the language of the border districts and who Ardenia may sign treaties with. {country} wants them recognised.",
+      "description": "{leader} has sent a note about the language of the border districts and about who Ardenia may sign treaties with, and {country} wants both recognised as its interests.",
       "category": "Diplomatic", "condition": "rival_presses_interests", "chance": 0.04, "target": "__rival__",
       "options": [
-        {"id": "acknowledge", "label": "Acknowledge their interests", "description": "Recognise the interests listed in the note.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.06}}, "relation_deltas": {"__rival__": 0.08}, "pc_cost": 0, "follow_up": null, "on_apply": "interests_acknowledge", "requires": null},
-        {"id": "take_it_to_the_concert", "label": "Publish the note in the West", "description": "Publish the note through the Concert.", "effects": {"faction_loyalty_deltas": {"@reform": 0.03}}, "relation_deltas": {"__rival__": -0.06}, "pc_cost": 0, "follow_up": null, "on_apply": "interests_internationalise", "requires": null},
-        {"id": "reject", "label": "Reject the note", "description": "Send the note back unanswered.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.03}}, "relation_deltas": {"__rival__": -0.03}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+        {"id": "acknowledge", "label": "Acknowledge their interests", "description": "Formally recognise what the note lists.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.06}}, "relation_deltas": {"__rival__": 0.08}, "pc_cost": 0, "follow_up": null, "on_apply": "interests_acknowledge", "requires": null},
+        {"id": "take_it_to_the_concert", "label": "Publish the note in the West", "description": "Have the Concert publish the note.", "effects": {"faction_loyalty_deltas": {"@reform": 0.03}}, "relation_deltas": {"__rival__": -0.06}, "pc_cost": 0, "follow_up": null, "on_apply": "interests_internationalise", "requires": null},
+        {"id": "reject", "label": "Reject the note", "description": "Return the note without an answer.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.03}}, "relation_deltas": {"__rival__": -0.03}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
       ],
       "default_option_id": "reject", "once": false, "cooldown": 30, "audience": "government", "portfolio": "Foreign Affairs"
     },
-    {"id": "approach_alignment_offer", "approach": {"want": "alignment", "kind": "offer"}, "title": "{leader} offers closer ties", "description": "An offer from {country}: {leader} will help you if you move closer.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_alignment_offer", "approach": {"want": "alignment", "kind": "offer"}, "title": "{leader} offers closer ties", "description": "{leader} of {country} will help you if you come closer.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "accept", "label": "Accept closer ties", "description": "Take the offer in public.", "effects": {}, "relation_deltas": {"__leader__": 0.05}, "trust_deltas": {"__leader__": 0.10, "__rivals__": -0.05}, "influence_deltas": {"__leader_power__": 0.04, "__rival_power__": -0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "decline", "label": "Decline", "description": "Say no and stay friendly.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.04, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "accept", "label": "Accept closer ties", "description": "Accept it openly.", "effects": {}, "relation_deltas": {"__leader__": 0.05}, "trust_deltas": {"__leader__": 0.10, "__rivals__": -0.05}, "influence_deltas": {"__leader_power__": 0.04, "__rival_power__": -0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "decline", "label": "Decline", "description": "Turn it down and keep things friendly.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.04, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "decline", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_alignment_warning", "approach": {"want": "alignment", "kind": "warning"}, "title": "{leader} warns Ardenia about its friends", "description": "A warning from {country}: {leader} says you keep the wrong company.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_alignment_warning", "approach": {"want": "alignment", "kind": "warning"}, "title": "{leader} warns Ardenia about its friends", "description": "{leader}, who leads {country}, warns that you're keeping the wrong company.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "heed", "label": "Keep some distance", "description": "Cool things with the others for a while.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.05, "__rivals__": -0.03}, "influence_deltas": {"__leader_power__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "ignore", "label": "Ignore it", "description": "Carry on as before.", "effects": {}, "relation_deltas": {"__leader__": -0.03}, "trust_deltas": {"__leader__": -0.05, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "heed", "label": "Keep some distance", "description": "Keep the others at a distance for a while.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.05, "__rivals__": -0.03}, "influence_deltas": {"__leader_power__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "ignore", "label": "Ignore it", "description": "Change nothing and carry on.", "effects": {}, "relation_deltas": {"__leader__": -0.03}, "trust_deltas": {"__leader__": -0.05, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "ignore", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_alignment_demand", "approach": {"want": "alignment", "kind": "demand"}, "title": "{leader} demands a public choice", "description": "{country} demands to know which side you are on, says {leader}.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_alignment_demand", "approach": {"want": "alignment", "kind": "demand"}, "title": "{leader} demands a public choice", "description": "On behalf of {country}, {leader} demands that you say which side you're on.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "yield", "label": "Give the statement", "description": "Say what they want said.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.04}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.08, "__rivals__": -0.08}, "influence_deltas": {"__leader_power__": 0.05, "__rival_power__": -0.03}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "refuse", "label": "Refuse", "description": "Ardenia does not take orders.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.03}}, "relation_deltas": {"__leader__": -0.05}, "trust_deltas": {"__leader__": -0.08, "__rivals__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "yield", "label": "Give the statement", "description": "Tell them what they want to hear.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.04}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.08, "__rivals__": -0.08}, "influence_deltas": {"__leader_power__": 0.05, "__rival_power__": -0.03}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "refuse", "label": "Refuse", "description": "Ardenia takes orders from nobody.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.03}}, "relation_deltas": {"__leader__": -0.05}, "trust_deltas": {"__leader__": -0.08, "__rivals__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "refuse", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_trade_offer", "approach": {"want": "trade", "kind": "offer"}, "title": "{leader} offers a trade deal", "description": "An offer from {country}: better terms for your goods, says {leader}.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_trade_offer", "approach": {"want": "trade", "kind": "offer"}, "title": "{leader} offers a trade deal", "description": "An offer from {leader} would give your goods better terms in {country}.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "accept", "label": "Take the deal", "description": "Open the market both ways.", "effects": {"gdp_growth_delta": 0.001, "faction_loyalty_deltas": {"@business": 0.03}}, "relation_deltas": {"__leader__": 0.04}, "trust_deltas": {"__leader__": 0.08, "__rivals__": -0.03}, "influence_deltas": {"__leader_power__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "decline", "label": "Decline", "description": "Protect local firms for now.", "effects": {"faction_loyalty_deltas": {"@labour": 0.02, "@business": 0.01}}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.03, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "accept", "label": "Take the deal", "description": "Open both markets to each other.", "effects": {"gdp_growth_delta": 0.001, "faction_loyalty_deltas": {"@business": 0.03}}, "relation_deltas": {"__leader__": 0.04}, "trust_deltas": {"__leader__": 0.08, "__rivals__": -0.03}, "influence_deltas": {"__leader_power__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "decline", "label": "Decline", "description": "Keep local firms protected for now.", "effects": {"faction_loyalty_deltas": {"@labour": 0.02, "@business": 0.01}}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.03, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "decline", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_trade_warning", "approach": {"want": "trade", "kind": "warning"}, "title": "{leader} complains about Ardenian tariffs", "description": "A warning from {country}: {leader} says your rules shut out its firms.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_trade_warning", "approach": {"want": "trade", "kind": "warning"}, "title": "{leader} complains about Ardenian tariffs", "description": "{leader} warns that your rules are keeping firms from {country} out.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "heed", "label": "Ease the rules", "description": "Let their firms bid.", "effects": {"faction_loyalty_deltas": {"@labour": -0.02, "@business": 0.01}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.05, "__rivals__": 0.0}, "influence_deltas": {"__leader_power__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "heed", "label": "Ease the rules", "description": "Allow their firms to bid.", "effects": {"faction_loyalty_deltas": {"@labour": -0.02, "@business": 0.01}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.05, "__rivals__": 0.0}, "influence_deltas": {"__leader_power__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
        {"id": "ignore", "label": "Ignore it", "description": "Keep the rules.", "effects": {}, "relation_deltas": {"__leader__": -0.03}, "trust_deltas": {"__leader__": -0.05, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "ignore", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "governor_caps_land", "title": "The Governor of {region} Slows the Land Claims", "description": "The governor of {region} will handle only half of this year's land claims there, and promises a calm district in return.", "category": "Domestic", "condition": "land_claims_waiting", "chance": 0.06,
+    {"id": "governor_caps_land", "title": "The Governor of {region} Slows the Land Claims", "description": "The governor of {region} will handle just half of this year's land claims there and promises a calm district in return.", "category": "Domestic", "condition": "land_claims_waiting", "chance": 0.06,
      "options": [
-       {"id": "accept_cap", "label": "Compromise", "description": "Half the claims this year, and a quieter district.", "effects": {"faction_loyalty_deltas": {"@agrarian": -0.03}}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "governor_cap_accept", "requires": null},
-       {"id": "overrule", "label": "Overrule the governor", "description": "Every claim goes ahead. The district will resent it.", "effects": {"faction_loyalty_deltas": {"@agrarian": 0.02}}, "relation_deltas": {}, "pc_cost": 10, "follow_up": null, "on_apply": "governor_cap_overrule", "requires": null}
+       {"id": "accept_cap", "label": "Compromise", "description": "Handle half the claims this year and get a quieter district.", "effects": {"faction_loyalty_deltas": {"@agrarian": -0.03}}, "relation_deltas": {}, "pc_cost": 0, "follow_up": null, "on_apply": "governor_cap_accept", "requires": null},
+       {"id": "overrule", "label": "Overrule the governor", "description": "All the claims go ahead, and the district won't like it.", "effects": {"faction_loyalty_deltas": {"@agrarian": 0.02}}, "relation_deltas": {}, "pc_cost": 10, "follow_up": null, "on_apply": "governor_cap_overrule", "requires": null}
      ], "default_option_id": "accept_cap", "once": false, "cooldown": 18, "audience": "government", "portfolio": "Interior"},
-    {"id": "approach_trade_demand", "approach": {"want": "trade", "kind": "demand"}, "title": "{leader} demands better terms", "description": "{leader}: halve the duty on our goods ({duty} M a year) and open your {sector}, or lose a quarter of our trade.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_trade_demand", "approach": {"want": "trade", "kind": "demand"}, "title": "{leader} demands better terms", "description": "{leader} gives you a choice: halve the duty on our goods ({duty} M a year) and open your {sector}, or lose a quarter of our trade.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "yield", "label": "Accept their terms", "description": "Halve the duty and let their firms in. The trade stays.", "effects": {"faction_loyalty_deltas": {"@business": 0.02}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.08, "__rivals__": 0.0}, "influence_deltas": {"__leader_power__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": "trade_terms_yield", "requires": null},
-       {"id": "refuse", "label": "Refuse", "description": "Keep the duty. A quarter of the trade goes.", "effects": {"gdp_growth_delta": -0.001}, "relation_deltas": {"__leader__": -0.05}, "trust_deltas": {"__leader__": -0.08, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": "trade_terms_refuse", "requires": null}
+       {"id": "yield", "label": "Accept their terms", "description": "Cut the duty in half, let their firms in and keep the trade.", "effects": {"faction_loyalty_deltas": {"@business": 0.02}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.08, "__rivals__": 0.0}, "influence_deltas": {"__leader_power__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": "trade_terms_yield", "requires": null},
+       {"id": "refuse", "label": "Refuse", "description": "Leave the duty as it is and lose a quarter of the trade.", "effects": {"gdp_growth_delta": -0.001}, "relation_deltas": {"__leader__": -0.05}, "trust_deltas": {"__leader__": -0.08, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": "trade_terms_refuse", "requires": null}
      ], "default_option_id": "refuse", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_quiet_offer", "approach": {"want": "quiet", "kind": "offer"}, "title": "{leader} proposes a quiet understanding", "description": "An offer from {country}: {leader} will keep out of your affairs if you keep out of theirs.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_quiet_offer", "approach": {"want": "quiet", "kind": "offer"}, "title": "{leader} proposes a quiet understanding", "description": "{leader} offers a bargain in which {country} stays out of your affairs and you stay out of its own.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "accept", "label": "Agree", "description": "Each side leaves the other alone.", "effects": {}, "relation_deltas": {"__leader__": 0.04}, "trust_deltas": {"__leader__": 0.06, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "decline", "label": "Decline", "description": "Keep your hands free.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.03, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "accept", "label": "Agree", "description": "Neither side meddles in the other's business.", "effects": {}, "relation_deltas": {"__leader__": 0.04}, "trust_deltas": {"__leader__": 0.06, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "decline", "label": "Decline", "description": "Stay free to act.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.03, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "decline", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_quiet_warning", "approach": {"want": "quiet", "kind": "warning"}, "title": "{leader} asks Ardenia to stop talking", "description": "A warning from {country}: {leader} wants your ministers to stop discussing its affairs.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_quiet_warning", "approach": {"want": "quiet", "kind": "warning"}, "title": "{leader} asks Ardenia to stop talking", "description": "{leader} warns you to stop your ministers talking about what goes on in {country}.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "heed", "label": "Tell ministers to stop", "description": "Say nothing more in public.", "effects": {"faction_loyalty_deltas": {"@reform": -0.02}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.05, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "ignore", "label": "Ignore it", "description": "Ministers say what they like.", "effects": {}, "relation_deltas": {"__leader__": -0.03}, "trust_deltas": {"__leader__": -0.05, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "heed", "label": "Tell ministers to stop", "description": "No more comment in public.", "effects": {"faction_loyalty_deltas": {"@reform": -0.02}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.05, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "ignore", "label": "Ignore it", "description": "Let ministers say what they please.", "effects": {}, "relation_deltas": {"__leader__": -0.03}, "trust_deltas": {"__leader__": -0.05, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "ignore", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_quiet_demand", "approach": {"want": "quiet", "kind": "demand"}, "title": "{leader} demands an apology", "description": "{country} demands an apology for your ministers' remarks, says {leader}.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_quiet_demand", "approach": {"want": "quiet", "kind": "demand"}, "title": "{leader} demands an apology", "description": "{leader} demands an apology to {country} for what your ministers said.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "yield", "label": "Apologise", "description": "Say sorry in public.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.03}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.08, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "refuse", "label": "Refuse", "description": "Stand by the remarks.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.02}}, "relation_deltas": {"__leader__": -0.05}, "trust_deltas": {"__leader__": -0.08, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "yield", "label": "Apologise", "description": "Apologise publicly.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.03}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.08, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "refuse", "label": "Refuse", "description": "Stick by what was said.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.02}}, "relation_deltas": {"__leader__": -0.05}, "trust_deltas": {"__leader__": -0.08, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "refuse", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_territory_offer", "approach": {"want": "territory", "kind": "offer"}, "title": "{leader} offers talks on the line", "description": "An offer from {country}: {leader} will talk about the ceasefire line.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_territory_offer", "approach": {"want": "territory", "kind": "offer"}, "title": "{leader} offers talks on the line", "description": "According to {leader}, {country} is open to talks about the ceasefire line.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
        {"id": "accept", "label": "Open talks", "description": "Send a delegation.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.05}}, "relation_deltas": {"__leader__": 0.05}, "trust_deltas": {"__leader__": 0.08, "__rivals__": -0.04}, "influence_deltas": {"__leader_power__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "decline", "label": "Decline", "description": "There is nothing to discuss.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.02}}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.03, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "decline", "label": "Decline", "description": "Tell them there's nothing to talk about.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.02}}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.03, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "decline", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_territory_warning", "approach": {"want": "territory", "kind": "warning"}, "title": "{leader} warns Ardenia over the line", "description": "A warning from {country}: {leader} says any change on the ceasefire line means trouble.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_territory_warning", "approach": {"want": "territory", "kind": "warning"}, "title": "{leader} warns Ardenia over the line", "description": "Change anything on the ceasefire line and there'll be trouble, warns {leader} of {country}.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "heed", "label": "Pull patrols back", "description": "Keep troops away from the line for now.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.03}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.05, "__rivals__": -0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "ignore", "label": "Ignore it", "description": "Patrols stay where they are.", "effects": {}, "relation_deltas": {"__leader__": -0.05}, "trust_deltas": {"__leader__": -0.06, "__rivals__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "heed", "label": "Pull patrols back", "description": "Hold troops back from the line for now.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.03}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.05, "__rivals__": -0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "ignore", "label": "Ignore it", "description": "Leave the patrols where they are.", "effects": {}, "relation_deltas": {"__leader__": -0.05}, "trust_deltas": {"__leader__": -0.06, "__rivals__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "ignore", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_territory_demand", "approach": {"want": "territory", "kind": "demand"}, "title": "{leader} demands the border districts", "description": "{country} demands that you accept its claim on the border districts, says {leader}.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_territory_demand", "approach": {"want": "territory", "kind": "demand"}, "title": "{leader} demands the border districts", "description": "{leader} is demanding that you accept the claim {country} makes on the border districts.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "yield", "label": "Accept the claim in part", "description": "Give ground to keep the peace.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.08}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.10, "__rivals__": -0.06}, "influence_deltas": {"__leader_power__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "yield", "label": "Accept the claim in part", "description": "Yield some ground for the sake of peace.", "effects": {"faction_loyalty_deltas": {"@nationalist": -0.08}}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.10, "__rivals__": -0.06}, "influence_deltas": {"__leader_power__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
        {"id": "refuse", "label": "Refuse", "description": "Not one village.", "effects": {"faction_loyalty_deltas": {"@nationalist": 0.04}}, "relation_deltas": {"__leader__": -0.05}, "trust_deltas": {"__leader__": -0.08, "__rivals__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "refuse", "once": false, "cooldown": 12, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_opposition_support", "approach": {"want": "opposition", "kind": "support"}, "title": "{leader} speaks well of you", "description": "{leader} of {country} says in public that {country} could work with you.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_opposition_support", "approach": {"want": "opposition", "kind": "support"}, "title": "{leader} speaks well of you", "description": "{leader} of {country} has said publicly that {country} could work with you.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "welcome", "label": "Welcome it", "description": "Thank {leader} in public. The government will notice.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.05, "__rivals__": -0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "keep_distance", "label": "Keep distance", "description": "Say nothing. {leader} may take it as a snub.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.02, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "welcome", "label": "Welcome it", "description": "Thank {leader} openly, knowing the government will notice.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.05, "__rivals__": -0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "keep_distance", "label": "Keep distance", "description": "Stay silent, though {leader} may take it as a snub.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.02, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "keep_distance", "once": false, "cooldown": 12, "audience": "opposition", "portfolio": null},
-    {"id": "approach_opposition_meeting", "approach": {"want": "opposition", "kind": "meeting"}, "title": "{leader} asks to meet you", "description": "{leader} of {country} invites you for talks, though you hold no office.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_opposition_meeting", "approach": {"want": "opposition", "kind": "meeting"}, "title": "{leader} asks to meet you", "description": "You hold no office, but {leader} of {country} has still asked you to come and talk.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "meet", "label": "Meet them", "description": "Fly to {country} for talks.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.06, "__rivals__": -0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "decline", "label": "Decline", "description": "Say you have no time this month.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.03, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "meet", "label": "Meet them", "description": "Get on a plane to {country} and talk.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.06, "__rivals__": -0.02}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "decline", "label": "Decline", "description": "Tell them your month is full.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.03, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "decline", "once": false, "cooldown": 12, "audience": "opposition", "portfolio": null},
-    {"id": "approach_opposition_warning", "approach": {"want": "opposition", "kind": "warning"}, "title": "{leader} warns you about the government", "description": "{leader} of {country} tells you in private that the government is heading for trouble.", "category": "Approach", "condition": "always", "chance": 1.0,
+    {"id": "approach_opposition_warning", "approach": {"want": "opposition", "kind": "warning"}, "title": "{leader} warns you about the government", "description": "In private, {leader} of {country} tells you the government is heading for trouble.", "category": "Approach", "condition": "always", "chance": 1.0,
      "options": [
-       {"id": "hear_out", "label": "Hear them out", "description": "Listen and promise nothing.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.04, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
-       {"id": "back_the_government", "label": "Back the government abroad", "description": "Say the country speaks with one voice abroad.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.04, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
+       {"id": "hear_out", "label": "Hear them out", "description": "Hear them out and make no promises.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": 0.04, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null},
+       {"id": "back_the_government", "label": "Back the government abroad", "description": "Declare that abroad the country speaks with one voice.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.04, "__rivals__": 0.0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}
      ], "default_option_id": "back_the_government", "once": false, "cooldown": 12, "audience": "opposition", "portfolio": null},
-    {"id": "approach_crisis_border", "approach": {"kind": "warning", "want": "crisis"}, "title": "{leader} asks you to take a side", "description": "{country} faces a neighbour across a closed border, troops on both sides. {leader} wants to know where you stand.", "category": "Approach", "condition": "never", "chance": 0, "options": [{"id": "back_asker", "label": "Back their side", "description": "Say in public that you stand with this leader's side.", "effects": {}, "relation_deltas": {"__leader__": 0.05}, "trust_deltas": {"__leader__": 0.08, "__rivals__": -0.04}, "influence_deltas": {"__leader_power__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_asker", "requires": null},{"id": "back_other", "label": "Back the other side", "description": "Say in public that you stand with the other country.", "effects": {}, "relation_deltas": {"__leader__": -0.05}, "trust_deltas": {"__leader__": -0.1, "__rivals__": 0.04}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_other", "requires": null},{"id": "stay_out", "label": "Stay out of it", "description": "Say nothing and take no side.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.03, "__rivals__": 0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}], "default_option_id": "stay_out", "once": false, "cooldown": 18, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_crisis_trade", "approach": {"kind": "offer", "want": "crisis"}, "title": "{leader} asks for your trade", "description": "{country} is in a trade war with a neighbour. {leader} wants you to keep buying from {country}, not from them.", "category": "Approach", "condition": "never", "chance": 0, "options": [{"id": "back_asker", "label": "Trade with their side", "description": "Keep trade open with this leader's side, and say so.", "effects": {}, "relation_deltas": {"__leader__": 0.04}, "trust_deltas": {"__leader__": 0.06, "__rivals__": -0.03}, "influence_deltas": {"__leader_power__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_asker", "requires": null},{"id": "back_other", "label": "Trade with the other side", "description": "Keep trade open with the other country, and say so.", "effects": {}, "relation_deltas": {"__leader__": -0.04}, "trust_deltas": {"__leader__": -0.08, "__rivals__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_other", "requires": null},{"id": "stay_out", "label": "Stay neutral", "description": "Trade with both and say nothing.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.02, "__rivals__": 0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}], "default_option_id": "stay_out", "once": false, "cooldown": 18, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id": "approach_crisis_war", "approach": {"kind": "demand", "want": "crisis"}, "title": "{leader} wants your support in the war", "description": "{country} is at war with a neighbour. {leader} wants you to say whose side you are on.", "category": "Approach", "condition": "never", "chance": 0, "options": [{"id": "back_asker", "label": "Back their side", "description": "Say that you are on this leader's side.", "effects": {}, "relation_deltas": {"__leader__": 0.06}, "trust_deltas": {"__leader__": 0.1, "__rivals__": -0.05}, "influence_deltas": {"__leader_power__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_asker", "requires": null},{"id": "back_other", "label": "Back the other side", "description": "Say that you are on the other country's side.", "effects": {}, "relation_deltas": {"__leader__": -0.06}, "trust_deltas": {"__leader__": -0.12, "__rivals__": 0.05}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_other", "requires": null},{"id": "stay_out", "label": "Stay out", "description": "Say that you take no side.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.05, "__rivals__": 0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}], "default_option_id": "stay_out", "once": false, "cooldown": 18, "audience": "government", "portfolio": "Foreign Affairs"},
-    {"id":"kesla_spring_flood","title":"Spring Water Rising at {town}","description":"The Kesla is over its banks below the Sela. The crews in {region} can hold the rail embankment into {town} or the village dykes on the rises, not both.","category":"Domestic","condition":"kesla_spring_rising","chance":0.3,"options":[{"id":"freight_first","label":"Hold the rail embankment","description":"Freight keeps moving to Tavri. The villages take the water.","effects":{"faction_loyalty_deltas":{"liberal_democrats":0.01,"agrarian_union":-0.03}},"relation_deltas":{},"pc_cost":0,"follow_up":null,"on_apply":"kesla_freight_first","requires":null},{"id":"villages_first","label":"Hold the village dykes","description":"The villages stay dry. The line to Tavri goes under for a season.","effects":{"faction_loyalty_deltas":{"agrarian_union":0.03,"liberal_democrats":-0.02}},"relation_deltas":{},"pc_cost":0,"follow_up":null,"on_apply":"kesla_villages_first","requires":null},{"id":"resettle","label":"Hold the dykes and move the lowest farms","description":"Defend the villages and pay the families on the lowest fields to move up to the rises.","effects":{"faction_loyalty_deltas":{"agrarian_union":0.04,"social_democrats":0.01,"liberal_democrats":-0.02}},"relation_deltas":{},"pc_cost":5,"follow_up":null,"on_apply":"kesla_resettle","requires":null}],"default_option_id":"freight_first","once":false,"cooldown":24,"audience":"government","portfolio":"Interior"},
-    {"id":"haldovo_pit_failing","title":"The {town} Pit Is Nearly Worked Out","description":"The last seams at {town} will not pay through another winter. The union wants the wages kept, the pensioners want their fund honoured, and the town hall fears the bill for the pit housing.","category":"Domestic","condition":"haldovo_seams_failing","chance":0.35,"options":[{"id":"keep_working","label":"Pay the wages one more winter","description":"The pit works through the winter at the treasury's cost. The question comes back next autumn.","effects":{"faction_loyalty_deltas":{"workers_front":0.03,"liberal_democrats":-0.02}},"relation_deltas":{},"pc_cost":0,"follow_up":{"event_id":"haldovo_pit_failing","delay":12,"chance":1},"on_apply":"haldovo_winter","requires":null},{"id":"managed_closure","label":"Close it with pensions and retraining","description":"Early pensions for the older miners and retraining for the rest, for two years, if the money is there.","effects":{"faction_loyalty_deltas":{"social_democrats":0.02,"liberal_democrats":0.01,"workers_front":-0.03}},"relation_deltas":{},"pc_cost":6,"follow_up":null,"on_apply":"haldovo_managed_closure","requires":null},{"id":"let_close","label":"Let the company close it","description":"No scheme and no cost. Haldovo carries the closure itself.","effects":{"faction_loyalty_deltas":{"workers_front":-0.05,"liberal_democrats":0.02}},"relation_deltas":{},"pc_cost":0,"follow_up":null,"on_apply":"haldovo_let_close","requires":null}],"default_option_id":"let_close","once":true,"cooldown":0,"audience":"government","portfolio":"Economy"}
+    {"id": "approach_crisis_border", "approach": {"kind": "warning", "want": "crisis"}, "title": "{leader} asks you to take a side", "description": "The border between {country} and a neighbour is shut, with troops on both sides, and {leader} wants to know where you stand.", "category": "Approach", "condition": "never", "chance": 0, "options": [{"id": "back_asker", "label": "Back their side", "description": "Publicly take this leader's side.", "effects": {}, "relation_deltas": {"__leader__": 0.05}, "trust_deltas": {"__leader__": 0.08, "__rivals__": -0.04}, "influence_deltas": {"__leader_power__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_asker", "requires": null},{"id": "back_other", "label": "Back the other side", "description": "Publicly side with the other country.", "effects": {}, "relation_deltas": {"__leader__": -0.05}, "trust_deltas": {"__leader__": -0.1, "__rivals__": 0.04}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_other", "requires": null},{"id": "stay_out", "label": "Stay out of it", "description": "Keep quiet and choose neither.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.03, "__rivals__": 0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}], "default_option_id": "stay_out", "once": false, "cooldown": 18, "audience": "government", "portfolio": "Foreign Affairs"},
+    {"id": "approach_crisis_trade", "approach": {"kind": "offer", "want": "crisis"}, "title": "{leader} asks for your trade", "description": "{country} and a neighbour are fighting a trade war, and {leader} wants you to go on buying from {country} rather than from them.", "category": "Approach", "condition": "never", "chance": 0, "options": [{"id": "back_asker", "label": "Trade with their side", "description": "Go on trading with this leader's side and say so.", "effects": {}, "relation_deltas": {"__leader__": 0.04}, "trust_deltas": {"__leader__": 0.06, "__rivals__": -0.03}, "influence_deltas": {"__leader_power__": 0.02}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_asker", "requires": null},{"id": "back_other", "label": "Trade with the other side", "description": "Go on trading with the other country and say so.", "effects": {}, "relation_deltas": {"__leader__": -0.04}, "trust_deltas": {"__leader__": -0.08, "__rivals__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_other", "requires": null},{"id": "stay_out", "label": "Stay neutral", "description": "Carry on trading with both without comment.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.02, "__rivals__": 0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}], "default_option_id": "stay_out", "once": false, "cooldown": 18, "audience": "government", "portfolio": "Foreign Affairs"},
+    {"id": "approach_crisis_war", "approach": {"kind": "demand", "want": "crisis"}, "title": "{leader} wants your support in the war", "description": "{leader} wants to hear whose side you're on in the war between {country} and its neighbour.", "category": "Approach", "condition": "never", "chance": 0, "options": [{"id": "back_asker", "label": "Back their side", "description": "Declare for this leader's side.", "effects": {}, "relation_deltas": {"__leader__": 0.06}, "trust_deltas": {"__leader__": 0.1, "__rivals__": -0.05}, "influence_deltas": {"__leader_power__": 0.03}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_asker", "requires": null},{"id": "back_other", "label": "Back the other side", "description": "Declare for the other country.", "effects": {}, "relation_deltas": {"__leader__": -0.06}, "trust_deltas": {"__leader__": -0.12, "__rivals__": 0.05}, "pc_cost": 0, "follow_up": null, "on_apply": "crisis_back_other", "requires": null},{"id": "stay_out", "label": "Stay out", "description": "Announce that you're neutral.", "effects": {}, "relation_deltas": {}, "trust_deltas": {"__leader__": -0.05, "__rivals__": 0}, "pc_cost": 0, "follow_up": null, "on_apply": null, "requires": null}], "default_option_id": "stay_out", "once": false, "cooldown": 18, "audience": "government", "portfolio": "Foreign Affairs"},
+    {"id":"kesla_spring_flood","title":"Spring Water Rising at {town}","description":"Below the Sela the Kesla has burst its banks. Crews in {region} can hold the rail embankment into {town} or the village dykes on the rises, but they can't hold both.","category":"Domestic","condition":"kesla_spring_rising","chance":0.3,"options":[{"id":"freight_first","label":"Hold the rail embankment","description":"Freight still gets to Tavri, and the villages flood.","effects":{"faction_loyalty_deltas":{"liberal_democrats":0.01,"agrarian_union":-0.03}},"relation_deltas":{},"pc_cost":0,"follow_up":null,"on_apply":"kesla_freight_first","requires":null},{"id":"villages_first","label":"Hold the village dykes","description":"The villages stay dry while the Tavri line goes under for a season.","effects":{"faction_loyalty_deltas":{"agrarian_union":0.03,"liberal_democrats":-0.02}},"relation_deltas":{},"pc_cost":0,"follow_up":null,"on_apply":"kesla_villages_first","requires":null},{"id":"resettle","label":"Hold the dykes and move the lowest farms","description":"Hold the village dykes and pay the families on the lowest fields to move up onto the rises.","effects":{"faction_loyalty_deltas":{"agrarian_union":0.04,"social_democrats":0.01,"liberal_democrats":-0.02}},"relation_deltas":{},"pc_cost":5,"follow_up":null,"on_apply":"kesla_resettle","requires":null}],"default_option_id":"freight_first","once":false,"cooldown":24,"audience":"government","portfolio":"Interior"},
+    {"id":"movement_formed","title":"A Demand from {movement}","description":"Months of hardship have given rise to {movement}, which demands that the government {demand}.","category":"Social","condition":"never","chance":0,"options":[{"id":"meet","label":"Promise to meet it","description":"Promise it'll be done before the deadline.","effects":{},"relation_deltas":{},"pc_cost":0,"follow_up":null,"on_apply":"movement_meet","requires":null},{"id":"refuse","label":"Refuse it","description":"Refuse now, which ends the movement and brings months of unrest.","effects":{},"relation_deltas":{},"pc_cost":0,"follow_up":null,"on_apply":"movement_refuse","requires":null},{"id":"ignore","label":"Ignore it","description":"Stay silent, and if the demand isn't met by the deadline there'll be unrest.","effects":{},"relation_deltas":{},"pc_cost":0,"follow_up":null,"on_apply":"movement_ignore","requires":null}],"default_option_id":"ignore","once":false,"cooldown":0,"audience":"government","portfolio":null},
+    {"id":"movement_formed_opposition","title":"{movement} Has Formed","description":"Months of hardship have given rise to {movement}, which demands that the government {demand}.","category":"Social","condition":"never","chance":0,"options":[{"id":"champion","label":"Champion it","description":"Back their cause and gain support in the region for as long as it lasts.","effects":{},"relation_deltas":{},"pc_cost":6,"follow_up":null,"on_apply":"movement_champion","requires":null},{"id":"leave","label":"Leave it","description":"Keep out of it and let the government answer.","effects":{},"relation_deltas":{},"pc_cost":0,"follow_up":null,"on_apply":"movement_leave","requires":null}],"default_option_id":"leave","once":false,"cooldown":0,"audience":"opposition","portfolio":null},
+    {"id":"haldovo_pit_failing","title":"The {town} Pit Is Nearly Worked Out","description":"At {town} the last seams won't pay their way through another winter. The union wants the wages kept up, pensioners want their fund honoured and the town hall is worried about the bill for the pit housing.","category":"Domestic","condition":"haldovo_seams_failing","chance":0.35,"options":[{"id":"keep_working","label":"Pay the wages one more winter","description":"The treasury pays for the pit to work one more winter, and the question comes back next autumn.","effects":{"faction_loyalty_deltas":{"workers_front":0.03,"liberal_democrats":-0.02}},"relation_deltas":{},"pc_cost":0,"follow_up":{"event_id":"haldovo_pit_failing","delay":12,"chance":1},"on_apply":"haldovo_winter","requires":null},{"id":"managed_closure","label":"Close it with pensions and retraining","description":"Two years of early pensions for older miners and retraining for the others, provided the money is there.","effects":{"faction_loyalty_deltas":{"social_democrats":0.02,"liberal_democrats":0.01,"workers_front":-0.03}},"relation_deltas":{},"pc_cost":6,"follow_up":null,"on_apply":"haldovo_managed_closure","requires":null},{"id":"let_close","label":"Let the company close it","description":"The state does nothing and pays nothing, leaving Haldovo to bear the closure.","effects":{"faction_loyalty_deltas":{"workers_front":-0.05,"liberal_democrats":0.02}},"relation_deltas":{},"pc_cost":0,"follow_up":null,"on_apply":"haldovo_let_close","requires":null}],"default_option_id":"let_close","once":true,"cooldown":0,"audience":"government","portfolio":"Economy"}
 
     ],
   "ardenia_only_events": [

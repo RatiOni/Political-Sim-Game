@@ -1,6 +1,6 @@
 extends SceneTree
 
-## The two regional decisions (owner brief, 10 Nov 2026), both branches each:
+## The two regional decisions, both branches each:
 ## the spring flood in Lower Kesla (freight embankment or village dykes, with
 ## or without resettlement) and the nearly worked-out pit at Haldovo (a winter
 ## of wages, a closure with a scheme, or no scheme). Every figure compared is

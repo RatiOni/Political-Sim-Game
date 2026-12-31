@@ -69,24 +69,12 @@ func _add(text: String, fresh: bool, order: int) -> void:
 	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_theme_color_override("font_color", REST)
 	add_child(line)
-	_caps_if_single_line.call_deferred(line)
 	if not fresh or Overlay.reduced_motion(self):
 		return
 	line.add_theme_color_override("font_color", UiPalette.TEXT)
 	_settling[line] = -(mini(order, 6) * STAGGER_SECONDS)
 	if is_inside_tree():
 		Arrive.type_on(line, mini(order, 6) * STAGGER_SECONDS)
-
-
-## Short lines read in capitals; wrapped prose keeps its case. Decided once, and
-## only if the capitals still fit, so the row never changes height.
-func _caps_if_single_line(line: Label) -> void:
-	if not is_instance_valid(line) or line.get_line_count() != 1:
-		return
-	var f := line.get_theme_font("font")
-	var px := line.get_theme_font_size("font_size")
-	if f.get_string_size(line.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= line.size.x:
-		line.uppercase = true
 
 
 func _process(delta: float) -> void:

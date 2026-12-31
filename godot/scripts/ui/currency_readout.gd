@@ -1,15 +1,25 @@
 class_name CurrencyReadout
 extends Control
 
-## One pool in the header: `PC  42 ▲3.1`. Fixed width, so no figure can widen
+## One pool in the header: `PC  42 ▲3.1` over its name in full. Fixed width, so no figure can widen
 ## the window. Key in dim ink, value in full ink, the monthly change green
 ## when it rises and amber when it falls — never red, a falling pool is not
 ## an alarm — except a gain at its floor while the pool is nearly empty. Its
 ## tooltip says where the gain comes from (BreakdownText).
 
-const WIDTH := 112.0
-const WIDTH_COMPACT := 88.0
-const HEIGHT := 22.0
+const WIDTH := 116.0
+const WIDTH_COMPACT := 116.0
+const HEIGHT := 40.0
+const CAPTION := "Political capital"
+
+
+## Green when the pool rises, the warning colour when it falls, red only for a
+## gain at its floor while the pool is nearly empty.
+static func change_tone(pool_gain: float, pool_value: float, pool_at_floor: bool) -> Color:
+	if pool_at_floor and pool_value < NEARLY_EMPTY:
+		return UiPalette.BAD
+	return UiPalette.GOOD if pool_gain >= 0.0 else UiPalette.WARN
+const CAPTION_PX := 11
 const NEARLY_EMPTY := 5.0
 
 var key := "PC"
@@ -76,7 +86,8 @@ func _unsettled(laws: Array) -> String:
 func _draw() -> void:
 	var font := get_theme_font("font", "Label")
 	var px := get_theme_font_size("font_size", "Label")
-	var y := (size.y + font.get_ascent(px) - font.get_descent(px)) * 0.5
+	var y := font.get_ascent(px) + 4.0
+	draw_string(font, Vector2(0.0, size.y - font.get_descent(CAPTION_PX) - 2.0), CAPTION, HORIZONTAL_ALIGNMENT_LEFT, size.x, CAPTION_PX, UiPalette.TEXT_DIM)
 	var x := 0.0
 	var key_text := ("%s " if _compact else "%s  ") % key
 	draw_string(font, Vector2(x, y), key_text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiPalette.TEXT_DIM)
@@ -84,8 +95,5 @@ func _draw() -> void:
 	var value_text := ("%.0f" if _compact else "%.0f ") % value
 	draw_string(font, Vector2(x, y), value_text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiPalette.TEXT)
 	x += font.get_string_size(value_text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-	var tone := UiPalette.GOOD if gain >= 0.0 else UiPalette.GOLD
-	if at_floor and value < NEARLY_EMPTY:
-		tone = UiPalette.BAD
 	draw_string(font, Vector2(x, y), "%s%.1f" % ["▲" if gain >= 0.0 else "▼", absf(gain)],
-		HORIZONTAL_ALIGNMENT_LEFT, maxf(0.0, size.x - x), px, tone)
+		HORIZONTAL_ALIGNMENT_LEFT, maxf(0.0, size.x - x), px, change_tone(gain, value, at_floor))

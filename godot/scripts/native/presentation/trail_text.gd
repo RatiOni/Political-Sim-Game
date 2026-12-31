@@ -73,6 +73,7 @@ static func sentences(state: GameState, row: Dictionary) -> Array[String]:
 		"law": out.append("You tabled %s in %s." % [the_law(row), when])
 		"programme": out.append("You started %s in %s." % [title, when])
 		"deal": out.append("You agreed %s in %s." % [title.to_lower() if title.begins_with("The ") else title, when])
+		"movement": out.append("They raised it in %s." % when)  # asked of you; not always taken on
 		_: out.append("You committed to %s in %s." % [title, when])
 	var pc := float(row.cost.get("pc", 0.0))
 	if pc > 0.0:
@@ -84,7 +85,7 @@ static func sentences(state: GameState, row: Dictionary) -> Array[String]:
 	if int(row.claim.start_turn) < 0 and not settled:
 		out.append("Parliament has not voted on it yet." if String(row.kind) == "law" else "It has not started yet.")
 		return out
-	if int(row.claim.start_turn) >= 0:
+	if int(row.claim.start_turn) >= 0 and String(row.kind) != "movement":  # a demand takes no effect
 		out.append("It took effect in %s." % month_year(state, int(row.claim.start_turn)))
 	if share >= 0.0:
 		out.append("So far it %s." % _reach(row, share, true))

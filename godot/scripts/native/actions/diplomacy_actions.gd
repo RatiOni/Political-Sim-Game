@@ -75,16 +75,16 @@ static func _reason(state: GameState, verb: String, other: Country, rel: Country
 	match verb:
 		"trade_agreement":
 			if _has_treaty(rel, "trade"):
-				return "A trade agreement with %s already stands." % other.name
+				return "You already have a trade agreement with %s." % other.name
 			if rel.sanctioned:
-				return "Trade cannot be agreed under a sanctions regime."
+				return "No trade deal can be agreed while sanctions are in place."
 		"defense_pact":
 			if DiplomacySim.is_rival_of_player(state, other):
-				return "%s is your rival; it will not bind itself to your defence." % other.name
+				return "%s is your rival and will not commit to defending you." % other.name
 			if _has_treaty(rel, "defense"):
-				return "A defence pact with %s already stands." % other.name
+				return "You already have a defence pact with %s." % other.name
 			if rel.score < PACT_TRUST:
-				return "%s will not commit to mutual defence at this level of trust (needs %.2f)." % [other.name, PACT_TRUST]
+				return "%s does not trust you enough for a mutual defence pact (needs %.2f)." % [other.name, PACT_TRUST]
 		"impose_sanctions":
 			if rel.sanctioned:
 				return "%s is already under your sanctions." % other.name
@@ -92,7 +92,7 @@ static func _reason(state: GameState, verb: String, other: Country, rel: Country
 				return "You cannot sanction a friendly power."
 		"lift_sanctions":
 			if not rel.sanctioned:
-				return "There is no sanctions regime to lift."
+				return "You have no sanctions there to lift."
 		"hold_summit":
 			var last := int(state.campaign_meta.get("last_summit_turn", -999))
 			var left := last + SUMMIT_COOLDOWN - state.turn
@@ -126,7 +126,7 @@ static func trade_agreement(state: GameState, other: Country, _t: String, scale 
 	growth.source_id = treaty["id"]
 	growth.portfolio = "Foreign Affairs"
 	state.modifiers.append(growth)
-	return "Trade agreement signed with %s. Trade will build as relations hold; the growth benefit phases in over two years." % other.name
+	return "You have signed a trade agreement with %s. Trade will build up while relations hold, and the boost to growth comes in over two years." % other.name
 
 
 static func foreign_loan(state: GameState, other: Country, _t: String, scale := 1.0, extra := {}) -> String:
@@ -155,7 +155,7 @@ static func foreign_loan(state: GameState, other: Country, _t: String, scale := 
 		if f.ideology != null and f.ideology.social < -0.3:
 			CauseLedger.set_value(state, f, "loyalty", maxf(-1.0, f.loyalty + FX["loan_nationalist_loyalty"]),
 				CauseLedger.cause("event", "loan_taken", other.id, other.name))
-	return "%s refinances %.0f M of the debt at %.1f%% for %d months — %s %.0f M a year. Nationalists call it dependence." % [
+	return "%s is refinancing %.0f M of the debt at %.1f%% for %d months — %s %.0f M a year. Nationalists say it makes the country dependent." % [
 		other.name, amount, rate * 100.0, LOAN_TERM_MONTHS, "saving" if saving >= 0.0 else "costing", absf(saving)]
 
 
@@ -166,7 +166,7 @@ static func condemn(state: GameState, other: Country, _t: String, scale := 1.0) 
 		if f.ideology != null and f.ideology.social < -0.3:
 			CauseLedger.set_value(state, f, "loyalty", minf(1.0, f.loyalty + FX["condemn_nationalist_loyalty"]),
 				CauseLedger.cause("event", "power_condemned", other.id, other.name))
-	return "You condemn %s. Relations sour; the nationalist right approves." % other.name
+	return "You condemn %s, which sours relations and pleases the nationalist right." % other.name
 
 
 static func defense_pact(state: GameState, other: Country, _t: String, scale := 1.0) -> String:
@@ -176,7 +176,7 @@ static func defense_pact(state: GameState, other: Country, _t: String, scale := 
 	var rival := String(other.agenda.get("rival", ""))
 	if rival != "" and rival != state.country.id and state.world_country(rival) != null:
 		DiplomacySim.shift(state, rival, FX["pact_rival_relations"] * scale, "Alarmed by your pact with %s." % other.name)
-	return "A defence pact binds you to %s. Its rivals now watch you too." % other.name
+	return "You are now bound to %s by a defence pact, and its rivals have their eyes on you too." % other.name
 
 
 static func impose_sanctions(state: GameState, other: Country, _t: String, scale := 1.0) -> String:
@@ -197,7 +197,7 @@ static func impose_sanctions(state: GameState, other: Country, _t: String, scale
 		cost.decay_duration = 2
 		cost.portfolio = "Foreign Affairs"
 		state.modifiers.append(cost)
-		return "Sanctions on %s are in force. Your own growth is cut for about ten months." % other.name
+		return "Sanctions on %s are in force, and they will cut your own growth for about ten months." % other.name
 	return "Sanctions on %s are in force." % other.name
 
 
@@ -205,14 +205,14 @@ static func lift_sanctions(state: GameState, other: Country, _t: String, scale :
 	for rel in DiplomacySim.pair(state, other.id):
 		(rel as Country.BilateralRelation).sanctioned = false
 	DiplomacySim.shift(state, other.id, FX["lift_relations"] * scale, "Sanctions lifted.")
-	return "Sanctions on %s are lifted. Trade must rebuild from nothing." % other.name
+	return "You have lifted the sanctions on %s, and trade has to be rebuilt from nothing." % other.name
 
 
 static func hold_summit(state: GameState, other: Country, _t: String, scale := 1.0) -> String:
 	DiplomacySim.shift(state, other.id, FX["summit_relations"] * _resistance(state, other) * scale, "Bilateral summit.")
 	state.player.approval = minf(0.95, state.player.approval + FX["summit_approval"] * scale)
 	state.campaign_meta["last_summit_turn"] = state.turn
-	return "Summit with %s held. Relations improve, and so does your approval." % other.name
+	return "You have held a summit with %s, and it lifts both relations and your approval." % other.name
 
 
 static func break_treaty(state: GameState, other: Country, treaty_id: String) -> String:
@@ -229,7 +229,7 @@ static func break_treaty(state: GameState, other: Country, treaty_id: String) ->
 	if kind == "trade":
 		DiplomacySim.set_trade(state, other.id, (p[0] as Country.BilateralRelation).trade_volume * 0.5)
 		state.modifiers = state.modifiers.filter(func(m): return m.source_id != treaty_id)
-	return "You tear up the %s. %s will not forget it." % [String(treaty.get("name", "treaty")), other.name]
+	return "You tear up the %s, and %s will not forget that." % [String(treaty.get("name", "treaty")), other.name]
 
 
 static func read_model(state: GameState) -> Array:

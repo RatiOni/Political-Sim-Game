@@ -9,7 +9,7 @@
     "weak_institutions"
   ],
   "meta": {
-    "short_description": "A large, centralized authoritarian state riding resource wealth over deep corruption and restless factions. Power is concentrated — and precarious.",
+    "short_description": "Krasova is a large, centralised authoritarian state that rides its resource wealth over deep corruption and restless factions. Its power is concentrated and precarious.",
     "difficulty": "hard",
     "strengths": [
       "Large population and resource base",
@@ -219,7 +219,7 @@
     {
       "id": "state_security_act",
       "name": "State Security Act",
-      "description": "Sweeping surveillance and public-order powers concentrated in the interior ministry.",
+      "description": "Puts sweeping surveillance and public-order powers in the hands of the interior ministry.",
       "tier": "statutory",
       "portfolio": "Interior",
       "votes_for": 70,

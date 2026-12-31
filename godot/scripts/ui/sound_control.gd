@@ -37,7 +37,7 @@ func _ready() -> void:
 
 func _sync() -> void:
 	mute_button.set_pressed_no_signal(_ambience.muted)
-	mute_button.text = "MUTE"
+	mute_button.text = "Mute"
 	slider.set_value_no_signal(_ambience.volume)
 	slider.mouse_filter = Control.MOUSE_FILTER_IGNORE if _ambience.muted else Control.MOUSE_FILTER_STOP
 	slider.focus_mode = Control.FOCUS_NONE if _ambience.muted else Control.FOCUS_ALL

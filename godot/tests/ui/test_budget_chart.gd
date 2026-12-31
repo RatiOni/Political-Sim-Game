@@ -9,7 +9,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var t = TestSupportScript.new()
-	t.equal(BudgetChart.MODE_NAMES, ["BARS", "STACKED BAR", "PIE"], "bars, a stacked bar and the pie")
+	t.equal(BudgetChart.MODE_NAMES, ["Bars", "Stacked bar", "Pie"], "bars, a stacked bar and the pie")
 	var spread := BudgetChart.spread([10.0, 11.0, 12.0, 200.0], 16.0, 8.0, 100.0)
 	t.equal(spread, [10.0, 26.0, 42.0, 100.0], "crowded labels are pushed a row apart and kept inside the chart")
 	t.equal(BudgetChart.spread([20.0, 60.0], 16.0, 8.0, 100.0), [20.0, 60.0], "labels with room stay where their part is")

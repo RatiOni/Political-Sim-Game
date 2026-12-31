@@ -5,7 +5,10 @@ const NativeGameScript = preload("res://scripts/native/native_game.gd")
 var _sfx: Node
 
 func _ready() -> void:
+	_fit_window()
+	get_window().size_changed.connect(_fit_window)
 	ButtonRoles.apply(self)
+	Motion.ease_buttons(self)
 	_sfx = get_node_or_null("/root/UiSfx")
 	var ambience := get_node_or_null("/root/Ambience")
 	if ambience != null:
@@ -17,14 +20,16 @@ func _ready() -> void:
 	%ContinueButton.disabled = SaveStore.most_recent_slot(SaveStore.player_slots()) == ""
 	%OptionsButton.pressed.connect(func() -> void:
 		_sfx_cue("navigation")
+		Motion.cancel_change(get_tree())
 		OptionsPanel.open(self))
 	%QuitButton.pressed.connect(_quit)
 	var welcome := Button.new()
 	welcome.name = "WelcomeButton"
 	welcome.text = "Welcome"
-	welcome.custom_minimum_size = Vector2(360, 48)
+	welcome.custom_minimum_size = Vector2(360, 42)
 	welcome.pressed.connect(func() -> void:
 		_sfx_cue("navigation")
+		Motion.cancel_change(get_tree())
 		WelcomePanel.open(self))
 	%OptionsButton.add_sibling(welcome)
 	var sound := SoundControl.new()
@@ -34,17 +39,28 @@ func _ready() -> void:
 	# and Enter work without touching the mouse.
 	%NewCampaignButton.grab_focus()
 	_reveal_title()
-	# The build's version in the bottom-right corner (a PanelContainer child
-	# fills the screen; the label aligns itself to the corner).
+	# The build's version in the bottom-right corner. It fills the screen and
+	# aligns itself there; a Label would otherwise shrink to the middle.
 	var version := Label.new()
 	version.name = "VersionLabel"
 	version.theme_type_variation = &"Muted"
 	version.text = GameVersion.text()
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	version.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	version.size_flags_vertical = Control.SIZE_FILL
+	var inset := StyleBoxEmpty.new()
+	inset.set_content_margin_all(12)
+	version.add_theme_stylebox_override("normal", inset)
 	version.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(version)
 	WelcomePanel.open_on_launch(self)
+
+
+## Draws at the window's own size, as the campaign does (app.gd
+## `_resize_layout`): scaled down from 1920x1080, text was 10 px at 1280x720
+## and one-pixel frames vanished.
+func _fit_window() -> void:
+	get_window().content_scale_size = get_window().size
 
 
 ## The title surfaces from a wall of rolling capitals, then the picture behind
@@ -66,6 +82,7 @@ func _sfx_cue(cue: String) -> void:
 ## New Campaign asks how to begin (difficulty, background) before it begins.
 func _new_campaign(role: String) -> void:
 	_sfx_cue("confirm")
+	Motion.cancel_change(get_tree())  # a choice made mid-fade wins
 	GameFlow.pending_role = role
 	# The welcome is only an orientation; it gives way to the setup screen.
 	var welcome := get_node_or_null("WelcomePanel")
@@ -78,22 +95,23 @@ func _new_campaign(role: String) -> void:
 	var setup := CampaignSetupScreen.open(self, options, role)
 	setup.begin.connect(func(difficulty_id: String, background_id: String) -> void:
 		GameFlow.pending_player_name = setup.player_name
-		_begin_campaign(difficulty_id, background_id))
+		_begin_campaign(difficulty_id, background_id, setup.campaign_seed))
 
 
-func _begin_campaign(difficulty_id: String, background_id: String) -> void:
+func _begin_campaign(difficulty_id: String, background_id: String, campaign_seed := -1) -> void:
 	GameFlow.start_mode = "new"
 	GameFlow.pending_difficulty = difficulty_id
 	GameFlow.pending_background = background_id
-	GameFlow.pending_seed = randi()
+	# The setup screen's seed; a fresh one when it gives none.
+	GameFlow.pending_seed = campaign_seed if campaign_seed >= 0 else randi()
 	if is_inside_tree():
-		get_tree().change_scene_to_file.call_deferred("res://scenes/main.tscn")
+		Motion.change_scene(self, "res://scenes/main.tscn")
 
 func _continue_campaign() -> void:
 	_sfx_cue("selection")
 	GameFlow.start_mode = "continue"
 	GameFlow.continue_slot = SaveStore.most_recent_slot(SaveStore.player_slots())
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	Motion.change_scene(self, "res://scenes/main.tscn")
 
 func _quit() -> void:
 	_sfx_cue("navigation")

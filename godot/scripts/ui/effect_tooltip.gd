@@ -12,6 +12,11 @@ extends RefCounted
 
 const WRAP_CHARS := 40
 const WRAP_WIDTH := 520.0
+## Glossary lines under a hover, at most this many so it stays on screen.
+## The first two terms used; the Codex has every entry in full.
+const MOST_TERMS := 2
+
+static var _glossary: Array = []  # [RegEx, "Term: first sentence"], longest name first
 
 
 static func make(title: String, body: String, lines: Array) -> Control:
@@ -32,7 +37,50 @@ static func make(title: String, body: String, lines: Array) -> Control:
 			if row.text.length() > WRAP_CHARS:
 				row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				row.custom_minimum_size.x = WRAP_WIDTH
+	var said := PackedStringArray([title, body])
+	for line in lines:
+		if line is Dictionary:
+			said.append(line_text(line))
+	var terms := glossary_lines("\n".join(said))
+	for i in terms.size():
+		var term := _label(box, terms[i], UiPalette.TEXT_DIM)
+		term.name = "Term%d" % i
+		term.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		# Narrow enough that a short hover stays short of half the window's width.
+		term.custom_minimum_size.x = 240
 	return box
+
+
+## "Term: first sentence" for the glossary terms `text` uses, in the order it
+## first uses them.
+static func glossary_lines(text: String) -> Array[String]:
+	if _glossary.is_empty():
+		_read_glossary()
+	var left := text
+	var found: Array = []
+	for term: Array in _glossary:
+		var hits: Array[RegExMatch] = (term[0] as RegEx).search_all(left)
+		if hits.is_empty():
+			continue
+		found.append([hits[0].get_start(), term[1]])
+		# Its words are spent: "Budget line" must not also read as "Budget".
+		for hit in hits:
+			left = left.left(hit.get_start()) + " ".repeat(hit.get_end() - hit.get_start()) + left.substr(hit.get_end())
+	found.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	var out: Array[String] = []
+	for entry: Array in found.slice(0, MOST_TERMS):
+		out.append(String(entry[1]))
+	return out
+
+
+static func _read_glossary() -> void:
+	var terms: Array = (ContentRepository.load_all().get("lore", {}).get("glossary", {}).get("terms", []) as Array).duplicate()
+	terms.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a["name"]).length() > String(b["name"]).length())
+	for term: Dictionary in terms:
+		var body := String(term["body"])
+		var stop := body.find(". ")
+		_glossary.append([RegEx.create_from_string("(?i)\\b%s\\b" % String(term["name"])),
+			"%s: %s" % [term["name"], body if stop < 0 else body.left(stop + 1)]])
 
 
 static func line_text(line: Dictionary) -> String:
@@ -76,6 +124,8 @@ static func attach(control: Control, title: String, body: String, rows: Array) -
 	control.set_meta("effect_hover", [title, body, rows])
 	if rows.is_empty():
 		control.tooltip_text = "\n".join(PackedStringArray([title, body].filter(func(s: String) -> bool: return s != "")))
+		# An open coloured hover would keep showing what the control no longer does.
+		_hide(control)
 		return
 	control.tooltip_text = ""
 	if control.has_meta("effect_hover_wired"):

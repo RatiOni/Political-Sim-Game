@@ -16,7 +16,8 @@ const IDS := ["minister_dismissed", "minister_appointed", "loan_taken", "power_c
 	"promise_broken", "law_effect", "event_effect", "minister_defended", "sector_resentment", "situation_choice",
 	"farm_move", "employers_move", "coalition_move", "pledges_broken", "mandate_judged", "polls_drift",
 	"demand_met", "promise_made", "bill_withdrawn", "pledge_dropped",
-	"favour_given", "favour_owed", "favour_repaid", "favour_broken", "favour_unpaid", "favour_called_in", "campaign_stop"]
+	"favour_given", "favour_owed", "favour_repaid", "favour_broken", "favour_unpaid", "favour_called_in", "campaign_stop",
+	"movement_met", "movement_refused", "movement_ignored"]
 
 
 static func _bad(lines: Dictionary, keys: Array) -> Array:

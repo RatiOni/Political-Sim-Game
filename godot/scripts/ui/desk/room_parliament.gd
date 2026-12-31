@@ -26,17 +26,25 @@ const WINDOWS := [64.0, 146.0, 228.0, 412.0, 494.0]
 const BOARD := Rect2(548, 46, 72, 96)
 const WELL_FOOT := 232.0            # the well ends here, clear above the innermost tier
 
-const GLASS := Color(0.07, 0.08, 0.10)
-const PANEL := Color(0.10, 0.10, 0.12)
-const DARK_WOOD := Color(0.11, 0.10, 0.11)
-const BROWN := Color(0.44, 0.34, 0.20)   # wood, kept off the converter's red
-const MAHOGANY := Color(0.17, 0.17, 0.19)   # darker wood: darkened ochre snaps to olive, rust to alarm-red
-const TIER := Color(0.06, 0.055, 0.05)       # the tier floors, kept dark behind the members
-const DESK_FACE := Color(0.14, 0.12, 0.11)
-const DESK_TOP := Color(0.70, 0.62, 0.48)
+## The Chamber inside is the Chamber outside (`RegionVashtera`): yellow stucco
+## and white stone, with oak, a red carpet up the tiers and green baize in the well.
+const STUCCO := Color(0.84, 0.68, 0.40)
+const STONE := Color(0.90, 0.87, 0.78)
+const PANEL := Color(0.40, 0.26, 0.16)
+const DARK_WOOD := Color(0.36, 0.23, 0.14)
+const BROWN := Color(0.58, 0.42, 0.26)
+const MAHOGANY := Color(0.24, 0.14, 0.09)
+const PARQUET := Color(0.56, 0.40, 0.24)
+const CARPET := Color(0.56, 0.16, 0.14)
+const TIER := Color(0.27, 0.17, 0.12)        # the tier floors: dark boards, so no party's coat is lost on them
+const BAIZE := Color(0.15, 0.40, 0.28)
+const BRASS := Color(0.86, 0.66, 0.26)
+const DESK_FACE := Color(0.38, 0.24, 0.14)
+const DESK_TOP := Color(0.78, 0.62, 0.40)
 const SUIT := Color(0.30, 0.29, 0.28)
 const SKIN_LIT := Color(0.86, 0.72, 0.56)
-const COLUMN := Color(0.43, 0.41, 0.37)    # pale stone-grey, clear of the olive the converter makes of brown
+const COLUMN := Color(0.92, 0.89, 0.80)
+const COATS := [Color(0.30, 0.36, 0.48), Color(0.46, 0.30, 0.26), Color(0.34, 0.42, 0.34), Color(0.52, 0.48, 0.40), Color(0.24, 0.24, 0.28)]
 
 
 ## What the room shows, read from the app snapshot.
@@ -45,8 +53,11 @@ static func data_from(snapshot: Dictionary) -> Dictionary:
 	var pending: Variant = model.get("pending")
 	var ayes := 0.5
 	var preview: Variant = model.get("pending_preview")
-	if preview is Dictionary and float(preview.get("seats_total", 0)) > 0.0:
-		ayes = float(preview.get("votes_for", 0)) / float(preview.get("seats_total", 1))
+	if preview is Dictionary:
+		# Every member votes, so the two counts make up the house.
+		var cast := float(preview.get("votes_for", 0)) + float(preview.get("votes_against", 0))
+		if cast > 0.0:
+			ayes = float(preview.get("votes_for", 0)) / cast
 	return {
 		"factions": snapshot.get("factions", []),
 		"bill": str(pending.get("name", "")) if pending is Dictionary else "",
@@ -58,44 +69,48 @@ static func data_from(snapshot: Dictionary) -> Dictionary:
 static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 	var division := bool(d.get("division", false))
 	var ayes := float(d.get("ayes", 0.0))
-	v.ceiling(Vector2(320, 120), DeskView.WALL.darkened(0.7), DeskView.WALL.darkened(0.5), DeskView.STONE.darkened(0.45), 40.0)
+	v.ceiling(Vector2(320, 120), STUCCO.darkened(0.22), STUCCO.darkened(0.34), STONE.darkened(0.08), 40.0)
 	_wall(v, t)
 	_gallery(v, t)
-	_chandeliers(v, t)
-	_board(v, t, division, ayes)
+	_board(v)
 	_floor(v)
 	_rostrum(v, t)
 	# The well sits in the open floor inside the innermost arc and is painted
 	# before the benches, so nothing in it can ever overprint a member.
 	_well(v, t)
-	_benches(v, t, d.get("factions", []), division, ayes)
+	_benches(v, t, d.get("factions", []), division, ayes, d.get("standing", []))
 	_press_rail(v, t)
 	# The parapet's panelled face, below the core picture on a tall frame.
-	v.apron(Color(0.10, 0.09, 0.09), DeskView.STONE.darkened(0.1), DESK_FACE, 72.0)
+	v.apron(DARK_WOOD.darkened(0.2), STONE.darkened(0.1), DESK_FACE, 72.0)
+	# Night over all of it, then the lamps: they are what the chamber is lit by after dark.
+	v.dusk()
+	_board_lamps(v, t, division, ayes, float(d.get("noes", -1.0)))
+	_chandeliers(v, t)
 
 
 # --- the back wall ------------------------------------------------------
 
 static func _wall(v: DeskView, t: float) -> void:
-	v.rect(v.left, 0, v.right - v.left, 200, DeskView.WALL.darkened(0.5))
+	v.rect(v.left, 0, v.right - v.left, 200, STUCCO)
+	v.rect(v.left, 22, v.right - v.left, 10, STUCCO.darkened(0.12))            # the cornice's shade
 	# Coffered ceiling and a dentilled cornice.
-	v.rect(v.left, 0, v.right - v.left, 22, DeskView.WALL.darkened(0.7))
+	v.rect(v.left, 0, v.right - v.left, 22, STUCCO.darkened(0.25))
 	for x in range(int(v.left) - 8, int(v.right) + 8, 40):
-		v.line(Vector2(x, 0), Vector2(x, 14), DeskView.STONE.darkened(0.45), 1.5)
-	v.line(Vector2(v.left, 14), Vector2(v.right, 14), DeskView.STONE.darkened(0.25), 2.0)
+		v.line(Vector2(x, 0), Vector2(x, 14), STONE.darkened(0.45), 1.5)
+	v.line(Vector2(v.left, 14), Vector2(v.right, 14), STONE.darkened(0.25), 2.0)
 	for x in range(int(v.left), int(v.right), 7):
-		v.rect(x, 16, 3.5, 3, DeskView.STONE.darkened(0.3))
-	v.line(Vector2(v.left, 21), Vector2(v.right, 21), DeskView.STONE, 2.0)
+		v.rect(x, 16, 3.5, 3, STONE.darkened(0.3))
+	v.line(Vector2(v.left, 21), Vector2(v.right, 21), STONE, 2.0)
 	# Pilasters between the windows, with capitals and bases.
 	for x in [v.left + 2.0, 22.0, 105.0, 187.0, 269.0, 371.0, 453.0, 535.0, v.right - 8.0]:
-		v.rect(x, 22, 8, 124, DeskView.STONE.darkened(0.35))
-		v.line(Vector2(x + 2, 30), Vector2(x + 2, 140), DeskView.STONE.darkened(0.15), 1.5)
-		v.rect(x - 2, 22, 12, 4, DeskView.STONE.darkened(0.1))
-		v.rect(x - 2, 142, 12, 4, DeskView.STONE.darkened(0.1))
+		v.rect(x, 22, 8, 124, STONE.darkened(0.35))
+		v.line(Vector2(x + 2, 30), Vector2(x + 2, 140), STONE.darkened(0.15), 1.5)
+		v.rect(x - 2, 22, 12, 4, STONE.darkened(0.1))
+		v.rect(x - 2, 142, 12, 4, STONE.darkened(0.1))
 	for cx in WINDOWS:
 		_window(v, cx, t)
 	# The string course the gallery hangs from.
-	v.line(Vector2(v.left, 146), Vector2(v.right, 146), DeskView.STONE.darkened(0.1), 2.0)
+	v.line(Vector2(v.left, 146), Vector2(v.right, 146), STONE.darkened(0.1), 2.0)
 
 
 static func _window(v: DeskView, cx: float, t: float) -> void:
@@ -108,15 +123,11 @@ static func _window(v: DeskView, cx: float, t: float) -> void:
 		arch.append(Vector2(cx + cos(a) * w, top + sin(a) * w))
 	arch.append(Vector2(cx + w, bottom))
 	arch.append(Vector2(cx - w, bottom))
-	v.poly(arch, GLASS)
-	v.accent(cx - w, top - w, w * 2.0, bottom - top + w)   # the night beyond
-	# Night beyond: a few far lights in the panes, steady.
-	for k in 5:
-		var px := cx - 16 + fmod(cx * 0.37 + k * 7.3, 32.0)
-		var py := 60.0 + fmod(cx * 0.71 + k * 13.1, 66.0)
-		v.rect(px, py, 1.5, 1.5, DeskView.METAL.darkened(0.4))
+	v.poly(arch, v.sky_tone(0.1))
+	v.sky(cx - w, top, w * 2.0, bottom - top, cx)
+	v.accent(cx - w, top - w, w * 2.0, bottom - top + w)   # the sky beyond
 	# Frame, mullions, transoms and the radiating arch bars.
-	var frame := DeskView.STONE.darkened(0.05)
+	var frame := STONE.darkened(0.05)
 	for k in 12:
 		var a0 := PI + PI * k / 12.0
 		var a1 := PI + PI * (k + 1) / 12.0
@@ -128,8 +139,8 @@ static func _window(v: DeskView, cx: float, t: float) -> void:
 	v.line(Vector2(cx, top), Vector2(cx, bottom), frame, 1.5)
 	for y in [top, 80.0, 107.0]:
 		v.line(Vector2(cx - w, y), Vector2(cx + w, y), frame, 1.5)
-	v.rect(cx - w - 3, bottom, w * 2 + 6, 4, DeskView.STONE)        # sill
-	v.rect(cx - 3, top - w - 5, 6, 5, DeskView.STONE)                # keystone
+	v.rect(cx - w - 3, bottom, w * 2 + 6, 4, STONE)        # sill
+	v.rect(cx - 3, top - w - 5, 6, 5, STONE)                # keystone
 
 
 static func _gallery(v: DeskView, t: float) -> void:
@@ -138,18 +149,17 @@ static func _gallery(v: DeskView, t: float) -> void:
 	var first := int(floorf(v.left / 11.0))
 	for row in 2:
 		var foot := 160.0 + row * 7.0
-		var tone := DeskView.FIGURE.darkened(0.62 - row * 0.1)
 		for i in range(first, first + int((v.right - v.left) / 11.0) + 1):
 			var x := 3.0 + i * 11.0 + row * 5.5 + sin(i * 12.9 + row) * 1.5
 			if absf(x - 320.0) < 40.0 or fmod(absf(i * 7.0 + row * 3.0), 9.0) < 1.0:
 				continue
 			var bob := 1.0 if sin(t * 0.45 + i * 1.3 + row * 2.0) > 0.93 else 0.0
-			v.figure(x, foot - bob, tone, "sit", t, 12.0 - row)
+			v.figure(x, foot - bob, (COATS[posmod(i * 3 + row, COATS.size())] as Color).darkened(0.25 - row * 0.1), "sit", t, 12.0 - row)
 	# Balustrade: rails and turned balusters.
-	v.rect(v.left, 168, v.right - v.left, 3, DeskView.STONE.darkened(0.05))
-	v.rect(v.left, 183, v.right - v.left, 2.5, DeskView.STONE.darkened(0.2))
+	v.rect(v.left, 168, v.right - v.left, 3, STONE.darkened(0.05))
+	v.rect(v.left, 183, v.right - v.left, 2.5, STONE.darkened(0.2))
 	for x in range(int(v.left), int(v.right), 8):
-		v.rect(x, 171, 2, 12, DeskView.STONE.darkened(0.35))
+		v.rect(x, 171, 2, 12, STONE.darkened(0.35))
 	# Wainscot below the gallery, down to the floor.
 	v.rect(v.left, 185, v.right - v.left, 15, DARK_WOOD)
 	for x in range(int(v.left), int(v.right), 24):
@@ -160,56 +170,80 @@ static func _chandeliers(v: DeskView, t: float) -> void:
 	for i in 4:
 		var x: float = [104.0, 236.0, 404.0, 536.0][i]
 		var drop: float = [62.0, 50.0, 50.0, 62.0][i]
-		v.line(Vector2(x, 22), Vector2(x, drop - 10), DeskView.METAL.darkened(0.35), 1.5)
+		v.line(Vector2(x, 22), Vector2(x, drop - 10), BRASS.darkened(0.35), 1.5)
+		v.glow(Vector2(x, drop), 34.0)
 		var breathe := 0.87 + 0.13 * sin(t * 0.6 + i * 1.9)
 		var lamp := DeskView.LAMP * Color(breathe, breathe, breathe)
 		# Two tiers of arms, a lit candle-bulb at each tip.
 		for tier in 2:
 			var y := drop - 6 + tier * 9.0
 			var span := 18.0 - tier * 7.0
-			v.line(Vector2(x - span, y + 2), Vector2(x + span, y + 2), DeskView.METAL.darkened(0.15), 1.5)
+			v.line(Vector2(x - span, y + 2), Vector2(x + span, y + 2), BRASS, 1.5)
 			for k in 5 - tier * 2:
 				var px := x - span + k * span * 2.0 / maxf(1.0, 4 - tier * 2)
 				v.rect(px - 1, y - 1, 2, 2, lamp)
-		v.rect(x - 2, drop + 8, 4, 5, DeskView.METAL.darkened(0.2))
+		v.rect(x - 2, drop + 8, 4, 5, BRASS.darkened(0.2))
 
 
-static func _board(v: DeskView, t: float, division: bool, ayes: float) -> void:
+static func _board(v: DeskView) -> void:
 	# The division board on the right wall: ayes fill as the vote is counted.
 	var b := BOARD
-	v.rect(b.position.x - 3, b.position.y - 3, b.size.x + 6, b.size.y + 6, DeskView.STONE.darkened(0.2))
-	v.rect(b.position.x, b.position.y, b.size.x, b.size.y, DeskView.INK)
+	v.rect(b.position.x - 3, b.position.y - 3, b.size.x + 6, b.size.y + 6, STONE.darkened(0.2))
+	v.rect(b.position.x, b.position.y, b.size.x, b.size.y, Color(0.08, 0.14, 0.12))
 	v.line(Vector2(b.position.x + 2, b.position.y + 12), Vector2(b.end.x - 2, b.position.y + 12), DeskView.METAL.darkened(0.2), 1.5)
 	v.line(Vector2(b.position.x + b.size.x * 0.5, b.position.y + 14), Vector2(b.position.x + b.size.x * 0.5, b.end.y - 4), DeskView.METAL.darkened(0.3), 1.5)
-	# Header cells: "DIVISION" lamp strip.
 	for k in 8:
-		var on := division and int(t * 1.0) % 2 == 0
-		v.rect(b.position.x + 6 + k * 8, b.position.y + 4, 5, 4, DeskView.LAMP.darkened(0.1) if on else DeskView.WALL)
-	var lit_ayes := int(round(ayes * 30.0)) if division else 0
-	var lit_noes := (30 - lit_ayes) if division else 0
+		v.rect(b.position.x + 6 + k * 8, b.position.y + 4, 5, 4, Color(0.18, 0.26, 0.23))
 	for side in 2:
-		var lit := lit_ayes if side == 0 else lit_noes
 		for i in 30:
-			var cx := b.position.x + 5 + side * 36 + (i % 5) * 6
-			var cy := b.end.y - 9 - floorf(i / 5.0) * 12
-			v.rect(cx, cy, 4, 8, DeskView.LAMP if i < lit else DeskView.WALL.darkened(0.2))
-	# The division bell lamp, only while a vote is called.
-	if division and fmod(t, 1.0) < 0.5:
+			_tally(v, side, i, Color(0.16, 0.23, 0.20))
+
+
+## What burns on the board while a vote is counted: painted after nightfall, so
+## it is as bright at midnight as at noon. `noes` < 0: everyone not aye is a
+## no; else a count still climbing.
+static func _board_lamps(v: DeskView, t: float, division: bool, ayes: float, noes: float = -1.0) -> void:
+	if not division:
+		return
+	var b := BOARD
+	if int(t) % 2 == 0:
+		for k in 8:
+			v.rect(b.position.x + 6 + k * 8, b.position.y + 4, 5, 4, DeskView.LAMP.darkened(0.1))
+	var lit_ayes := int(round(ayes * 30.0))
+	for i in lit_ayes:
+		_tally(v, 0, i, DeskView.LAMP)
+	for i in (30 - lit_ayes if noes < 0.0 else int(round(noes * 30.0))):
+		_tally(v, 1, i, DeskView.LAMP)
+	# The division bell.
+	if fmod(t, 1.0) < 0.5:
 		v.rect(b.position.x + b.size.x * 0.5 - 4, b.position.y - 10, 8, 5, DeskView.ALARM)
+
+
+## The `i`th lamp of the ayes (0) or the noes (1), counted from the bottom.
+static func _tally(v: DeskView, side: int, i: int, c: Color) -> void:
+	v.rect(BOARD.position.x + 5 + side * 36 + (i % 5) * 6, BOARD.end.y - 9 - floorf(i / 5.0) * 12, 4, 8, c)
 
 
 # --- the floor ------------------------------------------------------------
 
 static func _floor(v: DeskView) -> void:
-	# The chamber floor outside the benches: dark, so the tiers read on it.
-	v.rect(v.left, 200, v.right - v.left, 220, DeskView.INK)
+	# The chamber floor outside the benches: parquet, laid in long boards.
+	v.rect(v.left, 200, v.right - v.left, 220, PARQUET)
+	var y := 204.0
+	var gap := 5.0
+	while y < 420.0:
+		v.line(Vector2(v.left, y), Vector2(v.right, y), PARQUET.darkened(0.16), 1.0)
+		y += gap
+		gap *= 1.16
 	v.line(Vector2(v.left, 200), Vector2(v.right, 200), BROWN.lightened(0.1), 2.0)
+	for cx: float in WINDOWS:                             # the windows' light on the boards
+		v.sunpatch(Vector2(cx - 18, 204), Vector2(cx + 18, 204), 26.0, (cx - 320.0) * 0.10)
 
 
 static func _rostrum(v: DeskView, t: float) -> void:
 	# The Speaker's canopy, the hero of the room: a dark oak frame around a
 	# lit panel, so the Speaker reads as a clean silhouette against it.
-	var oak := Color(0.12, 0.10, 0.09)
+	var oak := Color(0.36, 0.22, 0.13)
 	v.rect(280, 82, 80, 118, oak)
 	v.poly(PackedVector2Array([Vector2(272, 88), Vector2(320, 58), Vector2(368, 88)]), oak)
 	v.poly(PackedVector2Array([Vector2(282, 86), Vector2(320, 63), Vector2(358, 86)]), COLUMN.darkened(0.2))
@@ -226,11 +260,11 @@ static func _rostrum(v: DeskView, t: float) -> void:
 		v.line(Vector2(x + 5.5, 98), Vector2(x + 5.5, 168), oak, 1.0)
 		v.rect(x - 1, 95, 10, 3, DeskView.PAPER.darkened(0.3))
 	var lit := 0.94 + 0.06 * sin(t * 0.5)
-	v.rect(292, 98, 56, 70, DeskView.PAPER.darkened(0.28) * Color(lit, lit, lit))
+	v.rect(292, 98, 56, 70, BAIZE.darkened(0.15) * Color(lit, lit, lit))               # the hanging behind the chair
 	for x: float in [301.0, 339.0]:
-		v.line(Vector2(x, 102), Vector2(x, 164), DeskView.PAPER.darkened(0.45), 1.0)
+		v.line(Vector2(x, 102), Vector2(x, 164), BRASS.darkened(0.2), 1.0)
 	# The Speaker's tall chair, and the Speaker in a black gown, wigged.
-	var leather := Color(0.36, 0.13, 0.10)
+	var leather := Color(0.56, 0.18, 0.14)
 	v.rect(307, 112, 26, 54, leather)
 	v.rect(309, 108, 22, 5, leather.lightened(0.1))
 	v.rect(308, 112, 24, 1.5, DeskView.LAMP.darkened(0.3))
@@ -256,7 +290,7 @@ static func _well(v: DeskView, t: float) -> void:
 	# their table, the Table of the House with the mace, an usher pacing.
 	# Everything stays above the innermost tier's floor (y ~235 at the centre,
 	# rising toward the ends), so the members' heads have clear floor above them.
-	var carpet := Color(0.11, 0.13, 0.10)
+	var carpet := BAIZE
 	v.poly(PackedVector2Array([Vector2(266, 186), Vector2(374, 186), Vector2(356, WELL_FOOT), Vector2(284, WELL_FOOT)]), carpet)
 	v.poly(PackedVector2Array([Vector2(272, 189), Vector2(368, 189), Vector2(352, WELL_FOOT - 3), Vector2(288, WELL_FOOT - 3)]), carpet.darkened(0.3))
 	# The clerks, wigged, behind their table.
@@ -267,7 +301,7 @@ static func _well(v: DeskView, t: float) -> void:
 		v.rect(x, 187 + bob, 4, 1.5, DeskView.PAPER)
 	v.rect(282, 197, 76, 3.5, COLUMN)
 	v.rect(282, 197, 76, 1.5, DeskView.PAPER.darkened(0.15))
-	v.rect(285, 200.5, 70, 5, Color(0.12, 0.10, 0.09))
+	v.rect(285, 200.5, 70, 5, DARK_WOOD)
 	# Papers on the clerks' table, one turned now and then.
 	v.rect(288, 195, 8, 2, DeskView.PAPER)
 	v.rect(344, 195, 8, 2, DeskView.PAPER)
@@ -279,8 +313,8 @@ static func _well(v: DeskView, t: float) -> void:
 	# The Table of the House: dispatch boxes and the gilt mace.
 	v.rect(294, 213, 52, 7, COLUMN.darkened(0.3))
 	v.rect(294, 213, 52, 2, DESK_TOP)
-	v.rect(298, 220, 3, 6, Color(0.12, 0.10, 0.09))
-	v.rect(339, 220, 3, 6, Color(0.12, 0.10, 0.09))
+	v.rect(298, 220, 3, 6, MAHOGANY)
+	v.rect(339, 220, 3, 6, MAHOGANY)
 	v.rect(300, 209, 8, 4, DeskView.PAPER.darkened(0.25))
 	v.rect(332, 209, 8, 4, DeskView.PAPER.darkened(0.25))
 	v.line(Vector2(309, 212), Vector2(331, 210.5), DeskView.LAMP, 2.0)
@@ -310,7 +344,8 @@ static func _parties(factions: Array) -> Array:
 	var out: Array = []
 	for i in sorted.size():
 		# Party coats, a little muted so the chamber reads by bloc.
-		out.append({"color": colours[i].lerp(SUIT, 0.3), "seats": maxi(0, int(sorted[i].get("seats", 0)))})
+		out.append({"color": colours[i].lerp(SUIT, 0.3), "seats": maxi(0, int(sorted[i].get("seats", 0))),
+			"id": String(sorted[i].get("id", ""))})
 	return out
 
 
@@ -369,9 +404,9 @@ static func _places() -> Array:
 		var u := 1.2 + r / float(ROWS - 1) * 0.55
 		var a := ARC_FROM + 0.004
 		while a < ARC_TO:
-			var aisle := _aisle_at(a)
-			if aisle >= 0:
-				a = _aisle_angle(aisle) + AISLE_GAP * 0.5 + 0.002
+			var past := _past_aisle(a, radius, u)
+			if past > 0.0:
+				a = past
 				continue
 			out.append(Vector2(r, a))
 			a += (PITCH * u) / _speed(a, radius)
@@ -387,12 +422,18 @@ static func _speed(a: float, radius: float) -> float:
 	return radius * Vector2(sin(a) * WIDEN, cos(a) * SQUASH).length()
 
 
-## The aisle whose gap holds angle `a`, or -1.
-static func _aisle_at(a: float) -> int:
+## Where the bench goes on, if a member at `a` would sit on the stairs; 0 if not.
+## The side stairs climb at a slant while a member sits upright, so on the side
+## they lean to there is a place less.
+static func _past_aisle(a: float, radius: float, u: float) -> float:
 	for i in AISLES:
-		if absf(a - _aisle_angle(i)) < AISLE_GAP * 0.5:
-			return i
-	return -1
+		var mid := _aisle_angle(i)
+		var lean := cos(mid) * WIDEN / (sin(mid) * SQUASH) * 5.5 * u
+		var per := _speed(mid, radius)
+		var stairs := AISLE_GAP * 0.42 + 3.5 * u / per
+		if a > mid - stairs - maxf(0.0, -lean) / per and a < mid + stairs + maxf(0.0, lean) / per:
+			return mid + stairs + maxf(0.0, lean) / per
+	return 0.0
 
 
 static func _aisle_angle(i: int) -> float:
@@ -424,7 +465,7 @@ static func _arc_line(v: DeskView, radius: float, a0: float, a1: float, c: Color
 ## drawn far to near so each desk covers its own members' laps. Seats are
 ## coloured by party wedge, government on the left; aisles of steps cut the
 ## tiers into blocks.
-static func _benches(v: DeskView, t: float, factions: Array, division: bool, ayes: float) -> void:
+static func _benches(v: DeskView, t: float, factions: Array, division: bool, ayes: float, rising: Array = []) -> void:
 	# Parties are wedges: every place in every tier is ranked left to right
 	# (by angle, the far tier first on a tie) and each party takes the next
 	# run of places, so the government holds the left, each party is
@@ -453,10 +494,10 @@ static func _benches(v: DeskView, t: float, factions: Array, division: bool, aye
 		var w := AISLE_GAP * 0.42
 		var outer := INNER + (ROWS - 1) * STEP + 12
 		v.poly(PackedVector2Array([_on_arc(a - w, INNER - 14), _on_arc(a + w, INNER - 14),
-				_on_arc(a + w, outer), _on_arc(a - w, outer)]), Color(0.10, 0.09, 0.09))
-		for s in ROWS * 2 + 1:
+				_on_arc(a + w, outer), _on_arc(a - w, outer)]), CARPET.lightened(0.08))
+		for s in ROWS * 2:
 			var rad := INNER - 12 + s * STEP * 0.5
-			v.line(_on_arc(a - w, rad), _on_arc(a + w, rad), DeskView.STONE.darkened(0.15 if s % 2 == 0 else 0.45), 1.0)
+			v.line(_on_arc(a - w, rad), _on_arc(a + w, rad), BRASS if s % 2 == 0 else CARPET.darkened(0.3), 1.0)
 	var index := 0
 	for r in ROWS:
 		var radius := INNER + r * STEP
@@ -468,7 +509,9 @@ static func _benches(v: DeskView, t: float, factions: Array, division: bool, aye
 		while index < n and int(places[index].x) == r:
 			var seat := rank[index]
 			var shift := 1.0 if sin(t * 0.6 + r * 3.1 + k * 1.7) > 0.97 else 0.0
-			_member(v, _on_arc(places[index].y, radius), u, colours[seat], seat < standing, shift, r * 131 + k)
+			# `rising` names each place (the Division, bloc by bloc); else the first ayes stand.
+			var up: bool = rising[seat] if seat < rising.size() else seat < standing
+			_member(v, _on_arc(places[index].y, radius), u, colours[seat], up, shift, r * 131 + k)
 			index += 1
 			k += 1
 		# The long desk of each block: a lit top edge over a panelled face.
@@ -477,7 +520,7 @@ static func _benches(v: DeskView, t: float, factions: Array, division: bool, aye
 			var a1 := ARC_TO if block == AISLES else _aisle_angle(block) - AISLE_GAP * 0.5
 			_strip(v, radius, a0, a1, desk_h, DESK_FACE)
 			_strip(v, radius, a0, a1, 2.2 + near, DESK_TOP.darkened(0.2 * (1.0 - near)))
-			_arc_line(v, radius, a0, a1, DeskView.INK, 1.0, desk_h)
+			_arc_line(v, radius, a0, a1, MAHOGANY, 1.0, desk_h)
 			# Panel joints, papers and reading lamps along the desk.
 			var steps := int((a1 - a0) * radius / 20.0)
 			for s in range(1, steps):
@@ -509,13 +552,13 @@ static func _member(v: DeskView, p: Vector2, u: float, coat: Color, rise: bool, 
 static func _press_rail(v: DeskView, t: float) -> void:
 	# Our vantage: the press gallery's parapet across the foot of the frame,
 	# reporters at desks in the corners nearest us.
-	v.rect(v.left, 392, v.right - v.left, 28, Color(0.10, 0.09, 0.09))
-	v.rect(v.left, 392, v.right - v.left, 3, DeskView.STONE.lightened(0.05))
-	v.rect(v.left, 395, v.right - v.left, 1.5, DeskView.INK)
+	v.rect(v.left, 392, v.right - v.left, 28, DARK_WOOD.darkened(0.25))
+	v.rect(v.left, 392, v.right - v.left, 3, STONE.lightened(0.05))
+	v.rect(v.left, 395, v.right - v.left, 1.5, MAHOGANY)
 	for x in range(int(v.left) - 4, int(v.right) + 8, 9):
-		v.rect(x, 398, 4, 13, DeskView.STONE.darkened(0.35))
-	v.rect(v.left, 411, v.right - v.left, 2.5, DeskView.STONE.darkened(0.1))
-	v.rect(v.left, 413, v.right - v.left, 7, DeskView.INK)
+		v.rect(x, 398, 4, 13, STONE.darkened(0.35))
+	v.rect(v.left, 411, v.right - v.left, 2.5, STONE.darkened(0.1))
+	v.rect(v.left, 413, v.right - v.left, 7, MAHOGANY)
 	for side in 2:
 		var s := -1.0 if side == 0 else 1.0
 		var base := 320.0 + s * 268.0

@@ -9,35 +9,35 @@ const CAP := 10
 const NOTICE := 0.005 # smaller loyalty or power shifts go unremarked
 
 const PRAISE := [
-	"%s welcomes %s: \"Long overdue.\"",
-	"%s backs %s and says the government has listened.",
-	"\"This is what we asked for,\" says %s of %s.",
-	"%s calls %s \"a start, and a good one\".",
-	"%s says %s shows the government can deliver.",
-	"%s on %s: \"Our people will notice this.\"",
+	"\"About time,\" says %s, welcoming %s.",
+	"%s is backing %s and says the government has been listening.",
+	"\"It's what we were asking for,\" says %s about %s.",
+	"For %s, %s is \"a good start\".",
+	"According to %s, %s shows the government can deliver.",
+	"%s, on %s: \"Our people are going to notice this.\"",
 ]
 const CRITICISM := [
-	"%s attacks %s as \"a mistake the country will pay for\".",
-	"%s says %s lets down the people it claims to help.",
-	"\"We will fight it,\" says %s of %s.",
-	"%s calls %s \"the wrong answer to the right question\".",
-	"%s says %s was decided without asking the people it hits.",
-	"%s on %s: \"Nobody asked us.\"",
+	"%s tears into %s, calling it \"a mistake the country will pay for\".",
+	"%s argues that %s lets down the very people it claims to be helping.",
+	"\"We'll fight this,\" %s says of %s.",
+	"%s says %s is the wrong answer to the right question.",
+	"%s complains that %s was decided without a word to the people it hits.",
+	"%s, on %s: \"Nobody thought to ask us.\"",
 ]
 const NEUTRAL := [
-	"The press notes %s; the parties hold their fire for now.",
-	"Commentators weigh %s without much heat.",
-	"Little comment in the Chamber on %s.",
-	"The papers report %s and move on.",
+	"The press reports %s, and for now the parties are holding their fire.",
+	"There is little heat in what commentators say about %s.",
+	"The Chamber has had little to say about %s.",
+	"The papers mention %s and move on.",
 ]
 ## Review S8 / the 6 November ruling: the rival's jibe on the same subject
 ## {rival} leads the largest party on the other side.
 const RIVAL_JIBE := [
-	"{rival} of {party} on {subject}: 'We said this months ago.'",
-	"{rival} of {party} calls {subject} 'too little, too late'.",
-	"{rival} says {subject} will be judged by its results, 'and so will they'.",
-	"{rival} of {party} asks who will pay for {subject}.",
-	"{rival} dismisses {subject} as 'a headline, not a policy'.",
+	"{rival} of {party} on {subject}: 'We were saying this months ago.'",
+	"For {rival} of {party}, {subject} is 'too little, too late'.",
+	"{rival} says {subject} will be judged on results, 'and so will they'.",
+	"{rival} of {party} wants to know who is paying for {subject}.",
+	"{rival} waves away {subject} as 'a headline, not a policy'.",
 ]
 
 

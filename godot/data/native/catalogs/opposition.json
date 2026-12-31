@@ -1,0 +1,73 @@
+{
+  "_note": "L10 words. claims.labels is the full row label on the opposition desk; claims.issues is the same issue as a short noun phrase that follows 'moves on' in claims.counter, so none starts with 'the government'. A {field} is filled in by the code: {issue} (claims.counter), {months} (court.reasons.cooldown_many), {bloc} (court.messages: the bloc's name, which can start with 'The'). results.holds and results.fails both come from the opposition_alternative_holds answer: your credibility against the bar decides which one is shown.",
+  "claims": {
+    "labels": {
+      "regional_jobs_gap": "Your issue: jobs in the hardest-hit regions",
+      "regional_reach_gap": "Your issue: the state's reach in the regions",
+      "ministry_backlog": "Your issue: delays in the ministries",
+      "inflation_pressure": "Your issue: rising prices",
+      "rural_hardship": "Your issue: hardship in the countryside",
+      "household_hardship": "Your issue: hardship in ordinary households",
+      "deficit_pressure": "Your issue: the budget deficit",
+      "unemployment_pressure": "Your issue: unemployment",
+      "regional_service_gap": "Your issue: unequal public services between regions",
+      "debt_pressure": "Your issue: public debt",
+      "workforce_gap": "Your issue: the shortage of skilled workers",
+      "bureaucratic_gap": "Your issue: weak administration",
+      "governing_overhead": "Your issue: the strain of governing",
+      "real_income_loss": "Your issue: falling real incomes",
+      "foreign_affront": "Your issue: pressure from abroad",
+      "regional_flashpoint": "Your issue: unrest in the most troubled region",
+      "new_law": "Your issue: the new law"
+    },
+    "issues": {
+      "regional_jobs_gap": "jobs in the hardest-hit regions",
+      "regional_reach_gap": "the state's reach in the regions",
+      "ministry_backlog": "delays in the ministries",
+      "inflation_pressure": "rising prices",
+      "rural_hardship": "hardship in the countryside",
+      "household_hardship": "hardship in ordinary households",
+      "deficit_pressure": "the budget deficit",
+      "unemployment_pressure": "unemployment",
+      "regional_service_gap": "unequal public services between regions",
+      "debt_pressure": "public debt",
+      "workforce_gap": "the shortage of skilled workers",
+      "bureaucratic_gap": "weak administration",
+      "governing_overhead": "the strain of governing",
+      "real_income_loss": "falling real incomes",
+      "foreign_affront": "pressure from abroad",
+      "regional_flashpoint": "unrest in the most troubled region",
+      "new_law": "the new law"
+    },
+    "counter": "The government acts on {issue}, which blunts your claim to it."
+  },
+  "court": {
+    "reasons": {
+      "not_governing": "You can only court a bloc of a governing party.",
+      "cooldown_one": "You courted them only recently. You can try again next month.",
+      "cooldown_many": "You courted them only recently. You can try again in {months} months."
+    },
+    "messages": {
+      "heard": "{bloc} listens to you. Its leader now owes you a favour, and its loyalty to its own party slips.",
+      "refused": "{bloc} turns you down and closes ranks, more loyal to its party than before."
+    }
+  },
+  "favour": {
+    "reasons": {
+      "not_opposition": "Only the opposition can call in a courted bloc's favour.",
+      "unknown_vote": "You can call in a favour only on a confidence vote or a government bill.",
+      "owes_nothing": "That bloc owes you no favour. Court it and you may earn one.",
+      "already_called": "That bloc's favour is already called in for a vote.",
+      "already_against": "That bloc already votes against the government. Save the favour for a bill.",
+      "no_bill": "No government bill is before parliament."
+    },
+    "messages": {
+      "called_in": "You call in the favour, and on that vote the bloc will lean against the government."
+    }
+  },
+  "results": {
+    "holds": "Your costings survive the scrutiny, and voters take the plan seriously.",
+    "fails": "Your costings do not hold, and the government picks them apart in public.",
+    "revised": "You fix the weak sums quietly, at the price of a little credibility."
+  }
+}

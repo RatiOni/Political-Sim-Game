@@ -59,6 +59,7 @@ func _initialize() -> void:
 	t.truth(bf.loyalty < loyalty, "broken promise has opposite loyalty outcome")
 	_test_formation(t)
 	_test_consent(t)
+	_test_a_promised_campaign_counts_the_pledge_button(t)
 	quit(t.finish())
 
 func _test_formation(t) -> void:
@@ -157,3 +158,34 @@ func _test_consent(t) -> void:
 	var good := Elections.settle(restored, willing[0].faction_ids)
 	t.truth(good.ok, "a willing partner forms the coalition")
 	t.truth(restored.player.in_government, "willing coalition puts the player in office")
+
+
+## A campaign promise made in opposition puts the law on the manifesto; campaigning on that
+## pledge is campaigning for it.
+func _test_a_promised_campaign_counts_the_pledge_button(t) -> void:
+	var state: GameState = Fixtures._state("opposition")
+	state.player.political_capital = 100.0
+	var cp: Dictionary = DomesticPolitics.read_model(state).counterparts[0]
+	var offer: Dictionary = cp.offers.filter(func(o): return o.kind == "campaign")[0]
+	t.truth(DomesticPoliticsActions.act(state, "promise", {"counterpart_id": cp.id, "offer_id": offer.id}).ok, "a campaign promise made in opposition")
+	var promise: Dictionary = state.domestic.promises[-1]
+	var other: String = LawActions.catalog_laws().filter(func(l): return l.id != String(offer.target) and l.tier != "executive_order")[0].id
+	t.truth(OppositionActions.add_pledge(state, other).ok, "a second pledge")
+	t.truth(OppositionActions.campaign(state, other).ok, "campaigning on the other pledge")
+	state.turn += 1
+	DomesticPolitics.monthly(state)
+	t.equal(int(promise.progress), 0, "is not campaigning for the promised one")
+	t.truth(OppositionActions.campaign(state, String(offer.target)).ok, "the promised pledge's own campaign button")
+	state.turn += 1
+	DomesticPolitics.monthly(state)
+	t.equal(int(promise.progress), 1, "counts towards the promise")
+	t.equal(String(promise.status), "open", "one of two")
+	var region: String = state.regions.keys().filter(func(id): return Elections.access(state.regions[id]) > 0.0)[0]
+	t.truth(DomesticPoliticsActions.act(state, "priority", {"bill_id": offer.target}).ok, "the law is the campaign priority")
+	t.truth(DomesticPoliticsActions.act(state, "campaign", {"region_id": region}).ok, "and a regional campaign for it")
+	state.turn += 1
+	DomesticPolitics.monthly(state)
+	t.equal(String(promise.status), "kept", "the two keep it")
+	t.truth(StateValidator.validate(state).is_empty(), "the promise still saves")
+	var restored := DomesticPoliticsState.from_dict(state.domestic.to_dict())
+	t.equal(int(restored.promises[-1].get("pledge_campaigns", 0)), 1, "and its count loads with it")

@@ -38,7 +38,8 @@ var data: Dictionary = {}
 var palette := "night"
 ## "accent" (default) or "printed"; set before the view enters the tree.
 var look := "accent"
-## Picture rows a room is pixelled to (the dossier town has 180).
+## Picture rows a room is pixelled to over the height of its `space` (the
+## dossier town has 180); a tall frame has more, so its pixels are no coarser.
 const PIXEL_ROWS := 210
 ## The authoring space fitted to the control. Rooms keep `SPACE`; a wider
 ## picture (the regional city scenes) sets its own.
@@ -56,6 +57,10 @@ var right := 640.0
 var top := 0.0
 var bottom := 420.0
 
+## 1 at noon, 0 at midnight (`DayCycle`), read once a frame: a room's windows
+## show the same sky the towns stand under, and its lamps take over at night.
+var daylight := 1.0
+
 var _clock := 0.0
 var _scale := 1.0
 var _origin := Vector2.ZERO
@@ -63,6 +68,10 @@ var _origin := Vector2.ZERO
 ## as Rect2s in local UV.
 var _accents: Array = []
 var _pushed: Array = []
+var _pushed_rows := 0
+## One picture pixel in the control's units. Nothing is drawn thinner: a line
+## finer than that falls between two samples and drops out of the picture.
+var _pixel := 1.0
 
 
 func _init() -> void:
@@ -105,11 +114,15 @@ func _draw() -> void:
 	# From the frame's own foot: the origin is floored, so mirroring `top` would stop a pixel or two short.
 	bottom = (size.y - _origin.y) / _scale
 	_accents.clear()
+	_pixel = ascii.pixel_size if look == "accent" and ascii != null else 1.0
+	daylight = DayCycle.daylight()
 	if painter.is_valid():
 		painter.call(self, _clock, data)
-	if look == "accent" and ascii != null and _accents != _pushed:
+	var rows := roundi(PIXEL_ROWS * (bottom - top) / space.y)
+	if look == "accent" and ascii != null and (_accents != _pushed or rows != _pushed_rows):
 		_pushed = _accents.duplicate()
-		ascii.set_accent(_accents, PIXEL_ROWS)
+		_pushed_rows = rows
+		ascii.set_accent(_accents, rows)
 
 
 # --- helpers, all in authoring space ------------------------------------
@@ -127,12 +140,82 @@ func accent(x: float, y: float, w: float, h: float) -> void:
 	_accents.append(Rect2(a / size, Vector2(w, h) * _scale / size))
 
 
+## The sky through a window, top to bottom of the pane: the towns' own blues by
+## day, their night with a few stars after dark.
+const SKY_DAY := [Color(0.22, 0.46, 0.76), Color(0.62, 0.80, 0.90)]
+const SKY_NIGHT := [Color(0.03, 0.05, 0.12), Color(0.12, 0.17, 0.30)]
+const DUSK := Color(0.05, 0.06, 0.16)
+const GLOW := Color(1.0, 0.86, 0.56)
+
+
+func sky_tone(depth: float) -> Color:
+	return SKY_NIGHT[0].lerp(SKY_NIGHT[1], depth).lerp(SKY_DAY[0].lerp(SKY_DAY[1], depth), daylight)
+
+
+## A pane of sky in bands, with a cloud by day and stars by night. `seed` keeps
+## one window's sky from being its neighbour's.
+func sky(x: float, y: float, w: float, h: float, seed: float = 0.0) -> void:
+	var bands := 6
+	for i in bands:
+		rect(x, y + h * i / bands, w, h / bands + 0.5, sky_tone((i + 0.5) / bands))
+	if daylight > 0.5:
+		var cx := x + w * (0.25 + 0.5 * fposmod(seed * 0.37, 1.0))
+		var cy := y + h * (0.25 + 0.3 * fposmod(seed * 0.71, 1.0))
+		var cloud := Color(0.97, 0.97, 0.94, (daylight - 0.5) * 2.0)
+		rect(cx - w * 0.22, cy, w * 0.44, h * 0.07, cloud)
+		rect(cx - w * 0.12, cy - h * 0.05, w * 0.26, h * 0.06, cloud)
+	else:
+		for k in 5:
+			rect(x + fposmod(seed * 13.0 + k * 7.3, w - 2.0), y + fposmod(seed * 5.0 + k * 13.1, h * 0.8), 1.2, 1.2,
+				Color(0.86, 0.88, 0.96, (0.5 - daylight) * 1.6))
+
+
+## Night falls over the room: everything painted so far sinks toward blue. Call
+## it before the lamps, so that they are what is left bright.
+func dusk(strength: float = 0.34) -> void:
+	if daylight < 0.98:
+		rect(left, top, right - left, bottom - top, Color(DUSK.r, DUSK.g, DUSK.b, strength * (1.0 - daylight)))
+
+
+## Lamplight around a point: nothing at noon, a warm pool at night.
+func glow(centre: Vector2, r: float, strength: float = 0.16) -> void:
+	var a := strength * (1.0 - daylight)
+	if a <= 0.0:
+		return
+	for k in 8:   # many thin steps, so that the pool has no edge
+		disc(centre, r * (1.0 - k / 8.0), Color(GLOW.r, GLOW.g, GLOW.b, a * 0.19))
+
+
+## The middle of the picture pixel `p` falls in: something round is drawn even
+## only from there.
+func on_pixel(p: Vector2) -> Vector2:
+	return (((at(p) / _pixel).floor() + Vector2(0.5, 0.5)) * _pixel - _origin) / _scale
+
+
+## The hands of a wall clock, telling the hour the windows show; `ahead` is
+## another capital's, in hours.
+func clock_hands(c: Vector2, r: float, ink: Color, ahead: float = 0.0) -> void:
+	var hour := fposmod(DayCycle.phase() * 24.0 + 12.0 + ahead, 24.0)
+	line(c, c + Vector2.from_angle(hour / 12.0 * TAU - PI * 0.5) * r * 0.62, ink, 2.0)
+	line(c, c + Vector2.from_angle(fposmod(hour, 1.0) * TAU - PI * 0.5) * r, ink, 1.5)
+
+
+## Daylight falling from a window at `from` onto the floor at `to` (its two
+## ends): a pale patch by day, gone at night.
+func sunpatch(a: Vector2, b: Vector2, depth: float, slant: float) -> void:
+	if daylight > 0.3:
+		poly(PackedVector2Array([a, b, b + Vector2(slant, depth), a + Vector2(slant, depth)]), Color(1.0, 0.95, 0.80, 0.12 * daylight))
+
+
 func rect(x: float, y: float, w: float, h: float, c: Color) -> void:
-	draw_rect(Rect2(at(Vector2(x, y)), Vector2(w, h) * _scale), c, true)
+	if w == 0.0 or h == 0.0:
+		return
+	var s := Vector2(w, h) * _scale
+	draw_rect(Rect2(at(Vector2(x, y)), Vector2(maxf(s.x, _pixel) if w > 0.0 else s.x, maxf(s.y, _pixel) if h > 0.0 else s.y)), c, true)
 
 
 func line(a: Vector2, b: Vector2, c: Color, width: float = 1.0) -> void:
-	draw_line(at(a), at(b), c, maxf(1.0, width * _scale))
+	draw_line(at(a), at(b), c, maxf(_pixel, width * _scale))
 
 
 func poly(points: PackedVector2Array, c: Color) -> void:
@@ -167,14 +250,14 @@ func ceiling(vp: Vector2, field: Color, coffer: Color, rib: Color, pitch: float 
 				continue
 			poly(PackedVector2Array([Vector2(vp.x + a * f0, y - gap), Vector2(vp.x + b * f0, y - gap),
 				Vector2(vp.x + b * f1, y1 + gap), Vector2(vp.x + a * f1, y1 + gap)]), coffer)
-		rect(left, y1 - 0.5, right - left, 1.0, rib)
+		rect(left, y1 - 0.5, right - left, 1.0, field.lerp(rib, 0.4))
 		y = y1
 		step *= 1.35
 
 
 ## The front of the near furniture (a counter, a rail) from y = 420 down to
 ## `bottom`: a top rail, a run of inset panels `depth` tall, a kick board,
-## then the dark floor it stands on.
+## then the boarded floor it stands on.
 func apron(body: Color, rail: Color, panel: Color, pitch: float = 64.0, depth: float = 78.0) -> void:
 	if bottom <= space.y:
 		return
@@ -192,8 +275,15 @@ func apron(body: Color, rail: Color, panel: Color, pitch: float = 64.0, depth: f
 	rect(left, space.y, w, 2.0, rail)
 	if h > depth:
 		rect(left, space.y + depth - 5, w, 5, body.darkened(0.35))
-		rect(left, space.y + depth, w, h - depth, INK.lerp(body, 0.25))
-		rect(left, space.y + depth, w, 1.5, INK)
+		# The floor it stands on, in its own wood's shade: never a black band (a tall frame shows a lot of it).
+		rect(left, space.y + depth, w, h - depth, body.darkened(0.22))
+		rect(left, space.y + depth, w, 1.5, body.darkened(0.5))
+		var y := space.y + depth + 9.0
+		var gap := 9.0
+		while y < bottom:
+			rect(left, y, w, 1.0, body.darkened(0.34))
+			y += gap
+			gap *= 1.25
 
 
 ## Faces and hands; dimmed with the figure's own tone (see `_skin`).

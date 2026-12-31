@@ -25,7 +25,7 @@ func _run() -> void:
 	var font := narrow.get_theme_font("font", "Label")
 	var px := narrow.get_theme_font_size("font_size", "Label")
 	var drawn := narrow.fitted_text(font, px, narrow.size.x - 16.0)
-	t.truth(drawn.begins_with("[ ] STOP") and drawn.ends_with("…"), "a narrow toggle keeps its first words (%s)" % drawn)
+	t.truth(drawn.begins_with("[ ] Stop") and drawn.ends_with("…"), "a narrow toggle keeps its first words (%s)" % drawn)
 	t.equal(narrow.tooltip_text, narrow.text, "and its whole label is on hover")
 	narrow.queue_free()
 

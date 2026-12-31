@@ -43,6 +43,8 @@ func _run() -> void:
 			t.equal((line as Label).text_overrun_behavior, TextServer.OVERRUN_TRIM_ELLIPSIS, "%s: one trimmed line each" % tag)
 			t.equal((line as Label).tooltip_text, (line as Label).text, "%s: whole on hover" % tag)
 		t.truth(gets.visible and said.contains("Covers:") and said.contains("Gets it:") and said.contains("When:"), "%s: who gets the wage law and when" % tag)
+		for line in gets.get_children():
+			t.truth((line as Label).size.y >= 14.0, "%s: %s is on screen" % [tag, (line as Label).text.left(9)])
 		var preview: Dictionary = game.preview_bill("minimum_wage_act", [])["preview"]
 		var cost: Label = body.find_child("BillCost", false, false)
 		t.equal(cost.text, app.bill_cost_text(preview), "%s: the cost line is read from the preview" % tag)

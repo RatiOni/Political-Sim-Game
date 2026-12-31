@@ -47,7 +47,7 @@ func show_model(model: Dictionary) -> void:
 		child.queue_free()
 	var incident: Variant = model.get("incident")
 	if bool(model.get("clash", false)):
-		_situation.text = "Fighting on the border. Every month it lasts costs stability; end it."
+		_situation.text = "There is fighting on the border, and every month of it costs stability. End it."
 		for ending in model.get("clash_endings", []):
 			_choices.add_child(_choice("End_%s" % ending["id"], ending, ending_chosen))
 	elif incident is Dictionary:

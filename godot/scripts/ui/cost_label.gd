@@ -2,7 +2,7 @@ class_name CostLabel
 extends RefCounted
 
 ## One price per action, in the currency that pays for it: `12 PC`, or
-## `Interior +0.12 load`. Rows from before the three currencies carried a
+## `Interior workload +12%`. Rows from before the three currencies carried a
 ## `pc_cost`, which still reads as capital. A free action shows no price.
 
 static func text(row: Dictionary) -> String:
@@ -12,11 +12,11 @@ static func text(row: Dictionary) -> String:
 		if is_zero_approx(added):
 			return ""
 		# Where the engine says what the ministry's share of capacity becomes,
-		# say that: the unit of the capacity gauge above, not a bare "+0.10 load"
+		# say that: the unit of the capacity gauge above, not a bare "+0.10"
 		# (review of 8294f68).
 		if row.has("load_after"):
 			return "%s to %d%% of capacity" % [PortfolioName.of(row.get("portfolio", "")), roundi(float(row["load_after"]) * 100.0)]
-		return "%s %+.2f load" % [PortfolioName.of(row.get("portfolio", "")), added]
+		return "%s workload %+d%%" % [PortfolioName.of(row.get("portfolio", "")), roundi(added * 100.0)]
 	var cost := float(row.get("cost", row.get("pc_cost", 0.0)))
 	if is_zero_approx(cost):
 		return ""

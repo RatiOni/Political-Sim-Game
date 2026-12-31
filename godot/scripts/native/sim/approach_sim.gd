@@ -34,6 +34,11 @@ static func monthly(state: GameState, taken: Array) -> void:
 	pick["leader"]["last_approach_turn"] = state.turn
 	var id := String(pick["event"]["id"])
 	state.event_fire_history[id] = state.turn
+	# A minister's watch stops some warnings; event_factor is the share still coming.
+	# The month and the cooldown are spent either way, so nothing else shifts.
+	var share := MinisterTasks.event_factor(state, id)
+	if share < 1.0 and LeaderSim.roll(state, "approach_watch") >= share:
+		return
 	var last := Calendar.days_in_month(state.year, state.month)
 	var first := EventsSim.FIRST_ARRIVAL_DAY
 	var day := EventsSim._spaced_day(first + floori(LeaderSim.roll(state, "approach_day") * maxi(1, last - first + 1)), last, taken)

@@ -1,7 +1,7 @@
 extends SceneTree
 
 const TestSupportScript = preload("res://scripts/native/testing/test_support.gd")
-const KEYS := ["election", "vetrenka_offensive", "vasca_dead", "protest", "scandal", "minister_appointed", "world_trade_pact", "economy_move", "quiet"]
+const KEYS := ["election", "vetrenka_offensive", "vasca_dead", "protest", "scandal", "minister_appointed", "vetrenka_talks", "economy_move", "quiet"]
 
 
 func _initialize() -> void:
@@ -34,8 +34,12 @@ func _run() -> void:
 	t.equal(FrontPageCut.motif_for("vetrenka_offensive"), "WAR", "an offensive shows the front")
 	t.equal(FrontPageCut.motif_for("vetrenka_talks"), "WORLD", "talks are diplomacy, not war")
 	t.equal(FrontPageCut.motif_for("vasca_captured"), "INSURGENCY", "Vasca's capture is an insurgency story")
-	t.equal(FrontPageCut.motif_for("world_condemn"), "WORLD", "world news is diplomacy")
-	t.equal(FrontPageCut.motif_for("world_civil_war_out"), "WAR", "a foreign civil war is war")
+	# UI review of 31 Dec 2026: news from abroad stood beside a picture of an Ardenian town.
+	for key in ["world_feud", "world_condemn", "world_civil_war_out", "power_sanction", "leader_coup", "leader_statement", "summit", "sanctions_imposed"]:
+		t.equal(FrontPageCut.motif_for(key), FrontPageCut.ABROAD, "%s is news from abroad" % key)
+	for key in ["civil_war_out", "leader_ousted", "vetrenka_talks"]:
+		t.truth(FrontPageCut.motif_for(key) != FrontPageCut.ABROAD, "%s is home news" % key)
+	t.truth(not FrontPageCut.TOWNS.has(FrontPageCut.ABROAD), "and no town stands for abroad")
 	t.equal(FrontPageCut.motif_for("nonsense_key"), "QUIET", "unknown keys fall back to a quiet street")
 	# An appointment is cabinet news, not a scandal.
 	t.equal(FrontPageCut.motif_for("minister_appointed"), "CABINET", "an appointment shows the cabinet, not a scandal")
@@ -76,4 +80,8 @@ func _run() -> void:
 	var up := cut.picture().get_data()
 	cut.set_trend("down")
 	t.truth(cut.picture().get_data() != up, "a rising and a falling economy draw differently")
+	cut.set_story("world_feud")
+	t.truth(cut.picture() == null, "a story from abroad draws no town")
+	cut.set_story("quiet")
+	t.truth(cut.picture() != null, "and the next home story draws again")
 	quit(t.finish())

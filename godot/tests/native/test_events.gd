@@ -58,7 +58,7 @@ static func _faction(state: GameState, id: String) -> Faction:
 
 func _test_catalog_integrity(t) -> void:
 	var events := EventsSim.catalog()
-	t.equal(events.size(), 77, "all 77 authored events load")
+	t.equal(events.size(), 80, "all 80 authored events load")
 	var defaults_ok := true
 	var gated_default := ""
 	for e in events:

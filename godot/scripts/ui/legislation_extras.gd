@@ -14,7 +14,7 @@ signal trail_requested(id: int)
 const ROW := Vector2(0, 28)
 const DELIVERY_LINE := Vector2(0, 22)
 
-var _clauses := VBoxContainer.new()
+var _clauses := GridContainer.new()
 var _repeal := VBoxContainer.new()
 var confidence := ConfidenceRow.new()
 var _chosen: Array = []
@@ -26,6 +26,8 @@ func _init() -> void:
 	add_theme_constant_override("separation", 4)
 	add_child(_heading("Clauses"))
 	_clauses.name = "ClauseToggles"
+	# Two abreast, so every clause shows without scrolling.
+	_clauses.columns = 2
 	add_child(_clauses)
 	add_child(_heading("On the books"))
 	_repeal.name = "RepealRows"
@@ -50,6 +52,7 @@ func show_clauses(bill: Dictionary, catalogue: Array, max_clauses: int, chosen: 
 		toggle.text = "%s +%.0f PC" % [String(clause["name"]), float(clause.get("cost", clause.get("pc_cost", 0.0)))]
 		EffectTooltip.attach(toggle, String(clause["name"]), String(clause.get("description", "")), clause.get("effects_preview", []))
 		toggle.custom_minimum_size = ROW
+		toggle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		toggle.set_meta("clause_id", id)
 		toggle.button_pressed = _chosen.has(id)
 		toggle.disabled = locked
@@ -66,7 +69,7 @@ func show_repeal(rows: Array) -> void:
 		button.text = "Repeal %s — %.1f PC" % [String(row["name"]), float(row.get("cost", 0.0))]
 		button.custom_minimum_size = ROW
 		button.disabled = not bool(row.get("eligible", false))
-		button.tooltip_text = String(row.get("disabled_reason", "")) if button.disabled else "Lingering effects lapse; parties' loyalty runs backwards."
+		button.tooltip_text = String(row.get("disabled_reason", "")) if button.disabled else "Lingering effects lapse, and the parties' loyalty moves the other way."
 		button.pressed.connect(func() -> void: repeal_requested.emit(String(row["id"])))
 		var trail_id := int(row.get("trail_id", 0))
 		if trail_id > 0:

@@ -13,7 +13,7 @@ func _init() -> void:
 
 
 func label_text() -> String:
-	return "[%s] %s" % ["X" if button_pressed else " ", text.to_upper()]
+	return "[%s] %s" % ["X" if button_pressed else " ", text]
 
 
 ## A toggle too narrow for its label keeps the box and as many words as fit,
@@ -23,7 +23,7 @@ func fitted_text(font: Font, px: int, avail: float) -> String:
 	if tooltip_text == "":
 		tooltip_text = text
 	var box := "[%s] " % ("X" if button_pressed else " ")
-	var inner := text.to_upper()
+	var inner := text
 	while inner.length() > 0:
 		inner = inner.substr(0, inner.length() - 1).strip_edges()
 		var s := box + inner + "…"

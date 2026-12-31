@@ -21,9 +21,14 @@ static func draw(l: RegionLife, s: RegionScene, t: float) -> void:
 	match s.program_id:
 		"industrial_recovery": _industry(l, s, t)
 		"public_works": _roadworks(l, s, t)
-		"administrative_deployment": _offices(l, s, t)
 		"customs_enforcement": _checkpoint(l, s, t)
 		"security_stabilisation": _patrols(l, s, t)
+
+
+## What stands at the kerb, further from us than the traffic.
+static func kerbside(l: RegionLife, s: RegionScene, t: float) -> void:
+	if s.program_id == "administrative_deployment":
+		_offices(l, s, t)
 
 
 static func _lane_y(s: RegionScene, lane: int) -> float:
@@ -51,10 +56,13 @@ static func _lorry(l: RegionLife, x: float, y: float, cab: Color, load: Color) -
 static func _industry(l: RegionLife, s: RegionScene, t: float) -> void:
 	var x := float(s.crane_at)
 	var top := float(s.ground - 52)
+	if s.site_at >= 0:
+		x = float(s.site_at) + 5.0
+		top = float(s.ground - RegionLegacy.site_height(s)) - 6.0
 	# Welding on the frame: a white flash, then sparks falling and cooling.
 	for site in 3:
 		var sx := x + 4.0 + site * 9.0
-		var sy := top + 10.0 + site * 14.0
+		var sy := top + 10.0 + site * (s.ground - 20.0 - top) / 3.0
 		var on := sin(t * 5.0 + site * 2.1) > 0.4
 		if on:
 			l._glow(sx, sy, 7.0, Color(0.75, 0.85, 1.0), 0.9)
@@ -71,15 +79,18 @@ static func _industry(l: RegionLife, s: RegionScene, t: float) -> void:
 static func _roadworks(l: RegionLife, s: RegionScene, t: float) -> void:
 	var y := _lane_y(s, 1)
 	var x0 := float(s.cols) * 0.58
-	# A closed lane: cones and a striped barrier with a turning amber beacon.
+	# Fresh asphalt, then what closes the lane: cones and a striped barrier.
+	l._blk(x0 + 34.0, y + 1, 48, 6, Color(0.05, 0.05, 0.06))
 	for k in 7:
 		var cx := x0 + k * 9.0
 		l._blk(cx, y + 1, 3, 4, HI_VIS)
 		l._blk(cx, y + 2, 3, 1, Color(0.95, 0.92, 0.85))
+	for leg: float in [-13.0, 2.0]:
+		l._blk(x0 + leg, y + 1, 1, 6, STEEL)
 	for k in 6:
-		l._blk(x0 - 14.0 + k * 3.0, y - 2, 3, 2, HI_VIS if k % 2 == 0 else Color(0.95, 0.92, 0.85))
+		l._blk(x0 - 14.0 + k * 3.0, y + 1, 3, 3, HI_VIS if k % 2 == 0 else Color(0.95, 0.92, 0.85))
 	if sin(t * 6.0) > 0.0:
-		l._glow(x0 - 8.0, y - 4, 6.0, HI_VIS, 0.8)
+		l._blk(x0 - 6.0, y, 2, 1, Color(1.0, 0.72, 0.25))
 	# The excavator: tracks, cab, and an arm that digs and lifts.
 	var ex := x0 + 14.0
 	l._blk(ex, y + 3, 18, 3, Color(0.10, 0.10, 0.10))
@@ -88,18 +99,18 @@ static func _roadworks(l: RegionLife, s: RegionScene, t: float) -> void:
 	var dig := 0.5 + 0.5 * sin(t * 0.9)
 	var elbow := Vector2(ex + 22.0, y - 12.0 + dig * 4.0)
 	var bucket := elbow + Vector2(6.0, 4.0 + dig * 8.0)
-	for k in 6:
-		var a := Vector2(ex + 12.0, y - 4.0).lerp(elbow, k / 5.0)
+	for k in 13:
+		var a := Vector2(ex + 12.0, y - 4.0).lerp(elbow, k / 12.0)
 		l._blk(a.x, a.y, 2, 2, Color(0.80, 0.60, 0.14))
-	for k in 4:
-		var b := elbow.lerp(bucket, k / 3.0)
-		l._blk(b.x, b.y, 1.5, 1.5, Color(0.75, 0.55, 0.12))
+	for k in 15:
+		var b := elbow.lerp(bucket, k / 14.0)
+		l._blk(b.x, b.y, 2, 2, Color(0.75, 0.55, 0.12))
 	l._blk(bucket.x - 2, bucket.y, 5, 3, Color(0.30, 0.24, 0.16))
-	# A roller crawling back and forth on fresh asphalt.
-	var rx := x0 + 34.0 + sin(t * 0.3) * 10.0
-	l._blk(x0 + 30.0, y + 5, 40, 1, Color(0.04, 0.04, 0.05))
+	# A roller crawling back and forth on it.
+	var rx := x0 + 54.0 + sin(t * 0.3) * 14.0
 	l._blk(rx, y - 3, 10, 6, Color(0.85, 0.65, 0.15))
-	l._blk(rx - 4, y - 1, 6, 6, STEEL.darkened(0.2))
+	l._blk(rx + 6, y + 2, 4, 4, Color(0.10, 0.10, 0.10))
+	l._blk(rx - 4, y, 6, 6, STEEL.darkened(0.2))
 	# The crew in vests, one digging.
 	for k in 3:
 		var fx := x0 + 4.0 + k * 16.0
@@ -123,7 +134,7 @@ static func _offices(l: RegionLife, s: RegionScene, t: float) -> void:
 		_figure(l, cx, float(s.ground + 4), Color(0.18, 0.20, 0.26), t, true, k)
 		l._blk(cx + 2.0, float(s.ground - 4), 2, 3, Color(0.85, 0.82, 0.72))
 	# Officials' cars parked at the kerb.
-	var y := _lane_y(s, 0)
+	var y := float(s.road_top - 4)
 	for k in 2:
 		var x := door + 14.0 + k * 22.0
 		l._blk(x, y, 18, 5, BLACK_CAR)
@@ -164,9 +175,8 @@ static func _patrols(l: RegionLife, s: RegionScene, t: float) -> void:
 		for k in 5 - row:
 			l._blk(px + row * 2.0 + k * 4.0, foot - 4.0 - row * 3.0, 4, 3, SANDBAG.darkened(0.15 * ((k + row) % 2)))
 	# Armoured cars, roof lights flashing blue and red.
-	for k in 2:
-		var dir := 1.0 if k == 0 else -1.0
-		var x := fposmod(t * 12.0 * dir + k * float(s.cols) * 0.5, float(s.cols) + 40.0) - 20.0
+	for k in 2 if s.trouble <= RegionScene.BARRICADE else 0:
+		var x := RegionExtras.lane_x(s, k, t, RegionScene.PATROL_SLOT)
 		var y := _lane_y(s, k)
 		l._blk(x, y - 2, 26, 7, OLIVE)
 		l._blk(x + 6, y - 6, 12, 4, OLIVE.lightened(0.1))

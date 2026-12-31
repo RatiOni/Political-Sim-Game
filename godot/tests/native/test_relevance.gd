@@ -30,7 +30,7 @@ func _rule_tests(t) -> void:
 	t.equal(Relevance.tier(_item({"effects": {"treasury": 200.0}, "portfolio": "Defense"}), opp), Relevance.WORLD, "one that hits no pledge does not")
 	t.equal(Relevance.tier(_item({"effects": {"approval": 0.05}}), opp), Relevance.WORLD, "nor does the government's approval")
 	t.equal(Relevance.tier(_item({"effects": {"polling": 0.01}}), opp), Relevance.TOUCHES, "but the party's polling does")
-	t.equal(Relevance.tag(_item({"effects": {"faction": -0.03, "approval": 0.006}})), "loyalty −0.03", "the tag names the largest change against its threshold")
+	t.equal(Relevance.tag(_item({"effects": {"faction": -0.03, "approval": 0.006}})), "loyalty −3", "the tag names the largest change against its threshold")
 	t.equal(Relevance.tag(_item({})), "", "and nothing for nothing")
 
 

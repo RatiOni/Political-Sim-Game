@@ -1,29 +1,31 @@
 extends PanelContainer
 
 const DomesticDeskScript = preload("res://scripts/ui/domestic_politics_desk.gd")
+const StageDirectorScript = preload("res://scripts/ui/stage/stage_director.gd")
 
 const SAVE_SLOT := "slot_1"
 const SPEED_DELAYS := [1.5, 1.0, 0.65, 0.4, 0.2]
 const NEXT_DAY_DELAY := 0.05
 const REGION_TERMS := "Pressure is how close a region is to trouble.\nUnemployment is the share of workers without a job.\nState reach is how much of the state's work actually arrives there."
-const SITUATION_FACE_COMPACT := Vector2(48, 48)
-const SITUATION_FACE := Vector2(96, 96)
+const SITUATION_FACE_COMPACT := Vector2(72, 72)
+const SITUATION_FACE := Vector2(144, 144)
+const SITUATION_TITLE_COMPACT := 22
 const NEXT_WIDTH := 110.0
-## Wide, the button holds "[ NEXT · 15 MAR ]" whole; the width is set by the window, never the date.
+## Wide, the button holds "[Next · 15 Mar]" whole; the width is set by the window, never the date.
 const NEXT_WIDTH_WIDE := 168.0
 const COMPACT_MAX_WIDTH := 1500
 const COMPACT_MAX_HEIGHT := 850
 const DATE_WIDTH_COMPACT := 120
-const DATE_WIDTH_WIDE := 150
+const DATE_WIDTH_WIDE := 146  # 4 px to the political-capital readout, for its name in full
 const NATIONAL_WIDTH_WIDE := 288
 const NATIONAL_WIDTH_COMPACT := 236
 const PROGRAMME_STATUS_CHARS := 120  # three lines at the brief's 312 px
 
 ## What each vital sign means, in the player's terms, on hover.
 const VITAL_TERMS := {
-	"stability": "How secure your government is. It moves toward a level set by coalition and cabinet loyalty, your majority, public approval, the economy and unrest.",
-	"approval": "How the public rates your government. Each month it drifts toward a level set by the economy, party loyalty, household mood and public services.",
-	"capital": "What you spend to act: tabling a budget or a bill, launching a programme, lobbying a party. It refills each month.",
+	"stability": "This is how secure your government is. Coalition and cabinet loyalty, your majority, public approval, the economy and unrest set the level it moves towards.",
+	"approval": "This is the public's rating of your government. The economy, party loyalty, household mood and public services set a level, and approval drifts towards it each month.",
+	"capital": "You spend it to act, whether that's tabling a budget or a bill, launching a programme or lobbying a party. It refills each month.",
 	"growth": "How fast the economy is growing, per year.",
 	"unemployment": "The share of the workforce without work.",
 	"inflation": "How fast prices are rising, per year.",
@@ -35,6 +37,7 @@ const VITAL_TERMS := {
 
 
 var _wire := WireLog.new()
+var _stage := StageDirectorScript.new()
 var _map_modes := MapModeBar.new()
 var _front_page_button: Button
 var _front_page_row: Node
@@ -68,7 +71,7 @@ var _next_button := Button.new()
 var _selected_program_id := ""
 var _selected_program_option: Dictionary = {}
 ## In a region the state does not hold, the brief's dropdown offers the
-## security and recovery actions instead of programmes.
+## security and recovery actions instead of programmes (the review, item i).
 const HELD_PROGRAMME_LINE := "Programmes: none can start here."
 var _security_kind := ""
 var _security_row: Dictionary = {}
@@ -134,7 +137,7 @@ var _decisions: Array = []
 ## brief. Both maps take the same slot, so switching never reflows the page.
 var _scope := "ardenia"
 var _world_map := WorldMap.new()
-## Ardenia | World, two buttons with the active one lit (a toggle, not a dropdown).
+## Ardenia | World, two buttons with the active one lit.
 var _scope_toggle := HBoxContainer.new()
 var _world_views := OptionButton.new()
 var _country_brief := CountryBrief.new()
@@ -162,10 +165,13 @@ var _elections_seen := -1
 ## list after a start or a load only sets this baseline.
 var _laws_seen: Dictionary = {}
 var _laws_baselined := false
+## A quiet vote (Options > Messages) passes its law without the sting.
+var _quiet_vote := false
 ## Turn of the last term report shown; -1 until the first snapshot sets the
 ## baseline, so loading a save never replays an old verdict.
 var _term_seen := -1
 var _month_seen := -1
+var _paper_waits := false  # the month paper is held while a moment is on screen
 var _epilogue_shown := false
 var _budget: BudgetDeskController
 var _budget_level_draft: float:
@@ -199,14 +205,15 @@ func _ready() -> void:
 	# The map's day/night toggle keeps its pixel sun and moon: skinned, the
 	# moon glyph read as "[C]".
 	%ArdeniaMap.dusk_button.set_meta("no_skin", true)
-	TerminalFrame.capitalise_buttons(self)
+	TerminalFrame.skin_buttons(self)
+	Motion.ease_buttons(self)
 	_notice.name = "StatusNotice"
 	add_child(_notice)
 	# The wire band is a framed panel: its title is cut into the frame.
 	var footer: Label = find_child("Footer")
 	var wire_band := PanelContainer.new()
 	wire_band.name = "WireBand"
-	wire_band.set_meta("frame_text", "World")
+	wire_band.set_meta("frame_text", "News")
 	footer.add_sibling(wire_band)
 	footer.get_parent().remove_child(footer)
 	wire_band.add_child(_ticker)
@@ -222,6 +229,7 @@ func _ready() -> void:
 	wire_band.add_theme_stylebox_override("panel", band_box)
 	TerminalFrame.adopt_all(wire_band.get_parent())
 	_notice.bind(find_child("PreviewStatus"), footer)
+	_notice.line_taken.connect(_ticker.hold)
 	%MonthlyReport.find_child("ReportText").add_theme_color_override("font_color", UiPalette.TEXT_DIM)
 	%DateLabel.add_theme_color_override("font_color", UiPalette.GOLD)
 	_clock.name = "ClockDisplay"
@@ -244,16 +252,21 @@ func _ready() -> void:
 	%ArdeniaMap.region_selected.connect(_select_region)
 	_guide.app = self
 	add_child(_guide)
+	add_child(_stage)
+	_stage.setup(self)
 	ui_event.connect(_guide.on_ui_event)
 	var codex_button := CellButton.new()
-	codex_button.custom_minimum_size = Vector2(112, 28)
+	codex_button.custom_minimum_size = Vector2(98, 28)
 	codex_button.name = "CodexButton"
 	codex_button.text = "Codex"
 	codex_button.tooltip_text = "The history, places and people of Ardenia (%s)" % Keys.label("codex")
 	codex_button.pressed.connect(_open_codex)
-	var records_header: Node = %RecordsPanel.find_child("Header")
-	records_header.add_child(codex_button)
-	records_header.move_child(codex_button, records_header.get_child_count() - 2)
+	var find_button := CellButton.new()
+	find_button.custom_minimum_size = Vector2(90, 28)
+	find_button.name = "FindButton"
+	find_button.text = "Find"
+	find_button.tooltip_text = "Find a law, party, minister, commitment, country, region or codex entry (%s)" % Keys.label("find")
+	find_button.pressed.connect(_open_find)
 	# Commitments head the Record desk, above the charts.
 	var records_body: Node = %RecordsPanel.find_child("RecordsBody")
 	records_body.add_child(_trail_list)
@@ -265,15 +278,18 @@ func _ready() -> void:
 	_records_view.item_selected.connect(func(_index: int) -> void:
 		_sfx_cue("selection")
 		_show_records_view())
-	# In the header, beside the Codex: the commitments stay the body's first item.
+	# In the header: the commitments stay the body's first item.
+	var records_header: Node = %RecordsPanel.find_child("Header")
 	records_header.add_child(_records_view)
-	records_header.move_child(_records_view, codex_button.get_index())
+	records_header.move_child(_records_view, records_header.get_child_count() - 2)
 	records_body.add_child(_plan_course)
 	records_body.move_child(_plan_course, 1)
 	_plan_course.visible = false
 	_trail_list.lever_requested.connect(_on_trail_lever)
 	_front_page_button = FrontPage.attach_button(
 		%MonthlyReport.find_child("DispatchColumn").find_child("Heading"), _open_front_page)
+	_front_page_button.add_sibling(codex_button)
+	_front_page_button.add_sibling(find_button)
 	_map_modes.mode_chosen.connect(_set_map_mode)
 	_build_header_hierarchy()
 	_build_world_scope()
@@ -306,6 +322,8 @@ func _ready() -> void:
 	_cabinet.close_requested.connect(func() -> void: _go_to_desk("cabinet"))
 	_cabinet.shortlist_requested.connect(_issue_shortlist)
 	_cabinet.appoint_requested.connect(_appoint_minister)
+	_cabinet.task_requested.connect(_set_minister_task)
+	_cabinet.task_window_requested.connect(_open_minister_task)
 	var cabinet_button := CellButton.new()
 	cabinet_button.name = "CabinetButton"
 	cabinet_button.text = "Cabinet"
@@ -359,6 +377,7 @@ func _ready() -> void:
 	var opposition_header: Node = %OppositionPanel.find_child("Header")
 	opposition_header.add_child(programme_button)
 	opposition_header.move_child(programme_button, opposition_header.get_child_count() - 2)
+	# Cabinet and Politics open from inside the desk.
 	for header in [legislation_header, opposition_header]:
 		var politics_button := CellButton.new()
 		politics_button.name = "PoliticsButton"
@@ -375,11 +394,11 @@ func _ready() -> void:
 	situation_face.custom_minimum_size = SITUATION_FACE
 	situation_face.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	situation_face.visible = false
-	var situation_body: Control = %SituationPanel.find_child("SituationBody")
+	var situation_body: Control = %SituationPanel.find_child("Asker")
 	situation_body.add_child(situation_face)
 	situation_body.move_child(situation_face, 0)
-	# Fixed under the deadline, outside the scroll: what happens if you do nothing
-	# (at 720 the default response fell below the fold).
+	# Fixed under the answers, outside the scroll: what happens if you do nothing
+	# (the event audit: at 720 the default response fell below the fold).
 	# Item 2: each effect in its own colour (EffectText); the block keeps its fixed lines.
 	var lapse := EffectText.new()
 	lapse.name = "SituationDefault"
@@ -388,9 +407,9 @@ func _ready() -> void:
 	# _fit_decision_desks sizes it for the longest default.
 	lapse.mouse_filter = Control.MOUSE_FILTER_STOP
 	lapse.add_theme_color_override("default_color", UiPalette.WARN)
-	var meta: Control = %SituationPanel.find_child("SituationMeta")
-	meta.get_parent().add_child(lapse)
-	meta.get_parent().move_child(lapse, meta.get_index() + 1)
+	var answers: Control = %SituationPanel.find_child("SituationScroll")
+	answers.get_parent().add_child(lapse)
+	answers.get_parent().move_child(lapse, answers.get_index() + 1)
 	%DiplomacyButton.pressed.connect(_go_to_desk.bind("diplomacy"))
 	%RecordsButton.pressed.connect(_go_to_desk.bind("records"))
 	%WorldButton.pressed.connect(_go_to_desk.bind("world"))
@@ -430,6 +449,12 @@ func _ready() -> void:
 				_show_tiers()
 				_wire_band_news())
 	_resize_layout()
+	# Desks, panels and the map switch fade in instead of cutting.
+	# Hooked after the first layout, so the dashboard itself does not fade.
+	for shown: Control in [find_child("MapPanel"), %RegionBrief, _tier_column, _country_brief,
+			%BudgetPanel, %LegislationPanel, %SituationPanel, %DiplomacyPanel, %OppositionPanel,
+			%RecordsPanel, _world_desk, _cabinet, %RegionPanel, %ArdeniaMap, _world_map]:
+		Motion.fade_on_show(shown)
 	_sfx = get_node_or_null("/root/UiSfx")
 	if _game == null:
 		_game = get_node_or_null("/root/NativeGame")
@@ -455,8 +480,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_snap_to_window()
-	if not (snapshot.get("domestic", {}).get("formation", {}) as Dictionary).is_empty() and not Overlay.any_open(get_tree()) and not is_instance_valid(_politics_desk):
+	if _formation_desk_due() and not Overlay.any_open(get_tree()) and not is_instance_valid(_politics_desk):
 		_open_politics()
+	if _paper_waits and not Overlay.any_open(get_tree()):
+		_show_waiting_paper.call_deferred()
 	if _paused or _fatal or snapshot.is_empty() or _clock_held():
 		return
 	_clock_elapsed += delta
@@ -469,20 +496,66 @@ func _process(delta: float) -> void:
 ## One day's result: a major beat (`stop`) or reaching Next's target pauses
 ## the clock. Every-situation stops are the setting, in _notice_new_situations.
 func _apply_day_result(result: Dictionary) -> void:
-	_flush_snapshot()
+	_flush_day(result)
+	var why: Array = result.get("why", [])
+	var halts := bool(result.get("stop", false))
+	if result.get("ok", false):
+		# Options > Messages: a kind set to stop the clock stops it, and so does a
+		# stop that no kind explains. A refused day (a government to form) keeps `stop`.
+		halts = why.any(func(kind: String) -> bool: return _message(kind) == "pause") \
+			or (halts and why.all(func(kind: String) -> bool: return kind == "world"))
+	# The day's news goes out before the autosave, so a save that fails still has
+	# the last word.
+	var said := _announce_day(result.get("vote", {}), why, halts)
 	if not result.get("ok", false):
 		_notice.say("Could not advance: %s" % result.get("error", "unknown error"), true)
 	elif bool(result.get("month_rolled", false)):
 		_sfx_cue("month_rollover")
-		_autosave()
-	if bool(result.get("stop", false)) \
-			or (bool(result.get("situation_arrived", false)) and _setting("gameplay/pause_on_situation", false)):
+		_autosave(said)
+	if halts or (bool(result.get("situation_arrived", false)) and _setting("gameplay/pause_on_situation", false)):
 		_paused = true
 		_next_target = -1
 	if _next_target >= 0 and int(snapshot.get("date", {}).get("day_index", 0)) >= _next_target:
 		_paused = true
 		_next_target = -1
 	_refresh_controls()
+
+
+## A day's snapshot goes out with the law sting muted if its vote is quiet.
+func _flush_day(result: Dictionary) -> void:
+	_quiet_vote = result.get("vote", {}).get("ok", false) and _message("vote") == "quiet"
+	_flush_snapshot()
+	_quiet_vote = false
+
+
+## The clock holds a bill's vote on its day; hear it as if it were called by
+## hand. Every kind set to show is named too, after the vote's result if there
+## is one. True when the notice says it.
+func _announce_day(vote: Dictionary, why: Array, halts: bool) -> bool:
+	var waiting: Array = []
+	if not halts:
+		for row: Array in NewsLevels.KINDS:
+			if row[2] != "" and why.has(row[0]) and _message(row[0]) == "show":
+				waiting.append(row)
+	var also := " ".join(waiting.map(func(row: Array) -> String: return row[2]))
+	if vote.get("ok", false):
+		var aloud := _message("vote") != "quiet"
+		_legislation.announce_vote(vote, aloud, "" if also == "" else ". " + also)
+		if aloud:
+			return true
+	if also == "":
+		return false
+	_notice.say(also, false, waiting[0][3])
+	return true
+
+
+## Options > Messages: "pause", "show" or "quiet" for one advance_day `why` tag.
+## A tag with no choice of its own stops the clock.
+func _message(kind: String) -> String:
+	if kind == "world":
+		return String(_setting("news/world", "shown"))
+	var choice: Variant = _setting("messages/%s" % kind, "pause")
+	return "pause" if choice == null else String(choice)
 
 
 ## Runs the clock fast to the next known beat and stops there; pressed again, stops.
@@ -627,7 +700,7 @@ func _resize_layout() -> void:
 	# The scroll gives up its floor (84 -> 24) to pay for the programme's parties
 	# line (54 and its gap), so the full layout still fits the 850 px it starts
 	# at; above that the scroll takes all the spare room, as before.
-	%RegionBrief.find_child("Details").custom_minimum_size.y = 48 if compact else 24
+	%RegionBrief.find_child("Details").custom_minimum_size.y = 48 if compact else 16
 	_fit_parties_box()
 	for name in ["Rule", "PressureHeading", "PressureValue", "Details"]:
 		%RegionBrief.find_child(name).visible = not compact
@@ -637,7 +710,7 @@ func _resize_layout() -> void:
 	# The header carries eleven controls. At 1280 they fit only if the gaps
 	# close up — hiding a destination instead would make it unreachable on
 	# exactly the machines most likely to be running at that size.
-	# 6 wide too: "World affairs" is longer than
+	# 6 wide too: "World affairs" (the review, item a) is longer than
 	# "World", and with Next beside the pips the header fills 1920. The
 	# brackets around each control keep them apart.
 	find_child("Header").add_theme_constant_override("separation", 6)
@@ -667,7 +740,7 @@ func _resize_layout() -> void:
 		elif _world_open:
 			_refresh_world_desk()
 		elif _cabinet_open:
-			_cabinet.refresh(snapshot.get("cabinet", {}), snapshot.get("factions", []), _is_compact(), _ministry_loads())
+			_refresh_cabinet()
 		elif _region_panel_open:
 			_refresh_region_panel()
 		else:
@@ -682,8 +755,8 @@ const ROOMS := {
 var _rooms: Dictionary = {}
 
 ## The bed under the current screen: the open desk's room or the selected
-## region's street sized to its town; on the two maps only the music plays.
-## Desks win
+## region's street sized to its town; on the two maps only the music plays
+##. Desks win
 ## over the dossier because opening one leaves `_region_panel_open` set.
 func _update_ambience() -> void:
 	var ambience := get_node_or_null("/root/Ambience")
@@ -723,6 +796,8 @@ func _refresh_rooms() -> void:
 		var path := "res://scripts/ui/desk/room_%s.gd" % ROOMS[panel_name]
 		if not ResourceLoader.exists(path):
 			continue
+		if panel_name == "SituationPanel":
+			path = SituationLook.room(_situation_row())
 		var room := load(path) as GDScript
 		if not _rooms.has(panel_name) or not is_instance_valid(_rooms[panel_name]):
 			var view := DeskView.new()
@@ -752,12 +827,13 @@ func _refresh_rooms() -> void:
 			split.add_child(view)
 			_rooms[panel_name] = view
 		var view: DeskView = _rooms[panel_name]
+		view.painter = room.paint
 		var column := view.get_parent().get_child(0) as Control
-		# The desk splits evenly between its controls and its room: the room is
-		# what makes a desk a place, so it is not squeezed into a strip.
+		# The words come first: three fifths to the desk's controls, the rest to
+		# its room (UI review: a bill's own line was cut beside a large picture).
 		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		# At 720 the room gives up space to the decision: a third, not half.
-		column.size_flags_stretch_ratio = 2.0 if compact else 1.0
+		column.size_flags_stretch_ratio = 2.0 if compact else 1.6
 		view.size_flags_stretch_ratio = 1.0
 		column.custom_minimum_size.x = 420 if compact else 480
 		# On a small window the budget sliders need the whole width.
@@ -766,7 +842,10 @@ func _refresh_rooms() -> void:
 			view.data = room.data_from(snapshot)
 
 func apply_snapshot(value: Dictionary) -> void:
-	snapshot = value.duplicate(true)
+	# Shallow: the engine already copied everything it read from state, and no
+	# screen writes into a section (test_snapshot_untouched holds that). The
+	# deep copy was a visible hitch on every full day (smoothness, 24 Dec).
+	snapshot = value.duplicate()
 	_refresh_rooms()
 	_date_text = str(snapshot.get("date", {}).get("text", ""))
 	var player: Dictionary = snapshot.get("player", {})
@@ -799,11 +878,11 @@ func apply_snapshot(value: Dictionary) -> void:
 		_show_tiers()
 	_refresh_background_action()
 	var report: Label = %MonthlyReport.find_child("ReportText")
-	var lead := ReportLead.lead(snapshot.get("digest", []), snapshot.get("regions", []))
+	var lead := ReportLead.lead(snapshot.get("digest", []), snapshot.get("regions", []), ReportLead.closing_levels(snapshot.get("front_page", {})))
 	# Item 9: on the first day the band shows the opening, not empty frames.
 	var opening := OpeningBand.words()
 	_show_report_lead(OpeningBand.lead(lead, snapshot, opening))
-	var report_text := _lines(lead["rest"], "Your first monthly report arrives at the end of the month. Start the clock to get there.")
+	var report_text := _lines(lead["rest"], "Your first monthly report comes at the end of the month, so start the clock to get there.")
 	if report.text != report_text and not snapshot.get("digest", []).is_empty():
 		Arrive.glow(%MonthlyReport.find_child("Report").find_child("Heading"))
 	Arrive.set_text(report, report_text)
@@ -833,10 +912,11 @@ func apply_snapshot(value: Dictionary) -> void:
 	elif _world_open:
 		_refresh_world_desk()
 	elif _cabinet_open:
-		_cabinet.refresh(snapshot.get("cabinet", {}), snapshot.get("factions", []), _is_compact(), _ministry_loads())
+		_refresh_cabinet()
 	elif _region_panel_open:
 		_refresh_region_panel()
 	_notice_new_situations()
+	_stage.on_snapshot(snapshot)
 	_notice_election()
 	_notice_laws()
 	_notice_campaign_ending()
@@ -855,9 +935,10 @@ func _show_tiers() -> void:
 		rows.append({"title": item.get("title", ""), "detail": item.get("tag_name", ""), "due_text": _due_text(item), "days_left": _days_left(item), "route": item.get("route", {}), "lapse_text": String(item.get("lapse_text", "")), "lapse_lines": item.get("lapse_cost", []),
 			# The kind's mark (visual polish item 5). The asker's face is not passed: beside
 			# a face the detail line holds 28 characters, under its published 30, at both sizes.
-			"tag_name": String(item.get("tag_name", ""))})
+			"tag_name": String(item.get("tag_name", "")), "lead": _need_lead(String(item.get("route", {}).get("event_id", "")))})
 	var more := int(tiers.get("needs_more", 0)) + maxi(0, rows.size() - NeedsPanel.ROWS)
-	_needs.show_items(rows.slice(0, NeedsPanel.ROWS), more, snapshot.get("invitation", {}) if rows.is_empty() else {})
+	_needs.show_items(rows.slice(0, NeedsPanel.ROWS), more, snapshot.get("invitation", {}) if rows.is_empty() else {},
+		{"choices": (snapshot.get("agenda", {}).get("upcoming", []) as Array).map(func(b: Dictionary) -> Array: return ["%s  %s" % [b["date_text"], b["label"]], ""])})
 	var touches_level := String(_setting("news/touches", "all"))
 	_touches.empty_text = NewsLevels.EMPTY.get(touches_level, TouchesPanel.EMPTY_TEXT)
 	# Filtered before the five-row cap, so a big change or a commitment is not cut
@@ -865,6 +946,15 @@ func _show_tiers() -> void:
 	_touches.show_items(NewsLevels.touches(tiers.get("touches_all", tiers.get("touches", [])), touches_level).slice(0, Relevance.TOUCHES_ROWS))
 	_this_month.show_items(snapshot.get("this_month", []), String(snapshot.get("this_month_reason", "")),
 		snapshot.get("agenda", {}).get("moves_taken", []))
+
+
+## What a waiting decision asks and its choices with their price, for NEEDS YOU.
+func _need_lead(event_id: String) -> Dictionary:
+	for row: Dictionary in snapshot.get("situations", []):
+		if String(row.get("event_id", "")) == event_id:
+			return {"text": String(row.get("description", "")), "choices": (row.get("options", []) as Array).map(func(o: Dictionary) -> Array:
+				return [String(o.get("label", "")), ThisMonthPanel.cost_text(o)])}
+	return {}
 
 
 ## "5 days left" once the engine counts in days; the old detail until then.
@@ -981,7 +1071,7 @@ func _leave_region_focus() -> void:
 ## The month's turn: stop the clock and/or open the paper, if the player
 ## asked for either. The first snapshot only sets the baseline.
 ## The report's three lines: what changed most, why, and a link to the region
-## to look at. Rows keep their height when empty.
+## to look at (the UI review, item j). Rows keep their height when empty.
 func _show_report_lead(lead: Dictionary) -> void:
 	var box: Node = %MonthlyReport.find_child("Lead")
 	for key in ["changed", "because"]:
@@ -1060,7 +1150,10 @@ func _notice_month_end() -> void:
 	if _setting("gameplay/pause_on_month", false):
 		_paused = true
 	if _setting("gameplay/paper_each_month", false):
-		_open_front_page()
+		if _stage.busy():
+			_paper_waits = true  # it comes after the moment
+		else:
+			_open_front_page()
 
 
 func _setting(key: String, fallback: Variant) -> Variant:
@@ -1110,38 +1203,22 @@ func _notice_laws() -> void:
 	if not news:
 		return
 	for id: String in now:
-		if not seen.has(id):
+		if not seen.has(id) and not _quiet_vote:
 			_sfx_cue("law_passed")
 
 
-## An election is the campaign's big national moment, so a new result gets
-## the newsreel card. The first snapshot only sets the baseline: loading a
-## save must not replay an old count.
+## A new result sounds the election; election night (stage/features) shows the
+## count. The first snapshot only sets the baseline: loading a save must not
+## replay an old count.
 func _notice_election() -> void:
 	var elections: Array = snapshot.get("history", {}).get("elections", [])
 	var seen := _elections_seen
 	_elections_seen = elections.size()
-	if seen < 0 or elections.size() <= seen:
-		return
-	var row: Dictionary = elections[-1]
-	var shares: Dictionary = row.get("vote_share", {})
-	var ranked := shares.keys()
-	ranked.sort_custom(func(a, b): return float(shares[a]) > float(shares[b]))
-	var names := {}
-	for faction in snapshot.get("factions", []):
-		names[String(faction.get("id", ""))] = String(faction.get("name", ""))
-	var details: Array[String] = []
-	for i in mini(3, ranked.size()):
-		var id := String(ranked[i])
-		details.append("%s  %.1f%%" % [names.get(id, id), float(shares[id]) * 100.0])
-	if not details.is_empty():
-		details[0] = "%s first" % details[0]
-	details.append("Turnout was %.0f%% in %s" % [float(row.get("turnout", 0.0)) * 100.0, str(row.get("year", ""))])
-	EventFlash.show_on(self, "ELECTION", details)
-	_sfx_cue("election_result")
+	if seen >= 0 and elections.size() > seen:
+		_sfx_cue("election_result")
 
 ## A cue with no sound behind it (law_passed, election_result and campaign_end
-## until sounds are chosen) is silent and logs nothing.
+## until real ones are chosen) is silent and logs nothing.
 func _sfx_cue(cue: String) -> void:
 	sfx_cued.emit(cue)
 	if _sfx != null and _sfx.has_method(cue):
@@ -1229,8 +1306,9 @@ func _refresh_vitals(player: Dictionary, economy: Dictionary, headline: Dictiona
 
 	# Bounded, higher-is-better readings get a meter. Everything else gets a
 	# figure and a trend glyph — a bar for debt or inflation would imply a
-	# full bar is good (dashboard convention).
+	# full bar is good (dashboard conventions).
 	var stability := float(headline.get("value", 0.0))
+	find_child("StabilityLabel").add_theme_color_override("font_color", UiPalette.good_scale(stability))
 	_vital_row("stability").set_meter("Stability", stability,
 		"%.0f%%" % (stability * 100.0), UiPalette.good_scale(stability))
 
@@ -1269,7 +1347,7 @@ func _refresh_vitals(player: Dictionary, economy: Dictionary, headline: Dictiona
 	balance_row.set_figure("Balance", "%s%s M" % ["+" if balance >= 0.0 else "", _money(balance)],
 		_trend_for("balance", balance, date_text))
 
-## Figures are a list (one line each, capitals, clipped); a refusal reason is
+## Figures are a list (one line each, clipped); a refusal reason is
 ## prose (wrapping, its own case).
 func _set_programme_status(text: String, is_list: bool) -> void:
 	var label: Label = %RegionBrief.find_child("ProgrammeStatus")
@@ -1282,20 +1360,19 @@ func _set_programme_status(text: String, is_list: bool) -> void:
 		label.text = text
 	# Only on a change, and deferred: each of these re-lays the brief out from
 	# inside the layout pass that refreshes this label, which hung the frame.
-	if label.uppercase != is_list:
+	if (label.autowrap_mode == TextServer.AUTOWRAP_OFF) != is_list:
 		label.set_deferred("autowrap_mode", TextServer.AUTOWRAP_OFF if is_list else TextServer.AUTOWRAP_WORD_SMART)
 		label.set_deferred("clip_text", is_list)
 		label.set_deferred("text_overrun_behavior", TextServer.OVERRUN_TRIM_ELLIPSIS if is_list else TextServer.OVERRUN_NO_TRIMMING)
-		label.set_deferred("uppercase", is_list)
 
 
-## The parties the programme in view helps, under its status, in a
+## The parties the programme in view helps (Awaiting 9a), under its status, in a
 ## box three lines tall that clips anything longer, so the brief never changes
 ## size; the whole sentence is its hover.
 func _set_parties_line(sentence: String) -> void:
 	var box: Control = %RegionBrief.find_child("PartiesBox")
 	box.find_child("ProgrammeParties").text = sentence
-	box.tooltip_text = "" if sentence.is_empty() else sentence + "\nHow far each moves is on the programme's hover."
+	box.tooltip_text = "" if sentence.is_empty() else sentence + "\nThe programme's hover shows how far each one moves."
 	_fit_parties_box()
 
 
@@ -1311,9 +1388,20 @@ func _parties_sentence(program_id: String, region: Dictionary) -> String:
 	return ProgrammeParties.sentence(ProgrammeParties.of(program_id, region, snapshot.get("factions", [])))
 
 
+## What a pressure figure means, on the same bands as its colour.
+static func pressure_word(pressure: float) -> String:
+	return "critical" if pressure >= 0.6 else ("tense" if pressure >= 0.3 else "calm")
+
+
+## The figures' one line while a programme runs at 720: the name and the monthly
+## cost need the other two, so the pressure word and reach wait for the dossier.
+static func compact_running_status(region: Dictionary) -> String:
+	return "Pressure %.0f%% · Jobless %.1f%%" % [float(region.get("pressure", 0.0)) * 100.0, float(region.get("unemployment", 0.0)) * 100.0]
+
+
 func _compact_region_status(region: Dictionary) -> String:
-	return "Pressure %.0f%% · Jobless %.1f%% · Reach %.0f%%" % [
-		float(region.get("pressure", 0.0)) * 100.0,
+	return "Pressure %.0f%%, %s\nJobless %.1f%% · Reach %.0f%%" % [
+		float(region.get("pressure", 0.0)) * 100.0, pressure_word(float(region.get("pressure", 0.0))),
 		float(region.get("unemployment", 0.0)) * 100.0,
 		float(region.get("state_reach", 0.0)) * 100.0,
 	]
@@ -1341,7 +1429,7 @@ func _may_leave_desk() -> bool:
 	if not (_budget_open and _budget.has_draft()):
 		return true
 	var prompt := ConfirmPrompt.ask(self, "Discard the spending level draft?",
-		"You have moved the spending level without tabling it. Leaving the desk throws that away.",
+		"You've moved the spending level but haven't tabled it, and leaving the desk throws the change away.",
 		[["discard", "Discard draft"], ["stay", "Keep editing"]])
 	var choice: String = await prompt.chosen
 	return choice == "discard"
@@ -1374,9 +1462,10 @@ func _go_to_desk(desk: String) -> void:
 			_open_cabinet()
 
 
-## A commitment's lever (TrailObstacles): the desk that can move the obstacle,
-## opened on its target. "region" is no desk: it opens that region's dossier on
-## the map; "cabinet" selects the portfolio.
+## A commitment's lever (TrailObstacles) or a Find result: the desk opened on
+## its target. "region" is no desk: it opens that region's dossier on the map
+## (S2-5); "cabinet" selects the portfolio, "legislation" the law and
+## "diplomacy" the country.
 func _on_trail_lever(desk: String, target: String) -> void:
 	if desk == "region":
 		if target == "" or not await _may_leave_desk():
@@ -1387,11 +1476,19 @@ func _on_trail_lever(desk: String, target: String) -> void:
 		%ArdeniaMap.select_region(target)
 		_open_region_panel()
 		return
-	if _open_desk_name() == desk:
+	if _open_desk_name() != desk:
+		await _go_to_desk(desk)
+	if target == "" or _open_desk_name() != desk:
 		return
-	await _go_to_desk(desk)
-	if desk == "cabinet" and target != "" and _open_desk_name() == "cabinet":
-		_cabinet.select(target)
+	match desk:
+		"cabinet":
+			_cabinet.select(target)
+		"diplomacy":
+			_selected_country_id = target
+			_refresh_diplomacy()
+		"legislation":
+			if _legislation_open:  # out of office this desk is the opposition's
+				_legislation.show_law(target)
 
 
 func _request_close_desk() -> void:
@@ -1482,7 +1579,7 @@ func _open_cabinet() -> void:
 	_sfx_cue("navigation")
 	_close_all_desks()
 	_cabinet_open = true
-	_cabinet.refresh(snapshot.get("cabinet", {}), snapshot.get("factions", []), _is_compact(), _ministry_loads())
+	_refresh_cabinet()
 	_resize_layout()
 
 
@@ -1490,15 +1587,56 @@ func _issue_shortlist(portfolio: String) -> void:
 	_cabinet_result(_game.issue_cabinet_shortlist(portfolio))
 
 
-func _appoint_minister(portfolio: String, candidate_id: String) -> void:
-	_cabinet_result(_game.appoint_minister(portfolio, candidate_id))
+func _appoint_minister(portfolio: String, candidate_id: String, favour_wing_id: String) -> void:
+	_cabinet_result(_game.appoint_minister(portfolio, candidate_id, favour_wing_id))
+
+
+var _task_window: MinisterTaskBox
+
+
+## A minister's standing task: the engine answers, the desk shows its word beside the task.
+func _set_minister_task(portfolio: String, task_id: String, target: String) -> void:
+	var result: Dictionary = _game.set_minister_task(portfolio, task_id, target)
+	_flush_snapshot()
+	if result.has("snapshot"):
+		apply_snapshot(result["snapshot"])
+	_refresh_cabinet()
+	_sfx_result(result)
+	var word := String(result.get("message", "")) if result.get("ok", false) else String(result.get("error", ""))
+	word = word if word != "" else "The task is ended."
+	_cabinet.set_task_status(word)
+	if _task_window != null and is_instance_valid(_task_window) and _task_window.is_inside_tree():
+		_task_window.show_post(_cabinet.post(portfolio))
+		_task_window.set_status(word)
+
+
+## Where the desk has no room for the task under the file, the same box in a window.
+func _open_minister_task(portfolio: String) -> void:
+	if Overlay.any_open(get_tree()):
+		return
+	_sfx_cue("navigation")
+	_task_window = MinisterTaskBox.open_window(self, _cabinet.post(portfolio), _cabinet.task_targets())
+	_task_window.task_requested.connect(_set_minister_task)
+
+
+## What a minister's task can be aimed at, by the engine's kinds.
+func _task_targets() -> Dictionary:
+	return {
+		"region": (snapshot.get("regions", []) as Array).map(func(r: Dictionary) -> Array: return [String(r.get("id", "")), String(r.get("name", ""))]),
+		"ministry": (snapshot.get("cabinet", {}).get("portfolios", []) as Array).map(func(p: Dictionary) -> Array: return [String(p.get("portfolio", "")), PortfolioName.of(p.get("portfolio", ""))]),
+		"country": (snapshot.get("diplomacy", []) as Array).map(func(c: Dictionary) -> Array: return [String(c.get("id", "")), String(c.get("name", ""))])}
+
+
+func _refresh_cabinet() -> void:
+	_cabinet.set_task_targets(_task_targets())
+	_cabinet.refresh(snapshot.get("cabinet", {}), snapshot.get("factions", []), _is_compact(), _ministry_loads(), snapshot.get("domestic", {}).get("counterparts", []))
 
 
 func _cabinet_result(result: Dictionary) -> void:
 	_flush_snapshot()
 	if result.has("snapshot"):
 		apply_snapshot(result["snapshot"])
-	_cabinet.refresh(snapshot.get("cabinet", {}), snapshot.get("factions", []), _is_compact(), _ministry_loads())
+	_refresh_cabinet()
 	_sfx_result(result)
 	if not result.get("ok", false):
 		_cabinet.set_status(String(result.get("error", "")))
@@ -1690,7 +1828,7 @@ func _refresh_region_panel() -> void:
 	var reach := float(region.get("state_reach", 0.0))
 	var development := float(region.get("development", 0.0))
 	panel.find_child("Standing").text = _region_standing(region)
-	panel.find_child("Caption").text = _region_caption(region)
+	panel.find_child("Caption").text = RegionCity.caption(region)
 
 	var body := panel.find_child("RegionBody")
 	for child in body.get_children():
@@ -1700,7 +1838,7 @@ func _refresh_region_panel() -> void:
 	var rows := [
 		["Development", "%.0f%%" % (development * 100.0), development, UiPalette.good_scale(development)],
 		["State reach", "%.0f%%" % (reach * 100.0), reach, UiPalette.good_scale(reach)],
-		["Political pressure", "%.0f%%" % (pressure * 100.0), pressure, UiPalette.risk_scale(pressure, 0.3, 0.6)],
+		["Pressure (%s)" % pressure_word(pressure), "%.0f%%" % (pressure * 100.0), pressure, UiPalette.risk_scale(pressure, 0.3, 0.6)],
 		["Unemployment", "%.1f%%" % (unemployment * 100.0), unemployment, UiPalette.risk_scale(unemployment, 0.1, 0.2)],
 	]
 	for row in rows:
@@ -1764,33 +1902,6 @@ func _region_standing(region: Dictionary) -> String:
 	return "Getting by."
 
 
-## The caption explains what changed the picture, so the art is read as
-## information rather than decoration.
-func _region_caption(region: Dictionary) -> String:
-	var parts: Array[String] = []
-	var development := float(region.get("development", 0.0))
-	if development > 0.7:
-		parts.append("new building and a paved street")
-	elif development < 0.35:
-		parts.append("little has been built here")
-	var unemployment := float(region.get("unemployment", 0.0))
-	if unemployment > 0.18:
-		parts.append("shuttered windows where the work went")
-	elif unemployment < 0.08:
-		parts.append("the works are running")
-	var pressure := float(region.get("pressure", 0.0))
-	if pressure > 0.6:
-		parts.append("barricades on the road")
-	elif pressure > 0.4:
-		parts.append("an uneasy quiet")
-	if float(region.get("state_reach", 0.0)) < 0.4:
-		parts.append("the state is barely present")
-	if parts.is_empty():
-		return "An ordinary month."
-	var text := "; ".join(parts)
-	return text.substr(0, 1).to_upper() + text.substr(1) + "."
-
-
 func _on_country_selected(index: int) -> void:
 	var choice: OptionButton = %DiplomacyPanel.find_child("CountryChoice")
 	_selected_country_id = str(choice.get_item_metadata(index))
@@ -1822,7 +1933,7 @@ func _refresh_diplomacy() -> void:
 	var selected: Dictionary = {}
 	var target: Dictionary = {}
 	for row in snapshot.get("initiatives", {}).get("targets", []):
-		choice.add_icon_item(FlagView.texture(str(row.get("id", ""))), str(row.get("name", "")).to_upper())
+		choice.add_icon_item(FlagView.texture(str(row.get("id", ""))), str(row.get("name", "")))
 		choice.set_item_metadata(choice.item_count - 1, str(row.get("id", "")))
 		if str(row.get("id", "")) == _selected_country_id:
 			target = row
@@ -1871,6 +1982,8 @@ func _start_initiative(kind: String, country_id: String, terms: String) -> void:
 	var result: Dictionary = _game.start_initiative(kind, country_id, terms)
 	_flush_snapshot()
 	_sfx_result(result)
+	# The desk's status line is off screen when the world map's brief asked.
+	_notice.say(String(result.get("message", result.get("error", ""))), not result.get("ok", false))
 	if not result.get("ok", false):
 		_set_diplomacy_status("REFUSED / %s" % result.get("error", "Unknown error"))
 		return
@@ -2013,10 +2126,10 @@ func _say_public_line(move_id: String, line: String) -> void:
 
 func _show_situation_face(panel: Control, row: Dictionary) -> void:
 	var face: DossierPortrait = panel.find_child("SituationFace", true, false)
-	var person: Dictionary = row.get("portrait", {})
+	var person := SituationLook.person(row, snapshot)
 	face.visible = not person.is_empty()
 	if face.visible:
-		face.set_person(String(person["seed"]), MapModes.SPHERE_COLOURS.get(String(person["sphere"]), UiPalette.TEXT_DIM), "", String(person["gender"]))
+		face.set_person(String(person["seed"]), SituationLook.backdrop(person, snapshot.get("factions", [])), "", String(person["gender"]))
 
 
 func _refresh_situation() -> void:
@@ -2035,12 +2148,14 @@ func _refresh_situation() -> void:
 	panel.find_child("SituationTitle").text = str(row.get("title", "Situation"))
 	panel.find_child("SituationDescription").text = str(row.get("description", ""))
 	var deadline := _deadline_words(row)
-	var meta := "%s / %s" % [str(row.get("category", "")).to_upper(), deadline]
-	if str(row.get("target_country", "")) != "":
-		meta += " / concerns %s" % row["target_country"]
+	var meta := "%s · %s" % [str(row.get("category", "")), deadline]
+	var country := str(row.get("target_country", ""))
 	if str(row.get("leader_name", "")) != "":
-		meta += " / from %s" % row["leader_name"]
+		meta += " · from %s%s" % [row["leader_name"], ", " + country if country != "" else ""]
+	elif country != "":
+		meta += " · concerns %s" % country
 	panel.find_child("SituationMeta").text = meta
+	panel.find_child("SituationMeta").add_theme_color_override("font_color", UiPalette.BAD if int(row.get("days_left", 99)) <= 3 else UiPalette.TEXT_DIM)
 	var compact := _is_compact()
 	(panel.find_child("SituationFace", true, false) as Control).custom_minimum_size = SITUATION_FACE_COMPACT if compact else SITUATION_FACE
 	var lapse: EffectText = panel.find_child("SituationDefault", true, false)
@@ -2049,9 +2164,13 @@ func _refresh_situation() -> void:
 	for option in row.get("options", []):
 		if option.get("is_default", false):
 			var told := situation_lapse_parts(option, compact)
-			lapse.show_effects("If you do nothing: " + String(told["head"]), told["parts"])
-			lapse.tooltip_text = "If you do nothing: %s" % situation_lapse(option, false)
-	options_box.add_theme_constant_override("separation", 4 if compact else 10)
+			lapse.show_effects(String(told["head"]), told["parts"])
+			lapse.tooltip_text = situation_lapse(option, false)
+	var title := panel.find_child("SituationTitle") as Label
+	title.remove_theme_font_size_override("font_size")
+	if compact:
+		title.add_theme_font_size_override("font_size", SITUATION_TITLE_COMPACT)
+	options_box.add_theme_constant_override("separation", 6 if compact else 12)
 	(panel.find_child("SituationBody") as Control).add_theme_constant_override("separation", 4 if compact else 10)
 	for option in row.get("options", []):
 		options_box.add_child(_situation_option_card(option, compact))
@@ -2076,7 +2195,7 @@ func _situation_option_card(option: Dictionary, compact: bool) -> Control:
 	button.text = label
 	button.disabled = not option.get("eligible", false)
 	EffectTooltip.attach(button, str(option.get("label", option.get("title", ""))),
-		str(option.get("disabled_reason", option.get("description", ""))), option.get("effects_preview", []))
+		str(option.get("disabled_reason", option.get("description", ""))), rows_with_record_rule(option))
 	button.pressed.connect(_choose_situation_option.bind(str(option.get("id", ""))))
 	card.add_child(button)
 	# Item 2: the gist's effects each in their colour, cut with an ellipsis on one line.
@@ -2095,29 +2214,49 @@ func _situation_option_card(option: Dictionary, compact: bool) -> Control:
 		full.append(str(option["disabled_reason"]))
 	line.tooltip_text = "\n".join(full)
 	card.add_child(line)
-	return card
+	var plate := PanelContainer.new()
+	plate.name = "OptionPlate"
+	var edge := StyleBoxFlat.new()
+	edge.bg_color = UiPalette.WINDOW
+	edge.border_color = UiPalette.EDGE
+	edge.set_border_width_all(1)
+	edge.set_content_margin_all(4.0 if compact else 10.0)
+	edge.content_margin_left = 10.0
+	plate.add_theme_stylebox_override("panel", edge)
+	plate.add_child(card)
+	return plate
+
+
+## An answer's or programme's effect rows, then how Records will judge it when it
+## opens a record (the engine says which do).
+static func rows_with_record_rule(option: Dictionary) -> Array:
+	return (option.get("effects_preview", []) as Array) + ([option["record_rule"]] if option.has("record_rule") else [])
 
 
 ## The option's main trade-off in a line: its effects when it has any (the
 ## first two), else its description. `named` puts the option's name first.
 ## The lapse block's text: the default's name on its
 ## own line, then every effect; with none, its description. At 720 the
-## schemer's hint takes its short form.
+## schemer's hint takes the short form.
 static func situation_lapse(option: Dictionary, compact: bool) -> String:
 	var preview: Array = option.get("preview", [])
 	if preview.is_empty() or str(option.get("disabled_reason", "")) != "":
-		return "%s.\n%s" % [str(option.get("label", "")), situation_trade_off(option, false)]
+		return _lapse_head(option) + situation_trade_off(option, false)
 	var effects := PackedStringArray()
 	for effect in preview:
 		effects.append(_short_hint(str(effect)) if compact else str(effect))
-	return "%s.\n%s" % [str(option.get("label", "")), " · ".join(effects)]
+	return _lapse_head(option) + " · ".join(effects)
+
+
+static func _lapse_head(option: Dictionary) -> String:
+	return "If you do nothing, your answer is \"%s\".\n" % str(option.get("label", ""))
 
 
 ## The lapse block as {head, parts}: the default's name on its own line, then
 ## every effect with the engine's tone (effects_preview, one row per preview
 ## line); with none, its description in the block's own colour.
 static func situation_lapse_parts(option: Dictionary, compact: bool) -> Dictionary:
-	var head := "%s.\n" % str(option.get("label", ""))
+	var head := _lapse_head(option)
 	var preview: Array = option.get("preview", [])
 	if preview.is_empty() or str(option.get("disabled_reason", "")) != "":
 		return {"head": head, "parts": [{"text": situation_trade_off(option, false), "tone": 0}]}
@@ -2200,7 +2339,7 @@ func _close_opposition() -> void:
 
 
 func _refresh_opposition() -> void:
-	%OppositionPanel.show_model(snapshot.get("opposition", {}))
+	%OppositionPanel.show_model(snapshot.get("opposition", {}), snapshot.get("factions", []), snapshot.get("digest", []))
 	_opposition_confidence.show_model(snapshot.get("confidence", {}), _in_government())
 
 
@@ -2214,6 +2353,9 @@ func _on_opposition_request(action: String, argument: String) -> void:
 		"drop": result = _game.drop_pledge(argument)
 		"campaign": result = _game.campaign_on_pledge(argument)
 		"shadow": result = _game.appoint_shadow_minister(argument)
+		"court": result = _game.court_bloc(argument)
+		"call_confidence": result = _game.call_in_courted(argument, "confidence")
+		"call_bill": result = _game.call_in_courted(argument, "bill")
 		_: return
 	_flush_snapshot()
 	_sfx_result(result)
@@ -2295,7 +2437,7 @@ func _refresh_currencies(player: Dictionary) -> void:
 	for law in pc.get("unsettled_laws", []):
 		unsettled.append("%s (settles in %d months)" % [String(law.get("name", "")),
 			maxi(0, int(law.get("settles_turn", 0)) - int(snapshot.get("date", {}).get("turn", 0)))])
-	var pc_text := "Political capital: what you spend on bills, the budget, lobbying and the chamber."
+	var pc_text := "Political capital is what you spend on bills, the budget, lobbying and the chamber."
 	if not unsettled.is_empty():
 		pc_text += "\nStill costing upkeep: %s." % ", ".join(unsettled)
 	_pc_readout.show_model(pc, pc_text)
@@ -2377,6 +2519,9 @@ func _refresh_region() -> void:
 	var choice: OptionButton = %RegionBrief.find_child("ProgramChoice")
 	var keep_program := _selected_program_id
 	choice.clear()
+	# The hover keeps its rows only on a dropdown that is on; a running programme
+	# may have left this one off. _update_program_controls sets it below.
+	choice.disabled = false
 	_selected_program_id = ""
 	_selected_program_option = {}
 	%RegionBrief.find_child("RegionName").text = selected_region_id.capitalize()
@@ -2393,7 +2538,7 @@ func _refresh_region() -> void:
 			continue
 		%RegionBrief.find_child("RegionName").text = str(region.get("name", selected_region_id.capitalize()))
 		%RegionBrief.find_child("RegionId").text = str(region.get("control_label", ""))
-		%RegionBrief.find_child("PressureValue").text = "%.0f%%" % (float(region["pressure"]) * 100.0) if region.has("pressure") else "—"
+		%RegionBrief.find_child("PressureValue").text = "%.0f%%, %s" % [float(region["pressure"]) * 100.0, pressure_word(float(region["pressure"]))] if region.has("pressure") else "—"
 		for term_label in ["RegionMetrics", "ProgrammeStatus"]:
 			%RegionBrief.find_child(term_label).tooltip_text = REGION_TERMS
 			%RegionBrief.find_child(term_label).mouse_filter = Control.MOUSE_FILTER_PASS
@@ -2403,9 +2548,9 @@ func _refresh_region() -> void:
 			break
 		var active: Variant = region.get("active_program")
 		if active is Dictionary:
-			var active_text := "%s\nMonth %d of %d, costing %.0f M a month." % [active.get("name", "Active programme"), int(active.get("months_active", 0)) + 1, active.get("duration", 0), active.get("monthly_cost", 0.0)]
+			var active_text := "%s\nMonth %d of %d, %.0f M a month." % [active.get("name", "Active programme"), int(active.get("months_active", 0)) + 1, active.get("duration", 0), active.get("monthly_cost", 0.0)]
 			if _is_compact():
-				active_text = "%s\n%s" % [_compact_region_status(region), active_text]
+				active_text = "%s\n%s" % [compact_running_status(region), active_text]  # three lines is the room
 			_set_programme_status(active_text, true)
 			_set_parties_line(_parties_sentence(String(active.get("program_id", "")), region))
 			break
@@ -2482,11 +2627,13 @@ func _on_program_selected(index: int) -> void:
 			if option.get("id") == program_id:
 				_selected_program_id = program_id
 				_selected_program_option = option
-				EffectTooltip.attach(choice, str(option.get("name", "")), str(option.get("body", "")), option.get("effects_preview", []))
+				choice.text = str(option.get("short_name", option.get("name", "Programme")))  # the button says the price, whole
+				EffectTooltip.attach(choice, str(option.get("name", "")), str(option.get("body", "")), rows_with_record_rule(option))
 				var reason := str(option.get("disabled_reason", ""))
-				var option_text := reason if not reason.is_empty() else "Run by the %s ministry for %d months, costing %.0f M a month." % [PortfolioName.of(option.get("portfolio", "")), option.get("duration", 0), option.get("monthly_cost", 0.0)]
+				var option_text := reason if not reason.is_empty() else "Run by the %s ministry\nfor %d months, %.0f M a month." % [PortfolioName.of(option.get("portfolio", "")), option.get("duration", 0), option.get("monthly_cost", 0.0)]
 				if _is_compact():
-					option_text = "%s\n%s" % [_compact_region_status(region), option_text]
+					# The ministry is on the button here; its line is the one there is no room for.
+					option_text = "%s\n%s" % [_compact_region_status(region), option_text if not reason.is_empty() else option_text.get_slice("\n", 1).replace("for ", "Runs ")]
 				_set_programme_status(option_text, reason.is_empty())
 				_set_parties_line(_parties_sentence(program_id, region) if reason.is_empty() or not _is_compact() else "")  # at 720 a refusal's reason takes the line's place (_fit_parties_box)
 				break
@@ -2499,7 +2646,8 @@ func _update_program_controls(ready: bool) -> void:
 	var eligible: bool = ready and not _selected_program_option.is_empty() and bool(_selected_program_option.get("eligible", false))
 	choice.disabled = not ready or choice.item_count == 0
 	action.disabled = not eligible
-	action.text = CostLabel.with("Launch", _selected_program_option) if eligible else "Launch programme"
+	# "work", not "workload": the longer word made the whole brief wider than its column.
+	action.text = CostLabel.with("Launch", _selected_program_option).replace(" workload ", " work ") if eligible else "Launch programme"
 	action.tooltip_text = str(_selected_program_option.get("disabled_reason", ""))
 	if _security_kind != "":
 		action.disabled = not ready or not bool(_security_row.get("enabled", false))
@@ -2508,6 +2656,13 @@ func _update_program_controls(ready: bool) -> void:
 
 func _formation_pending() -> bool:
 	return not (snapshot.get("domestic", {}).get("formation", {}) as Dictionary).is_empty()
+
+
+## A government to form goes to the morning-after table first; the desk's list
+## opens once the table is dismissed.
+func _formation_desk_due() -> bool:
+	var table: Variant = _stage.features.get("coalition_table")
+	return _formation_pending() and not (table != null and table.holds_formation())
 
 
 func _open_politics() -> void:
@@ -2527,15 +2682,23 @@ func _open_politics() -> void:
 		_politics_desk = null
 		_notice_campaign_ending.call_deferred())
 	add_child(_politics_overlay)
-	_politics_desk.apply_snapshot(snapshot.get("domestic", {}), snapshot.get("factions", []))
+	_refresh_politics_desk()
+
+
+func _refresh_politics_desk() -> void:
+	_politics_desk.apply_snapshot(snapshot.get("domestic", {}), snapshot.get("factions", []), snapshot.get("legislation", {}).get("pending") is Dictionary)
 
 
 func _on_politics_action(kind: String, args: Dictionary) -> void:
 	var result: Dictionary = _game.domestic_action(kind, args)
-	_flush_snapshot()
+	_flush_day(result)
 	_notice.say(String(result.get("message", result.get("error", ""))), not result.get("ok", false))
+	# A vote due on election day is held once a government is formed.
+	var vote: Dictionary = result.get("vote", {})
+	if vote.get("ok", false):
+		_legislation.announce_vote(vote, _message("vote") != "quiet")
 	if is_instance_valid(_politics_desk):
-		_politics_desk.apply_snapshot(snapshot.get("domestic", {}), snapshot.get("factions", []))
+		_refresh_politics_desk()
 
 
 func _open_reforms() -> void:
@@ -2560,11 +2723,45 @@ func _open_codex() -> void:
 	Codex.open(self, _codex_sections())
 
 
+## Find: a row opens what it names. The overlay has closed by the time this runs,
+## so the desks and the codex open as they would from their own buttons.
+func _open_find() -> void:
+	if snapshot.is_empty() or _fatal or Overlay.any_open(get_tree()):
+		return
+	_sfx_cue("navigation")
+	var sections := _codex_sections()
+	FindOverlay.open(self, FindIndex.build(snapshot, sections)).picked.connect(_on_find_picked.bind(sections))
+
+
+func _on_find_picked(route: Dictionary, sections: Array) -> void:
+	if route.has("codex"):
+		var at: Array = route["codex"]
+		var codex := Codex.open(self, sections)
+		codex.show_section(int(at[0]))
+		codex.show_entry(int(at[0]), int(at[1]))
+	elif String(route.get("desk", "")) == "politics":
+		_open_politics()
+	elif route.has("region_id"):
+		# The dossier, so it shows with a desk open or the world map up.
+		_on_trail_lever("region", String(route["region_id"]))
+	elif route.has("target"):
+		_on_trail_lever(String(route["desk"]), String(route["target"]))
+	else:
+		_follow_route(route)
+
+
 func _codex_sections() -> Array:
 	var names := {}
 	for faction in snapshot.get("factions", []):
 		names[String(faction.get("id", ""))] = String(faction.get("name", ""))
 	return CodexModel.sections(ContentRepository.load_all().get("lore", {}), names)
+
+
+## Deferred, so a moment queued behind the last one takes the screen first.
+func _show_waiting_paper() -> void:
+	if _paper_waits and not Overlay.any_open(get_tree()):
+		_paper_waits = false
+		_open_front_page()
 
 
 func _open_front_page() -> void:
@@ -2669,9 +2866,10 @@ func _place_nav(compact: bool) -> void:
 		return
 	var paper_home: Node = _front_page_row if _front_page_row != null else _front_page_button.get_parent()
 	_front_page_row = paper_home
-	_front_page_button.get_parent().remove_child(_front_page_button)
-	(_nav_row if compact else paper_home).add_child(_front_page_button)
-	_front_page_button.custom_minimum_size.y = 28
+	# Find and the Codex go with it: they are for every desk, not the Record's own.
+	for button: Control in [_front_page_button, find_child("FindButton", true, false), find_child("CodexButton", true, false)]:
+		button.get_parent().remove_child(button)
+		(_nav_row if compact else paper_home).add_child(button)
 
 
 func _build_world_scope() -> void:
@@ -2691,7 +2889,7 @@ func _build_world_scope() -> void:
 		%ArdeniaMap.select_region(id))
 	_scope_toggle.name = "ScopeToggle"
 	_scope_toggle.add_theme_constant_override("separation", 0)
-	# Two different "World"s confused, so
+	# Review (2026-11-13, item a): two different "World"s confused, so
 	# the header says "World affairs" (the desk) and this says "World map".
 	for scope in ["world", "ardenia"]:
 		var button := CellButton.new()
@@ -2725,6 +2923,8 @@ func _build_world_scope() -> void:
 	_country_brief.open_in_diplomacy.connect(func(id: String) -> void:
 		_selected_country_id = id
 		_go_to_desk("diplomacy"))
+	_country_brief.start_requested.connect(_start_initiative)
+	_country_brief.public_line_chosen.connect(_say_public_line)
 	_country_brief.size_flags_horizontal = %RegionBrief.size_flags_horizontal
 	_country_brief.custom_minimum_size = %RegionBrief.custom_minimum_size
 	%RegionBrief.add_sibling(_country_brief)
@@ -2751,13 +2951,21 @@ func _set_scope(scope: String) -> void:
 	_mark_scope()
 	_map_title()
 	_resize_layout()
+	# Days may have passed while the brief was off screen.
+	if world and _world_country != "":
+		_show_country(_world_country)
 
 
 func _show_country(id: String) -> void:
 	_world_country = id
+	var listed := false
 	for row in snapshot.get("diplomacy", []):
 		if String(row.get("id", "")) == id:
 			_country_brief.show_country(row, snapshot.get("escalation", {}))
+			listed = true
+	# No row (Ardenia itself): the last country's actions must not stay live.
+	_country_brief.show_actions(snapshot.get("initiatives", {}) if listed else {},
+		snapshot.get("world_moves", []) if listed else [])
 	_country_brief.visible = not _desk_open() and _scope == "world"
 	%RegionBrief.visible = not _desk_open() and _scope == "ardenia" and _region_focus
 	_tier_column.visible = not _desk_open() and _scope == "ardenia" and not _region_focus
@@ -2773,8 +2981,8 @@ func _mark_scope() -> void:
 		(button as Control).queue_redraw()
 
 
-## The header names nothing: the lit mode button and the map's colours say it.
-## Title stays as the row's empty spacer.
+## The header names nothing: the lit mode button and the map's colours say it
+##. Title stays as the row's empty spacer.
 func _map_title() -> void:
 	find_child("MapHeader").find_child("Title").text = ""
 
@@ -2782,7 +2990,7 @@ func _map_title() -> void:
 func _set_map_mode(mode: String) -> void:
 	%ArdeniaMap.set_map_mode(mode)
 	_map_title()
-	# The map explains itself; the legend line is left out.
+	# The map explains itself; it carries no legend line.
 	find_child("MapLegend").visible = false
 
 
@@ -2824,7 +3032,7 @@ func _campaign_config() -> Dictionary:
 		"interactive_elections": true,
 		"seed": seed,
 	}
-	# The game's leader when the player kept no name.
+	# Read by L8; the game's leader when the player kept no name.
 	if GameFlow.pending_player_name != "":
 		config["player_name"] = GameFlow.pending_player_name
 	return config
@@ -2879,7 +3087,8 @@ func _load_from(slot: String) -> bool:
 	return false
 
 
-func _autosave() -> void:
+## `quiet` keeps a success off the notice, which has something better to say.
+func _autosave(quiet := false) -> void:
 	if autosave_slot == "":
 		return
 	var settings := get_node_or_null("/root/Settings")
@@ -2894,7 +3103,8 @@ func _autosave() -> void:
 		_game.save(SaveStore.YEARLY_AUTOSAVE_SLOT)
 	if result.get("ok", false):
 		_saved_hash = snapshot.hash()
-		_notice.say("Autosaved")
+		if not quiet:
+			_notice.say("Autosaved", false, "", false)  # Every month: the line stays the headlines'.
 	else:
 		_notice.say("Autosave failed: %s" % result.get("error", "unknown error"), true, "NOT SAVED")
 
@@ -2929,6 +3139,8 @@ func _do_load() -> bool:
 			_do_new_campaign()
 			_notice.say("Your save could not be loaded (%s), so a new campaign has begun" % reason, true)
 			return false
+		# Nothing changed, but the reset dropped what was queued: look again.
+		apply_snapshot(_game.snapshot())
 		_notice.say("Load failed: %s" % reason, true, "LOAD FAILED")
 		_sfx_result(result)
 		_refresh_controls()
@@ -2961,8 +3173,8 @@ func _flush_snapshot() -> void:
 		return
 	apply_snapshot(_pending_snapshot)
 	if is_instance_valid(_politics_desk):
-		_politics_desk.apply_snapshot(snapshot.get("domestic", {}), snapshot.get("factions", []))
-	elif not (snapshot.get("domestic", {}).get("formation", {}) as Dictionary).is_empty() and not Overlay.any_open(get_tree()):
+		_refresh_politics_desk()
+	elif _formation_desk_due() and not Overlay.any_open(get_tree()):
 		_open_politics.call_deferred()
 	_pending_snapshot = {}
 	_refresh_controls()
@@ -2970,7 +3182,8 @@ func _flush_snapshot() -> void:
 
 func _clock_held() -> bool:
 	return _situation_open or (_budget_open and _budget.has_draft()) \
-		or Overlay.any_open(get_tree()) or _guide.holds_clock()
+		or Overlay.any_open(get_tree()) or _guide.holds_clock() or _formation_pending() \
+		or bool(snapshot.get("stage", {}).get("division", {}).get("due", false))  # a vote waits for the Division
 
 
 ## What holds a running clock, in a word for the date line.
@@ -2982,10 +3195,12 @@ func _held_text() -> String:
 
 func _reset_desks() -> void:
 	# A start or a load: whatever the save already holds is not news.
+	_stage.reset()
 	_elections_seen = -1
 	_laws_baselined = false
 	_term_seen = -1
 	_month_seen = -1
+	_paper_waits = false
 	_epilogue_shown = false
 	_close_all_desks()
 	_selected_event_id = ""
@@ -3187,12 +3402,15 @@ func _quick_save_slot(slots: Array[String] = []) -> String:
 ## always offered a save first.
 func _leave(target: String) -> void:
 	if _leaving:
+		# Quitting is still meant while the screen fades to the menu.
+		if target == "quit" and Motion.leaving(get_tree()):
+			get_tree().quit()
 		return
 	_leaving = true
 	if _has_unsaved_progress():
 		var verb := "exit" if target == "menu" else "quit"
 		var prompt := ConfirmPrompt.ask(self, "Unsaved progress",
-			"Progress since your last save will be lost.",
+			"You'll lose any progress since your last save.",
 			[["save", "Save and %s" % verb], ["leave", "Leave without saving"], ["cancel", "Cancel"]])
 		var choice: String = await prompt.chosen
 		if choice == "cancel":
@@ -3211,7 +3429,8 @@ func _leave(target: String) -> void:
 	if target == "quit":
 		get_tree().quit()
 	else:
-		get_tree().change_scene_to_file("res://scenes/menu.tscn")
+		_paused = true  # no day passes while the screen fades out
+		Motion.change_scene(self, "res://scenes/menu.tscn")
 
 
 func _exit_tree() -> void:
@@ -3289,6 +3508,11 @@ func _close_open_desk() -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	# F1 reads the focused control, over a desk or an overlay alike.
+	if event.is_action_pressed("explain"):
+		Explain.toggle(self)
+		get_viewport().set_input_as_handled()
+		return
 	if Overlay.any_open(get_tree()):
 		return
 	if _speed_key(event):
@@ -3309,6 +3533,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("codex"):
 		_open_codex()
+		get_viewport().set_input_as_handled()
+	# "/" belongs to a focused text field, editing or not; F3 still opens Find there.
+	elif event.is_action_pressed("find") and not (event.unicode > 0 and get_viewport().gui_get_focus_owner() is LineEdit):
+		_open_find()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("front_page"):
 		_open_front_page()

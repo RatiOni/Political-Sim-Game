@@ -22,7 +22,7 @@ const GLYPHS := {
 	"I": [7, 2, 2, 2, 7], "J": [1, 1, 1, 5, 2], "K": [5, 5, 6, 5, 5], "L": [4, 4, 4, 4, 7],
 	"M": [5, 7, 7, 5, 5], "N": [6, 5, 5, 5, 5], "O": [2, 5, 5, 5, 2], "P": [6, 5, 6, 4, 4],
 	"Q": [2, 5, 5, 6, 3], "R": [6, 5, 6, 5, 5], "S": [3, 4, 2, 1, 6], "T": [7, 2, 2, 2, 2],
-	"U": [5, 5, 5, 5, 7], "V": [5, 5, 5, 5, 2], "W": [5, 5, 7, 7, 5], "X": [5, 5, 2, 5, 5],
+	"U": [5, 5, 5, 5, 7], "V": [5, 5, 5, 2, 2], "W": [5, 5, 7, 7, 5], "X": [5, 5, 2, 5, 5],
 	"Y": [5, 5, 2, 2, 2], "Z": [7, 1, 2, 4, 7], "!": [2, 2, 2, 0, 2], " ": [0, 0, 0, 0, 0],
 }
 
@@ -199,6 +199,8 @@ static func washing(s: RegionScene) -> void:
 		var a: Dictionary = s.buildings[i]
 		var b: Dictionary = s.buildings[i + 1]
 		if not int(a["kind"]) in [RegionScene.Build.TOWNHOUSE, RegionScene.Build.COTTAGE, RegionScene.Build.BLOCK]:
+			continue
+		if int(b["kind"]) == RegionScene.Build.LOT or int(b["x"]) - int(a["x"]) - int(a["w"]) > 30:   # a line needs a wall at both ends
 			continue
 		if s.roll(int(a["x"]), 71) > 0.14:
 			continue

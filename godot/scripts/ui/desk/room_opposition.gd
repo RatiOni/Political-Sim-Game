@@ -27,18 +27,25 @@ const ROWS := [1.44, 1.3, 1.18, 1.07, 0.97, 0.88, 0.8, 0.73]
 ## Seat blocks between the aisles: [x0, x1].
 const BLOCKS := [[-560.0, -300.0], [-250.0, -45.0], [45.0, 250.0], [300.0, 560.0]]
 const SEAT := 40.0
-const OAK := Color(0.40, 0.37, 0.33)
+const OAK := Color(0.52, 0.36, 0.22)
+## A party's hall, lit for the cameras: cream plaster over oak, boards on the
+## stage, a blue carpet, and the party's own colour on everything it hung up.
+const PLASTER := Color(0.86, 0.80, 0.66)
+const BOARDS := Color(0.56, 0.40, 0.24)
+const CARPET := Color(0.20, 0.30, 0.44)
+const SHADOW := Color(0.17, 0.12, 0.09)
+const PARTY_DEFAULT := Color(0.80, 0.26, 0.20)
 const FLASH := Color(1.0, 0.98, 0.9)
-const BOARD_CLOTH := Color(0.08, 0.10, 0.17)
 const SLOGAN := "A NEW ARDENIA"
 const SLOGAN_INK := Color(0.14, 0.18, 0.30)
 ## Reporters' jackets, seen from behind.
 const JACKETS := [Color(0.16, 0.20, 0.32), Color(0.30, 0.30, 0.31), Color(0.20, 0.20, 0.21),
 	Color(0.52, 0.50, 0.45), Color(0.24, 0.28, 0.36), Color(0.32, 0.17, 0.14)]
-## Three-by-five capitals for the banner.
+## Capitals five rows high for the banner: three columns wide, five where a
+## letter needs its diagonals (an N or a W on three reads as an H or an M).
 const GLYPHS := {
-	"A": ["010", "101", "111", "101", "101"], "N": ["101", "111", "111", "111", "101"],
-	"E": ["111", "100", "110", "100", "111"], "W": ["101", "101", "111", "111", "101"],
+	"A": ["010", "101", "111", "101", "101"], "N": ["10001", "11001", "10101", "10011", "10001"],
+	"E": ["111", "100", "110", "100", "111"], "W": ["10001", "10001", "10101", "10101", "01010"],
 	"R": ["110", "101", "110", "101", "101"], "D": ["110", "101", "101", "101", "110"],
 	"I": ["111", "010", "010", "010", "111"], " ": [],
 }
@@ -49,15 +56,18 @@ static func data_from(snapshot: Dictionary) -> Dictionary:
 	var model: Dictionary = snapshot.get("opposition", {})
 	var party := str(snapshot.get("player", {}).get("party_id", ""))
 	var support := 0.2
+	var party_hex := ""
 	for f in snapshot.get("factions", []):
 		if f is Dictionary and str(f.get("id", "")) == party:
 			support = float(f.get("support", support))
+			party_hex = str(f.get("color", ""))
 	var shadows: Variant = model.get("shadow_cabinet", [])
 	return {
 		"credibility": float(model.get("credibility", 0.5)),
 		"support": support,
 		"shadow": shadows.size() if shadows is Array else 0,
 		"active": bool(model.get("active", true)),
+		"color": party_hex,
 	}
 
 
@@ -71,11 +81,14 @@ static func interest(d: Dictionary) -> float:
 
 static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 	var fill := interest(d)
-	v.rect(v.left, v.top, v.right - v.left, v.bottom - v.top, DeskView.INK)
+	v.rect(v.left, v.top, v.right - v.left, v.bottom - v.top, SHADOW)
+	# The party's own colour, as the assembly strip shows it.
+	var hex := String(d.get("color", ""))
+	var party: Color = UiPalette.party_colors([hex])[0] if hex.is_valid_html_color() else PARTY_DEFAULT
 	_hall(v, t)
-	_backdrop(v)
+	_backdrop(v, party)
 	_truss(v, t)
-	_stage(v, t, int(d.get("shadow", 0)))
+	_stage(v, t, int(d.get("shadow", 0)), party)
 	_floor(v)
 	_press(v, t, fill)
 
@@ -119,17 +132,18 @@ static func _hash(a: float, b: float) -> float:
 ## pilasters, a cornice, sconces and the exit doors.
 static func _hall(v: DeskView, t: float) -> void:
 	var z := BACK_Z
-	var wall := DeskView.WALL.darkened(0.3)
+	var wall := PLASTER
 	# The ceiling, on a frame tall enough to show it: dark boards under
 	# cross beams, nearer and wider toward us.
-	_flat(v, -HALL, HALL, 330, z, 0.5, DeskView.WALL.darkened(0.5))
+	_flat(v, -HALL, HALL, 330, z, 0.5, PLASTER.darkened(0.28))
 	for zz: float in [1.75, 1.45, 1.2, 1.0, 0.85, 0.72, 0.6]:
 		v.line(_p(-HALL, 330, zz), _p(HALL, 330, zz), DeskView.STONE.darkened(0.35), 2.5)
 	_face(v, -HALL, HALL, FLOOR_Y, 330, z, wall)
+	_face(v, -HALL, HALL, FLOOR_Y, -120, z, OAK)                     # the dado, in oak
 	# Side walls receding toward us.
 	for side: float in [-1.0, 1.0]:
 		var x: float = side * HALL
-		_quad(v, _p(x, FLOOR_Y, z), _p(x, FLOOR_Y, 0.7), _p(x, 330, 0.7), _p(x, 330, z), DeskView.WALL.darkened(0.45))
+		_quad(v, _p(x, FLOOR_Y, z), _p(x, FLOOR_Y, 0.7), _p(x, 330, 0.7), _p(x, 330, z), PLASTER.darkened(0.16))
 		for k in 4:
 			var zz: float = [2.1, 1.75, 1.45, 1.2][k]
 			v.line(_p(x, FLOOR_Y, zz), _p(x, 330, zz), DeskView.STONE.darkened(0.5), 2.0)
@@ -145,12 +159,12 @@ static func _hall(v: DeskView, t: float) -> void:
 		var x := k * 100.0
 		if absf(x) < 450.0:
 			continue
-		_face(v, x - 14, x + 14, FLOOR_Y, 290, z, DeskView.STONE.darkened(0.48))
+		_face(v, x - 14, x + 14, FLOOR_Y, 290, z, OAK.darkened(0.12))
 		v.line(_p(x - 14, FLOOR_Y, z), _p(x - 14, 290, z), DeskView.STONE.darkened(0.2), 1.5)
 	# Exit doors either side of the stage, a small lit plate over one.
 	for x: float in [-640.0, 560.0]:
 		_face(v, x, x + 80, STAGE_Y, -40, z, OAK.darkened(0.6))
-		_face(v, x + 8, x + 72, STAGE_Y, -50, z, DeskView.INK)
+		_face(v, x + 8, x + 72, STAGE_Y, -50, z, SHADOW)
 	var ex := _p(590, -24, z)
 	v.rect(ex.x, ex.y, 6, 2.5, DeskView.ALARM)
 
@@ -158,10 +172,10 @@ static func _hall(v: DeskView, t: float) -> void:
 ## The campaign backdrop: a cream banner lettered with the party's slogan
 ## beside its emblem, over a step-and-repeat board of emblems, with flags on
 ## poles to either side.
-static func _backdrop(v: DeskView) -> void:
+static func _backdrop(v: DeskView, party: Color) -> void:
 	var z := BACK_Z
-	# The board behind the line-up: navy cloth printed with the emblem.
-	_face(v, -400, 400, STAGE_Y, 70, z, BOARD_CLOTH)
+	# The board behind the line-up: cloth in the party's colour, printed with the emblem.
+	_face(v, -400, 400, STAGE_Y, 70, z, party.darkened(0.55))
 	var lo := _p(-400, STAGE_Y, z)
 	var hi := _p(400, 70, z)
 	v.accent(lo.x, hi.y, hi.x - lo.x, lo.y - hi.y)   # the printed cloth
@@ -172,19 +186,20 @@ static func _backdrop(v: DeskView) -> void:
 				continue
 			var p := _p(x, 52.0 - r * 44.0, z)
 			v.rect(p.x - 3, p.y - 3, 6, 6, DeskView.PAPER.darkened(0.25))
-			v.rect(p.x - 1.5, p.y - 1.5, 3, 3, DeskView.ALARM.darkened(0.2))
+			v.rect(p.x - 1.5, p.y - 1.5, 3, 3, party)
 	v.line(_p(-400, 70, z), _p(400, 70, z), DeskView.METAL.darkened(0.1), 1.5)
 	v.line(_p(-400, STAGE_Y, z), _p(-400, 70, z), DeskView.METAL.darkened(0.3), 1.5)
 	v.line(_p(400, STAGE_Y, z), _p(400, 70, z), DeskView.METAL.darkened(0.3), 1.5)
-	# The banner: cream cloth, a red hem, the emblem and the slogan.
-	_face(v, -430, 430, 110, 222, z, DeskView.PAPER.darkened(0.08))
-	_face(v, -430, 430, 110, 119, z, DeskView.ALARM.darkened(0.2))
-	_face(v, -430, 430, 213, 222, z, DeskView.ALARM.darkened(0.2))
-	_emblem(v, _p(-360, 166, z), 22.0)
-	_emblem(v, _p(360, 166, z), 22.0)
-	_lettering(v, _p(0, 170, z), SLOGAN, Vector2(5.2, 6.2), SLOGAN_INK)
+	# The banner: cream cloth hemmed in the party's colour, the emblem and the
+	# slogan, hung clear of the lamps on the truss.
+	_face(v, -430, 430, 84, 184, z, DeskView.PAPER.darkened(0.08))
+	_face(v, -430, 430, 84, 91, z, party)
+	_face(v, -430, 430, 177, 184, z, party)
+	_emblem(v, _p(-376, 134, z), 17.0, party)
+	_emblem(v, _p(376, 134, z), 17.0, party)
+	_lettering(v, _p(0, 140, z), SLOGAN, Vector2(5.2, 6.2), SLOGAN_INK)
 	# A line of small print under the slogan: marks, not words.
-	var sub := _p(-280, 126, z)
+	var sub := _p(-280, 101, z)
 	var k := 0
 	var x := 0.0
 	while x < 266.0:
@@ -193,7 +208,7 @@ static func _backdrop(v: DeskView) -> void:
 		x += w + 3.0
 		k += 1
 	for xx: float in [-425.0, 425.0]:
-		v.line(_p(xx, 222, z), _p(xx, 300, z), DeskView.METAL.darkened(0.2), 1.5)
+		v.line(_p(xx, 184, z), _p(xx, 300, z), DeskView.METAL.darkened(0.2), 1.5)
 	# Flags on poles, hanging in folds.
 	for side: float in [-1.0, 1.0]:
 		var px: float = side * 480.0
@@ -201,36 +216,44 @@ static func _backdrop(v: DeskView) -> void:
 		v.disc(_p(px, 204, z - 0.05), 3.0, DeskView.LAMP.darkened(0.25))
 		for f in 4:
 			var fx := px - side * (6.0 + f * 9.0)
-			var tone := DeskView.ALARM.darkened(0.15) if f % 2 == 0 else DeskView.ALARM.darkened(0.45)
+			var tone := party if f % 2 == 0 else party.darkened(0.3)
 			_face(v, minf(fx, fx - side * 9.0), maxf(fx, fx - side * 9.0), 40.0 + f * 6.0, 190, z - 0.05, tone)
 		_face(v, px - side * 42.0 if side > 0 else px + 6.0, px - 6.0 if side > 0 else px + side * -42.0, 150, 190, z - 0.05, DeskView.PAPER.darkened(0.2))
 
 
 ## The party emblem: a ring around a rising sun over a bar.
-static func _emblem(v: DeskView, c: Vector2, r: float) -> void:
+static func _emblem(v: DeskView, c: Vector2, r: float, party: Color) -> void:
 	v.disc(c, r, SLOGAN_INK)
 	v.disc(c, r * 0.78, DeskView.PAPER.darkened(0.08))
-	v.disc(c + Vector2(0, r * 0.12), r * 0.42, DeskView.ALARM.darkened(0.1))
+	v.disc(c + Vector2(0, r * 0.12), r * 0.42, party)
 	v.rect(c.x - r * 0.6, c.y + r * 0.12, r * 1.2, r * 0.5, DeskView.PAPER.darkened(0.08))
 	v.rect(c.x - r * 0.55, c.y + r * 0.2, r * 1.1, r * 0.16, SLOGAN_INK)
 	for k in 5:
 		var a := PI + PI * (k + 0.5) / 5.0
-		v.line(c + Vector2(cos(a), sin(a)) * r * 0.5 + Vector2(0, r * 0.12), c + Vector2(cos(a), sin(a)) * r * 0.68 + Vector2(0, r * 0.12), DeskView.ALARM.darkened(0.1), 1.5)
+		v.line(c + Vector2(cos(a), sin(a)) * r * 0.5 + Vector2(0, r * 0.12), c + Vector2(cos(a), sin(a)) * r * 0.68 + Vector2(0, r * 0.12), party, 1.5)
 
 
 ## Blocky capitals from `GLYPHS`, centred on `c`; `px` is one glyph pixel.
 static func _lettering(v: DeskView, c: Vector2, text: String, px: Vector2, ink: Color) -> void:
-	var advance := px.x * 4.0
-	var x := c.x - (text.length() * advance - px.x) * 0.5
+	var wide := 0.0
+	for ch in text:
+		wide += (_columns(ch) + 1) * px.x
+	var x := c.x - (wide - px.x) * 0.5
 	var y := c.y - px.y * 2.5
 	for ch in text:
 		var rows: Array = GLYPHS.get(ch, [])
 		for r in rows.size():
 			var bits: String = rows[r]
-			for b in 3:
+			for b in bits.length():
 				if bits[b] == "1":
 					v.rect(x + b * px.x, y + r * px.y, px.x, px.y, ink)
-		x += advance
+		x += (_columns(ch) + 1) * px.x
+
+
+## How many columns a banner letter takes; a space takes two.
+static func _columns(ch: String) -> int:
+	var rows: Array = GLYPHS.get(ch, [])
+	return 2 if rows.is_empty() else (rows[0] as String).length()
 
 
 ## The lighting truss across the front of the stage, its lamps trained
@@ -265,20 +288,20 @@ static func _truss(v: DeskView, t: float) -> void:
 		var prev := _p(lx, low, z)
 		for s in range(1, 7):
 			var f := s / 6.0
-			var nxt := _p(lx + f * 50.0, low - sin(f * PI) * 36.0, z)
-			v.line(prev, nxt, DeskView.INK.lightened(0.15), 1.5)
+			var nxt := _p(lx + f * 50.0, low - sin(f * PI) * 14.0, z)
+			v.line(prev, nxt, SHADOW.lightened(0.15), 1.5)
 			prev = nxt
 
 
-static func _stage(v: DeskView, t: float, shadow: int) -> void:
+static func _stage(v: DeskView, t: float, shadow: int, party: Color) -> void:
 	# The deck, its front face, and the steps down the middle.
-	_flat(v, -HALL, HALL, STAGE_Y, STAGE_Z, BACK_Z, DeskView.WALL.darkened(0.42))
+	_flat(v, -HALL, HALL, STAGE_Y, STAGE_Z, BACK_Z, BOARDS)
 	for x in range(-600, 601, 100):
-		v.line(_p(x, STAGE_Y, STAGE_Z), _p(x, STAGE_Y, BACK_Z), DeskView.WALL.darkened(0.15), 1.5)
+		v.line(_p(x, STAGE_Y, STAGE_Z), _p(x, STAGE_Y, BACK_Z), BOARDS.darkened(0.25), 1.5)
 	# Speaker stacks at either side.
 	for side: float in [-1.0, 1.0]:
 		var sx: float = side * 560.0
-		_face(v, sx - 40, sx + 40, STAGE_Y, -80, 1.95, DeskView.INK.lightened(0.1))
+		_face(v, sx - 40, sx + 40, STAGE_Y, -80, 1.95, SHADOW.lightened(0.1))
 		for r in 3:
 			var c := _p(sx, STAGE_Y + 22 + r * 36.0, 1.95)
 			v.disc(c, 6.0, DeskView.METAL.darkened(0.45))
@@ -305,8 +328,12 @@ static func _stage(v: DeskView, t: float, shadow: int) -> void:
 	_flat(v, -30, 30, -158, pz, pz + 0.06, OAK.lightened(0.1))
 	_face(v, -30, 30, STAGE_Y, -158, pz, OAK.darkened(0.35))
 	_face(v, -26, 26, STAGE_Y + 4, -150, pz, OAK.darkened(0.15))
-	v.disc(_p(0, -164, pz), 9.0 / pz, DeskView.PAPER.darkened(0.1))
-	v.disc(_p(0, -164, pz), 5.0 / pz, DeskView.ALARM.darkened(0.2))
+	# The party's sun over its bar, as on the banner.
+	var plate := _p(0, -174, pz)
+	v.rect(plate.x - 10, plate.y - 7, 20, 13, DeskView.PAPER.darkened(0.1))
+	v.rect(plate.x - 3, plate.y - 5, 6, 2, party)
+	v.rect(plate.x - 5, plate.y - 3, 10, 4, party)
+	v.rect(plate.x - 7, plate.y + 2, 14, 2, SLOGAN_INK)
 	# A bouquet of press microphones on goosenecks.
 	for m in 5:
 		var mx := -16.0 + m * 8.0
@@ -315,12 +342,12 @@ static func _stage(v: DeskView, t: float, shadow: int) -> void:
 		v.line(base, head, DeskView.METAL.darkened(0.1), 1.5)
 		v.rect(head.x - 1.5, head.y - 2, 3, 3, [DeskView.METAL.lightened(0.2), DeskView.PAPER, DeskView.STONE.lightened(0.2)][m % 3])
 	# The stage front, lit along its lip, and the steps down the middle.
-	_face(v, -HALL, HALL, FLOOR_Y, STAGE_Y, STAGE_Z, DeskView.WALL.darkened(0.55))
+	_face(v, -HALL, HALL, FLOOR_Y, STAGE_Y, STAGE_Z, BOARDS.darkened(0.45))
 	v.line(_p(-HALL, STAGE_Y, STAGE_Z), _p(HALL, STAGE_Y, STAGE_Z), DeskView.PAPER.darkened(0.35), 2.0)
 	for s in 3:
 		var sz := STAGE_Z - 0.04 * (s + 1)
 		var sy := STAGE_Y - 8.0 * (s + 1)
-		_face(v, -36, 36, FLOOR_Y, sy, sz, DeskView.WALL.darkened(0.3 + s * 0.08))
+		_face(v, -36, 36, FLOOR_Y, sy, sz, BOARDS.darkened(0.18 + s * 0.08))
 		v.line(_p(-36, sy, sz), _p(36, sy, sz), DeskView.STONE.darkened(0.15), 1.5)
 
 
@@ -328,12 +355,12 @@ static func _stage(v: DeskView, t: float, shadow: int) -> void:
 static func _floor(v: DeskView) -> void:
 	# On a tall frame the floor runs on toward us, below the core picture.
 	var near := minf(0.66, -FLOOR_Y / maxf(1.0, v.bottom + 8.0 - VP.y))
-	_flat(v, -HALL, HALL, FLOOR_Y, near, STAGE_Z - 0.12, DeskView.WALL.darkened(0.5))
-	_flat(v, -40, 40, FLOOR_Y, near, STAGE_Z - 0.12, DeskView.WALL.darkened(0.25))
+	_flat(v, -HALL, HALL, FLOOR_Y, near, STAGE_Z - 0.12, CARPET)
+	_flat(v, -40, 40, FLOOR_Y, near, STAGE_Z - 0.12, CARPET.lightened(0.16))
 	for x: float in [-280.0, 280.0]:
-		_flat(v, x - 22, x + 22, FLOOR_Y, near, STAGE_Z - 0.04, DeskView.WALL.darkened(0.32))
+		_flat(v, x - 22, x + 22, FLOOR_Y, near, STAGE_Z - 0.04, CARPET.lightened(0.10))
 	for x in range(-560, 561, 140):
-		v.line(_p(x, FLOOR_Y, near), _p(x, FLOOR_Y, STAGE_Z), DeskView.WALL.darkened(0.2), 1.5)
+		v.line(_p(x, FLOOR_Y, near), _p(x, FLOOR_Y, STAGE_Z), CARPET.darkened(0.2), 1.5)
 
 
 ## The seats, the reporters in them, the camera crews and their cables, and
@@ -385,8 +412,8 @@ static func _seat(v: DeskView, t: float, x: float, z: float, taken: bool, n: int
 		# A hand up for a question, or a notebook on a shoulder.
 		var ask := _hash(n, 12.0)
 		if ask < 0.07 and sin(t * 0.3 + n) > 0.2:
-			v.rect(fx + 5.2 * u, p.y - 19.0 * u, 1.6 * u, 7.0 * u, coat)
-			v.rect(fx + 5.2 * u, p.y - 20.5 * u, 1.6 * u, 1.6 * u, DeskView.SKIN.darkened(clampf((z - 0.8) / 2.0, 0.0, 0.4)))
+			v.rect(fx + 5.0 * u, p.y - 15.5 * u, 1.6 * u, 8.5 * u, coat)      # from the shoulder up
+			v.rect(fx + 5.0 * u, p.y - 17.0 * u, 1.6 * u, 1.6 * u, DeskView.SKIN.darkened(clampf((z - 0.8) / 2.0, 0.0, 0.4)))
 		elif ask < 0.3:
 			v.rect(fx + 4.5 * u, p.y - 9.0 * u, 3.0 * u, 2.0 * u, _dim(DeskView.PAPER, z))
 		return
@@ -441,6 +468,8 @@ static func _flash(v: DeskView, t: float, x: float, z: float, i: int) -> void:
 	var period := 3.2 + _hash(i, 7.0) * 4.5
 	var local := fposmod(t + _hash(i, 3.0) * period, period)
 	var body := _dim(DeskView.METAL.darkened(0.25), z)
+	for arm: float in [-5.0, 3.5]:                            # held up over the head
+		v.rect(p.x + arm, p.y + 1, 2, 11.0 / z, _dim(JACKETS[i % JACKETS.size()], z))
 	v.rect(p.x - 5, p.y - 3, 10, 5, body)
 	var k := 0.0
 	if local < 0.045:

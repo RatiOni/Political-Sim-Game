@@ -15,7 +15,7 @@ const ROLES := {
 		"ContinueButton", "NewCampaignButton"],
 	"DangerButton": ["WithdrawBillButton", "OpposeButton",
 		"DropButton1", "DropButton2", "DropButton3", "QuitButton"],
-	"QuietButton": ["SaveButton", "LoadButton", "OptionsButton", "CloseBudgetButton",
+	"QuietButton": ["SaveButton", "LoadButton", "CloseBudgetButton",
 		"CloseLegislationButton", "CloseDiplomacyButton", "CloseRecordsButton",
 		"CloseOppositionButton", "CloseSituationButton", "CloseRegionButton"],
 }

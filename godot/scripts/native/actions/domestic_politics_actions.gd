@@ -4,7 +4,7 @@ extends RefCounted
 static func act(state: GameState, kind: String, args: Dictionary = {}) -> Dictionary:
 	# Refusal checks deliberately precede ensure(): a failed action never seeds state.
 	if state.domestic != null and not state.domestic.pending_formation.is_empty() and kind not in ["coalition", "decline"]:
-		return _error("Choose a coalition or remain in opposition before continuing.")
+		return _error("Choose a coalition or stay in opposition before you carry on.")
 	match kind:
 		"coalition", "decline":
 			var ids: Variant = args.get("faction_ids", [])
@@ -29,11 +29,12 @@ static func act(state: GameState, kind: String, args: Dictionary = {}) -> Dictio
 				return _error(reason)
 			DomesticPolitics.ensure(state)
 			var region: RegionState = state.regions[id]
-			var support := Elections.local_support(state, region)
+			var support := Elections.base_support(state, region)  # not the campaign bus's passing lift
 			# Preserve the base/anchor relation; this changes only the regional electorate.
 			var own := state.player.faction_id
 			var old := float(support.get(own, 0.0))
-			var gain := minf(DomesticPolitics.LOCAL_GAIN * Elections.access(region), maxf(0.0, 0.75 - old))
+			var shown := float(Elections.local_support(state, region).get(own, 0.0))  # the report reads as the bus strip does
+			var gain := DomesticPolitics.campaign_gain(state, region)
 			for key in support:
 				support[key] = old + gain if String(key) == own else float(support[key]) * (1.0 - old - gain) / maxf(0.000001, 1.0 - old)
 			# Store against current national support so Elections.local_support applies it once.
@@ -49,7 +50,7 @@ static func act(state: GameState, kind: String, args: Dictionary = {}) -> Dictio
 			state.domestic.campaign_turn = state.turn
 			# Regional work moves only the local electorate. Credibility and pledge
 			# progress belong to OppositionActions.campaign, so the two never stack.
-			var note := "%d/%02d/%02d — %s: campaign for %s; local support %.1f%% → %.1f%% (%.0f PC)." % [state.year, state.month, state.day, id.capitalize(), state.domestic.priority_bill_id.replace("_", " "), old * 100.0, (old + gain) * 100.0, DomesticPolitics.CAMPAIGN_COST]
+			var note := "%d/%02d/%02d — %s: campaign for %s; local support %.1f%% → %.1f%% (%.0f PC)." % [state.year, state.month, state.day, id.capitalize(), state.domestic.priority_bill_id.replace("_", " "), shown * 100.0, (shown + gain) * 100.0, DomesticPolitics.CAMPAIGN_COST]
 			state.domestic.campaigns.append({"turn": state.turn, "region_id": id, "bill_id": state.domestic.priority_bill_id, "gain": gain, "report": note})
 			if state.domestic.campaigns.size() > DomesticPolitics.LEDGER_LIMIT:
 				state.domestic.campaigns.pop_front()
@@ -68,19 +69,19 @@ static func promise_reason(state: GameState, cp: Dictionary, offer: Dictionary) 
 		return "Choose a named counterpart and a specific offer."
 	if state.domestic != null:
 		if state.domestic.meeting_turn == state.turn:
-			return "One bargaining meeting is possible each month."
+			return "You can hold one bargaining meeting a month."
 		var open := 0
 		for p in state.domestic.promises:
 			if String(p.status) == "open":
 				open += 1
 				if String(p.counterpart_id) == String(cp.id) and String(p.kind) == String(offer.kind) and String(p.target) == String(offer.target):
-					return "That commitment is already outstanding."
+					return "You have already made that commitment and not delivered it yet."
 		if open >= DomesticPolitics.MAX_OPEN_PROMISES:
 			return "Deliver an outstanding promise before offering another."
 	if state.player.political_capital < DomesticPolitics.MEETING_COST:
 		return "Requires %.0f political capital." % DomesticPolitics.MEETING_COST
 	if not state.player.in_government and String(offer.kind) == "campaign" and state.opposition.pledge_for(String(offer.target)).is_empty() and state.opposition.pledges.size() >= OppositionActions.MAX_PLEDGES:
-		return "Your existing manifesto is full."
+		return "Your manifesto is already full."
 	return ""
 
 static func _promise(state: GameState, args: Dictionary) -> Dictionary:

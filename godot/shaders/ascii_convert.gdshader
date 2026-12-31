@@ -164,8 +164,10 @@ void fragment() {
 		} else if (accent) {
 			// A light stroke: a touch brighter on dark ground, a touch darker
 			// on light ground, so the picture stays the picture.
+			// The turn from one to the other is gradual: at a hard step the darkest
+			// row of a day sky stood out as a bright dotted line.
 			vec3 up = min(px * 1.6 + 0.05, vec3(1.0));
-			col = mix(px, lum > 0.5 ? px * 0.82 : up, k * 0.55);
+			col = mix(px, mix(up, px * 0.82, smoothstep(0.12, 0.42, lum)), k * 0.55);
 		} else {
 			// Dim cells: the ground sinks under the picture and the ink rises over
 			// it (brightened without passing white, so it keeps the pixel's hue).

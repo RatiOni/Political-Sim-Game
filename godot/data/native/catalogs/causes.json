@@ -19,6 +19,7 @@
     "setup": "At the start"
   },
   "labels": {
+    "courted": "The opposition courted them",
     "minister_dismissed": "You dismissed their minister",
     "minister_appointed": "You gave them {what}",
     "loan_taken": "A loan from {what}",
@@ -26,6 +27,9 @@
     "law_repealed": "You repealed a law",
     "vote_rebellion": "After they broke ranks",
     "programme_started": "A programme you started",
+    "movement_met": "A movement's demand was met",
+    "movement_refused": "A movement was refused",
+    "movement_ignored": "A movement was ignored",
     "schemer_bought_off": "You bought off a schemer",
     "challenge_faced_down": "You faced down their challenge",
     "challenge_accommodated": "You gave ground to them",

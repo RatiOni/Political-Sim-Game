@@ -24,11 +24,11 @@ const CLASH_MONTHLY_STABILITY := 0.01
 
 # id: [tension, label, foreshadowing dispatch line]
 const PROXY_MOVES := {
-	"fund_vetrenka": [0.05, "funds the Vetrenka separatists", "Money and rifles cross the ceasefire line into Vetrenka."],
-	"sponsor_unrest": [0.04, "sponsors unrest", "Agitators with foreign money stir a region against the government."],
-	"sabotage_supply": [0.06, "sabotages supply lines", "A rail signal box burns; investigators suspect sabotage."],
-	"border_incident": [0.10, "provokes a border incident", "Shots are exchanged at a border post."],
-	"information_campaign": [0.03, "runs an information campaign", "A wave of foreign-made stories floods the papers and the airwaves."],
+	"fund_vetrenka": [0.05, "funds the Vetrenka separatists", "Rifles and money are getting across the ceasefire line into Vetrenka."],
+	"sponsor_unrest": [0.04, "sponsors unrest", "Agitators paid from abroad are turning a region against the government."],
+	"sabotage_supply": [0.06, "sabotages supply lines", "A rail signal box is on fire, and investigators suspect sabotage."],
+	"border_incident": [0.10, "provokes a border incident", "There is an exchange of fire at a border post."],
+	"information_campaign": [0.03, "runs an information campaign", "Foreign-made stories are flooding the papers and the airwaves."],
 }
 
 # id: [tension delta, approval delta, Foreign Affairs workload, label]
@@ -160,7 +160,7 @@ static func monthly(state: GameState) -> Array[String]:
 	if incident is Dictionary and state.turn - int(incident["turn"]) >= INCIDENT_MONTHS:
 		_shift(state, float(RESPONSES["ignore"][0]))
 		meta["incident"] = null
-		notes.append("The %s incident goes unanswered, and tension rises." % String(incident["actor_name"]))
+		notes.append("Nobody answers the %s incident, and tension rises." % String(incident["actor_name"]))
 	if int(meta["fed_turn"]) < state.turn - 1 and not bool(meta["clash"]):
 		_shift(state, -DECAY)
 	var value := tension(state)
@@ -172,7 +172,7 @@ static func monthly(state: GameState) -> Array[String]:
 		state.player.approval = clampf(state.player.approval - 0.04, 0.0, 1.0)
 		state.country.economy.growth_rate -= 0.004
 		_commit(state, CLASH_LOAD)
-		notes.append("ARMED CLASH — fighting breaks out on the border. Talks, mediation or a ceasefire must end it.")
+		notes.append("ARMED CLASH — fighting has broken out on the border, and it will take talks, mediation or a ceasefire to end it.")
 	elif value >= CRISIS:
 		state.stability_value = maxf(0.0, state.stability_value - CRISIS_STABILITY)
 		state.country.economy.public_debt_pct += CRISIS_DEBT

@@ -56,7 +56,10 @@ static func open(host: Node, epilogue: Dictionary, lines: Dictionary = {}, words
 	screen.body.add_child(EndingParts.label("TERMS %d   ·   IN GOVERNMENT %d   ·   ELECTIONS WON %d   ·   AVERAGE %.0f%%" % [
 		int(stats.get("terms", 0)), int(stats.get("terms_governing", 0)), int(stats.get("elections_won", 0)),
 		float(stats.get("average_score", 0.0)) * 100.0], &"Muted"))
-	screen.body.add_child(EndingParts.continue_row(screen.close))
+	var row := EndingParts.continue_row(screen.close)
+	if host.has_meta("replay"):  # the replay's button (ui/stage/features/replay.gd)
+		host.get_meta("replay").offer(row, screen, epilogue)
+	screen.body.add_child(row)
 	host.add_child(screen)
 	screen.find_child("ContinueButton", true, false).grab_focus.call_deferred()
 	return screen

@@ -2,14 +2,12 @@ class_name EpilogueProps
 extends RefCounted
 
 ## What the two open wounds became, painted onto the baked Vashtera of 2005
-## (`RegionBake`): Vetrenka on the left third of the frame, Vasca on the
-## far range to the right. Each ending returns its layer name for
-## `EpilogueScene.layers()`. Pure functions of the scene and the status.
+## (`RegionBake`): Vetrenka on the left third of the frame, Vasca in the back
+## country at the forest edge to the right. Each ending returns its layer name
+## for `EpilogueScene.layers()`. Pure functions of the scene and the status.
 
 const STONE := Color(0.58, 0.55, 0.50)
 const STEEL := Color(0.34, 0.38, 0.42)
-const RANGE := Color(0.19, 0.19, 0.27)
-const SNOW := Color(0.66, 0.68, 0.76)
 const CHAR := Color(0.05, 0.045, 0.045)
 const EMBER := Color(1.0, 0.45, 0.15)
 const WIRE := Color(0.30, 0.31, 0.33)
@@ -61,8 +59,14 @@ static func bridge(img: Image, s: RegionScene) -> void:
 	var rise := 34
 	fill(img, x0 - 6, deck, x1 - x0 + 12, 3, STONE.darkened(0.2))
 	fill(img, x0 - 6, deck, x1 - x0 + 12, 1, STONE.lightened(0.1))
-	for px in [x0, x1 - 4]:
-		fill(img, px, deck + 3, 4, s.h - deck - 3, STONE.darkened(0.35))
+	fill(img, x0, deck + 3, 4, s.h - deck - 3, STONE.darkened(0.35))
+	# It lands on a stone mole built out from the quay.
+	for y in range(s.front + 2, s.h):
+		fill(img, x1 - 4, y, 30, 1, STONE.darkened(0.30 if (y - s.front) % 4 else 0.45))
+		for x in range(x1 - 4 + ((y - s.front) / 4 % 2) * 4, x1 + 26, 8):
+			RegionBake.dot(img, x, y, STONE.darkened(0.45))
+	fill(img, x1 - 4, s.front + 2, 30, 2, STONE.lightened(0.05))
+	fill(img, x1 + 24, s.front + 4, 2, s.h - s.front - 4, STONE.darkened(0.5))
 	for x in range(x0, x1):
 		var u := float(x - x0) / float(x1 - x0)
 		var y := deck - int(rise * 4.0 * u * (1.0 - u))
@@ -159,8 +163,7 @@ static func lost(img: Image, s: RegionScene) -> void:
 		var px := 20 + k * 62
 		FrontPageProps.glow(img, px, s.ground - 10, 14, EMBER, 0.30)
 		FrontPageProps.plume(img, s, px, s.ground - 16, s.ground - 30, 0.35)
-	for dx in range(0, w, 9):
-		fill(img, dx, s.front, 5, 2, UiPalette.BAD)
+	FrontPageProps.tape(img, s, 0, w)
 
 
 ## Unresolved: a dim checkpoint on the embankment, the boom raised,
@@ -192,43 +195,53 @@ static func checkpoint(img: Image, s: RegionScene) -> void:
 
 # --- Vasca ------------------------------------------------------------------
 
-## The far range on the right, highest at the edge, painted only into open
-## sky so it stands behind the town. Returns the summit.
-static func range_right(img: Image, s: RegionScene) -> Vector2i:
+## The back country on the right: hazed forest crowns along the horizon, a
+## little higher toward the edge of the frame, with acacias standing out of
+## them where there is no tower before them. Painted only into open sky, so the
+## forest stands behind the town. Returns where Vasca's hut stands: its left
+## foot, on the horizon in the widest gap between the towers near the right.
+static func forest_right(img: Image, s: RegionScene) -> Vector2i:
 	var x0 := int(s.cols * 0.45)
-	var ys := RegionBake.ridge(s, 0.0, 26.0, 0.68)
-	var tops := PackedInt32Array()
-	tops.resize(s.cols)
-	for x in range(x0, s.cols):
+	var layer := Image.create(s.cols, s.h, false, img.get_format())
+	layer.fill(Color(0.0, 0.0, 0.0, 0.0))
+	var haze := RegionLowland.FAR.lerp(RegionBake.RIDGE_FAR, 0.3)
+	var x := x0
+	while x < s.cols:
 		var u := float(x - x0) / float(s.cols - x0)
-		# A rising mass, roughened by a smoothed ridge so it has summits and
-		# saddles but no single-pixel spikes.
-		var summits := 14.0 * pow(absf(sin(x * 0.043 + 0.6)), 4.0) + 8.0 * pow(absf(sin(x * 0.11)), 6.0)
-		tops[x] = int(s.horizon - 4 - 64.0 * pow(u, 1.4) + (ys[x] - summits) * smoothstep(0.0, 0.4, u))
-	var peak := Vector2i(s.cols - 30, s.h)
-	var snowline := s.horizon - 58
-	for x in range(x0, s.cols):
-		var y := tops[x]
-		var lit := x >= x0 + 3 and tops[x] < tops[x - 3]   # slopes facing the moon
-		var cap := clampi((snowline - y) / 2, 0, 10)
-		for yy in range(y, sky_bottom(s, x)):
-			var k := clampf(float(yy - y) / 50.0, 0.0, 1.0)
-			var c := RANGE.lightened(0.14).lerp(RANGE.darkened(0.3), k)
-			if lit and yy < y + 10:
-				c = c.lightened(0.10 * (1.0 - float(yy - y) / 10.0))
-			if y < snowline and yy < y + cap + (1 if RegionBake.BAYER[(yy % 4) * 4 + x % 4] < 8 else 0):
-				c = SNOW.darkened(0.05 if lit else 0.35)
-			img.set_pixel(x, yy, c)
-		if x > s.cols - 110 and x < s.cols - 16 and y < peak.y:
-			peak = Vector2i(x, y)
-	return peak
+		var rx := 3 + int(s.roll(x, 61) * 4.0)
+		var ry := 3 + int(s.roll(x, 62) * 3.0) + int(u * 2.0)
+		RegionLowland.crown(layer, x, s.horizon - ry - int(s.roll(x, 63) * 2.0 + u * 2.0), rx, ry, haze, haze.lightened(0.07))
+		x += rx + int(s.roll(x, 64) * 3.0)
+	for ax in range(x0 + 24, s.cols - 20, 29):
+		if _open(s, ax - 8, 17) < 17:
+			continue
+		var h := 12 + int(s.roll(ax, 65) * 7.0)
+		RegionLowland.acacia(layer, ax, s.horizon - 2, h, haze.lerp(RegionLowland.CANOPY, 0.55), RegionLowland.CANOPY_LIT.darkened(0.15))
+	var best := int(s.cols * 0.78)
+	for hx in range(best, int(s.cols * 0.93)):
+		if _open(s, hx, 14) > _open(s, best, 14):
+			best = hx
+	for xx in range(x0, s.cols):
+		for yy in range(0, sky_bottom(s, xx)):
+			var c := layer.get_pixel(xx, yy)
+			if c.a > 0.5:
+				img.set_pixel(xx, yy, c)
+	return Vector2i(best, s.horizon)
+
+
+## How many of `w` columns from `x` are open down to the horizon.
+static func _open(s: RegionScene, x: int, w: int) -> int:
+	var n := 0
+	for k in w:
+		n += 1 if sky_bottom(s, x + k) >= s.horizon - 2 else 0
+	return n
 
 
 static func vasca(img: Image, s: RegionScene, status: String) -> String:
-	var peak := range_right(img, s)
+	var at := forest_right(img, s)
 	match status:
 		"captured":
-			hut(img, peak, false)
+			_behind_town(img, s, at, false)
 			return "vasca_dark"
 		"dead":
 			memorial(img, s)
@@ -236,21 +249,41 @@ static func vasca(img: Image, s: RegionScene, status: String) -> String:
 		"exiled":
 			boat(img, s)
 			return "vasca_boat"
-	hut(img, peak, true)
+	_behind_town(img, s, at, true)
 	return "vasca_light"
 
 
-static func hut(img: Image, peak: Vector2i, lit: bool) -> void:
-	var x := peak.x
-	var y := peak.y + 6
-	fill(img, x - 5, y, 11, 6, RANGE.darkened(0.45))
-	for i in 3:
-		fill(img, x - 6 + i * 2, y - 1 - i, 13 - i * 4, 1, RANGE.darkened(0.6))
+## The hut, with any tower that stands before it put back.
+static func _behind_town(img: Image, s: RegionScene, at: Vector2i, lit: bool) -> void:
+	var town := img.duplicate() as Image
+	hut(img, s, at, lit)
+	for x in range(at.x - 2, at.x + 17):
+		var from := sky_bottom(s, x)
+		if from < s.horizon - 2:
+			img.blit_rect(town, Rect2i(x, from, 1, s.horizon - from), Vector2i(x, from))
+
+
+## Vasca's hut at the forest edge: dark walls under a thatch roof, a door, and
+## one window that is lit while the holdout lasts (with a thread of smoke) and
+## dark once it is taken.
+static func hut(img: Image, s: RegionScene, at: Vector2i, lit: bool) -> void:
+	var x := at.x
+	var base := at.y
+	var wall := Color(0.16, 0.13, 0.10)
+	var thatch: Color = RegionScene.ROOF_OF[RegionScene.Land.BACKCOUNTRY]
+	fill(img, x + 1, base - 6, 12, 6, wall)
+	fill(img, x + 1, base - 6, 12, 1, wall.lightened(0.15))
+	for i in 4:
+		var w := 4 + i * 4
+		fill(img, x + 7 - w / 2, base - 10 + i, w, 1, thatch.darkened(0.25) if i % 2 == 0 else thatch)
 	if lit:
-		FrontPageProps.glow(img, x, y + 3, 9, RegionBake.LIT, 0.45)
-		fill(img, x - 1, y + 2, 2, 2, RegionBake.LIT)
+		FrontPageProps.glow(img, x + 4, base - 4, 10, RegionBake.LIT, 0.45)
+		fill(img, x + 3, base - 5, 3, 3, RegionBake.LIT)
+		RegionBake.dot(img, x + 4, base - 4, RegionBake.LIT.darkened(0.4))
+		FrontPageProps.plume(img, s, x + 10, base - 10, 15, 0.3)
 	else:
-		fill(img, x - 1, y + 2, 2, 2, RegionBake.DARK_GLASS)
+		fill(img, x + 3, base - 5, 3, 3, RegionBake.DARK_GLASS)
+	fill(img, x + 8, base - 4, 2, 4, RegionBake.DARK_GLASS)
 
 
 ## A stone on the embankment, candles at its foot.

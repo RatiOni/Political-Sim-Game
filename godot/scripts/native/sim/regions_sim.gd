@@ -282,7 +282,8 @@ static func _tick_region(state: GameState, region: RegionState, region_id: Strin
 		+ capacity_stress * PRESSURE_CAPACITY_WEIGHT
 		+ national_stress * PRESSURE_NATIONAL_WEIGHT
 		+ BudgetEffects.security_pressure(state)
-		+ pressure_bias + float(tasked["pressure"]), 0.0, 1.0)
+		+ pressure_bias + float(tasked["pressure"])
+		+ RegionDecisions.household_shift(state, region_id, "", "pressure"), 0.0, 1.0)
 	region.pressure = clampf(
 		region.pressure + (pressure_target - region.pressure) * PRESSURE_CONVERGENCE, 0.0, 1.0)
 
@@ -338,7 +339,7 @@ static func _advance_programs(state: GameState, profiles: Dictionary,
 			var programme_name := String(definition.get("name", program.program_id))
 			region.programmes_done.append({"program_id": program.program_id, "month": state.turn})
 			Voice.record(state, "programme_done", {"programme": programme_name, "region": region_name},
-				"%s is complete in %s. Now it has to last." % [programme_name, region_name])
+				"%s is complete in %s, and now it has to last." % [programme_name, region_name])
 			_strip_program_modifiers(state, program.id)
 		else:
 			still_active.append(program)

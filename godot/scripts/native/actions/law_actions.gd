@@ -283,7 +283,7 @@ static func repeal(state: GameState, law_id: String) -> Dictionary:
 	Voice.record(state, "law_repealed", {"bill": law.name}, "%s is struck from the statute book." % law.name)
 	var message := "%s is struck from the statute book." % law.name
 	if law.id == "land_reform_act":
-		message += " New delivery stops; completed land transfers and their credit remain."
+		message += " Nothing new will be delivered, but completed land transfers and their credit stay."
 	return {"ok": true, "message": message}
 
 static func repeal_cost(law: Law) -> float:
@@ -415,6 +415,7 @@ static func _preview(state: GameState, law: Law) -> Dictionary:
 				"delay": int(modifier.get("onset_delay", 0))})
 	return {"bill": law.to_dict(), "effects": effect_rows,
 		"policy_delivery": PolicyConsequences.preview_rows(state, law.id),
+		"record_rule": Trail.record_rule(),
 		"votes_for": projection["votes_for"], "votes_against": projection["votes_against"],
 		"threshold": projection["threshold"], "passed": projection["passed"],
 		"breakdown": projection["breakdown"].duplicate(true),
@@ -606,3 +607,21 @@ static func _validate_catalog(raw: Variant) -> String:
 
 static func _error(message: String) -> Dictionary:
 	return {"ok": false, "error": message}
+
+## The Division's clause drop: the pending bill without one clause. Lobbying and
+## favours stay; the PC paid for the clause is not refunded. (Its words are the
+## Division's, in presentation/stage/division.gd.)
+static func drop_clause(state: GameState, clause_id: String) -> Dictionary:
+	var law := _pending(state)
+	if law == null or not clause_id in law.clause_ids:
+		return {"ok": false}
+	law.clause_ids.erase(clause_id)
+	state.pending_law = _canonicalized_record(law)
+	var record := Trail.find_open(state, "law", law.id)
+	if not record.is_empty():  # the open promise follows the bill it is now about
+		var bill := state.pending_law
+		record["claim"]["preview"] = OptionPreview.rows(state, {"id": bill.id, "effects": bill.effects}, "")
+		record["claim"]["who"] = TrailLaws.who(state, bill)
+		record["claim"]["horizon_months"] = TrailLaws.horizon_months(bill)
+		record["cost"]["money_m"] = float(bill.effects.get("budget_expenditure_delta", 0.0))
+	return {"ok": true}

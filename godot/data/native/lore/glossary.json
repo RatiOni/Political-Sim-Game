@@ -1,0 +1,248 @@
+{
+  "terms": [
+    {
+      "name": "Approval",
+      "body": "How the public rates you, also called public approval. Each month it drifts with the economy, household mood and public services, and in government with party loyalty and the laws in force, while broken promises and defeated bills knock it down. In opposition it rises when the government's record is poor, and it feeds into political capital, stability and elections."
+    },
+    {
+      "name": "Balance",
+      "body": "A year's revenue minus its spending, also called the treasury balance. Below zero it's a deficit, which the state has to borrow and add to the public debt, and above zero it's a surplus that pays the debt down."
+    },
+    {
+      "name": "Bill",
+      "body": "A proposed law, which only the government can table, a single bill at a time, for political capital. The Chamber votes on it a little later, and if you lose you give up approval and political capital. A bill that changes the constitution needs a larger majority than other bills do."
+    },
+    {
+      "name": "Bloc",
+      "body": "A group that acts together, whether that's a set of countries abroad or a wing or party in the Chamber that you can bargain with. The Concert and the Krasovan Economic Union are two of the blocs abroad."
+    },
+    {
+      "name": "Budget",
+      "body": "The state's money for the year, split into lines such as Police and Healthcare and set by whoever is in government. The spending level decides how large it is as a share of revenue, and interest on the debt is taken off the top. Changes take months to arrive, though cuts get there sooner than increases."
+    },
+    {
+      "name": "Budget line",
+      "body": "A single part of the budget, such as Defence or Pensions. If you raise one line the money comes out of the others unless you've locked them, and funding a line well below where it started the year costs you loyalty in the party wings that care about it."
+    },
+    {
+      "name": "Cabinet",
+      "body": "The ministers you appoint, one to a post. Replacing one (a reshuffle) costs loyalty in their party, more if the post goes to another party, and the post then has to wait before it can change again. A new appointment also adds to the ministry's workload for a while."
+    },
+    {
+      "name": "Chamber",
+      "body": "The National Assembly, also called parliament. Parties hold its seats, and it takes a majority of them to pass a bill or win a confidence vote."
+    },
+    {
+      "name": "Civil war",
+      "body": "Open war inside the country, which starts once a hidden risk has grown high enough. Low stability, hostile parties, unrest, having no governing majority, unresolved grievances and insurgency all feed that risk. For as long as the war lasts, stability, approval, political capital and output fall every month."
+    },
+    {
+      "name": "Clause",
+      "body": "Something extra you can attach to a bill before you table it. Each one has effects of its own, costs political capital and changes the politics of the bill, so parties may vote differently. Some only fit certain ministries."
+    },
+    {
+      "name": "Coalition",
+      "body": "The parties governing together, with the ruling party in the lead. Any partner your majority can't do without will ask for something in the coalition deal, usually a ministry for one of their own or a programme in their best region. Miss the ask and they may give you time to put it right, hold back their votes or walk out."
+    },
+    {
+      "name": "Commitment",
+      "body": "A law, programme, coalition deal, favour or regional promise listed under Commitments in the Record. Each one ends up kept, partly kept, broken or dropped, and the judgement rests mostly on how much got delivered compared with what the government was able to deliver."
+    },
+    {
+      "name": "Confidence vote",
+      "body": "A vote on whether the Chamber is still behind the government, which you can call in government or move as a motion of no confidence in opposition, either way for political capital. A government that loses falls and an election follows at once. A weak government may have a vote forced on it, or be dissolved outright."
+    },
+    {
+      "name": "Credibility",
+      "body": "How much your attacks and promises count with voters while you're in opposition. It moves with your pledges, campaigns, shadow ministers and answers to government bills, and dropping a pledge costs you some. At the next election high credibility adds to your support and low credibility takes from it."
+    },
+    {
+      "name": "Debt",
+      "body": "Money the state has borrowed and hasn't paid back yet, also called public debt. Deficits add to it, and the interest on it gets paid before any budget line sees money."
+    },
+    {
+      "name": "Debt interest",
+      "body": "The interest the state pays the people it has borrowed from. It comes out before any budget line gets money, so the bigger the debt, the less there is for all of them."
+    },
+    {
+      "name": "Deficit",
+      "body": "How much more the state spends in a year than it collects. The gap is borrowed and added to the public debt, and it pushes inflation up."
+    },
+    {
+      "name": "Dependence",
+      "body": "How much of Ardenia's debt and exports runs through a foreign power, shown under We depend. Leverage is the pressure that power can really apply, which good relations soften, and Commitment is how far agreements already tie Ardenia to it."
+    },
+    {
+      "name": "Election",
+      "body": "A national vote for the Chamber, held when a term ends, or early if the government falls. Seats follow each party's share of the vote, and a party with a very small share wins none. Places the state barely governs count for less, and separatist regions don't vote at all."
+    },
+    {
+      "name": "Expenditure",
+      "body": "Everything the state spends in a year, also called spending. That means the budget lines, what laws, programmes and other measures in force cost, and the interest on the debt."
+    },
+    {
+      "name": "Favour",
+      "body": "A debt between the government and one bloc inside a party: keeping a promise or raising a budget line can leave them owing you, while lobbying a party for a bill can leave you owing them. You repay by passing a bill they back, raising their budget line or appointing a minister from their party. Their loyalty slips until you do."
+    },
+    {
+      "name": "Forming a government",
+      "body": "After an election you pick which parties to govern with, or stay in opposition if another party won seats. Time stands still until you choose. Parties that are hostile to you, or too far from you on policy, won't join."
+    },
+    {
+      "name": "Growth",
+      "body": "How fast the economy is growing, per year. It follows how quickly the main parts of the economy are moving, how skilled the workforce is, changes in state spending and the laws and events in force."
+    },
+    {
+      "name": "Household groups",
+      "body": "The sorts of household found in each region: urban wage earners, the salaried middle class, small business and traders, rural households, pensioners and households that are economically insecure. Prices, jobs, public services and the budget reach each of them in different ways."
+    },
+    {
+      "name": "Household hardship",
+      "body": "How squeezed households are, shown on the map on a scale from comfortable to hardship. It rises with falling real incomes, insecure jobs, poor public services and regional pressure, and it only changes gradually."
+    },
+    {
+      "name": "Inflation",
+      "body": "How fast prices are rising, per year. Deficits, strong demand and a debt bigger than a year's output push it up, surpluses pull it down, and it drifts back toward a normal level, although that pull gets weaker once inflation has run high."
+    },
+    {
+      "name": "Loyalty",
+      "body": "How firmly a party, wing or minister backs you. A party or wing likes you more when you keep promises and less when you break them or leave favours unpaid. A minister's loyalty drifts according to their character."
+    },
+    {
+      "name": "Majority",
+      "body": "More than half the seats in the Chamber. The seat chart for the National Assembly shows the government's seats against the number it needs, and bills and confidence votes turn on that. Changing the constitution takes a larger share."
+    },
+    {
+      "name": "Minister",
+      "body": "The person in charge of one ministry. How well it delivers depends on their competence and loyalty, and an ambitious minister with little loyalty is a threat to you, rated low, rising or high."
+    },
+    {
+      "name": "Opposition",
+      "body": "The parties that aren't in government. While you're one of them you build a platform of pledges, campaign on it, name a shadow cabinet and answer government bills, and you can move no confidence. Losing office doesn't end the game."
+    },
+    {
+      "name": "Platform",
+      "body": "The policies your party promises voters while it's in opposition. A pledge costs political capital to make, campaigning on it moves support from the ruling party over to you, and dropping it costs credibility. If you carry one into office and haven't delivered it by the next election, it counts as broken."
+    },
+    {
+      "name": "Political capital",
+      "body": "What you spend in order to act, shown as PC. You need it to table a bill or a budget, launch a programme, lobby, appoint a minister or call a confidence vote. It refills monthly, faster when you have approval, loyal partners and stability, and slower while recent laws still cost upkeep."
+    },
+    {
+      "name": "Polling",
+      "body": "A party's share of support in the monthly poll. It moves with the government's record, drifts back toward what's usual for that party and shapes how many seats the party wins at the next election."
+    },
+    {
+      "name": "Pressure",
+      "body": "How close a region is to trouble, also called regional or political pressure. It goes up with local joblessness, thin state reach, national instability and underfunded security, and regional programmes, or a minister told to keep order, can bring it down."
+    },
+    {
+      "name": "Promise",
+      "body": "A deal with a party or a wing, for a law, money for a budget line, a minister or a campaign. Keep it and their loyalty rises, and a wing may end up owing you a favour, but break it and you lose some of their loyalty and some approval. Answering a situation in a region can also put a promise in the Record."
+    },
+    {
+      "name": "Public debt",
+      "body": "All the borrowing that hasn't been repaid, given as a share of a year's output. Deficits raise the figure and surpluses lower it, and growth makes the share smaller."
+    },
+    {
+      "name": "Reform objective",
+      "body": "The goal you say you're working toward, picked from the Reforms button, one at a time. Adopting it doesn't change any law or spending, though in government it takes up some of Finance's time. If the problem it names eases enough, you earn political capital."
+    },
+    {
+      "name": "Regional programme",
+      "body": "A project the government pays for in one region for a set period, with only one running in a region at a time. While it runs it changes jobs, state reach, pressure and development, more so if the ministry delivers well. Separatist regions can't have one."
+    },
+    {
+      "name": "Relations",
+      "body": "How warm things are between Ardenia and another country. Countries governed the same way as yours drift closer over time, and the others drift away. What you do moves relations as well, and warm ones leave room for more trade."
+    },
+    {
+      "name": "Repeal",
+      "body": "Taking a law in force off the books. Only the government can do it, and it needs no vote. It costs political capital and ends the law's effects, after which parties that liked the law lose loyalty and those it hurt gain some."
+    },
+    {
+      "name": "Revenue",
+      "body": "Everything the state collects in a year, meaning taxes, customs under trade treaties and whatever laws, aid or events bring in for a time."
+    },
+    {
+      "name": "Sanctions",
+      "body": "A ban on trade with another country. Their trade with you stops and relations drop, and if you lose a lot of trade your own growth suffers for a while. After you lift it, trade has to be rebuilt from nothing."
+    },
+    {
+      "name": "Schemer",
+      "body": "A minister whose character wears away their loyalty and feeds their ambition. When a Schemer turns into a serious threat they may start counting votes against you."
+    },
+    {
+      "name": "Separatist region",
+      "body": "A region the government doesn't control. The state reaches almost none of it, so it gets no programmes and no vote, and nothing a law delivers is counted there."
+    },
+    {
+      "name": "Shadow cabinet",
+      "body": "Members of your party who each shadow a ministry while you're in opposition. An appointment costs political capital, adds to your credibility and strengthens campaigns on that subject, and they get better with experience."
+    },
+    {
+      "name": "Situation",
+      "body": "A decision on your desk with a deadline, where every choice has its price. Leave it alone and whatever is shown under If you do nothing happens at the deadline, cost included."
+    },
+    {
+      "name": "Spending",
+      "body": "Everything the state spends in a year, also called expenditure. It takes in the budget lines, the cost of laws and programmes in force and the interest on the debt."
+    },
+    {
+      "name": "Stability",
+      "body": "How safe the government is, shown as a percentage with a word running from Solid to Collapsing. It's higher with loyal partners and ministers, a margin over the majority, good approval and a good economy, and lower with unrest, threatening ministers, a divided coalition or weak ministries. When it's low you may have confidence votes forced on you, and political capital comes in more slowly."
+    },
+    {
+      "name": "State reach",
+      "body": "How much of the state's work really reaches a region. It tracks the state's capacity, national stability and how developed the region is, and it stays low where control is weak. Where it's low, laws deliver less."
+    },
+    {
+      "name": "Support",
+      "body": "Backing, either from voters for a party or from a party for a bill. You see voters' support in the monthly poll, and it shapes the seats each party takes at the next election."
+    },
+    {
+      "name": "Tension",
+      "body": "How close Ardenia and a rival state are to fighting. It rises when the rival makes hostile moves or when you leave an incident unanswered, and it eases once nothing is feeding it."
+    },
+    {
+      "name": "The wire",
+      "body": "The news feed. It scrolls along the bottom of the screen, opens into a full list and fills the Dispatches column in the monthly report."
+    },
+    {
+      "name": "Trade",
+      "body": "What Ardenia buys from abroad and sells there, counted in money. The state collects customs on it. Warm relations and trade agreements let it grow, and sanctions shut it off."
+    },
+    {
+      "name": "Trust",
+      "body": "How far a foreign leader is willing to rely on you. You earn it by acting as a friend to their country and lose it through hostile acts or help for their rivals. A leader who trusts you comes with offers, and one who doesn't comes with warnings or demands."
+    },
+    {
+      "name": "Turnout",
+      "body": "The share of eligible voters who actually vote. Fewer are able to where the state barely reaches, and in separatist regions nobody can."
+    },
+    {
+      "name": "Unemployment",
+      "body": "The share of the workforce without work. It comes down with extra state spending and with measures that lift growth, and over time it settles at a level which a skilled workforce and a capable state keep low."
+    },
+    {
+      "name": "Unrest",
+      "body": "Discontent that may turn into disorder, in one region or across the country. For a region it's the same figure as pressure. Nationally it grows with grievances, joblessness, hardship and insurgency, and it drags stability down."
+    },
+    {
+      "name": "Wing",
+      "body": "A named group inside a party, with its own weight there and its own loyalty to you. A wing can vote against the party line, and when it does it loses loyalty."
+    },
+    {
+      "name": "Withdraw",
+      "body": "Taking your bill back before the vote. Nobody votes and no defeat is counted against you, but the blocs that were leaning for it lose loyalty."
+    },
+    {
+      "name": "Workforce skill",
+      "body": "How well trained the workforce is. Education reform can raise it, which lifts growth and lowers the level unemployment settles at."
+    },
+    {
+      "name": "Workload",
+      "body": "The work a ministry carries set against what it can deliver. Programmes, treaties and other new work pile on, while funding, state capacity, the minister and stability decide how much it can take. Past its capacity a ministry delivers less."
+    }
+  ]
+}

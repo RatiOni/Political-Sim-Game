@@ -99,12 +99,12 @@ func ink() -> Color:
 
 func label_text() -> String:
 	var shown := _items[selected] if selected >= 0 and selected < _items.size() else ""
-	return "< %s >" % shown.to_upper()
+	return "< %s >" % shown
 
 
 ## Trims the selected item, not `text` (empty on a cycle), keeping both arrows.
 func fitted_text(font: Font, px: int, avail: float) -> String:
-	var inner := (_items[selected] if selected >= 0 and selected < _items.size() else "").to_upper()
+	var inner := (_items[selected] if selected >= 0 and selected < _items.size() else "")
 	while inner.length() > 0:
 		inner = inner.substr(0, inner.length() - 1).strip_edges()
 		var s := "< %s…>" % inner

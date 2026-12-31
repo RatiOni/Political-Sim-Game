@@ -38,6 +38,14 @@ var _region: Dictionary = {}
 var _scene: RegionScene
 var _life := RegionLife.new()
 var _static_tex: ImageTexture
+## A town with its own daylight (`RegionScene.day`): the day picture, the open
+## sky behind it and the two strips of cloud that cross that sky.
+var _day_tex: ImageTexture
+var _day_sky: ImageTexture
+var _clouds: Array[ImageTexture] = []
+## The last few pictures painted, by their key (see `_take_down`).
+const SHELF := 6
+var _shelf := {}
 var _baked_key := ""
 var _scale := 2
 var _origin := Vector2.ZERO
@@ -81,7 +89,7 @@ func _process(delta: float) -> void:
 	if _region.is_empty() or not is_visible_in_tree():
 		return
 	_clock += delta
-	(_grade.material as ShaderMaterial).set_shader_parameter("daylight", DayCycle.daylight())
+	(_grade.material as ShaderMaterial).set_shader_parameter("daylight", 0.0 if _day_tex != null else DayCycle.daylight())
 	queue_redraw()
 
 
@@ -137,20 +145,30 @@ func _draw() -> void:
 	var program := ""
 	if _region.get("active_program") is Dictionary:
 		program = String((_region["active_program"] as Dictionary).get("program_id", ""))
-	var key := "%s|%d|%d|%.2f|%.2f|%.2f|%.2f|%.2f|%s|%s|%.3f|%s|%d" % [
+	var built := (_region.get("programmes_done", []) as Array).size() * 10
+	if _region.get("active_program") is Dictionary:
+		var running := _region["active_program"] as Dictionary
+		built += int(3.0 * float(running.get("months_active", 0)) / maxf(1.0, float(running.get("duration", 12))))
+	# The caption turns on exact figures the picture's own steps share, so it is part
+	# of what a picture is kept under: the two change together.
+	var key := "%s|%d|%d|%.2f|%.2f|%.2f|%.2f|%.2f|%s|%s|%.3f|%s|%d|%d|%s|%s" % [
 		_region.get("id", ""), cols, rows, snappedf(RegionScene.f(_region, "development"), 0.02),
 		snappedf(RegionScene.f(_region, "state_reach"), 0.05), snappedf(RegionScene.f(_region, "pressure"), 0.05),
 		snappedf(RegionScene.f(_region, "unemployment"), 0.02), snappedf(RegionScene.f(_region, "insurgency"), 0.05),
 		program, _region.get("control", "state"), snappedf(float(_region.get("population_share", 0.0)), 0.005),
-		RegionScene.season_of(month), _parties().size() * 100 + int(fposmod(day_index / 29.5, 1.0) * 8.0)]
+		RegionScene.season_of(month), _parties().size() * 100 + int(fposmod(day_index / 29.5, 1.0) * 8.0), built,
+		RegionCity.caption(_region), bool(_region.get("civil_war", false))]
 	if key != _baked_key or _static_tex == null:
 		_baked_key = key
-		_scene = RegionScene.new()
-		_scene.month = month
-		_scene.day_index = day_index
-		_scene.parties = _parties()
-		_scene.setup(_region, cols, rows)
-		_static_tex = ImageTexture.create_from_image(RegionBake.bake(_scene))
+		if not _take_down(key):
+			_scene = RegionScene.new()
+			_scene.month = month
+			_scene.day_index = day_index
+			_scene.parties = _parties()
+			_scene.setup(_region, cols, rows)
+			_static_tex = ImageTexture.create_from_image(RegionBake.bake(_scene))
+			_bake_day()
+			_put_up(key)
 		var m := _grade.material as ShaderMaterial
 		m.set_shader_parameter("sky_mask", ImageTexture.create_from_image(_scene.sky_mask))
 		m.set_shader_parameter("horizon_v", float(_scene.horizon) / _scene.h)
@@ -163,10 +181,63 @@ func _draw() -> void:
 			var p := _printed.material as ShaderMaterial
 			p.set_shader_parameter("sky_mask", m.get_shader_parameter("sky_mask"))
 			p.set_shader_parameter("scene_rect", m.get_shader_parameter("scene_rect"))
-	draw_texture_rect(_static_tex, Rect2(_origin, used), false)
+	_draw_still(Rect2(_origin, used))
 	_life.canvas = self
 	_life.origin = _origin
 	_life.px = _scale
 	_life.night = 1.0 - DayCycle.daylight()
 	_life.hour = fposmod(DayCycle.phase() * 24.0 + 12.0, 24.0)
 	_life.draw(_scene, _clock)
+	preload("res://scripts/ui/stage/square_crowd.gd").draw(self, _life, _scene, _clock)
+
+
+## Going back and forth between a few regions paints each of them once: true if
+## this picture is on the shelf, and it is up again.
+func _take_down(key: String) -> bool:
+	if not _shelf.has(key):
+		return false
+	var kept: Array = _shelf[key]
+	_scene = kept[0]
+	_static_tex = kept[1]
+	_day_tex = kept[2]
+	_day_sky = kept[3]
+	_clouds.assign(kept[4])
+	return true
+
+
+func _put_up(key: String) -> void:
+	if _shelf.size() >= SHELF:
+		_shelf.erase(_shelf.keys()[0])            # the oldest
+	_shelf[key] = [_scene, _static_tex, _day_tex, _day_sky, _clouds.duplicate()]
+
+
+func _bake_day() -> void:
+	_day_tex = null
+	_clouds.clear()
+	if _scene.day == null:
+		return
+	_day_tex = ImageTexture.create_from_image(_scene.day)
+	var open := Image.create_empty(_scene.cols, _scene.horizon + 1, false, Image.FORMAT_RGBA8)
+	RegionBake.painter(open, _scene, false).sky()
+	_day_sky = ImageTexture.create_from_image(open)
+	for near in [false, true]:
+		_clouds.append(ImageTexture.create_from_image(RegionPaint.clouds(_scene, near)))
+
+
+## The still picture. A town with its own daylight fades between its two
+## paintings; the clouds cross behind the day one a whole pixel at a time.
+func _draw_still(at: Rect2) -> void:
+	var light := DayCycle.daylight() if _day_tex != null else 0.0
+	if light > 0.0:
+		draw_texture_rect(_day_sky, Rect2(at.position, _day_sky.get_size() * _scale), false)
+		for i in _clouds.size():
+			var strip := _clouds[i]
+			var w := strip.get_width()
+			var by := int(_clock * (1.6 if i == 1 else 0.7)) % w
+			var tall := strip.get_height()
+			draw_texture_rect_region(strip, Rect2(at.position + Vector2(by, 0) * _scale, Vector2(w - by, tall) * _scale), Rect2(0, 0, w - by, tall))
+			if by > 0:
+				draw_texture_rect_region(strip, Rect2(at.position, Vector2(by, tall) * _scale), Rect2(w - by, 0, by, tall))
+		draw_texture_rect(_day_tex, at, false)
+	if light < 1.0:
+		draw_texture_rect(_static_tex, at, false, Color(1, 1, 1, 1.0 - light))

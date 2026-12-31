@@ -11,6 +11,9 @@ extends Control
 ## the top CROP rows of empty sky are cut, so the street band fills the slot.
 
 const MOTIFS := ["ELECTION", "WAR", "INSURGENCY", "CROWD", "SCANDAL", "CABINET", "WORLD", "ECONOMY", "QUIET"]
+## News from another country. Every town here is Ardenian, so none of them fits:
+## the front page shows the flags of the countries named instead.
+const ABROAD := "ABROAD"
 const SIZE := Vector2i(320, 160)
 const ROWS := 180
 const CROP := 20
@@ -29,11 +32,15 @@ const EXACT := {
 	"minister_appointed": "CABINET", "minister_dismissed": "CABINET",
 	"vetrenka_talks": "WORLD", "vetrenka_settled": "WORLD", "vetrenka_normalised": "WORLD",
 	"economy_move": "ECONOMY", "quiet": "QUIET",
+	# `leader_ousted` is a home party's leader, so these are named one by one.
+	"leader_coup": ABROAD, "leader_death": ABROAD, "leader_election": ABROAD,
+	"leader_presidency": ABROAD, "leader_statement": ABROAD,
+	"defense_pact": ABROAD, "sanctions_imposed": ABROAD, "sanctions_lifted": ABROAD,
+	"summit": ABROAD, "treaty_broken": ABROAD,
 }
-## Checked in order: world_civil_war_ must win over world_.
 const PREFIXES := [
-	["world_civil_war_", "WAR"], ["civil_war_", "WAR"], ["vetrenka_", "WAR"],
-	["vasca_", "INSURGENCY"], ["schemer_", "SCANDAL"], ["world_", "WORLD"],
+	["civil_war_", "WAR"], ["vetrenka_", "WAR"],
+	["vasca_", "INSURGENCY"], ["schemer_", "SCANDAL"], ["world_", ABROAD], ["power_", ABROAD],
 ]
 ## The town each motif is set in, as a synthetic region dictionary.
 const TOWNS := {
@@ -94,6 +101,11 @@ func _process(delta: float) -> void:
 func set_story(key: String) -> void:
 	_key = key
 	motif = motif_for(key)
+	if motif == ABROAD:
+		_picture = null
+		_tex = null
+		queue_redraw()
+		return
 	var town: Dictionary = TOWNS[motif].duplicate()
 	var rising := trend == "up" if trend != "" else (hash(key) & 1) == 0
 	if motif == "ECONOMY":
@@ -101,14 +113,25 @@ func set_story(key: String) -> void:
 	_scene = RegionScene.new()
 	_scene.month = 10
 	_scene.day_index = 10   # a waxing moon
+	_crop = CROP_OF.get(motif, CROP)
+	_scene.sky_from = _crop
+	_scene.river_taken = motif == "WORLD"   # the ship alongside
 	_scene.setup(town, SIZE.x, ROWS)
 	var full := RegionBake.bake(_scene)
-	if motif in ["WAR", "CROWD"]:
-		_scene.cars.clear()   # the road belongs to the tank, or the march
+	if motif in ["WAR", "CROWD", "INSURGENCY"]:
+		_scene.cars.clear()   # the road belongs to the tank, the march or the patrol
+		_scene.bus_slots.clear()
+	if motif == "WAR":        # nobody holds a placard on a front line
+		_scene.people.assign(_scene.people.filter(func(p: Dictionary) -> bool: return not p.get("protest", false)))
+	if motif == "SCANDAL":    # the broadcast van is parked in the lane by the kerb
+		_scene.cars.assign(_scene.cars.filter(func(car: Dictionary) -> bool: return int(car["lane"]) != 0))
+		_scene.bus_slots.clear()
 	if motif == "CROWD":
 		_scene.fires.clear()  # a march, not a riot
+	var bare := full.duplicate() as Image
 	_flashes = FrontPageProps.paint(motif, full, _scene, rising)
-	_crop = CROP_OF.get(motif, CROP)
+	if motif != "SCANDAL":   # the van stands at the far kerb: a tram passes in front of it
+		RegionTown.stand_near(_scene, bare, full)
 	_picture = full.get_region(Rect2i(0, _crop, SIZE.x, SIZE.y))
 	_tex = ImageTexture.create_from_image(_picture)
 	queue_redraw()
@@ -127,6 +150,8 @@ func set_trend(t: String) -> void:
 
 
 func _draw() -> void:
+	if _tex == null:
+		return
 	draw_texture(_tex, Vector2.ZERO)
 	_life.canvas = self
 	_life.origin = Vector2(0, -_crop)

@@ -10,9 +10,20 @@ extends RefCounted
 const CHANGE := "^(.+) (improves|deteriorates) \\(([-+]?[0-9.]+) points\\)(, (driven by|weighed down by|hardest for) (.+))?\\.$"
 
 
+## Where approval and stability stood when the month closed, for `lead`: the
+## same capture the digest's changes come from, so a change and its level always
+## agree (the live figures move again within the month). {} before the first close.
+static func closing_levels(front_page: Dictionary) -> Dictionary:
+	var numbers: Array = front_page.get("numbers", [])
+	if numbers.size() != 2:
+		return {}
+	return {"Public approval": float(numbers[1].get("approval", 0.0)), "Government stability": float(numbers[1].get("stability", 0.0))}
+
+
 ## {changed, because, region_id, region_name}; every value "" when the digest
 ## has no measured change yet. `rest` is the digest without the lead line.
-static func lead(digest: Array, regions: Array) -> Dictionary:
+## `levels` maps a figure's name to where it stands now, 0..1.
+static func lead(digest: Array, regions: Array, levels := {}) -> Dictionary:
 	var out := {"changed": "", "because": "", "region_id": "", "region_name": "", "rest": digest.duplicate()}
 	var pattern := RegEx.create_from_string(CHANGE)
 	for i in digest.size():
@@ -21,8 +32,9 @@ static func lead(digest: Array, regions: Array) -> Dictionary:
 			continue
 		var points := absf(float(found.get_string(3)))
 		var up := String(found.get_string(3)).begins_with("+")
-		out["changed"] = "%s %s %.1f points." % [found.get_string(1), "up" if up else "down", points]
-		out["because"] = _because(found.get_string(5), found.get_string(6), found.get_string(2) == "improves")
+		var now := ", to %.0f%%" % (float(levels[found.get_string(1)]) * 100.0) if levels.has(found.get_string(1)) else ""
+		out["changed"] = "%s %s %.1f points%s." % [found.get_string(1), "up" if up else "down", points, now]
+		out["because"] = _because(found.get_string(5), found.get_string(6), found.get_string(2) == "improves", up)
 		var region := _look_at(found.get_string(1) + " " + found.get_string(6), regions)
 		out["region_id"] = String(region.get("id", ""))
 		out["region_name"] = String(region.get("name", ""))
@@ -31,15 +43,15 @@ static func lead(digest: Array, regions: Array) -> Dictionary:
 	return out
 
 
-static func _because(link: String, cause: String, improves: bool) -> String:
+static func _because(link: String, cause: String, improves: bool, up: bool) -> String:
 	match link:
 		"driven by":
-			return "%s." % _sentence(cause)
+			return "%s pushed it %s." % [_sentence(cause), "up" if up else "down"]
 		"weighed down by":
 			return "%s pulled it down." % _sentence(cause)
 		"hardest for":
 			return "Hardest for %s." % cause
-	return "No one cause, just many small changes." if not improves else "Many small gains."
+	return "No single cause, only lots of small changes." if not improves else "Many small gains."
 
 
 static func _sentence(text: String) -> String:

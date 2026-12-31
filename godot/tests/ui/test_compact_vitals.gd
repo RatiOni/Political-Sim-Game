@@ -35,4 +35,9 @@ func _run() -> void:
 	bar.size = Vector2(230, 22)
 	t.truth(bar.shows_gauge(), "a wide one keeps it")
 	h.finish()
+	# The bar's colour judges the whole percent beside it, as the word does.
+	t.equal(UiPalette.good_scale(0.548), UiPalette.GOOD, "0.548 shows as 55% Stable, so its bar is green")
+	t.equal(UiPalette.good_scale(0.544), UiPalette.WARN, "0.544 shows as 54% Fragile, so its bar is amber")
+	t.equal(UiPalette.good_scale(0.346), UiPalette.WARN, "0.346 shows as 35%, still amber")
+	t.equal(UiPalette.good_scale(0.344), UiPalette.BAD, "0.344 shows as 34%, red")
 	quit(t.finish())

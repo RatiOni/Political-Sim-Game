@@ -20,8 +20,8 @@ uniform bool domestic_relief = false;
 uniform bool world_relief = false;
 uniform sampler2D elevation : filter_linear;
 // Home ground at sub-tile resolution across the grid proper (MapLines.home_mask),
-// so foreign land dims along the traced frontier; `pad` tiles of mirrored
-// surroundings lie outside it and keep the per-tile flag.
+// so foreign land dims along the traced frontier; `pad` tiles of the
+// real surroundings lie outside it and keep the per-tile flag.
 uniform sampler2D home_mask : filter_linear;
 uniform bool has_mask = false;
 uniform vec2 pad = vec2(0.0);
@@ -565,6 +565,10 @@ void fragment() {
 		float north = texture(elevation, uv_land - vec2(0.0, texel.y)).r;
 		float south = texture(elevation, uv_land + vec2(0.0, texel.y)).r;
 		float shade = clamp(0.96 + (west - east + north - south) / 340.0, 0.52, 1.30);
+		// Heights stop at the grid: past it the shading eases to flat within
+		// four tiles, or the last row of heights would smear outwards.
+		vec2 past = max(max(-uv_land, uv_land - 1.0), 0.0) * (grid - 2.0 * pad);
+		shade = mix(shade, 0.96, min(max(past.x, past.y) / 4.0, 1.0));
 		if ((kind == 9 || kind == 10) && ov == 0) {
 			// Continuous ridges, with snow only on the highest faces. Keep a
 			// little sprite texture, but let the elevation define the mountains.

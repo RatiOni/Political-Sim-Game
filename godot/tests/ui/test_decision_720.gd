@@ -75,7 +75,7 @@ func _run() -> void:
 	app._resize_layout()
 	await h.frames(3)
 	for seats in [[192, 343], [99, 177], [56, 100]]:
-		var words := SeatStrip.verdict_text(seats[0], seats[1]).to_upper()
+		var words := SeatStrip.verdict_text(seats[0], seats[1])
 		t.equal(strip_720._fit(words, strip_720.size.x), words, "720: the verdict reads whole (%s)" % words)
 		t.truth(TextBudget.fits(words, TextBudget.VERDICT), "720: and is inside the %d-character budget" % TextBudget.VERDICT)
 	var budget_words := "W".repeat(TextBudget.VERDICT)

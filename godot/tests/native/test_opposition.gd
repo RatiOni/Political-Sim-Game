@@ -23,7 +23,9 @@ static func _until_bill(state: GameState) -> void:
 		OppositionSim.monthly(state)
 
 
+## The bill's booked vote day, then the close that reports it.
 static func _divide(state: GameState) -> Array[String]:
+	OppositionSim.divide_today(state)
 	state.turn += 1
 	return OppositionSim.monthly(state)
 
@@ -41,7 +43,7 @@ func _test_the_government_runs_a_programme(t) -> void:
 	t.truth(bill.tier != "executive_order", "through parliament, not by decree")
 	t.truth(StateValidator.validate(state).is_empty(), "and the record validates")
 	var notes := _divide(state)
-	t.truth(state.opposition.government_bill == null, "the division comes the month after")
+	t.truth(state.opposition.government_bill == null, "the division comes on its day")
 	t.truth(state.law_history.any(func(l: Law) -> bool: return l.id == bill.id and l.votes_for + l.votes_against > 0),
 		"through the shared legislative pipeline")
 	t.truth(notes.any(func(l: String) -> bool: return l.contains(bill.name)), "and the result is reported")
@@ -75,7 +77,12 @@ func _test_a_failed_bill_is_not_retried_at_once(t) -> void:
 	var state := _state()
 	_until_bill(state)
 	var first := state.opposition.government_bill.id
+	var introduced := state.opposition.bill_introduced_turn
+	for f in state.country.factions:
+		state.opposition.government_bill.lobbying_bonus[f.id] = -1.0
 	_divide(state)
+	t.equal(state.opposition.last_government_defeat_turn, introduced + OppositionSim.RESPONSE_MONTHS,
+		"a defeat on its booked day counts from that month's close")
 	state.turn = state.opposition.next_bill_turn - 1
 	_until_bill(state)
 	t.truth(state.opposition.government_bill.id != first, "the government moves on to new business")

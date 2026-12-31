@@ -19,5 +19,12 @@ func _run() -> void:
 	for n in ["BudgetButton", "LegislationButton", "DiplomacyButton", "WorldButton", "RecordsButton", "PlayButton", "SaveButton", "LoadButton"]:
 		var c: Control = app.find_child(n, true, false)
 		t.truth(c != null and c.is_visible_in_tree(), "%s stays reachable" % n)
+	root.size = Vector2i(1920, 1080)
+	app._resize_layout()
+	await h.frames(4)
+	t.truth(app.get_combined_minimum_size().x <= 1920.0, "and fits 1920 (%.0f)" % app.get_combined_minimum_size().x)
+	for n in ["WorldButton", "NextButton", "FindButton", "CodexButton", "FrontPageButton"]:
+		var b: Button = app.find_child(n, true, false)
+		t.truth(b.is_visible_in_tree() and not CellFit.elided(b), "%s shows whole at 1920" % n)
 	h.finish()
 	quit(t.finish())

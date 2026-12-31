@@ -17,6 +17,8 @@ extends SceneTree
 ##   centres, and the rivers. MapBaker bakes the domestic map from it.
 ## - data/map/ardenia_world.json: towns, routes, the Kesla and the ceasefire
 ##   line, from the export and data/map/lorvaury/domestic_plan.json.
+## - data/map/baked/surrounds.png: terrain kind per tile of the domestic grid
+##   and AsciiTerrain.PAD round it, so the map goes on past its frame.
 ## Then run tools/bake_map.gd, tools/bake_nations.gd and --import.
 ## The 35 MB export stays outside the repository: with it present the build refreshes
 ## data/map/lorvaury/source_extract.json from it, and without it
@@ -35,6 +37,7 @@ const OUT_IDS := "res://assets/maps/world_ids.png"
 const OUT_CELLS := "res://data/map/baked/world_cells.png"
 const OUT_NATIONS := "res://data/map/baked/world_nations.png"
 const OUT_DOMESTIC := "res://data/map/lorvaury/domestic.json"
+const OUT_SURROUNDS := "res://data/map/baked/surrounds.png"
 const OUT_GEO := "res://data/map/ardenia_world.json"
 const WATER_BELOW := 20
 const KESLA := 57
@@ -44,6 +47,11 @@ const REGION_ORDER: Array[String] = ["vetrenka", "anera", "karsen", "orvena", "v
 	"zavost", "darev", "kostrel", "lower_kesla", "mining_basin"]
 ## Rivers drawn on the world: this discharge or more (and always the Kesla).
 const WORLD_RIVER_DISCHARGE := 250
+## Labels moved off the deepest cell, in painting pixels, so that no name
+## touches another and every country is named at the fit view: Borynia's,
+## Veldoria's and Vetrenka's evenly above Ardenia's, Solheim's above Valcourt's.
+const LABEL_NUDGE := {"borynia": Vector2(0, -12), "veldoria": Vector2(0, -23), "vetrenka": Vector2(-5, 8),
+	"solheim": Vector2(10, -33), "valcourt": Vector2(0, 24)}
 ## Cells kept round the domestic frame, in miles.
 const DOMESTIC_MARGIN := 8.0
 ## World terrain kinds (TileArt.KINDS).
@@ -101,6 +109,7 @@ func _initialize() -> void:
 	_build_world(countries, ids, rivers)
 	print("lorvaury: world written")
 	_build_domestic(plan, rivers)
+	_build_surrounds(rivers)
 	print("lorvaury: %d cells, %d owned land cells" % [_cells.size(), _owner.size()])
 	quit(0)
 
@@ -358,7 +367,8 @@ func _write_labels(countries: Dictionary, ids: Array) -> void:
 	for id in ids:
 		var entry: Dictionary = countries[id]
 		var p := WorldProjection.drawing_to_world(_centre(int(best[id][0]))).round()
-		entry["label"] = [int(p.x), int(p.y)]
+		var label: Vector2 = p + LABEL_NUDGE.get(id, Vector2.ZERO)
+		entry["label"] = [int(label.x), int(label.y)]
 		entry["seed"] = [int(p.x), int(p.y)]
 		entry.erase("extra_seeds")
 		lines.append("\t\"%s\": %s" % [id, JSON.stringify(entry, "", true)])
@@ -457,6 +467,50 @@ func _build_domestic(plan: Dictionary, rivers: Array) -> void:
 		WorldProjection.FRAME.size.x, WorldProjection.FRAME.size.y], "cells": cells, "triangles": triangles}))
 	out.close()
 	_write_geo(plan, kesla, river_lines)
+
+
+## The ground in and round the domestic frame, one tile a pixel, by the tile
+## baker's own rules, so woods and coasts run on across the frame's edge.
+## Everything out there is lowland (463 m at most), so relief is left out.
+func _build_surrounds(rivers: Array) -> void:
+	var size := TileBaker.GRID + AsciiTerrain.PAD * 2
+	var at := PackedInt32Array()
+	at.resize(size.x * size.y)
+	at.fill(-1)
+	# The tile baker reads a tile at its fifth of eight pixels, a sixteenth
+	# of a tile past the centre `_fill` reads.
+	var shift := Vector2(AsciiTerrain.PAD) - Vector2.ONE / 16.0
+	for i in _cells.size():
+		var poly := PackedVector2Array()
+		for p in _polygon(i):
+			poly.append(WorldProjection.drawing_to_domestic(p) * Vector2(TileBaker.GRID) + shift)
+		_fill(poly, i, at, size)
+	var noise := TileBaker.cover_noise()
+	var kinds: Array[String] = []
+	var low := PackedByteArray()
+	for k in at.size():
+		var i := at[k]
+		var tile := Vector2i(k % size.x, k / size.x) - AsciiTerrain.PAD
+		var land := _is_land(i)
+		kinds.append(TileBaker.lowland_kind(int(_cells[i]["biome"]), noise, tile.x, tile.y) if land else "sea")
+		var metres := pow(float(_cells[i]["h"]) - 18.0, 2.0) * MapBaker.FEET if land else 0.0
+		low.append(1 if metres < TileBaker.SAND_HEIGHT * MapBaker.MAX_HEIGHT_M else 0)
+	TileBaker.add_coast(kinds, low, size)
+	for r: Dictionary in rivers:
+		if int(r["i"]) != KESLA and float(r.get("discharge", 0.0)) < MapDetails.RIVER_DISCHARGE:
+			continue
+		var line := PackedVector2Array()
+		for c in r["cells"]:
+			if int(c) >= 0 and int(c) < _cells.size():
+				line.append(WorldProjection.drawing_to_domestic(_centre(int(c))))
+		for tile in TileBaker.line_tiles(line):
+			var p := tile + AsciiTerrain.PAD
+			if TileBaker.in_grid(p, size) and _is_land(at[p.y * size.x + p.x]):
+				kinds[p.y * size.x + p.x] = "river"
+	var data := PackedByteArray()
+	for kind in kinds:
+		data.append(TileArt.KINDS.find(kind))
+	Image.create_from_data(size.x, size.y, false, Image.FORMAT_L8, data).save_png(ProjectSettings.globalize_path(OUT_SURROUNDS))
 
 
 func _anchors() -> Array:

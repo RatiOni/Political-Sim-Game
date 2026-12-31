@@ -27,6 +27,8 @@ var _busy := false
 ## earlier frame was left by a script error mid-operation and is stale (review S2).
 var _busy_frame := -1
 var _last_snapshot: Dictionary = {}
+## The Parliament moment turns this on: a close vote then waits for it (not saved).
+var hold_divisions := false
 
 
 func _ready() -> void:
@@ -55,20 +57,28 @@ func new_campaign(config: Dictionary) -> Dictionary:
 	return result
 
 
+## One day. `why` names what stopped the clock, for the message settings: "vote" (your bill was
+## voted), "situation" (a major one arrived), "incident" (a border incident or clash opened),
+## "state" (close_stop: election, forced confidence vote, civil war). "world" is added whenever a
+## foreign or power line reached the wire that day, stop or not.
 func advance_day() -> Dictionary:
 	if _is_busy():
 		return {"ok": false, "error": "another NativeGame operation is already in flight"}
 	if _state == null:
 		return {"ok": false, "error": "no campaign is active"}
 	if not _state.domestic.pending_formation.is_empty():
-		return {"ok": false, "error": "Choose a government or remain in opposition before continuing.", "stop": true}
+		var held: Array[String] = ["state"]  # an election still waits for its government
+		return {"ok": false, "error": "Choose a government or stay in opposition before you carry on.", "stop": true,
+			"why": held}
 	_set_busy()
+	var heard := Agenda.world_lines(_state).size()
 	var month_rolled := Calendar.advance_day(_state)
 	if month_rolled:
 		close_month(_state)
+		heard = 0  # the close empties the wire before it writes to it
 	var beats := {"ran": false, "stop": false, "situation_arrived": false}
 	if _state.domestic.pending_formation.is_empty():
-		beats = run_beats(_state)
+		beats = run_beats(_state, hold_divisions)
 	# An ordinary day changes only the date: reuse every other section of the
 	# last full snapshot instead of rebuilding it (a rebuild costs ~10-15 ms,
 	# one dropped frame per day). Only `date` reads state.day / day_index, and,
@@ -85,19 +95,26 @@ func advance_day() -> Dictionary:
 	_busy = false
 	var result := {"ok": true, "snapshot": snap, "month_rolled": month_rolled}
 	result.merge(beats)
+	var why: Array[String] = []
+	why.assign(beats.get("why", []))
 	if month_rolled and bool(_state.campaign_meta.get("close_stop", false)):
 		result["stop"] = true
+		why.append("state")
+	if Agenda.world_lines(_state).size() > heard:
+		why.append("world")
+	result["why"] = why
 	return result
 
 
 ## Everything due today, in the agenda's order. Later tasks add kinds here.
-static func run_beats(state: GameState) -> Dictionary:
+## `hold`: a close law vote waits for the Division instead of being held.
+static func run_beats(state: GameState, hold := false) -> Dictionary:
 	var out := {"ran": false, "stop": false, "situation_arrived": false, "world_moved": false}
 	for line in EventsSim.lapse_due(state):
 		Agenda.note(state, line)
 		out["ran"] = true
 	for beat in Agenda.take_due(state):
-		_run_beat(state, beat, out)
+		_run_beat(state, beat, out, hold)
 	if bool(out["ran"]) and state.campaign_meta.has("touches_base"):
 		state.campaign_meta["touches"] = MonthlyTouches.diff(state.campaign_meta["touches_base"],
 			MonthlyTouches.capture(state), state)
@@ -117,7 +134,10 @@ static func agenda_read_model(state: GameState) -> Dictionary:
 		"moves_taken": (state.campaign_meta.get("moves_taken", []) as Array).duplicate(true)}
 
 
-static func _run_beat(state: GameState, beat: Dictionary, out: Dictionary) -> void:
+static func _run_beat(state: GameState, beat: Dictionary, out: Dictionary, hold := false) -> void:
+	if out.has("held"):
+		DivisionSim.requeue(state, beat)  # waits behind the held vote, in the same order
+		return
 	var data: Dictionary = beat["data"]
 	if not String(beat["kind"]) in ["foreign_acts", "power_moves"]:
 		out["ran"] = true
@@ -130,8 +150,22 @@ static func _run_beat(state: GameState, beat: Dictionary, out: Dictionary) -> vo
 				out.merge(LawActionsScript.beat_verdicts(state), true)
 		"bill_vote":
 			if state.pending_law != null and state.pending_law.id == String(data.get("bill_id", "")):
-				out.merge(LawActionsScript.beat_vote(state), true)
-				out["stop"] = true
+				if hold and DivisionSim.is_close(state):
+					DivisionSim.requeue(state, beat)
+					out["held"] = true
+				else:
+					out.merge(LawActionsScript.beat_vote(state), true)
+				_halt(out, true, "vote")
+		"government_vote":
+			var bill := state.opposition.government_bill
+			if bill != null and bill.id == String(data.get("bill_id", "")):
+				if hold and DivisionSim.is_close(state):
+					DivisionSim.requeue(state, beat)
+					out["held"] = true
+					_halt(out, true, "vote")  # only a held one stops the clock
+				else:
+					# Not out["vote"]: the app announces that as your own bill.
+					out["government_vote"] = OppositionSim.divide_today(state)
 		"move_reports":
 			Agenda.note(state, MonthlyMoves.report(state, data))
 		"situation_arrives", "follow_up":
@@ -139,7 +173,7 @@ static func _run_beat(state: GameState, beat: Dictionary, out: Dictionary) -> vo
 			if String(arrived["line"]) != "":
 				Agenda.note(state, String(arrived["line"]))
 				out["situation_arrived"] = true
-				out["stop"] = bool(out["stop"]) or bool(arrived["major"])
+				_halt(out, bool(arrived["major"]), "situation")
 		"foreign_acts":
 			# A day whose countries change nothing visible keeps the cached snapshot.
 			var owed := answer_owed(state)
@@ -149,7 +183,7 @@ static func _run_beat(state: GameState, beat: Dictionary, out: Dictionary) -> vo
 				Agenda.note_world(state, String(line))
 			var spoke := not (acted["lines"] as Array).is_empty()
 			out["ran"] = bool(out["ran"]) or spoke or bool(acted["against_player"])
-			out["stop"] = bool(out["stop"]) or opens_answer(owed, answer_owed(state))
+			_halt(out, opens_answer(owed, answer_owed(state)), "incident")
 		"power_moves":
 			var owed := answer_owed(state)
 			var moved := PowerSim.act(state, String(data.get("power", "")))
@@ -157,11 +191,21 @@ static func _run_beat(state: GameState, beat: Dictionary, out: Dictionary) -> vo
 				Agenda.note(state, String(line))
 				Agenda.note_world(state, String(line))
 			out["ran"] = bool(out["ran"]) or not (moved["lines"] as Array).is_empty()
-			out["stop"] = bool(out["stop"]) or opens_answer(owed, answer_owed(state))
+			_halt(out, opens_answer(owed, answer_owed(state)), "incident")
 		"poll":
 			var line := String(data.get("line", ""))
 			if line != "":
 				Agenda.note(state, line)
+
+
+## Stops the clock when `halts`, and records why for the message settings.
+static func _halt(out: Dictionary, halts: bool, tag: String) -> void:
+	if not halts:
+		return
+	out["stop"] = true
+	var why: Array = out.get_or_add("why", [])
+	if not why.has(tag):
+		why.append(tag)
 
 
 ## Urgent = something now owes the player an answer, as the Alerts desk lists
@@ -182,14 +226,14 @@ static func opens_answer(before: Dictionary, after: Dictionary) -> bool:
 		or (after["incident"] != null and after["incident"] != before["incident"])
 
 
-## A close reached without living through the days (tests, probes) still lets
-## last month's countries act and its poll report, so stale beats never pile up.
-## In play every such beat has already run by the 28th, so this is a no-op.
+## A close reached without living through the days (tests, probes) still votes on the
+## government's bill, lets last month's countries act and its poll report, so stale
+## beats never pile up. In play every such beat has already run by the 28th, so this is a no-op.
 static func _flush_month_beats(state: GameState) -> void:
-	var stale := Agenda._beats(state).filter(func(b): return String(b["kind"]) in ["foreign_acts", "power_moves", "poll"])
-	Agenda.cancel(state, "foreign_acts")
-	Agenda.cancel(state, "power_moves")
-	Agenda.cancel(state, "poll")
+	var kinds := ["government_vote", "foreign_acts", "power_moves", "poll"]
+	var stale := Agenda._beats(state).filter(func(b): return String(b["kind"]) in kinds)
+	for kind: String in kinds:
+		Agenda.cancel(state, kind)
 	stale.sort_custom(Agenda._before)
 	var out := {"ran": false, "stop": false, "situation_arrived": false}
 	for beat in stale:
@@ -265,6 +309,7 @@ static func close_month(state: GameState) -> void:
 	RegionsSimScript.simulate(state)
 	t = _lap("regions", t)
 	HouseholdsSimScript.simulate(state)
+	var movement_notes := MovementsSim.monthly(state)
 	t = _lap("households", t)
 	CabinetSim.monthly(state)
 	var domestic_notes := DomesticPolitics.monthly(state)
@@ -311,6 +356,7 @@ static func close_month(state: GameState) -> void:
 	state.monthly_digest = election_notes
 	state.monthly_digest.append_array(epilogue_notes)
 	state.monthly_digest.append_array(domestic_notes)
+	state.monthly_digest.append_array(movement_notes)
 	state.monthly_digest.append_array(trail_notes)
 	state.monthly_digest.append_array(security_notes)
 	state.monthly_digest.append_array(MonthlyDigestScript.build(state, before, after))
@@ -332,6 +378,8 @@ static func close_month(state: GameState) -> void:
 	CauseLedger.sync(state)
 	# Bloc leaders change their tone only once loyalty is clearly past the band (L2).
 	BlocLeaders.update(state)
+	# The replay's monthly record (replay_record.gd). Reads only.
+	ReplayRecord.record(state)
 
 
 func start_regional_program(region_id: String, program_id: String) -> Dictionary:
@@ -360,7 +408,9 @@ func domestic_action(kind: String, args: Dictionary = {}) -> Dictionary:
 			var after: Dictionary = numbers[1] if numbers.size() == 2 else {}
 			_state.front_page = Press.front_page(_state, before, after)
 			_state.monthly_news.clear()
-			run_beats(_state)
+			# A vote that fell on election day is held here: hand it to the screen.
+			# A close one waits for the Division instead (hold_divisions).
+			outcome["vote"] = run_beats(_state, hold_divisions).get("vote", {})
 		return outcome, "the political agreement", kind in ["coalition", "decline"])
 
 
@@ -466,6 +516,16 @@ func appoint_shadow_minister(portfolio: String) -> Dictionary:
 	return _guarded(func() -> Dictionary: return OppositionActions.appoint_shadow(_state, portfolio), "the shadow appointment")
 
 
+## Court a governing bloc's leader (L10).
+func court_bloc(wing_id: String) -> Dictionary:
+	return _guarded(func() -> Dictionary: return OppositionActions.court_bloc(_state, wing_id), "the approach to a governing bloc")
+
+
+## Call a courted bloc's favour in on the "confidence" vote or the government "bill".
+func call_in_courted(wing_id: String, on: String) -> Dictionary:
+	return _guarded(func() -> Dictionary: return OppositionActions.call_in_courted(_state, wing_id, on), "the favour called in")
+
+
 ## Wizard contract: {ok, difficulties: [{id, name, description}], backgrounds: [{id, name, description, action_label}]}.
 static func campaign_options() -> Dictionary:
 	var content := ContentRepository.load_all()
@@ -536,6 +596,50 @@ func acknowledge_epilogue() -> Dictionary:
 		return {"ok": true})
 
 
+## The on-screen features keep their reads and actions in their own files, one
+## per feature and each optional: presentation/stage/ and actions/stage/.
+const STAGE_FEATURES := ["division", "election_night", "campaign_bus", "coalition_table",
+	"ribbon", "replay", "office", "square"]
+
+
+func stage_action(feature: String, kind: String, args: Dictionary = {}, allow_formation := false) -> Dictionary:
+	var module := _stage_module("actions", feature)
+	if module == null:
+		return {"ok": false, "error": "That cannot be done here."}
+	var label := String(module.get_script_constant_map().get("LABELS", {}).get(kind, "the latest move"))
+	return _guarded(func() -> Dictionary: return module.act(_state, kind, args), label, allow_formation)
+
+
+## For a room that is only looked at (presentation module with ON_DEMAND): its
+## read model when opened, and what it remembers it showed. No snapshot rebuild,
+## so looking neither costs a frame nor marks the campaign unsaved.
+func stage_query(feature: String) -> Dictionary:
+	var module := _stage_module("presentation", feature)
+	return {} if module == null or _state == null else module.read_model(_state).duplicate(true)
+
+
+func stage_note(feature: String, kind: String, args: Dictionary) -> Dictionary:
+	var module := _stage_module("actions", feature)
+	return {"ok": false} if module == null or _state == null else module.act(_state, kind, args)
+
+
+static func _stage_module(folder: String, feature: String) -> GDScript:
+	if not feature in STAGE_FEATURES:
+		return null
+	var path := "res://scripts/native/%s/stage/%s.gd" % [folder, feature]
+	return load(path) as GDScript if ResourceLoader.exists(path) else null
+
+
+## Rebuilt every day, so each read_model stays cheap.
+static func _stage_section(state: GameState) -> Dictionary:
+	var out := {}
+	for feature in STAGE_FEATURES:
+		var module := _stage_module("presentation", feature)
+		if module != null and not module.get_script_constant_map().has("ON_DEMAND"):
+			out[feature] = module.read_model(state).duplicate(true)
+	return out
+
+
 ## Every player action runs here: one in-flight guard, same-day reactions
 ## (flavour only) from who gained and lost, then a fresh snapshot.
 func _guarded(action: Callable, label := "the latest move", allow_formation := false) -> Dictionary:
@@ -544,13 +648,14 @@ func _guarded(action: Callable, label := "the latest move", allow_formation := f
 	if _state == null:
 		return {"ok": false, "error": "no campaign is active"}
 	if not allow_formation and not _state.domestic.pending_formation.is_empty():
-		return {"ok": false, "error": "Choose a government or remain in opposition before continuing."}
+		return {"ok": false, "error": "Choose a government or stay in opposition before you carry on."}
 	_set_busy()
 	var before := ReactionsSim.capture(_state)
 	var raw: Variant = action.call()
 	var result: Dictionary = raw if raw is Dictionary else {"ok": false, "error": "%s failed" % label}
-	if result.get("ok", false):
-		ReactionsSim.react(_state, label, before)
+	if result.get("ok", false) and not result.get("read_only", false):  # a read rebuilds nothing
+		if not result.get("quiet", false):
+			ReactionsSim.react(_state, label, before)
 		result["snapshot"] = snapshot()
 		state_changed.emit(result["snapshot"])
 	_busy = false
@@ -622,6 +727,7 @@ func invalidate_snapshot() -> void:
 ## stay reused, for cost.
 static func _refresh_day(snap: Dictionary, state: GameState, world_moved := false) -> void:
 	snap["date"] = _date_section(state)
+	snap["stage"] = _stage_section(state)
 	if world_moved:
 		snap["diplomacy"] = DiplomacyActions.read_model(state).duplicate(true)
 	if state.pending_situations.is_empty():
@@ -708,6 +814,7 @@ static func _build_snapshot(state: GameState) -> Dictionary:
 			"programmes_done": region.programmes_done.duplicate(true),
 			"decisions": RegionDecisions.log_for(state, region.id),
 			"decision_state": RegionDecisions.map_state(state, region.id),
+			"movements": MovementsSim.read_model(state, region.id),
 			"program_options": RegionalProgramActionsScript.options_for(state, region.id, content),
 		})
 	regions.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["id"]) < str(b["id"]))
@@ -752,6 +859,7 @@ static func _build_snapshot(state: GameState) -> Dictionary:
 	var tiers := Relevance.build(state)
 	return {
 		"date": _date_section(state),
+		"stage": _stage_section(state),
 		"player": player,
 		"headline": {"stability": _stability_label(state.stability_value), "value": state.stability_value, "attention_spent": 0},
 		"economy": economy,

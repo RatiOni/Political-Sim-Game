@@ -24,6 +24,6 @@ func _run() -> void:
 	var state: GameState = game._state
 	state.ministries["Defense"].workload = state.ministries["Defense"].capacity * 1.2
 	var rows: Array = AlertsScript.rows(state).filter(func(r: Dictionary) -> bool: return String(r["tag"]) == "Ministry")
-	t.truth(rows.any(func(r: Dictionary) -> bool: return String(r["title"]).begins_with("Defence at")), "an overloaded Defence ministry alert says Defence (%s)" % [rows.map(func(r): return r["title"])])
+	t.truth(rows.any(func(r: Dictionary) -> bool: return String(r["title"]).begins_with("Defence workload at")), "an overloaded Defence ministry alert says Defence (%s)" % [rows.map(func(r): return r["title"])])
 	t.truth(not rows.any(func(r: Dictionary) -> bool: return String(r["title"]).contains("Defense")), "never Defense")
 	quit(t.finish())

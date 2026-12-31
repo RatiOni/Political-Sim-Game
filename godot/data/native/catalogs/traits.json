@@ -2,7 +2,7 @@
   {
     "id": "post_communist_legacy",
     "name": "Post-Communist Legacy",
-    "description": "Central planning left weak markets and a broad welfare system. State institutions are still young.",
+    "description": "Central planning left behind weak markets, a broad welfare system and young state institutions.",
     "bureaucratic_capacity_delta": -0.05,
     "stability_delta": 0.0,
     "growth_delta": 0.004,
@@ -17,7 +17,7 @@
   {
     "id": "strong_institutions",
     "name": "Strong Institutions",
-    "description": "Courts, civil service, and central bank command real independence and public trust.",
+    "description": "The courts, civil service and central bank are properly independent, and the public trusts them.",
     "bureaucratic_capacity_delta": 0.1,
     "stability_delta": 0.05,
     "growth_delta": 0.0,
@@ -31,7 +31,7 @@
   {
     "id": "weak_institutions",
     "name": "Weak Institutions",
-    "description": "Rules bend to whoever holds power this month; the state struggles to deliver.",
+    "description": "Rules bend to whoever is in power this month, and the state struggles to deliver.",
     "bureaucratic_capacity_delta": -0.1,
     "stability_delta": -0.05,
     "growth_delta": 0.0,
@@ -45,7 +45,7 @@
   {
     "id": "trade_oriented",
     "name": "Trade-Oriented Economy",
-    "description": "An open, export-driven economy. It prospers when the world buys and suffers when it does not.",
+    "description": "An open economy that lives on exports, so it does well when the world is buying and badly when it isn't.",
     "bureaucratic_capacity_delta": 0.0,
     "stability_delta": 0.0,
     "growth_delta": 0.006,
@@ -59,7 +59,7 @@
   {
     "id": "agricultural",
     "name": "Agricultural Economy",
-    "description": "A large rural sector: stable and self-reliant, but slower to grow and modernise.",
+    "description": "A large rural sector keeps things stable and self-reliant, though slower to grow and modernise.",
     "bureaucratic_capacity_delta": 0.0,
     "stability_delta": 0.03,
     "growth_delta": -0.004,
@@ -73,7 +73,7 @@
   {
     "id": "high_corruption",
     "name": "High Corruption",
-    "description": "Patronage and graft drain public resources and erode trust.",
+    "description": "Patronage and graft drain public money and wear away trust.",
     "bureaucratic_capacity_delta": -0.1,
     "stability_delta": 0.0,
     "growth_delta": 0.0,
@@ -87,7 +87,7 @@
   {
     "id": "low_corruption",
     "name": "Low Corruption",
-    "description": "Clean government: public money mostly reaches its purpose.",
+    "description": "Government is clean, and public money mostly gets where it was meant to go.",
     "bureaucratic_capacity_delta": 0.06,
     "stability_delta": 0.0,
     "growth_delta": 0.0,
@@ -101,7 +101,7 @@
   {
     "id": "federal",
     "name": "Federal State",
-    "description": "Power is shared with strong regions. The state is resilient but harder to steer from the centre.",
+    "description": "Power is shared with strong regions, which makes the state resilient but harder to steer from the centre.",
     "bureaucratic_capacity_delta": -0.03,
     "stability_delta": 0.03,
     "growth_delta": 0.0,
@@ -115,7 +115,7 @@
   {
     "id": "centralized",
     "name": "Centralized Government",
-    "description": "Authority sits in the capital. Decisions are quick, but the state is fragile if the centre falters.",
+    "description": "With authority in the capital, decisions are quick, but the state is fragile if the centre falters.",
     "bureaucratic_capacity_delta": 0.04,
     "stability_delta": -0.02,
     "growth_delta": 0.0,
@@ -129,7 +129,7 @@
   {
     "id": "resource_rich",
     "name": "Resource Wealth",
-    "description": "Oil, gas or minerals fill the treasury. The easy money distorts the economy.",
+    "description": "Oil, gas or minerals fill the treasury, and the easy money distorts the economy.",
     "bureaucratic_capacity_delta": 0.0,
     "stability_delta": 0.0,
     "growth_delta": 0.006,
@@ -144,7 +144,7 @@
   {
     "id": "militarist",
     "name": "Militarist State",
-    "description": "The armed forces are a pillar of the regime. They are strong abroad but costly and prone to coups at home.",
+    "description": "The regime leans on its armed forces, which are strong abroad, costly and prone to coups at home.",
     "bureaucratic_capacity_delta": 0.0,
     "stability_delta": 0.03,
     "growth_delta": 0.0,
@@ -158,7 +158,7 @@
   {
     "id": "ethnically_divided",
     "name": "Ethnic Fault Lines",
-    "description": "Deep ethnic divisions run through every institution. Outlying regions distrust the centre.",
+    "description": "Deep ethnic divisions run through every institution, and the outlying regions don't trust the centre.",
     "bureaucratic_capacity_delta": -0.04,
     "stability_delta": -0.1,
     "growth_delta": 0.0,
@@ -173,7 +173,7 @@
   {
     "id": "theocratic",
     "name": "Theocratic Authority",
-    "description": "Political legitimacy comes from religious authority. It unites believers and excludes everyone else.",
+    "description": "Legitimacy comes from religious authority, which unites believers and shuts everyone else out.",
     "bureaucratic_capacity_delta": 0.0,
     "stability_delta": 0.04,
     "growth_delta": 0.0,
@@ -187,7 +187,7 @@
   {
     "id": "young_democracy",
     "name": "Young Democracy",
-    "description": "Democratic institutions are new and untested. The first serious crisis will strain them.",
+    "description": "Democratic institutions are new and untested, and the first serious crisis will strain them.",
     "bureaucratic_capacity_delta": -0.05,
     "stability_delta": -0.05,
     "growth_delta": 0.0,

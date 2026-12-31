@@ -51,32 +51,32 @@ layout_mode = 2
 
 [node name="NewCampaignButton" type="Button" parent="Center/Plate/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(360, 48)
+custom_minimum_size = Vector2(360, 42)
 layout_mode = 2
 text = "New Campaign"
 
 [node name="OppositionCampaignButton" type="Button" parent="Center/Plate/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(360, 48)
+custom_minimum_size = Vector2(360, 42)
 layout_mode = 2
 text = "New Campaign in Opposition"
 tooltip_text = "Begin as Leader of the Opposition, with another party in government"
 
 [node name="ContinueButton" type="Button" parent="Center/Plate/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(360, 48)
+custom_minimum_size = Vector2(360, 42)
 layout_mode = 2
 text = "Continue"
 
 [node name="OptionsButton" type="Button" parent="Center/Plate/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(360, 48)
+custom_minimum_size = Vector2(360, 42)
 layout_mode = 2
 text = "Options"
 
 [node name="QuitButton" type="Button" parent="Center/Plate/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(360, 48)
+custom_minimum_size = Vector2(360, 42)
 layout_mode = 2
 text = "Quit"
 
@@ -86,5 +86,5 @@ custom_minimum_size = Vector2(0, 40)
 vertical_alignment = 1
 size_flags_vertical = 8
 theme_type_variation = &"Muted"
-text = "A republic two years old, and every account still open."
+text = "The republic is two years old and nothing is settled yet."
 horizontal_alignment = 1

@@ -128,15 +128,15 @@ static func preview_rows(state: GameState, law_id: String) -> Array:
 	var out: Array = []
 	match law_id:
 		"minimum_wage_act":
-			out.append({"text": "Covered workers earn +18% at full coverage, then rise with prices. Full effect takes 6 months.", "tone": 1})
-			out.append({"text": "Repeal ends the rise and the indexing.", "tone": 0})
+			out.append({"text": "Once coverage is complete, covered workers earn +18%, and their pay then rises with prices. It takes 6 months to work through in full.", "tone": 1})
+			out.append({"text": "Repealing it ends both the rise and the indexing.", "tone": 0})
 		"land_reform_act":
-			out.append({"text": "Rural families earn up to +15% once titles transfer, over at least 24 months.", "tone": 1})
-			out.append({"text": "Costs 900 M for land and 120 M for registration. Families repay over ten years and gain 12.5% meanwhile. Repeal stops new transfers; titles and debts stay.", "tone": -1})
+			out.append({"text": "As titles are transferred, which takes at least 24 months, rural families' earnings rise by up to +15%.", "tone": 1})
+			out.append({"text": "The land costs 900 M and registration 120 M. Families pay it back over ten years and are 12.5% better off meanwhile. Repealing it stops new transfers, though titles and debts stay.", "tone": -1})
 		"press_freedom_act":
-			out.append({"text": "Cabinet and procurement scandals come out more often. Repeal ends this.", "tone": -1})
+			out.append({"text": "More cabinet and procurement scandals come to light, until the law is repealed.", "tone": -1})
 		"central_bank_independence_act":
-			out.append({"text": "Inflation from deficits and debt falls by up to 75%, phased over 12 months. Repeal undoes it.", "tone": 1})
+			out.append({"text": "Over 12 months, the inflation that comes from deficits and debt falls by as much as 75%. Repealing the law undoes that.", "tone": 1})
 	if not out.is_empty() and state != null:
 		var target := {"minimum_wage_act": "minimum_wage_enforcement", "land_reform_act": "land_reform_rollout", "press_freedom_act": "press_scrutiny", "central_bank_independence_act": "central_bank_autonomy"}
 		out.append({"text": "Delivered so far: %.0f%%." % (delivery(state, target[law_id]) * 100.0), "tone": 0})

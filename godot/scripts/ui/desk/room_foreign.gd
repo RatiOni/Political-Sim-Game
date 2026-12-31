@@ -16,55 +16,33 @@ extends RefCounted
 const FLOOR := 236.0
 const VP := Vector2(320, 150)
 const MAP := Rect2(156, 30, 328, 142)
-const HOME := Vector2(0.5, 0.3)          # Ardenia, on the map's own 0..1 grid
-const TIMBER := Color(0.44, 0.41, 0.37)  # dark oak, kept off the alarm's rust
-const CARPET := Color(0.07, 0.09, 0.15)
-const GLASS := Color(0.1, 0.13, 0.2)
-## Where foreign governments are pinned, all on land.
-const PINS := [
-	Vector2(0.45, 0.24), Vector2(0.58, 0.2), Vector2(0.56, 0.36), Vector2(0.47, 0.38),
-	Vector2(0.64, 0.3), Vector2(0.72, 0.2), Vector2(0.8, 0.3), Vector2(0.53, 0.56),
-	Vector2(0.56, 0.7), Vector2(0.15, 0.24), Vector2(0.19, 0.62), Vector2(0.86, 0.74),
-	Vector2(0.88, 0.24), Vector2(0.64, 0.13), Vector2(0.44, 0.31), Vector2(0.1, 0.36),
-]
-## The continents, as simple outlines on the map's own 0..1 grid.
-const LANDS := [
-	[Vector2(0.04, 0.14), Vector2(0.12, 0.08), Vector2(0.22, 0.10), Vector2(0.28, 0.16), Vector2(0.27, 0.26),
-		Vector2(0.22, 0.33), Vector2(0.17, 0.42), Vector2(0.11, 0.44), Vector2(0.07, 0.36), Vector2(0.05, 0.26)],
-	[Vector2(0.16, 0.50), Vector2(0.22, 0.49), Vector2(0.27, 0.56), Vector2(0.26, 0.68), Vector2(0.22, 0.80),
-		Vector2(0.19, 0.90), Vector2(0.16, 0.82), Vector2(0.14, 0.68), Vector2(0.13, 0.57)],
-	[Vector2(0.40, 0.16), Vector2(0.46, 0.10), Vector2(0.55, 0.08), Vector2(0.66, 0.06), Vector2(0.78, 0.08),
-		Vector2(0.90, 0.12), Vector2(0.95, 0.20), Vector2(0.93, 0.30), Vector2(0.86, 0.36), Vector2(0.80, 0.40),
-		Vector2(0.72, 0.38), Vector2(0.66, 0.44), Vector2(0.60, 0.42), Vector2(0.54, 0.45), Vector2(0.48, 0.44),
-		Vector2(0.43, 0.38), Vector2(0.41, 0.30)],
-	[Vector2(0.47, 0.50), Vector2(0.54, 0.48), Vector2(0.61, 0.52), Vector2(0.63, 0.62), Vector2(0.60, 0.74),
-		Vector2(0.56, 0.84), Vector2(0.52, 0.90), Vector2(0.49, 0.80), Vector2(0.47, 0.68), Vector2(0.45, 0.58)],
-	[Vector2(0.80, 0.66), Vector2(0.88, 0.63), Vector2(0.94, 0.68), Vector2(0.93, 0.78), Vector2(0.86, 0.82),
-		Vector2(0.80, 0.78), Vector2(0.78, 0.71)],
-	[Vector2(0.32, 0.30), Vector2(0.35, 0.28), Vector2(0.36, 0.33), Vector2(0.33, 0.35)],
-	[Vector2(0.70, 0.55), Vector2(0.74, 0.53), Vector2(0.75, 0.58), Vector2(0.71, 0.60)],
-	[Vector2(0.30, 0.72), Vector2(0.34, 0.70), Vector2(0.33, 0.77)],
-]
-## National borders inked across the land.
-const BORDERS := [
-	[Vector2(0.52, 0.09), Vector2(0.53, 0.20), Vector2(0.50, 0.26)], [Vector2(0.535, 0.30), Vector2(0.58, 0.32), Vector2(0.60, 0.42)],
-	[Vector2(0.62, 0.07), Vector2(0.60, 0.18), Vector2(0.66, 0.26), Vector2(0.70, 0.39)],
-	[Vector2(0.75, 0.08), Vector2(0.76, 0.22), Vector2(0.84, 0.30), Vector2(0.86, 0.36)],
-	[Vector2(0.53, 0.20), Vector2(0.60, 0.18)], [Vector2(0.41, 0.27), Vector2(0.47, 0.30)],
-	[Vector2(0.485, 0.33), Vector2(0.50, 0.44)], [Vector2(0.76, 0.22), Vector2(0.94, 0.20)],
-	[Vector2(0.06, 0.27), Vector2(0.16, 0.30), Vector2(0.22, 0.33)], [Vector2(0.15, 0.09), Vector2(0.16, 0.30)],
-	[Vector2(0.46, 0.62), Vector2(0.62, 0.60)], [Vector2(0.54, 0.48), Vector2(0.53, 0.62)],
-	[Vector2(0.48, 0.76), Vector2(0.59, 0.74)], [Vector2(0.14, 0.66), Vector2(0.26, 0.64)],
-	[Vector2(0.86, 0.63), Vector2(0.85, 0.82)],
-]
-## Ardenia itself, picked out in cream around HOME.
-const ARDENIA := [Vector2(0.48, 0.27), Vector2(0.52, 0.26), Vector2(0.535, 0.30), Vector2(0.52, 0.335), Vector2(0.485, 0.33), Vector2(0.47, 0.30)]
-const SEA := Color(0.07, 0.10, 0.19)
-const LAND := Color(0.27, 0.28, 0.19)
+const TIMBER := Color(0.60, 0.42, 0.26)  # oak
+## The ministry's conference hall: oak panelling with green silk in the panels,
+## gilt on the mouldings, a blue rug on parquet under a mahogany table.
+const OAK := Color(0.50, 0.33, 0.20)
+const SILK := Color(0.20, 0.40, 0.31)
+const STONE := Color(0.80, 0.62, 0.34)   # the mouldings: light oak, gilded
+const PARQUET := Color(0.54, 0.38, 0.23)
+const SHADOW := Color(0.17, 0.12, 0.09)
+const CARPET := Color(0.16, 0.25, 0.46)
+const GLASS := Color(0.30, 0.42, 0.50)
+## The part of the world map's country index (`WorldMap.NATIONS`, in its own
+## samples) the frame shows: all of its land, with open sea round it, at the
+## frame's own proportions.
+const WORLD := Rect2(-89, 3, 1970, 853)
+## The printed map's own pixels: one to each of the room's at 1080p.
+const PRINT := Vector2i(131, 57)
+## The legend card and the compass, in the open sea of the south-east.
+const LEGEND := Rect2(398, 146, 48, 22)
+const ROSE := Rect2(454, 142, 26, 26)
+## Ardenia itself (and Vetrenka, its own region), picked out in cream.
+const HOME_LAND := Color(0.702, 0.675, 0.594)
+const SEA := Color(0.16, 0.32, 0.52)
+const LAND := Color(0.50, 0.56, 0.36)
 const COAST := Color(0.75, 0.70, 0.58)
-const BORDER := Color(0.16, 0.15, 0.12)
-const LEATHER := Color(0.22, 0.09, 0.08)
-const TABLE_TOP := Color(0.11, 0.09, 0.08)
+const BORDER := Color(0.26, 0.28, 0.20)
+const LEATHER := Color(0.48, 0.16, 0.13)
+const TABLE_TOP := Color(0.36, 0.18, 0.12)
 const TABLE_EDGE := Color(0.62, 0.52, 0.38)
 const OURS := Color(0.70, 0.20, 0.16)
 const THEIRS := Color(0.30, 0.40, 0.62)
@@ -102,7 +80,7 @@ static func data_from(snapshot: Dictionary) -> Dictionary:
 
 
 static func paint(v: DeskView, t: float, d: Dictionary) -> void:
-	v.ceiling(VP, DeskView.INK, DeskView.WALL.darkened(0.25), DeskView.STONE.darkened(0.55), 20.0)
+	v.ceiling(VP, OAK.darkened(0.35), OAK.darkened(0.15), STONE.darkened(0.2), 20.0)
 	_hall(v)
 	_map(v, t, d.get("relations", []), d.get("initiatives", []))
 	_flags(v, t)
@@ -128,33 +106,36 @@ static func _span(v: DeskView, step: float, offset: float) -> Array:
 ## a picture rail and a dado.
 static func _hall(v: DeskView) -> void:
 	var w := v.right - v.left
-	v.rect(v.left, 0, w, FLOOR, DeskView.WALL.darkened(0.45))
-	v.rect(v.left, 0, w, 10, DeskView.INK)
+	v.rect(v.left, 0, w, FLOOR, OAK)
+	v.rect(v.left, 0, w, 10, OAK.darkened(0.4))
 	for x: float in _span(v, 20.0, 0.0):
-		v.rect(x + 3, 2, 14, 6, DeskView.WALL.darkened(0.12))
-		v.rect(x + 8, 4, 4, 2, DeskView.STONE.darkened(0.4))
-	v.rect(v.left, 10, w, 2.5, DeskView.STONE)
+		v.rect(x + 3, 2, 14, 6, OAK.darkened(0.2))
+		v.rect(x + 8, 4, 4, 2, STONE.darkened(0.4))
+	v.rect(v.left, 10, w, 2.5, STONE)
 	for x: float in _span(v, 6.0, 0.0):
-		v.rect(x, 13.5, 3, 2.5, DeskView.STONE.darkened(0.35))
-	v.rect(v.left, 18, w, 1.5, DeskView.STONE.darkened(0.3))
+		v.rect(x, 13.5, 3, 2.5, STONE.darkened(0.35))
+	v.rect(v.left, 18, w, 1.5, STONE.darkened(0.3))
 	for x: float in _span(v, 72.0, 12.0):
 		# Raised panels, tall above the dado and short below it.
-		v.rect(x + 8, 28, 56, 150, DeskView.WALL.darkened(0.3))
-		v.line(Vector2(x + 8, 28), Vector2(x + 64, 28), DeskView.STONE.darkened(0.45), 1.5)
-		v.line(Vector2(x + 8, 28), Vector2(x + 8, 178), DeskView.STONE.darkened(0.45), 1.5)
-		v.rect(x + 8, 194, 56, 34, DeskView.WALL.darkened(0.3))
-		v.line(Vector2(x + 8, 194), Vector2(x + 64, 194), DeskView.STONE.darkened(0.5), 1.5)
-		v.rect(x - 4, 20, 8, FLOOR - 20, DeskView.STONE.darkened(0.42))
-		v.rect(x - 6, 20, 12, 5, DeskView.STONE.darkened(0.15))
-		v.rect(x - 6, FLOOR - 8, 12, 8, DeskView.STONE.darkened(0.3))
-		v.line(Vector2(x, 26), Vector2(x, FLOOR - 9), DeskView.STONE.darkened(0.6), 1.5)
-	v.rect(v.left, 184, w, 3, DeskView.STONE.darkened(0.25))
-	v.rect(v.left, FLOOR - 4, w, 4, DeskView.STONE.darkened(0.35))
+		v.rect(x + 8, 28, 56, 150, SILK)
+		for stripe in range(0, 56, 8):                     # the weave, catching the light
+			v.rect(x + 8 + stripe, 28, 2, 150, SILK.lightened(0.08))
+		v.line(Vector2(x + 8, 28), Vector2(x + 64, 28), STONE.darkened(0.45), 1.5)
+		v.line(Vector2(x + 8, 28), Vector2(x + 8, 178), STONE.darkened(0.45), 1.5)
+		v.rect(x + 8, 194, 56, 34, OAK.darkened(0.18))
+		v.line(Vector2(x + 8, 194), Vector2(x + 64, 194), STONE.darkened(0.5), 1.5)
+		v.rect(x - 4, 20, 8, FLOOR - 20, STONE.darkened(0.42))
+		v.rect(x - 6, 20, 12, 5, STONE.darkened(0.15))
+		v.rect(x - 6, FLOOR - 8, 12, 8, STONE.darkened(0.3))
+		v.line(Vector2(x, 26), Vector2(x, FLOOR - 9), STONE.darkened(0.6), 1.5)
+	v.rect(v.left, 184, w, 3, STONE.darkened(0.25))
+	v.rect(v.left, FLOOR - 4, w, 4, STONE.darkened(0.35))
 
 
-## The map is the room's bright thing: khaki continents on a navy sea with a
-## faint graticule, national borders inked across the land, Ardenia picked
-## out in cream, and a pin for every government with a thread run home.
+## The map is the room's bright thing: the game's own world in khaki on a
+## navy sea with a faint graticule, national borders inked across the land,
+## Ardenia picked out in cream, and a pin on every government's own country,
+## with a thread home from each that is a friend or hostile.
 static func _map(v: DeskView, t: float, relations: Array, initiatives: Array) -> void:
 	var o := MAP.position
 	var s := MAP.size
@@ -170,53 +151,44 @@ static func _map(v: DeskView, t: float, relations: Array, initiatives: Array) ->
 	for k in range(1, 6):
 		var y := o.y + s.y * k / 6.0
 		v.line(Vector2(o.x + 1, y), Vector2(MAP.end.x - 1, y), SEA.lightened(0.1), 1.0)
-	# Land, then its coasts, then the borders across it.
-	for land in LANDS:
-		v.poly(_on_map(land), LAND)
-	for land in LANDS:
-		var pts := _on_map(land)
-		for k in pts.size():
-			v.line(pts[k], pts[(k + 1) % pts.size()], COAST, 1.5)
-	for border in BORDERS:
-		var pts := _on_map(border)
-		for k in range(1, pts.size()):
-			v.line(pts[k - 1], pts[k], BORDER, 1.0)
-	v.poly(_on_map(ARDENIA), DeskView.PAPER.darkened(0.1))
-	# Pins and threads.
-	var home := o + HOME * s
-	var used := {}
+	v.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	v.draw_texture_rect(world_print(), Rect2(v.at(o), s * v._scale), false)
+	# A thread to each friend and each hostile power, stopping short of Ardenia
+	# so thirty of them never bury it; then the pins over them.
+	var home := place("ardenia")
+	var pinned := relations.filter(func(row: Dictionary) -> bool: return has_place(str(row.get("id", ""))))
+	for row: Dictionary in pinned:
+		if int(row.get("tone", 0)) != 0:
+			var far := place(str(row["id"]))
+			v.line(home.move_toward(far, 11.0), far, DeskView.LAMP.darkened(0.55), 1.0)
 	var pins := {}
-	for row in relations.slice(0, PINS.size()):
-		var slot := absi(hash(str(row.get("id", "")))) % PINS.size()
-		while used.has(slot):
-			slot = (slot + 1) % PINS.size()
-		used[slot] = true
-		var p: Vector2 = o + PINS[slot] * s
-		pins[str(row.get("id", ""))] = p
+	for row: Dictionary in pinned:
+		var id := str(row["id"])
+		var p := place(id)
+		pins[id] = p
 		var tone := int(row.get("tone", 0))
-		v.line(home, p, DeskView.LAMP.darkened(0.55), 1.0)
 		var c := DeskView.PAPER.darkened(0.15)
 		if tone > 0:
 			c = DeskView.LAMP
 		elif tone < 0:
-			var pulse := 0.75 + 0.25 * (0.5 + 0.5 * sin(t * 0.9 + slot))
+			var pulse := 0.75 + 0.25 * (0.5 + 0.5 * sin(t * 0.9 + hash(id) % 7))
 			c = DeskView.ALARM * Color(pulse, pulse, pulse)
-		v.rect(p.x - 0.75, p.y + 1, 1.5, 4, DeskView.INK)
-		v.rect(p.x - 4, p.y - 5, 8, 7, DeskView.INK)
-		v.rect(p.x - 3, p.y - 4, 6, 5, c)
+		var head := pin_head(p)
+		v.rect(head.position.x, head.end.y, head.size.x, 2.5, SHADOW)
+		v.rect(head.position.x, head.position.y, head.size.x, head.size.y, c)
 	for run in initiatives:
 		if pins.has(str(run.get("id", ""))):
 			_thread(v, home, pins[str(run["id"])], str(run.get("kind", "")), float(run.get("progress", 0.0)))
 	v.rect(home.x - 3, home.y - 3, 6, 6, DeskView.ALARM.darkened(0.1))
 	v.rect(home.x - 1.5, home.y - 1.5, 3, 3, DeskView.PAPER)
 	# The title cartouche, the legend card and the compass rose.
-	v.rect(o.x + s.x * 0.64, o.y + s.y - 26, 48, 22, DeskView.PAPER.darkened(0.25))
+	v.rect(LEGEND.position.x, LEGEND.position.y, LEGEND.size.x, LEGEND.size.y, DeskView.PAPER.darkened(0.25))
 	for k in 3:
-		v.rect(o.x + s.x * 0.64 + 4, o.y + s.y - 22 + k * 6, 4, 4, [DeskView.LAMP, DeskView.PAPER.darkened(0.15), DeskView.ALARM][k])
-		v.rect(o.x + s.x * 0.64 + 11, o.y + s.y - 20.5 + k * 6, 32, 1.5, Color(0.14, 0.18, 0.30))
-	var rose := o + Vector2(s.x - 20, s.y - 20)
-	v.line(rose + Vector2(0, -12), rose + Vector2(0, 12), DeskView.PAPER.darkened(0.2), 1.5)
-	v.line(rose + Vector2(-12, 0), rose + Vector2(12, 0), DeskView.PAPER.darkened(0.2), 1.5)
+		v.rect(LEGEND.position.x + 4, LEGEND.position.y + 4 + k * 6, 4, 4, [DeskView.LAMP, DeskView.PAPER.darkened(0.15), DeskView.ALARM][k])
+		v.rect(LEGEND.position.x + 11, LEGEND.position.y + 5.5 + k * 6, 32, 1.5, Color(0.14, 0.18, 0.30))
+	var rose := ROSE.get_center()
+	v.line(rose + Vector2(0, -12), rose + Vector2(0, 12), DeskView.PAPER.darkened(0.2), 2.5)
+	v.line(rose + Vector2(-12, 0), rose + Vector2(12, 0), DeskView.PAPER.darkened(0.2), 2.5)
 	v.poly(PackedVector2Array([rose + Vector2(0, -13), rose + Vector2(3, 0), rose + Vector2(-3, 0)]), DeskView.PAPER)
 	# Picture lamps on the frame top, their light falling on the map.
 	for x: float in [o.x + s.x * 0.25, o.x + s.x * 0.75]:
@@ -228,11 +200,67 @@ static func _map(v: DeskView, t: float, relations: Array, initiatives: Array) ->
 	v.rect(o.x + s.x * 0.5 - 30, o.y + s.y + 10, 60, 6, DeskView.LAMP.darkened(0.4))
 
 
-static func _on_map(pts: Array) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for p: Vector2 in pts:
-		out.append(MAP.position + p * MAP.size)
-	return out
+## Whether the world map has this country.
+static func has_place(id: String) -> bool:
+	return _world().places.has(id)
+
+
+## Where a country's name sits on the world map, always on its own land, as a
+## point of the room; the map's centre for a country the world does not have.
+static func place(id: String) -> Vector2:
+	return _world().places.get(id, MAP.get_center())
+
+
+## The head of a pin at `p`, small enough that close neighbours all show.
+static func pin_head(p: Vector2) -> Rect2:
+	return Rect2(p - Vector2(2.5, 2.5), Vector2(5, 5))
+
+
+## The world's land as the wall map prints it; the sea is left clear.
+static func world_print() -> Texture2D:
+	return _world().print
+
+
+static var _cache: Dictionary = {}
+
+
+## The print and the countries' places, made once from the world map's own data.
+static func _world() -> Dictionary:
+	if not _cache.is_empty():
+		return _cache
+	var countries: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(WorldMap.DATA))
+	var places := {}
+	for id: String in countries:
+		var label := Vector2(countries[id]["label"][0], countries[id]["label"][1]) / WorldMap.NATION_PX
+		places[id] = MAP.position + (label - WORLD.position) / WORLD.size * MAP.size
+	var index := (load(WorldMap.NATIONS) as Texture2D).get_image()
+	index.convert(Image.FORMAT_L8)
+	# Which country each printed pixel's centre falls on, 0 for sea.
+	var owner := {}
+	for y in PRINT.y:
+		for x in PRINT.x:
+			var at := Vector2i((WORLD.position + (Vector2(x, y) + Vector2(0.5, 0.5)) / Vector2(PRINT) * WORLD.size).floor())
+			if Rect2i(Vector2i.ZERO, index.get_size()).has_point(at):
+				owner[Vector2i(x, y)] = index.get_pixelv(at).r8
+	var ids := countries.keys()
+	var home := [ids.find("ardenia") + 1] + WorldMap.REGIONS.map(func(id: String) -> int: return ids.find(id) + 1)
+	var image := Image.create_empty(PRINT.x, PRINT.y, false, Image.FORMAT_RGBA8)
+	for p: Vector2i in owner:
+		var own: int = owner[p]
+		if own == 0:
+			continue
+		var c := LAND
+		var right: int = owner.get(p + Vector2i.RIGHT, 0)
+		var below: int = owner.get(p + Vector2i.DOWN, 0)
+		if own in home:
+			c = HOME_LAND
+		elif right == 0 or below == 0 or owner.get(p + Vector2i.LEFT, 0) == 0 or owner.get(p + Vector2i.UP, 0) == 0:
+			c = COAST
+		elif right != own or below != own:
+			c = BORDER
+		image.set_pixelv(p, c)
+	_cache = {"places": places, "image": image, "print": ImageTexture.create_from_image(image)}
+	return _cache
 
 
 ## Flags along the west wall on staffs with finials and weighted bases.
@@ -243,9 +271,9 @@ static func _flags(v: DeskView, t: float) -> void:
 		if x > 54.0 and x < 112.0:
 			continue                          # the doorway
 		var sway := sin(t * 0.5 + x * 0.13) * 1.5
-		v.rect(x - 0.75, 50, 2, FLOOR - 50, DeskView.STONE.lightened(0.1))
+		v.rect(x - 0.75, 50, 2, FLOOR - 50, STONE.lightened(0.1))
 		v.poly(PackedVector2Array([Vector2(x - 2.5, 50), Vector2(x + 0.5, 42), Vector2(x + 3.5, 50)]), DeskView.LAMP.darkened(0.45))
-		v.rect(x - 5, FLOOR - 5, 12, 5, DeskView.STONE.darkened(0.2))
+		v.rect(x - 5, FLOOR - 5, 12, 5, STONE.darkened(0.2))
 		var f: Color = FLAGS[posmod(int(x / 22.0) * 5, FLAGS.size())]
 		v.poly(PackedVector2Array([Vector2(x + 1, 54), Vector2(x + 12, 55 + sway), Vector2(x + 11, 70 + sway),
 			Vector2(x + 14, 92 + sway), Vector2(x + 1, 96)]), f.darkened(0.2))
@@ -256,14 +284,14 @@ static func _flags(v: DeskView, t: float) -> void:
 static func _doorway(v: DeskView) -> void:
 	var x0 := 62.0
 	var x1 := 106.0
-	v.rect(x0 - 6, 108, x1 - x0 + 12, FLOOR - 108, DeskView.STONE.darkened(0.2))
-	v.poly(PackedVector2Array([Vector2(x0 - 10, 108), Vector2((x0 + x1) * 0.5, 94), Vector2(x1 + 10, 108)]), DeskView.STONE.darkened(0.15))
-	v.rect(x0 - 10, 108, x1 - x0 + 20, 3, DeskView.STONE.lightened(0.05))
-	v.rect(x0, 114, x1 - x0, FLOOR - 114, DeskView.WALL.darkened(0.1))
+	v.rect(x0 - 6, 108, x1 - x0 + 12, FLOOR - 108, STONE.darkened(0.2))
+	v.poly(PackedVector2Array([Vector2(x0 - 10, 108), Vector2((x0 + x1) * 0.5, 94), Vector2(x1 + 10, 108)]), STONE.darkened(0.15))
+	v.rect(x0 - 10, 108, x1 - x0 + 20, 3, STONE.lightened(0.05))
+	v.rect(x0, 114, x1 - x0, FLOOR - 114, Color(0.82, 0.76, 0.62))
 	# The corridor beyond, receding: its far door and a ceiling lamp.
 	v.rect(x0 + 14, 140, 16, 44, DeskView.PAPER.darkened(0.5))
-	v.rect(x0 + 21, 160, 2, 2, DeskView.INK)
-	v.poly(PackedVector2Array([Vector2(x0, FLOOR), Vector2(x0 + 14, 184), Vector2(x0 + 30, 184), Vector2(x1, FLOOR)]), DeskView.STONE.darkened(0.25))
+	v.rect(x0 + 21, 160, 2, 2, SHADOW)
+	v.poly(PackedVector2Array([Vector2(x0, FLOOR), Vector2(x0 + 14, 184), Vector2(x0 + 30, 184), Vector2(x1, FLOOR)]), STONE.darkened(0.25))
 	v.rect((x0 + x1) * 0.5 - 1.5, 120, 3, 3, DeskView.LAMP)
 	# The door leaf folded back against the jamb.
 	v.rect(x1 - 6, 114, 6, FLOOR - 114, TIMBER.darkened(0.3))
@@ -281,11 +309,9 @@ static func _cable_room(v: DeskView, t: float) -> void:
 	var count := int(w / 30.0) + 1
 	for i in count:
 		var c := Vector2(x0 + 18 + i * 30, 78)
-		v.disc(c, 9, DeskView.STONE.darkened(0.1))
-		v.disc(c, 7, DeskView.INK)
-		var a := t * 0.02 + i * 1.7
-		v.line(c, c + Vector2(sin(a), -cos(a)) * 4.0, DeskView.PAPER, 1.5)
-		v.line(c, c + Vector2(sin(a * 12.0), -cos(a * 12.0)) * 6.0, DeskView.PAPER.darkened(0.25), 1.5)
+		v.disc(c, 9, STONE.darkened(0.1))
+		v.disc(c, 7, SHADOW)
+		v.clock_hands(c, 5.5, DeskView.PAPER, float(i * 5 % 12))
 		v.rect(c.x - 6, 90, 12, 2, DeskView.PAPER.darkened(0.55))
 	# Shelves of cable files along the back.
 	v.rect(x0, 100, w, 2, DeskView.METAL.darkened(0.3))
@@ -315,7 +341,7 @@ static func _printers(v: DeskView, t: float, x0: float, foot: float, s: float, d
 		v.figure(m - 9 * s, foot - 14 * s - shift, DeskView.FIGURE.darkened(dim + 0.1), "sit", t, 20.0 * s)
 		v.rect(m, foot - 30 * s, 26 * s, 16 * s, DeskView.METAL.darkened(0.3 + dim))
 		v.rect(m + 2 * s, foot - 34 * s, 22 * s, 4 * s, DeskView.METAL.darkened(0.1 + dim))
-		v.rect(m + 4 * s, foot - 26 * s, 18 * s, 4 * s, DeskView.INK)
+		v.rect(m + 4 * s, foot - 26 * s, 18 * s, 4 * s, SHADOW)
 		v.rect(m + 2 * s, foot - 14 * s, 3 * s, 14 * s, DeskView.METAL.darkened(0.5 + dim))
 		v.rect(m + 21 * s, foot - 14 * s, 3 * s, 14 * s, DeskView.METAL.darkened(0.5 + dim))
 		if int(t * 1.5 + i * 1.3) % 4 == 0:
@@ -329,11 +355,11 @@ static func _printers(v: DeskView, t: float, x0: float, foot: float, s: float, d
 ## A dark polished floor with a border-lined rug under the table.
 static func _floor(v: DeskView) -> void:
 	var w := v.right - v.left
-	v.rect(v.left, FLOOR, w, v.bottom - FLOOR, Color(0.07, 0.06, 0.06))
+	v.rect(v.left, FLOOR, w, v.bottom - FLOOR, PARQUET)
 	var y := FLOOR + 4.0
 	var step := 7.0
 	while y < v.bottom:
-		v.line(Vector2(v.left, y), Vector2(v.right, y), Color(0.085, 0.08, 0.075), 1.0)
+		v.line(Vector2(v.left, y), Vector2(v.right, y), PARQUET.darkened(0.18), 1.0)
 		y += step
 		step *= 1.3
 	var rug := PackedVector2Array([Vector2(FAR.x - 50, FAR.z - 14), Vector2(FAR.y + 50, FAR.z - 14),
@@ -358,11 +384,11 @@ static func _outline(v: DeskView, pts: PackedVector2Array, c: Color, width: floa
 ## chairman's place with a folder.
 static func _aides(v: DeskView, t: float) -> void:
 	var pointing := sin(t * 0.3) > -0.2
-	v.figure(206, FLOOR + 2, Color(0.20, 0.22, 0.28), "point" if pointing else "stand", t, 30.0, DeskView.SKIN)
+	v.figure(206, FLOOR + 2, Color(0.20, 0.22, 0.28), "point" if pointing else "stand", t, 36.0, DeskView.SKIN)
 	if pointing:
-		v.line(Vector2(222, FLOOR - 21), Vector2(240, 160), DeskView.PAPER.darkened(0.2), 1.0)
-	v.figure(424, FLOOR + 2, Color(0.30, 0.29, 0.28), "stand", t, 29.0, DeskView.SKIN)
-	v.rect(431, FLOOR - 17, 6, 8, DeskView.PAPER.darkened(0.1))
+		v.line(Vector2(232, FLOOR - 22), Vector2(246, 160), DeskView.PAPER.darkened(0.2), 1.0)
+	v.figure(424, FLOOR + 2, Color(0.30, 0.29, 0.28), "stand", t, 35.0, DeskView.SKIN)
+	v.rect(433, FLOOR - 20, 7, 9, DeskView.PAPER.darkened(0.1))
 
 
 ## Where place `k` of `PLACES` sits down the table: (depth 0..1, y, scale).
@@ -378,9 +404,9 @@ static func _place(k: int) -> Vector3:
 static func _table(v: DeskView, t: float) -> void:
 	var cx := (FAR.x + FAR.y) * 0.5
 	# The chairman's high-backed chair at the head.
-	v.rect(cx - 10, FAR.z - 38, 20, 38, LEATHER)
-	v.rect(cx - 12, FAR.z - 41, 24, 4, DeskView.LAMP.darkened(0.45))
-	v.figure(cx - 2, FAR.z + 3, Color(0.16, 0.16, 0.18), "sit", t, 24.0, DeskView.SKIN)
+	v.rect(cx - 12, FAR.z - 44, 24, 44, LEATHER)
+	v.rect(cx - 14, FAR.z - 47, 28, 4, DeskView.LAMP.darkened(0.45))
+	v.figure(cx - 3.4, FAR.z + 4, Color(0.16, 0.16, 0.18), "sit", t, 31.0, DeskView.SKIN)
 	# Delegates far to near, drawn before the table so its edge cuts their laps.
 	for k in PLACES:
 		var pl := _place(k)
@@ -409,7 +435,7 @@ static func _table(v: DeskView, t: float) -> void:
 			var edge := lx if side == 0 else rx
 			var px := edge + dir * 6 * s - (0.0 if side == 0 else 13 * s)
 			v.rect(px, pl.y - 3 * s, 13 * s, 3.5 * s, DeskView.PAPER)
-			v.rect(px + 2 * s, pl.y - 2 * s, 8 * s, 0.8 * s, DeskView.WALL)
+			v.rect(px + 2 * s, pl.y - 2 * s, 8 * s, 0.8 * s, Color(0.20, 0.24, 0.36))
 			v.rect(px + (15 * s if side == 0 else -4 * s), pl.y - 6 * s, 2.5 * s, 5 * s, GLASS.lightened(0.45))
 			if k % 2 == 0:
 				var fx := edge + dir * 26 * s
@@ -431,7 +457,7 @@ static func _table(v: DeskView, t: float) -> void:
 ## One delegate at place `k`: a high-backed chair outside the table edge and
 ## the delegate in it, facing across; now and then one leans in to speak.
 static func _delegate(v: DeskView, t: float, k: int, side: int, pl: Vector3) -> void:
-	var s := pl.z
+	var s := pl.z * 1.3
 	var h := 26.0 * s
 	var u := h / 18.0
 	var edge := lerpf(FAR.x, NEAR.x, pl.x) if side == 0 else lerpf(FAR.y, NEAR.y, pl.x)
@@ -455,16 +481,17 @@ static func _delegate(v: DeskView, t: float, k: int, side: int, pl: Vector3) -> 
 static func _courier(v: DeskView, t: float) -> void:
 	var g := _glide(t, 84.0, 236.0, 70.0)
 	var foot := 262.0
-	v.figure(g.x, foot, DeskView.FIGURE.lightened(0.05), "walk" if g.y > 0.0 else "stand", t, 28.0)
-	v.rect(g.x + 6, foot - 19, 8, 6, DeskView.PAPER.darkened(0.05))
-	v.rect(g.x + 6, foot - 19, 8, 1.5, DeskView.ALARM.darkened(0.3))
+	v.figure(g.x, foot, DeskView.FIGURE.lightened(0.05), "walk" if g.y > 0.0 else "stand", t, 40.0)
+	v.rect(g.x + 9, foot - 26, 10, 8, DeskView.PAPER.darkened(0.05))
+	v.rect(g.x + 9, foot - 26, 10, 2, DeskView.ALARM.darkened(0.3))
 
 
-## Two chandeliers hanging into the room, every candle one lit point.
+## Two chandeliers high in the room, clear of the map and of everybody's heads,
+## every candle one lit point.
 static func _chandeliers(v: DeskView, t: float) -> void:
 	var brass := DeskView.LAMP.darkened(0.45)
-	for c: Vector2 in [Vector2(132, 198), Vector2(514, 198)]:
-		v.rect(c.x - 0.75, 0, 1.5, c.y - 40, DeskView.METAL.darkened(0.2))
+	for c: Vector2 in [Vector2(104, 32), Vector2(540, 32)]:
+		v.rect(c.x - 0.75, c.y - 100, 1.5, 60, DeskView.METAL.darkened(0.2))
 		v.disc(c + Vector2(0, -40), 4, brass)
 		v.rect(c.x - 2, c.y - 40, 4, 48, brass)
 		v.disc(c + Vector2(0, 10), 6, brass)
@@ -491,41 +518,74 @@ static func _glide(t: float, a: float, b: float, period: float) -> Vector2:
 ## and an attaché waiting on the east.
 static func _foreground(v: DeskView, t: float) -> void:
 	# Side desk with typewriter, a reading lamp and the stenographer.
-	var top := 352.0
+	var top := 372.0
 	var tap := 1.0 if sin(t * 2.0) > 0.4 else 0.0
-	v.figure(70, top + 16, DeskView.FIGURE.darkened(0.1), "sit", t, 36.0)
+	v.figure(71, top + 44, DeskView.FIGURE.darkened(0.1), "sit", t, 72.0)
 	v.rect(30, top, 104, 4, TIMBER.darkened(0.1))
-	v.rect(34, top + 4, 96, 26, TIMBER.darkened(0.65))
+	v.rect(34, top + 4, 96, 20, TIMBER.darkened(0.65))
 	v.rect(40, top + 9, 26, 8, TIMBER.darkened(0.45))
 	v.rect(98, top + 9, 26, 8, TIMBER.darkened(0.45))
 	v.rect(50, top + 12, 6, 2, DeskView.METAL)
 	v.rect(108, top + 12, 6, 2, DeskView.METAL)
-	v.rect(36, top + 30, 5, 38, TIMBER.darkened(0.7))
-	v.rect(124, top + 30, 5, 38, TIMBER.darkened(0.7))
-	v.rect(64, top - 10 - tap, 30, 10 + tap, DeskView.METAL.darkened(0.25))
-	v.rect(68, top - 18, 22, 8, DeskView.PAPER.darkened(0.05))
-	for k in 5:
-		v.rect(67 + k * 5, top - 4, 3, 2, DeskView.PAPER.darkened(0.45))
+	v.rect(36, top + 24, 5, 12, TIMBER.darkened(0.7))
+	v.rect(124, top + 24, 5, 12, TIMBER.darkened(0.7))
+	v.rect(64, top - 8 - tap, 30, 8 + tap, DeskView.METAL.darkened(0.25))
+	v.rect(69, top - 11, 20, 4, DeskView.PAPER.darkened(0.05))
 	v.rect(102, top - 6, 18, 6, DeskView.PAPER.darkened(0.3))
 	v.rect(103, top - 9, 16, 3, DeskView.PAPER.darkened(0.45))
 	v.rect(40, top - 18, 2, 18, DeskView.METAL.darkened(0.2))
 	v.poly(PackedVector2Array([Vector2(33, top - 18), Vector2(49, top - 18), Vector2(45, top - 25), Vector2(37, top - 25)]), Color(0.22, 0.4, 0.27))
 	v.rect(39, top - 18, 4, 2, DeskView.LAMP)
 	# The globe on its stand, turning very slowly, and the waiting attaché.
-	var g := Vector2(566, 322)
-	v.rect(g.x - 2, g.y + 20, 4, 50, TIMBER.darkened(0.3))
-	v.poly(PackedVector2Array([Vector2(g.x - 18, g.y + 74), Vector2(g.x + 18, g.y + 74), Vector2(g.x + 6, g.y + 66), Vector2(g.x - 6, g.y + 66)]), TIMBER.darkened(0.3))
-	v.disc(g, 22, GLASS.lightened(0.15))
-	for k in 3:
-		var off := fposmod(t * 1.2 + k * 14.0, 42.0) - 21.0
-		var half := sqrt(maxf(0.0, 22.0 * 22.0 - off * off)) * 0.45
-		if half > 2.0:
-			v.rect(g.x + off - 2, g.y - half, 5, half * 1.6, DeskView.PAPER.darkened(0.35))
-	v.line(g + Vector2(-26, -10), g + Vector2(26, 10), DeskView.LAMP.darkened(0.4), 2.0)
-	v.poly(PackedVector2Array([g + Vector2(-25, 4), g + Vector2(-22, 14), g + Vector2(0, 24), g + Vector2(22, 14), g + Vector2(25, 4), g + Vector2(23, 4), g + Vector2(0, 21), g + Vector2(-23, 4)]), DeskView.LAMP.darkened(0.45))
+	var g := v.on_pixel(Vector2(552, 360))
+	v.rect(g.x - 2, g.y + 16, 4, 30, TIMBER.darkened(0.3))
+	v.poly(PackedVector2Array([Vector2(g.x - 16, 410), Vector2(g.x + 16, 410), Vector2(g.x + 5, 403), Vector2(g.x - 5, 403)]), TIMBER.darkened(0.3))
+	_globe(v, g, 18.0, t)
 	var shift := 1.0 if sin(t * 0.25) > 0.85 else 0.0
-	v.figure(602 + shift, 404, DeskView.FIGURE.darkened(0.2), "stand", t, 40.0)
-	v.rect(612 + shift, 378, 9, 10, DeskView.PAPER.darkened(0.2))
+	v.figure(598 + shift, 410, DeskView.FIGURE.darkened(0.2), "stand", t, 72.0)
+	v.rect(616 + shift, 374, 12, 14, DeskView.PAPER.darkened(0.2))
+
+
+## The game's own world on a ball in a brass ring, turning: each picture pixel
+## looks up the wall map at the longitude and latitude it faces. `c` is the middle
+## of a picture pixel (`DeskView.on_pixel`), so the ball comes out round. Kept as
+## runs of one colour until the map has moved on by a column.
+static func _globe(v: DeskView, c: Vector2, r: float, t: float) -> void:
+	var step := maxf(1.5, v._pixel / v._scale)
+	var key := [int(fposmod(t * 0.004 + 0.12, 1.0) * PRINT.x), step, r]
+	if key != _ball_key:
+		_ball_key = key
+		_ball = _turned(key[0], roundi(r / step))
+	for run: Array in _ball:
+		v.rect(c.x + (float(run[0]) - 0.5) * step, c.y + (float(run[1]) - 0.5) * step, float(run[2]) * step, step, run[3])
+
+
+static var _ball_key: Array = []
+static var _ball: Array = []
+
+
+## The ball `n` picture pixels across its radius, facing map column `turn`: runs
+## of [x, y, length, colour] about its middle.
+static func _turned(turn: int, n: int) -> Array:
+	var land := _world().image as Image
+	var out: Array = []
+	for y in range(-n - 1, n + 2):
+		var half := sqrt(maxf(0.01, float(n * n - y * y)))
+		var row := clampi(int((0.5 + asin(clampf(float(y) / n, -1.0, 1.0)) / PI) * PRINT.y), 0, PRINT.y - 1)
+		for x in range(-n - 1, n + 2):
+			var d := Vector2(x, y).length()
+			if d > n + 1.4:
+				continue
+			var tone := DeskView.LAMP.darkened(0.42)          # the brass
+			if d <= n + 0.4:
+				var lon := posmod(turn + int(asin(clampf(x / half, -1.0, 1.0)) / TAU * PRINT.x), PRINT.x)
+				tone = LAND.lerp(COAST, 0.35) if land.get_pixel(lon, row).a > 0.0 else GLASS.lightened(0.15)
+				tone = tone.darkened(0.12 * int(clampf(3.0 * x / n, 0.0, 2.0)))   # the far side from the light
+			if not out.is_empty() and int(out[-1][1]) == y and out[-1][3] == tone:
+				out[-1][2] = int(out[-1][2]) + 1
+			else:
+				out.append([x, y, 1, tone])
+	return out
 
 
 ## A running initiative as a thread from Ardenia to the country, in its kind's

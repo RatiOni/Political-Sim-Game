@@ -2,58 +2,58 @@
   "constitutional_order": {
     "id": "constitution_of_the_reckoning",
     "name": "The Constitution of the Reckoning",
-    "body": "Drafted in eleven weeks between November 1992 and January 1993 and ratified in February on a 61% turnout, the constitution is a semi-presidential compromise. Baran's people, Doncic's people and the National Conservatives each held a veto. Its ambiguities are the price of getting it signed, not drafting oversights."
+    "body": "The constitution was drafted in eleven weeks between November 1992 and January 1993 and ratified in February on a 61% turnout. It's a semi-presidential compromise in which Baran's people, Doncic's people and the National Conservatives each held a veto, and its vague passages are the price of getting it signed, not drafting mistakes."
   },
   "institutions": [
     {
       "id": "national_assembly",
       "name": "The National Assembly — the Chamber",
-      "body": "Three hundred and forty-three seats and a four-year term, allocated proportionally among parties that win at least three per cent of votes cast. Regional support and turnout feed the national count. Separatist-held territory cannot vote, and the state's limited reach elsewhere restricts access to the polls. A parliamentary majority requires one hundred and seventy-two seats."
+      "body": "One hundred and seventy-seven seats make up the Chamber, which sits for four years. Seats go proportionally to parties that win at least three per cent of votes cast, and regional support and turnout feed the national count. Separatist-held territory can't vote, and the state's limited reach elsewhere makes the polls harder to get to. A majority requires eighty-nine seats."
     },
     {
       "id": "presidency",
       "name": "The Presidency",
-      "body": "The directly elected President serves five years with a mandate separate from the Chamber and is not the player. The office commands the armed forces, appoints the senior prosecutor, security director and Chief of General Staff subject to confirmation, may return a bill once, and may call a consultative referendum. Article 61 permits measures necessary to preserve the constitutional order; neither the measures nor their limit are defined."
+      "body": "The directly elected President serves five years, holds a mandate separate from the Chamber and is not the player. The office commands the armed forces, appoints the senior prosecutor, security director and Chief of General Staff subject to confirmation, may return a bill once and may call a consultative referendum. Article 61 permits measures necessary to preserve the constitutional order, and defines neither the measures nor their limit."
     },
     {
       "id": "council_of_ministers",
       "name": "The Council of Ministers",
-      "body": "The player is Prime Minister and chairs the Council of Ministers. The Prime Minister runs government, controls the budget, appoints ministers and requires the Chamber's confidence. The President is a rival mandate rather than an enemy, and cooperation with him is finite."
+      "body": "The player is Prime Minister and chairs the Council of Ministers. The Prime Minister runs the government, controls the budget and appoints ministers, and can't do any of it without the Chamber's confidence. The President holds a rival mandate. He isn't an enemy, but his cooperation has limits."
     },
     {
       "id": "constitutional_court",
       "name": "The Constitutional Court",
-      "body": "Nine judges: three presidential nominees, three chosen by two-thirds of the Chamber, and three from the conference of senior judges, still dominated by Union-era appointees. It may strike a law on referral from the President, the government, or thirty Chamber members."
+      "body": "The court has nine judges: three the President nominates, three chosen by two-thirds of the Chamber and three from the conference of senior judges, which Union-era appointees still dominate. It may strike down a law on referral from the President, the government or thirty members of the Chamber."
     },
     {
       "id": "national_bank",
       "name": "The National Bank of Ardenia",
-      "body": "The National Bank issues the kron. The February settlement promised independence as a condition of foreign stabilisation support, but the new Chamber must still enact the statutory guarantees. Until then, the government can pressure the Bank to finance its deficit. An independence act would restrict that financing and give the Bank a clearer mandate to contain inflation."
+      "body": "The National Bank issues the kron. The February settlement promised its independence as a condition of foreign stabilisation support, but the new Chamber still has to enact the statutory guarantees, and until it does the government can lean on the Bank to finance its deficit. An independence act would restrict that financing and give the Bank a clearer mandate to contain inflation."
     },
     {
       "id": "prosecutor_general",
       "name": "The Prosecutor General's Office",
-      "body": "The least reformed institution in Ardenia remains a Union-era procuracy with supervisory power over the administration and the ability to open a criminal file on any official. The appointment belongs to the President and can end careers."
+      "body": "Ardenia's least reformed institution is still a Union-era procuracy, with supervisory power over the administration and the power to open a criminal file on any official. The President makes the appointment, and it can end careers."
     },
     {
       "id": "regional_governors",
       "name": "The regional governors",
-      "body": "Governors are appointed by the Council of Ministers under an emergency Baran-period arrangement provisionally preserved by the constitution. Whether organic law should make them elected is the largest unresolved constitutional question: Zavost might elect a Kolvenian regionalist, and Anera whoever Vasca blessed."
+      "body": "Governors are appointed by the Council of Ministers under an emergency arrangement from Baran's time, which the constitution provisionally keeps. Whether an organic law should make them elected is the biggest unresolved constitutional question, since Zavost might elect a Kolvenian regionalist and Anera might elect whoever Vasca blessed."
     },
     {
       "id": "ardenian_army",
       "name": "The Ardenian Army",
-      "body": "About 28,000 personnel under the Defence Ministry, poorly equipped and carrying the institutional wound of losing the Vetrenka War. The President is commander-in-chief."
+      "body": "About 28,000 personnel serve under the Defence Ministry, poorly equipped and still shaken as an institution by losing the Vetrenka War. The President is commander-in-chief."
     },
     {
       "id": "national_guard",
       "name": "The National Guard",
-      "body": "About 11,000 personnel under the Interior Ministry, better paid, formed out of the Turn of the Year and disproportionately recruited from Anera. It and the Army answer day to day to different ministers and ultimately to the President; neither has been asked which order it would follow if those authorities diverged."
+      "body": "The Guard has about 11,000 personnel under the Interior Ministry. It's better paid than the Army, grew out of the Turn of the Year and recruits disproportionately from Anera. Day to day the two answer to different ministers, and ultimately both answer to the President. Nobody has asked either which order it would follow if those authorities diverged."
     },
     {
       "id": "state_security_service",
       "name": "The State Security Service — the Directorate",
-      "body": "The service inherited the Union Third Directorate's building, officers and files: forty years of records naming who informed on whom. A 1991 moratorium sealed the archive and expires by its own terms in 1994. The Church is one reason opening it is dangerous."
+      "body": "The service took over the Union Third Directorate's building, officers and files, forty years of records of who informed on whom. A moratorium in 1991 sealed the archive, and it expires by its own terms in 1994. The Church is one reason that opening it is dangerous."
     }
   ],
   "officeholders": [
@@ -61,84 +61,84 @@
       "id": "president",
       "figure_id": "stanik",
       "name": "President Marek Stanik",
-      "body": "A constitutional lawyer and Kestrel Square survivor, elected at the Reckoning as the compromise nobody objected to. He holds no party card, enormous moral standing, and the unused language of Article 61."
+      "body": "A constitutional lawyer who survived Kestrel Square, he was elected at the Reckoning as the compromise nobody objected to. He belongs to no party and carries great moral standing, and Article 61 hands him wording that has never been used."
     },
     {
       "id": "chief_justice",
       "figure_id": "lostane",
       "name": "Chief Justice Vera Lostane",
-      "body": "Chief Justice of a court balanced among three appointing authorities and surrounded by a judiciary still full of Union-era careers."
+      "body": "Lostane heads a court balanced among three appointing authorities, in a judiciary still full of Union-era careers."
     },
     {
       "id": "national_bank_governor",
       "figure_id": "grast",
       "name": "Governor Emil Grast",
-      "body": "Governor of the National Bank, custodian of the kron and of an independence clause on which foreign stabilisation money depends."
+      "body": "Governor of the National Bank, in charge of the kron and of the independence clause that foreign stabilisation money depends on."
     },
     {
       "id": "catholicos_patriarch",
       "figure_id": "meletian_iv",
       "name": "Catholicos-Patriarch Meletian IV",
-      "body": "Head of the Ardenian Apostolic Church, consecrated bishop in 1979. His authority reaches Anera and the country's moral register; his Union-era advancement makes the Directorate files personal."
+      "body": "He heads the Ardenian Apostolic Church and was consecrated bishop in 1979. His authority covers Anera and moral questions across the country. Because he rose in the Union era, the Directorate files are a personal matter for him."
     }
   ],
   "law_and_power": [
     {
       "id": "union_judiciary",
       "name": "Law without enforcement",
-      "body": "The judiciary is Union-era, underpaid by a factor of ten relative to what a case is worth, and unreformed. Enforcing a judgment is a commercial transaction in most regions and simply unavailable in Anera."
+      "body": "The judges date from the Union era, nobody has reformed them and they're underpaid by a factor of ten against what a case is worth. In most regions you pay to have a judgment enforced, and in Anera you can't get one enforced at all."
     },
     {
       "id": "licences_arrears_privatisation",
       "name": "Licences, arrears and privatisation",
-      "body": "Ardenian corruption is less a matter of envelopes than of deciding who gets an import licence, whose wage arrears the budget clears, and how a plant is valued when sold. All three levers sit with the government; every Chamber faction has clients asking that they move."
+      "body": "Ardenian corruption is less about envelopes of cash than about deciding who gets an import licence, whose wage arrears the budget clears, how a plant is valued when it's sold. The government holds all three levers, and every faction in the Chamber has clients asking for them to be pulled."
     },
     {
       "id": "informal_five",
       "name": "The five outside office",
-      "body": "Informal power sits with Baran's credibility, Doncic's untested hold on the officer corps, Yeska's Falcons and coastal money, Meletian IV's moral authority in Anera, and the possibility that Vasca still holds a legitimacy claim older than the constitution."
+      "body": "Informal power sits with Baran's credibility, Doncic's untested hold on the officer corps, Yeska's Falcons and coastal money, Meletian IV's moral authority in Anera, and the chance that Vasca still holds a claim to legitimacy older than the constitution."
     }
   ],
   "media_and_civil_society": [
     {
       "id": "state_television",
       "name": "State Television",
-      "body": "Still the only nationwide broadcaster. Its director is appointed by the government, and its evening bulletin is the most valuable asset in Ardenian politics."
+      "body": "It's still the only broadcaster that reaches the whole country. The government appoints its director, and its evening bulletin is the most valuable asset in Ardenian politics."
     },
     {
       "id": "vestnik",
       "name": "Vestnik",
-      "body": "The old Union daily is owned by nobody who will say and remains reliably hostile to reform."
+      "body": "Nobody will say who owns the old Union daily, and you can rely on it to be hostile to reform."
     },
     {
       "id": "ardenian_courier",
       "name": "The Ardenian Courier",
-      "body": "Small, liberal and chronically unpaid; read by everyone who matters and almost nobody who votes."
+      "body": "The Courier is small and liberal, its staff are forever waiting to be paid, and it's read by the people who matter and by very few voters."
     },
     {
       "id": "regional_press",
       "name": "The regional press",
-      "body": "Owned locally, which in practice means owned by whoever runs the locality."
+      "body": "The regional papers are locally owned, and in practice the owner is whoever runs the area."
     },
     {
       "id": "kestrel_committee",
       "name": "The Kestrel Committee",
-      "body": "The families of the 1989 dead are morally unassailable and dangerous for any government to cross."
+      "body": "Nobody can argue with the families of the 1989 dead, and crossing them is dangerous for any government."
     },
     {
       "id": "union_of_ardenian_veterans",
       "name": "The Union of Ardenian Veterans",
-      "body": "Thirty thousand Vetrenka War veterans, unemployed and organised: the largest pool of men in the country who will appear in a square when told."
+      "body": "Thirty thousand veterans of the Vetrenka War, out of work and organised. They are the largest body of men in the country who will turn out in a square when told."
     },
     {
       "id": "zavost_trade_unions",
       "name": "The Zavost trade unions",
-      "body": "The industrial federation is the only labour organisation with the reach to close a region rather than issue a statement."
+      "body": "The industrial federation is the only labour organisation big enough to shut a region down. The rest can issue statements."
     },
     {
       "id": "foreign_funded_ngos",
       "name": "The foreign-funded organisations",
-      "body": "A thin layer of civic organisations whose overseas funding is real and whom the National Conservatives already describe as an embassy project."
+      "body": "A thin layer of civic organisations with real foreign funding, which the National Conservatives already call an embassy project."
     }
   ]
 }

@@ -57,7 +57,8 @@ var _font_size := 14
 
 
 func _init() -> void:
-	custom_minimum_size = Vector2(0, ROW_H)
+	# y only: a scene sets its minimum width before the script attaches and runs this.
+	custom_minimum_size.y = ROW_H
 
 
 func _ready() -> void:
@@ -87,7 +88,7 @@ func _draw() -> void:
 	var baseline := float(_font_size)
 
 	# Label left, figure right — one row, tabular, never reflowing.
-	draw_string(_font, Vector2(0, baseline), label_text.to_upper(),
+	draw_string(_font, Vector2(0, baseline), label_text,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size, UiPalette.TEXT_DIM)
 
 	var fig_w := _font.get_string_size(figure_text, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size).x
@@ -118,7 +119,7 @@ func _text_w(s: String) -> float:
 
 
 func _label_w() -> float:
-	return _text_w(label_text.to_upper())
+	return _text_w(label_text)
 
 
 ## How many gauge cells fit between label and figure; 0 for figure-only rows.

@@ -77,7 +77,7 @@ func _test_lapse_cost_is_stated_and_charged(t) -> void:
 	_pend(state, "vetrenka_crossroads")
 	var rows := EventActions.read_model(state)
 	var lapse: Array = rows[0]["lapse_cost"]
-	t.truth(not lapse.is_empty() and String(lapse[0]) == "Foreign Affairs +0.10 load", "a lapse that loads the ministry says so first (%s)" % [lapse])
+	t.truth(not lapse.is_empty() and String(lapse[0]) == "Foreign Affairs workload +10%", "a lapse that loads the ministry says so first (%s)" % [lapse])
 	var event := EventsSim.event_by_id("vetrenka_crossroads")
 	EventsSim.charge_answer(state, event, EventsSim.option_by_id(event, "formalise"))
 	t.near(MinistryGate.commitments_for(state, "Foreign Affairs"), 0.10, 1e-9, "a lapsed Vetrenka answer loads the ministry")
@@ -104,7 +104,7 @@ func _test_every_lapse_cost_is_shown(t) -> void:
 	t.truth(needs.all(func(n): return n.has("lapse_cost") and n["lapse_cost"] is Array), "every situation need carries its lapse cost")
 	t.truth(needs.all(func(n): return String(n["lapse_text"]).begins_with("Lapse: ") and String(n["lapse_text"]).length() <= 44), "and a one-line lapse_text of at most 44 characters")
 	t.equal(Relevance.lapse_text([]), "", "a free lapse has no text")
-	t.truth(Relevance.lapse_text(["Foreign Affairs +0.10 load"]).begins_with("Lapse: "), "a priced lapse has text")
+	t.truth(Relevance.lapse_text(["Foreign Affairs workload +10%"]).begins_with("Lapse: "), "a priced lapse has text")
 	for e in EventsSim.catalog():
 		var lines := EventsSim.lapse_cost(state, String(e["id"]))
 		t.truth(not lines.any(func(l): return String(l).contains("consequences later")), "%s states its lapse cost" % e["id"])

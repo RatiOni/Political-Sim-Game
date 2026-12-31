@@ -54,7 +54,7 @@ func _run() -> void:
 	var gold: Color = UiPalette.GOLD
 	var bb := app.find_child("BudgetButton", true, false) as Button
 	# What the cell skin paints, not how the app asks for it (see test_nav_quiet).
-	t.equal(ButtonSkin.ink(bb), gold, "the open desk's button is lit amber")
+	t.equal(ButtonSkin.ink(bb), gold, "the open desk's button is lit in the accent")
 	t.truth(ButtonSkin.ink(app.find_child("RecordsButton", true, false) as Button) != gold, "and another destination is not")
 	var esc := InputEventAction.new()
 	esc.action = "back"

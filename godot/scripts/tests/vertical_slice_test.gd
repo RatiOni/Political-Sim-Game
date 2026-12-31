@@ -86,7 +86,7 @@ func _run() -> void:
 	for r in (native_game.snapshot()["regions"] as Array):
 		if (r as Dictionary).get("id") == "vashtera":
 			live_pressure = float((r as Dictionary).get("pressure", 0.0))
-	if not _check(brief.find_child("PressureValue").text == "%d%%" % int(round(live_pressure * 100.0)),
+	if not _check(brief.find_child("PressureValue").text.begins_with("%d%%, " % int(round(live_pressure * 100.0))),
 			"Pressure reads the live seeded value (regional layer is native since Task 8)"):
 		return
 	print("PASS: Vashtera selection displays through the native snapshot")
@@ -94,7 +94,7 @@ func _run() -> void:
 	enriched["regions"] = [{"id": "vashtera", "pressure": 0.77,
 		"unemployment": 0.12, "state_reach": 0.5}]
 	scene.apply_snapshot(enriched)
-	if not _check(brief.find_child("PressureValue").text == "77%" and is_equal_approx(map.regions["vashtera"]["pressure"], 0.77), "Brief and map still refresh from a replacement snapshot"):
+	if not _check(brief.find_child("PressureValue").text.begins_with("77%, ") and is_equal_approx(map.regions["vashtera"]["pressure"], 0.77), "Brief and map still refresh from a replacement snapshot"):
 		return
 	scene.apply_snapshot(native_game.snapshot())
 	for action in ["pause", "speed_1", "speed_2", "speed_3", "speed_4", "speed_5", "back", "next_decision", "save", "load"]:

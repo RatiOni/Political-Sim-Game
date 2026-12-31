@@ -52,6 +52,20 @@ func _test_stability_directions_and_bounds(t, content: Dictionary) -> void:
 		t.truth(state.stability_value >= 0.0 and state.stability_value <= 1.0, "stability remains bounded")
 
 
+## Pace of consequences (DECISIONS, 21 Dec): approval closes half of a gap in six months.
+func _test_approval_half_in_six_months(t, content: Dictionary) -> void:
+	var state := _state(content)
+	var target := 0.5
+	for value in StabilitySimScript.approval_breakdown(state).values():
+		target += float(value)
+	target = clampf(target, 0.05, 0.95)
+	var gap := -0.2 if target > 0.5 else 0.2
+	state.player.approval = target + gap
+	for month in range(6):
+		StabilitySimScript.update_approval(state)
+	t.near((state.player.approval - target) / gap, 0.5, 0.01, "half of a gap in approval is left after six months")
+
+
 func _test_opposition_contract(t, content: Dictionary) -> void:
 	var left := _state(content)
 	var right := _state(content)
@@ -145,6 +159,7 @@ func _initialize() -> void:
 	t.truth(not content.has("error"), "content loads for stability and digest")
 	if not content.has("error"):
 		_test_stability_directions_and_bounds(t, content)
+		_test_approval_half_in_six_months(t, content)
 		_test_opposition_contract(t, content)
 		_test_digest_is_pure_and_material(t, content)
 		_test_digest_direction_wording(t, content)

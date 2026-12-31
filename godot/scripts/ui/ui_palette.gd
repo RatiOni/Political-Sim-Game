@@ -13,7 +13,8 @@ const ORDER: Array[String] = ["terminal", "burgundy"]
 const NAMES := {"terminal": "Terminal", "burgundy": "Burgundy"}
 
 ## Terminal: a Third Bloc-style control-room terminal. Near-black glass,
-## outlined panels, cream ink, amber for the live thing, red for alarm.
+## outlined panels, cream ink, pale blue for the live thing, amber for a
+## warning only, red for alarm (UI review of 31 Dec 2026).
 ## Burgundy: the outside review's mockup (warm brown-red ground, brass gold),
 ## with the roles the mockup never drew derived to match, and warning amber.
 const SCHEMES := {
@@ -23,9 +24,9 @@ const SCHEMES := {
 		"BUTTON": Color(0.085, 0.095, 0.085),
 		"RAISED": Color(0.09, 0.10, 0.09), # hovered rows
 		"NAV": Color(0.075, 0.085, 0.075),
-		"NAV_HOVER": Color(0.12, 0.11, 0.08),
-		"PRIMARY": Color(0.16, 0.11, 0.05),
-		"PRIMARY_HOVER": Color(0.26, 0.17, 0.07),
+		"NAV_HOVER": Color(0.08, 0.11, 0.12),
+		"PRIMARY": Color(0.06, 0.12, 0.15),
+		"PRIMARY_HOVER": Color(0.09, 0.19, 0.23),
 		"DANGER": Color(0.10, 0.05, 0.04),
 		"DANGER_HOVER": Color(0.20, 0.07, 0.05),
 		"EDGE": Color(0.39, 0.40, 0.37), # frame lines
@@ -41,17 +42,16 @@ const SCHEMES := {
 		"SECTION": Color(0.80, 0.79, 0.73),
 		"TEXT_DIM": Color(0.72, 0.71, 0.65), # raised (news read too faint)
 		"TEXT_FAINT": Color(0.52, 0.52, 0.48),
-		"TEXT_DISABLED": Color(0.36, 0.36, 0.33),
 		"QUIET_TEXT": Color(0.62, 0.62, 0.57),
 		"DANGER_TEXT": Color(0.92, 0.55, 0.47),
 		"DANGER_TEXT_HOVER": Color(1.0, 0.70, 0.62),
-		"GOLD": Color(0.89, 0.60, 0.23), # amber
-		"GOLD_LIGHT": Color(0.96, 0.78, 0.45),
-		"GOLD_BRIGHT": Color(1.0, 0.88, 0.62),
-		"GOLD_DARK": Color(0.55, 0.36, 0.13),
+		"GOLD": Color(0.55, 0.75, 0.82), # the accent: selected, focused, live. Not a warning
+		"GOLD_LIGHT": Color(0.74, 0.89, 0.94),
+		"GOLD_BRIGHT": Color(0.88, 0.96, 0.98),
+		"GOLD_DARK": Color(0.25, 0.39, 0.45),
 		"GOOD": Color(0.56, 0.66, 0.38),
-		"WARN": Color(0.89, 0.60, 0.23),
-		"BAD": Color(0.83, 0.32, 0.25),
+		"WARN": Color(0.89, 0.60, 0.23), # amber, and nothing else is
+		"BAD": Color(0.87, 0.37, 0.30), # lifted to read on button grounds (accessibility, 24 Dec)
 	},
 	"burgundy": {
 		"WINDOW": Color("#1f1517"),
@@ -77,7 +77,6 @@ const SCHEMES := {
 		"SECTION": Color("#d8cab5"),
 		"TEXT_DIM": Color("#a89a86"),
 		"TEXT_FAINT": Color("#968876"),
-		"TEXT_DISABLED": Color("#6a5c58"),
 		"QUIET_TEXT": Color("#b0a090"),
 		"DANGER_TEXT": Color("#e89a88"),
 		"DANGER_TEXT_HOVER": Color("#f5b8a8"),
@@ -141,10 +140,10 @@ const THEME_COLORS := [
 	["Label", "font_color", "TEXT"],
 	["Muted", "font_color", "TEXT_DIM"],
 	["Section", "font_color", "SECTION"],
-	["Title", "font_color", "GOLD"],
+	["Title", "font_color", "TEXT"],
 	["Metric", "font_color", "TEXT"],
 	["Button", "font_color", "TEXT"],
-	["Button", "font_disabled_color", "TEXT_DISABLED"],
+	["Button", "font_disabled_color", "TEXT_FAINT"], # disabled text still reads (cell buttons already used it)
 	["Button", "font_hover_color", "GOLD_LIGHT"],
 	["Button", "font_pressed_color", "WINDOW"],
 	["Button", "font_focus_color", "GOLD_LIGHT"],
@@ -313,8 +312,10 @@ static func _nearest_index(hex: String, taken: Dictionary) -> int:
 	return best if best >= 0 else 5
 
 
-## Colour for a 0..1 reading where higher is better (approval, reach).
+## Colour for a 0..1 reading where higher is better (approval, reach). It
+## judges the whole percent on show, as the engine's stability word does.
 static func good_scale(value: float) -> Color:
+	value = roundf(value * 100.0) / 100.0
 	if value >= 0.55:
 		return GOOD
 	return WARN if value >= 0.35 else BAD
@@ -326,3 +327,9 @@ static func risk_scale(value: float, ordinary: float, alarming: float) -> Color:
 	if value <= ordinary:
 		return GOOD
 	return WARN if value <= alarming else BAD
+
+
+## Asked here, not of TerminalFrame: Overlay naming TerminalFrame closes a loop of
+## scripts that Godot cannot release, and it can crash as it quits.
+static func is_heading(label: Label) -> bool:
+	return label.theme_type_variation in [&"Title", &"Section"] and label.autowrap_mode == TextServer.AUTOWRAP_OFF and not label.get_meta("keep_case", false)

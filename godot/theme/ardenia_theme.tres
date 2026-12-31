@@ -63,7 +63,7 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.89, 0.60, 0.23, 1)
+border_color = Color(0.55, 0.75, 0.82, 1)
 
 ; Selected / toggled-on: amber fill, dark ink — the chosen speed has to read
 ; as lit from across the room, not as a slightly different grey.
@@ -72,12 +72,12 @@ content_margin_left = 12.0
 content_margin_top = 6.0
 content_margin_right = 12.0
 content_margin_bottom = 6.0
-bg_color = Color(0.89, 0.60, 0.23, 1)
+bg_color = Color(0.55, 0.75, 0.82, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.96, 0.78, 0.45, 1)
+border_color = Color(0.74, 0.89, 0.94, 1)
 
 [sub_resource type="StyleBoxFlat" id="Disabled"]
 content_margin_left = 12.0
@@ -97,7 +97,7 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.96, 0.78, 0.45, 1)
+border_color = Color(0.74, 0.89, 0.94, 1)
 expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
@@ -132,7 +132,7 @@ border_color = Color(0.39, 0.40, 0.37, 1)
 bg_color = Color(0.30, 0.31, 0.29, 1)
 
 [sub_resource type="StyleBoxFlat" id="GrabberLit"]
-bg_color = Color(0.89, 0.60, 0.23, 1)
+bg_color = Color(0.55, 0.75, 0.82, 1)
 
 ; Button roles. A screen of identical grey boxes made every control look like
 ; every other, so each job gets its own silhouette: destinations are tabs
@@ -145,40 +145,40 @@ content_margin_right = 14.0
 content_margin_bottom = 5.0
 bg_color = Color(0.075, 0.085, 0.075, 1)
 border_width_bottom = 3
-border_color = Color(0.55, 0.36, 0.13, 1)
+border_color = Color(0.25, 0.39, 0.45, 1)
 
 [sub_resource type="StyleBoxFlat" id="NavHover"]
 content_margin_left = 14.0
 content_margin_top = 7.0
 content_margin_right = 14.0
 content_margin_bottom = 5.0
-bg_color = Color(0.12, 0.11, 0.08, 1)
+bg_color = Color(0.08, 0.11, 0.12, 1)
 border_width_bottom = 3
-border_color = Color(0.96, 0.78, 0.45, 1)
+border_color = Color(0.74, 0.89, 0.94, 1)
 
 [sub_resource type="StyleBoxFlat" id="PrimaryNormal"]
 content_margin_left = 14.0
 content_margin_top = 6.0
 content_margin_right = 14.0
 content_margin_bottom = 6.0
-bg_color = Color(0.16, 0.11, 0.05, 1)
+bg_color = Color(0.06, 0.12, 0.15, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.89, 0.60, 0.23, 1)
+border_color = Color(0.55, 0.75, 0.82, 1)
 
 [sub_resource type="StyleBoxFlat" id="PrimaryHover"]
 content_margin_left = 14.0
 content_margin_top = 6.0
 content_margin_right = 14.0
 content_margin_bottom = 6.0
-bg_color = Color(0.26, 0.17, 0.07, 1)
+bg_color = Color(0.09, 0.19, 0.23, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.96, 0.78, 0.45, 1)
+border_color = Color(0.74, 0.89, 0.94, 1)
 
 [sub_resource type="StyleBoxFlat" id="DangerNormal"]
 content_margin_left = 12.0
@@ -202,7 +202,7 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.83, 0.32, 0.25, 1)
+border_color = Color(0.87, 0.37, 0.3, 1)
 
 [sub_resource type="StyleBoxFlat" id="QuietNormal"]
 content_margin_left = 10.0
@@ -229,7 +229,7 @@ content_margin_right = 10.0
 content_margin_bottom = 4.0
 bg_color = Color(0.09, 0.10, 0.09, 1)
 border_width_top = 2
-border_color = Color(0.89, 0.60, 0.23, 1)
+border_color = Color(0.55, 0.75, 0.82, 1)
 
 [sub_resource type="StyleBoxFlat" id="TabUnselected"]
 content_margin_left = 10.0
@@ -245,7 +245,7 @@ content_margin_right = 10.0
 content_margin_bottom = 4.0
 bg_color = Color(0.09, 0.10, 0.09, 1)
 border_width_top = 2
-border_color = Color(0.96, 0.78, 0.45, 1)
+border_color = Color(0.74, 0.89, 0.94, 1)
 
 [sub_resource type="StyleBoxFlat" id="TabPanel"]
 bg_color = Color(0.051, 0.059, 0.051, 1)
@@ -282,16 +282,16 @@ Section/base_type = &"Label"
 Section/colors/font_color = Color(0.80, 0.79, 0.73, 1)
 Section/font_sizes/font_size = 15
 Title/base_type = &"Label"
-Title/colors/font_color = Color(0.89, 0.60, 0.23, 1)
+Title/colors/font_color = Color(0.90, 0.88, 0.81, 1)
 Title/font_sizes/font_size = 22
 Metric/base_type = &"Label"
 Metric/colors/font_color = Color(0.90, 0.88, 0.81, 1)
 Metric/font_sizes/font_size = 26
 Button/colors/font_color = Color(0.90, 0.88, 0.81, 1)
-Button/colors/font_disabled_color = Color(0.36, 0.36, 0.33, 1)
-Button/colors/font_hover_color = Color(0.96, 0.78, 0.45, 1)
+Button/colors/font_disabled_color = Color(0.52, 0.52, 0.48, 1)
+Button/colors/font_hover_color = Color(0.74, 0.89, 0.94, 1)
 Button/colors/font_pressed_color = Color(0.043, 0.051, 0.043, 1)
-Button/colors/font_focus_color = Color(0.96, 0.78, 0.45, 1)
+Button/colors/font_focus_color = Color(0.74, 0.89, 0.94, 1)
 Button/font_sizes/font_size = 15
 Button/styles/normal = SubResource("Button")
 Button/styles/disabled = SubResource("Disabled")
@@ -311,8 +311,8 @@ NavButton/colors/font_color = Color(0.90, 0.88, 0.81, 1)
 NavButton/styles/normal = SubResource("NavNormal")
 NavButton/styles/hover = SubResource("NavHover")
 PrimaryButton/base_type = &"Button"
-PrimaryButton/colors/font_color = Color(0.96, 0.78, 0.45, 1)
-PrimaryButton/colors/font_hover_color = Color(1.0, 0.88, 0.62, 1)
+PrimaryButton/colors/font_color = Color(0.74, 0.89, 0.94, 1)
+PrimaryButton/colors/font_hover_color = Color(0.88, 0.96, 0.98, 1)
 PrimaryButton/styles/normal = SubResource("PrimaryNormal")
 PrimaryButton/styles/hover = SubResource("PrimaryHover")
 DangerButton/base_type = &"Button"
@@ -326,7 +326,7 @@ QuietButton/styles/normal = SubResource("QuietNormal")
 QuietButton/styles/hover = SubResource("QuietHover")
 TabContainer/colors/font_selected_color = Color(0.90, 0.88, 0.81, 1)
 TabContainer/colors/font_unselected_color = Color(0.72, 0.71, 0.65, 1)
-TabContainer/colors/font_hovered_color = Color(0.96, 0.78, 0.45, 1)
+TabContainer/colors/font_hovered_color = Color(0.74, 0.89, 0.94, 1)
 TabContainer/styles/tab_selected = SubResource("TabSelected")
 TabContainer/styles/tab_unselected = SubResource("TabUnselected")
 TabContainer/styles/tab_hovered = SubResource("TabHovered")

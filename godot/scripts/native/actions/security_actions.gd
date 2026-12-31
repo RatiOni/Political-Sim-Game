@@ -16,7 +16,7 @@ static func act(state: GameState, kind: String, _args: Dictionary = {}) -> Dicti
 		if op.kind in ["talks", "isolate"]:
 			DiplomacySim.shift(state, op.mediator_id, -0.025, "Vetrenka commitment withdrawn")
 		s.operation = null
-		var line := "The Vetrenka operation is cancelled. Its operating cost and workload stop; civilian damage and occupation costs remain."
+		var line := "The Vetrenka operation is called off. Its running costs and workload stop, but the civilian damage and the costs of occupation stay with you."
 		Sim.report(state, op.kind, "cancelled", line)
 		return {"ok": true, "message": line}
 	Sim._observe_aftermath(state, s)
@@ -34,6 +34,6 @@ static func act(state: GameState, kind: String, _args: Dictionary = {}) -> Dicti
 	Sim._occupation_cost(state, s)
 	if kind in ["talks", "isolate"]:
 		DiplomacySim.shift(state, op.mediator_id, -0.015 if kind == "talks" else -0.030, "Vetrenka diplomatic commitment")
-	var line := "%s begins. First report at the next monthly close; actual funding and ministry delivery determine progress." % spec.label
+	var line := "%s begins. The first report comes at the next monthly close, and progress depends on real funding and on how well the ministry delivers." % spec.label
 	Sim.report(state, kind, "started", line)
 	return {"ok": true, "message": line}

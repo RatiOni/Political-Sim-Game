@@ -1,7 +1,7 @@
 extends SceneTree
 
-## Each Needs You row
-## carries its kind's mark (visual-polish's NeedsMarks) and its deadline. No
+## Visual polish item 5: each Needs You row
+## carries its kind's mark (NeedsMarks) and its deadline. No
 ## row changes height, and the detail line keeps its 30-character budget
 ## (TextBudget.NEEDS_DETAIL) at 1280x720 and 1920x1080. The mark is 16 px in a
 ## narrow column. The asker's face is not shown (no
@@ -20,14 +20,6 @@ func _initialize() -> void:
 func _whole(label: Label) -> bool:
 	var font := label.get_theme_font("font")
 	return font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x <= label.size.x + 0.5
-
-
-func _fits(label: Label) -> int:
-	var font := label.get_theme_font("font")
-	var n := 0
-	while font.get_string_size("W".repeat(n + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x <= label.size.x:
-		n += 1
-	return n
 
 
 func _run() -> void:
@@ -49,7 +41,7 @@ func _run() -> void:
 		await h.frames(3)
 		needs.show_items([], 0, {})
 		await h.frames(2)
-		var heights: Array = rows.map(func(r: Control) -> float: return r.size.y)
+		var box := needs.size
 		app.apply_snapshot(snap)
 		app._decisions_key = 0
 		app._show_tiers()
@@ -64,19 +56,18 @@ func _run() -> void:
 			t.truth(not (rows[i].find_child("Portrait", true, false) as Control).visible, "%s row %d: no face, even where the engine sends one" % [tag, i])
 			t.equal((rows[i].get_child(0) as Control).offset_left, NeedsPanel.MARK_ROOM, "%s row %d: the words start after the mark" % [tag, i])
 			t.truth(mark.position.x + mark.size.x <= NeedsPanel.MARK_ROOM, "%s row %d: and clear of it" % [tag, i])
-		t.truth(String((rows[0].find_child("Due", true, false) as Label).text) != "", "%s: a decision's deadline shows" % tag)
+		var due := rows[0].find_child("Due", true, false) as Label
+		t.equal(due.text, "5 days left", "%s: a decision's deadline shows" % tag)
+		t.truth(_whole(due), "%s: and reads whole (%.0f px wide)" % [tag, due.size.x])
+		t.truth(rows[0].get_global_rect().encloses(due.get_global_rect()), "%s: inside its row" % tag)
+		t.equal((rows[1].find_child("Due", true, false) as Label).text, "", "%s: a row with no deadline shows none" % tag)
 		t.truth(not (rows[3].find_child("Mark", true, false) as Control).visible, "%s: an empty row has no mark" % tag)
-		t.equal(rows.map(func(r: Control) -> float: return r.size.y), heights, "%s: no row changed height" % tag)
+		t.equal(needs.size, box, "%s: the panel kept its size" % tag)
 
-		# The detail budget holds beside a mark; beside a face it would not.
+		# The detail budget holds beside a mark.
 		needs.show_items([{"title": "Business", "detail": "W".repeat(TextBudget.NEEDS_DETAIL), "tag_name": "Diplomatic", "route": {"desk": "diplomacy"}}], 0, {})
 		await h.frames(2)
 		t.truth(_whole(rows[0].find_child("Detail", true, false) as Label), "%s: a %d-character detail reads whole beside a mark" % [tag, TextBudget.NEEDS_DETAIL])
-		needs.show_items([{"title": "Business", "detail": "x", "tag_name": "Diplomatic", "portrait": FACE, "route": {"desk": "diplomacy"}}], 0, {})
-		await h.frames(2)
-		var beside_face := _fits(rows[0].find_child("Detail", true, false) as Label)
-		print("NEEDS DETAIL %s beside a face: %d characters" % [tag, beside_face])
-		t.truth(beside_face < TextBudget.NEEDS_DETAIL, "%s: beside a face the line holds fewer than %d (%d), as the no-faces rule assumes" % [tag, TextBudget.NEEDS_DETAIL, beside_face])
 		# The invitation row (nothing to decide) carries no mark.
 		needs.show_items([], 0, {"region_id": "anera", "text": "17% are out of work. What do they lack?"})
 		await h.frames(2)

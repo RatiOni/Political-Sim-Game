@@ -48,4 +48,23 @@ func _run() -> void:
 	app.snapshot["situations"] = [situation.merged({"portrait": {}, "leader_name": ""}, true)]
 	app._refresh_situation()
 	t.truth(not big.visible, "an ordinary situation has no face")
+	# People at home: a named minister and the media owner have faces too.
+	var minister: Dictionary = {}
+	for post in app.snapshot["cabinet"]["portfolios"]:
+		if post["incumbent"] is Dictionary:
+			minister = post["incumbent"]
+			break
+	var plot := {"event_id": "a_schemer_moves", "title": "The Numbers Are Real", "description": "The candidate is %s." % minister["name"], "category": "Political"}
+	t.equal(SituationLook.person(plot, app.snapshot).get("seed"), String(minister["id"]), "a minister named in the story shows the face the cabinet desk shows")
+	var factions: Array = app.snapshot["factions"]
+	var party := factions.map(func(f: Dictionary) -> String: return String(f["id"])).find(String(minister["faction_id"]))
+	t.truth(party >= 0, "sanity: the minister belongs to a party")
+	t.equal(SituationLook.backdrop(SituationLook.person(plot, app.snapshot), factions), UiPalette.party_colors(factions.map(func(f: Dictionary) -> String: return String(f.get("color", ""))))[party], "on the party's colour, as the cabinet desk draws them")
+	t.equal(SituationLook.backdrop({"seed": "media_owner", "gender": "m"}, factions), UiPalette.EDGE, "someone with no party or power keeps the plain ground")
+	t.equal(SituationLook.person({"event_id": "media_empire", "title": "The Chairman's Offer"}, app.snapshot).get("seed"), "media_owner", "the media owner has one")
+	t.truth(SituationLook.person({"event_id": "bumper_harvest", "title": "Bumper Harvest"}, app.snapshot).is_empty(), "a harvest has none")
+	# The room fits the story.
+	for category in ["Political", "Economic", "Diplomatic", "Approach", "Opposition", "Wildcard", ""]:
+		t.truth(ResourceLoader.exists(SituationLook.room({"category": category})), "a room for %s" % category)
+	t.truth(SituationLook.room({"category": "Economic"}).contains("treasury") and SituationLook.room({"category": "Wildcard"}).contains("situation"), "money at the treasury, the unforeseen in the control room")
 	quit(t.finish())

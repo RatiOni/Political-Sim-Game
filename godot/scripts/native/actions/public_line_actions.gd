@@ -63,11 +63,11 @@ static func act(state: GameState, move_id: String, line: String) -> Dictionary:
 			return {"ok": false, "error": "It is too late to comment on that."}
 		_settle(state, row, line)
 		if line == "quiet":
-			return {"ok": true, "message": "You say nothing about it."}
+			return {"ok": true, "message": "You keep quiet about it."}
 		var text := "%s %s the move by %s against %s." % [state.country.name, "praises" if line == "praise" else "criticises", row["actor_name"], row["target_name"]]
 		Agenda.note_world(state, text)
 		return {"ok": true, "message": text}
-	return {"ok": false, "error": "That move is no longer in the news."}
+	return {"ok": false, "error": "The news has moved on from that."}
 
 
 static func _settle(state: GameState, row: Dictionary, line: String) -> void:

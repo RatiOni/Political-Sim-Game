@@ -9,8 +9,8 @@ extends Overlay
 signal adopt_requested(objective_id: String)
 
 const ROW := Vector2(0, 28)
-const LIST_WIDTH := 300.0
-const READING_WIDTH := 520.0
+const LIST_WIDTH := 372.0  # the longest objective whole
+const READING_WIDTH := 448.0
 const URGENCY_WORDS := {"Critical": "critical", "Pressing": "serious", "Material": "moderate", "Long-term": "low"}
 ## What each of the engine's signals means, as the end of "Why: ...".
 const SIGNAL_PHRASES := {
@@ -124,12 +124,12 @@ func show_model(model: Dictionary) -> void:
 		_rows.add_child(row)
 	var active: Variant = model.get("active")
 	if active is Dictionary:
-		_active.text = "Adopted %s %d: %s. Urgency is now %.0f out of 100; it was %.0f when you adopted it." % [
+		_active.text = "Adopted %s %d: %s. Urgency stands at %.0f out of 100 now, against %.0f when you adopted it." % [
 			Press.MONTHS[clampi(int(active.get("adopted_month", 1)), 1, 12) - 1], int(active.get("adopted_year", 0)),
 			String(active.get("name", "")),
 			float(active.get("current_score", 0.0)) * 100.0, float(active.get("adopted_score", 0.0)) * 100.0]
 	else:
-		_active.text = "No reform objective is adopted. Choose what the government is for."
+		_active.text = "There is no reform objective yet. Choose what this government is for."
 	var history: Array = model.get("history", [])
 	var past: Array[String] = []
 	for entry in history:
@@ -159,8 +159,8 @@ func _select(index: int) -> void:
 	var price: Dictionary = _model.get("adopt", {}) if _model.get("adopt") is Dictionary else {"cost": float(_model.get("adopt_cost", 10.0))}
 	_adopt.text = CostLabel.with("Adopt", price)
 	_adopt.disabled = is_active
-	_status.text = "This is the government's current purpose." if is_active \
-		else ("Adopting this replaces the current objective." if active is Dictionary else "")
+	_status.text = "This is what the government is for at the moment." if is_active \
+		else ("If you adopt this, it replaces the current objective." if active is Dictionary else "")
 
 
 func _show_facts(objective: Dictionary) -> void:
@@ -169,12 +169,12 @@ func _show_facts(objective: Dictionary) -> void:
 		child.queue_free()
 	var score := roundi(float(objective["score"]) * 100.0)
 	_fact("urgency", "How urgent: %d out of 100 (%s)." % [score, _urgency_word(objective)], "How urgent",
-		"Worked out from the problems listed under Why. Higher means the problem is doing more harm now.",
+		"It is worked out from the problems under Why, and a higher figure means more harm being done now.",
 		[{"text": "Urgency %d of 100" % score, "tone": 0}])
 	var causes: Array = objective.get("leading", [])
 	var rows: Array = causes.map(func(c: Dictionary) -> Dictionary:
 		return {"text": "%s: %d of 100" % [String(c["label"]).capitalize(), roundi(float(c["value"]) * 100.0)], "tone": 0})
-	_fact("why", "Why: %s." % why_text(causes), "Why", "How bad each cause is today.", rows)
+	_fact("why", "Why: %s." % why_text(causes), "Why", "How bad each of the causes is today.", rows)
 	var who := String(objective.get("portfolio", ""))
 	_fact("who", "Who runs it: the %s ministry." % who, "Who runs it", "The ministry responsible for this problem.", [])
 	_fact("what", "What it does: %s" % plain_effect(objective), "What it does", "", objective.get("effects_preview", []))
@@ -212,7 +212,7 @@ static func why_text(causes: Array) -> String:
 static func plain_effect(objective: Dictionary) -> String:
 	var rows: Array = objective.get("effects_preview", [])
 	var loads := rows.any(func(r: Dictionary) -> bool: return String(r.get("text", "")).contains("workload"))
-	return "nothing by itself; it %smay pay %d political capital if this problem improves." % [
+	return "nothing by itself, though it %smay pay %d political capital if this problem improves." % [
 		"adds %s workload and " % MinistryGate.REFORM_PORTFOLIO if loads else "", roundi(ReformSim.ACHIEVED_CAPITAL)]
 
 

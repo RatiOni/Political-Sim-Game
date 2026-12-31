@@ -175,16 +175,21 @@ func _option_button(option: Dictionary) -> Button:
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Words start at the left, over trade-off lines that do (review 18 Nov, U7).
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.text = CostLabel.with(String(option["label"]), option)
-	var months := int(option.get("months", 0))
-	if months > 0 and float(option.get("added_load", 0.0)) > 0.0:
-		button.text += ", %d month%s" % [months, "" if months == 1 else "s"]
+	button.text = CostLabel.with(String(option["label"]), option) + months_text(option)
 	button.clip_text = true
 	button.disabled = not bool(option["eligible"])
 	# Clipped at a narrow width, so the hover always carries the whole label.
 	EffectTooltip.attach(button, String(option["label"]), str(option["disabled_reason"]) if button.disabled else str(option["blurb"]), option.get("effects_preview", []))
 	button.pressed.connect(func() -> void: start_requested.emit(String(option["kind"]), String(option["country_id"]), String(option["terms"])))
 	return button
+
+
+## ", 4 months" for a run that loads a ministry; "" for anything else.
+static func months_text(option: Dictionary) -> String:
+	var months := int(option.get("months", 0))
+	if months <= 0 or float(option.get("added_load", 0.0)) <= 0.0:
+		return ""
+	return ", %d month%s" % [months, "" if months == 1 else "s"]
 
 
 func _add_reason(box: VBoxContainer, option: Dictionary) -> void:

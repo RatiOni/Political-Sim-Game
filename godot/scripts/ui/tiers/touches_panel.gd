@@ -15,10 +15,10 @@ const HINT := "What this month did to your own figures. Click a row to open it."
 
 ## Keyed by the item's effect: [short reason on the row, full reason on hover, desk to open].
 const WHY := {
-	"pc": ["pays for your moves", "Political capital pays for this month's moves, lobbying and bills. Less of it, fewer moves.", "records"],
-	"treasury": ["funds the budget", "The treasury pays every line. Spending above revenue is borrowed, and the interest comes off the top.", "budget"],
-	"approval": ["keeps you in office", "Approval is what the public thinks of you; it decides whether you keep office at the election.", "records"],
-	"stability": ["holds off unrest", "Stability is how well the state holds; low stability brings unrest and crises.", "records"],
+	"pc": ["pays for your moves", "Political capital pays for this month's moves, lobbying and bills. With less of it you get fewer moves.", "records"],
+	"treasury": ["funds the budget", "Every line is paid from the treasury. It borrows whatever you spend above revenue, and the interest is paid first.", "budget"],
+	"approval": ["keeps you in office", "Approval is what the public thinks of you, and it decides whether you keep office at the election.", "records"],
+	"stability": ["holds off unrest", "Stability is how well the state holds together, and when it's low you get unrest and crises.", "records"],
 	"polling": ["your seats next vote", "Your party's polling becomes its seats at the next election.", "records"],
 	"credibility": ["makes attacks land", "Credibility decides whether your attacks and promises land with the public.", "records"],
 	"region": ["unrest if it climbs", "Regional pressure that keeps climbing turns into unrest there.", ""],
@@ -38,7 +38,7 @@ func _init() -> void:
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		wrap_line(title)
 		# The figure never trims: the title gives way to it.
-		var tag := TierFrame.line(line, "Tag", &"", UiPalette.GOLD)
+		var tag := TierFrame.line(line, "Tag", &"", UiPalette.TEXT)
 		tag.clip_text = false
 		tag.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	# The reason is added only where it fits, so a resize re-reads it; the text
@@ -94,7 +94,7 @@ func _fits(label: Label, text: String) -> bool:
 	if width <= 0.0:
 		return false
 	var font := label.get_theme_font("font")
-	var used := font.get_string_size(text.to_upper() if label.uppercase else text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
+	var used := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
 	return used <= width * (1.0 if not _wide else 1.5)
 
 

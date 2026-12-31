@@ -1,7 +1,7 @@
 extends SceneTree
 
 const TestSupportScript = preload("res://scripts/native/testing/test_support.gd")
-const KEY_ACTIONS := ["pause", "next_decision", "save", "load", "back"]
+const KEY_ACTIONS := ["pause", "next_decision", "save", "load", "back", "explain"]
 
 
 func _initialize() -> void:
@@ -34,6 +34,10 @@ func _run() -> void:
 	for action in KEY_ACTIONS:
 		var row: Label = (panel.find_child("KeyRow_%s" % action, true, false) as Label).get_parent().get_child(0)
 		t.truth(row != null and row.text.contains(Keys.label(action)), "the key list shows the real key for %s" % action)
+	# Find has two keys and the list names both; an action with one reads as its label.
+	var found: Label = (panel.find_child("KeyRow_find", true, false) as Label).get_parent().get_child(0)
+	t.truth(found.text.contains(Keys.label("find")) and found.text.ends_with("or /"), "the key list names both Find keys (%s)" % found.text)
+	t.equal(Keys.every("pause"), Keys.label("pause"), "a single key reads as itself")
 
 	(panel.find_child("DoneButton", true, false) as Button).pressed.emit()
 	await process_frame

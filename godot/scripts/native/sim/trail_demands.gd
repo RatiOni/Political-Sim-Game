@@ -11,7 +11,7 @@ extends RefCounted
 ## What an unmet demand risks, said where the player sees the demand. Votes are
 ## withheld only on a related bill (review S9; spec "same beneficiaries"): one
 ## whose authored effects move that party's loyalty, either way.
-const UNMET_TEXT := "If it is not done within %d months, they may vote against the next bill that touches them, or leave the coalition."
+const UNMET_TEXT := "Leave it undone for %d months and they may vote against the next bill that touches them, or walk out of the coalition."
 
 
 static func pivotal(state: GameState, coalition_ids: Array) -> Array[Faction]:
@@ -38,7 +38,7 @@ static func demand_for(state: GameState, f: Faction) -> Dictionary:
 static func _ask(state: GameState, f: Faction) -> Dictionary:
 	if not state.ministers.any(func(m: Minister) -> bool: return m.faction_id == f.id):
 		return {"faction_id": f.id, "party": f.name, "kind": "ministry",
-			"text": "The %s want a minister of their own in the cabinet." % f.name}
+			"text": "The %s want one of their own as a minister in the cabinet." % f.name}
 	var region_id := _stronghold(state, f.id)
 	return {"faction_id": f.id, "party": f.name, "kind": "programme", "region_id": region_id,
 		"region": TrailText.region_name(region_id),
@@ -71,7 +71,7 @@ static func for_coalition(state: GameState, coalition_ids: Array) -> Array:
 static func open_deal(state: GameState, result: ElectionResult) -> Dictionary:
 	for r in state.trail.records:
 		if int(r.settled_turn) < 0 and String(r.kind) == "deal":
-			Trail.settle(state, r, "abandoned", "A new election replaced the deal.")
+			Trail.settle(state, r, "abandoned", "A new election has overtaken the deal.")
 	var partners: Array = result.coalition_faction_ids.filter(func(id: String) -> bool: return id != state.player.faction_id)
 	var demands: Array = []
 	for f in pivotal(state, result.coalition_faction_ids):

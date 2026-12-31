@@ -100,7 +100,7 @@ func _run() -> void:
 	narrow.add_item("Administrative mission — 10 PC")
 	var font := narrow.get_theme_default_font()
 	var fitted := narrow.fitted_text(font, 13, 120.0)
-	t.truth(fitted.begins_with("< ADMIN") and fitted.ends_with("…>"), "a too-wide cycle trims its item, not to an empty bracket")
+	t.truth(fitted.begins_with("< Admin") and fitted.ends_with("…>"), "a too-wide cycle trims its item, not to an empty bracket")
 	quit(t.finish())
 
 

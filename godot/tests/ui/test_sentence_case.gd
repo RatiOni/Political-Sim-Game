@@ -24,8 +24,12 @@ func _run() -> void:
 	app.add_child(prose)
 	var tag := Label.new()
 	app.add_child(tag)
+	var late_heading := Label.new()
+	late_heading.theme_type_variation = &"Section"
+	app.add_child(late_heading)
 	await h.frames()
 	t.truth(not prose.uppercase, "a wrapping label added later keeps its case")
-	t.truth(tag.uppercase, "a one-line label added later is set in capitals")
+	t.truth(not tag.uppercase, "and so does a one-line label")
+	t.truth(late_heading.uppercase, "a heading added later is set in capitals")
 	h.finish()
 	quit(t.finish())

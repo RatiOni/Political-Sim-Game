@@ -4,15 +4,16 @@ extends Control
 ## A framed panel over a scrim. While any overlay is open the clock holds and
 ## the dashboard ignores its own keys; Escape belongs to the newest overlay.
 ## The title is cut into the frame's top line (`┌─ PAUSED ───┐`). Opening
-## draws the frame out from the corners and steps the content up through the
-## density ramp; closing runs it back. Reduced motion makes both a cut.
+## fades the box in while the frame draws out from the corners, then the content;
+## closing runs it back.
+## Reduced motion makes both a cut.
 
 signal closed
 
 const GROUP := &"overlay"
 const OPEN_S := 0.18
+const OPEN_FROM := 0.1  # already visible on the first frame
 const CLOSE_S := 0.12
-const RAMP_STEPS := 4  # content alpha moves in steps, never a smooth fade
 
 var body := VBoxContainer.new()
 ## The frame never grows past the window: a body taller than that scrolls inside
@@ -70,9 +71,9 @@ func _ready() -> void:
 	if reduced_motion(self):
 		_set_reveal(1.0)
 		return
-	_set_reveal(0.0)
+	_set_reveal(OPEN_FROM)
 	_tween = create_tween()
-	_tween.tween_method(_set_reveal, 0.0, 1.0, OPEN_S) \
+	_tween.tween_method(_set_reveal, OPEN_FROM, 1.0, OPEN_S) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_tween.finished.connect(_set_reveal.bind(1.0))
 
@@ -84,9 +85,9 @@ func set_title(text: String) -> void:
 
 func _set_reveal(v: float) -> void:
 	_reveal = v
-	var stepped := floorf(clampf((v - 0.4) / 0.6, 0.0, 1.0) * RAMP_STEPS) / RAMP_STEPS
-	body.modulate.a = stepped
-	_scrim.modulate.a = floorf(v * RAMP_STEPS) / RAMP_STEPS
+	_panel.self_modulate.a = clampf(v / 0.4, 0.0, 1.0)  # the box and its lines, not the content
+	body.modulate.a = clampf((v - 0.4) / 0.6, 0.0, 1.0)  # after the frame is under way
+	_scrim.modulate.a = v
 	_panel.queue_redraw()
 
 
@@ -135,6 +136,12 @@ func _input(event: InputEvent) -> void:
 			return
 		get_viewport().set_input_as_handled()
 		FocusRing.step(self, not event.is_action_pressed("ui_focus_prev"), true)
+	elif event.is_action_pressed("ui_accept"):
+		# Focus can stay on a button behind (F1, the codex); Enter must not fire it.
+		var open := get_tree().get_nodes_in_group(GROUP)
+		var focus := get_viewport().gui_get_focus_owner()
+		if open[-1] == self and focus != null and not is_ancestor_of(focus):
+			get_viewport().set_input_as_handled()
 
 
 func _on_back() -> void:
@@ -175,10 +182,9 @@ static func any_open(tree: SceneTree) -> bool:
 	return not tree.get_nodes_in_group(GROUP).is_empty()
 
 
-## Short single-line labels read in capitals, as on the dashboard; wrapping
-## prose is left alone. Display only: the text stays as written.
+## Headings read in capitals, as on the dashboard; everything else keeps its case. Display only: the text stays as written.
 func _uppercase_labels(node: Node) -> void:
 	for child in node.get_children():
-		if child is Label and (child as Label).autowrap_mode == TextServer.AUTOWRAP_OFF and not child.get_meta("keep_case", false):
+		if child is Label and UiPalette.is_heading(child as Label):
 			(child as Label).uppercase = true
 		_uppercase_labels(child)

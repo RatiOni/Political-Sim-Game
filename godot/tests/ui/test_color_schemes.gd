@@ -12,8 +12,8 @@ const THEME := "res://theme/ardenia_theme.tres"
 const READ_ON := {
 	"WINDOW": ["TEXT", "PROSE", "SECTION", "TEXT_DIM", "TEXT_FAINT", "GOLD", "GOLD_LIGHT", "GOOD", "WARN", "BAD"],
 	"PANEL": ["TEXT", "PROSE", "SECTION", "TEXT_DIM", "TEXT_FAINT", "GOLD", "GOLD_LIGHT", "GOOD", "WARN", "BAD"],
-	"BUTTON": ["TEXT", "GOLD_LIGHT", "QUIET_TEXT"],
-	"GOLD": ["WINDOW"], # a pressed button's dark ink on amber
+	"BUTTON": ["TEXT", "GOLD_LIGHT", "QUIET_TEXT", "TEXT_FAINT", "BAD"],
+	"GOLD": ["WINDOW"], # a pressed button's dark ink on the accent
 	"PRIMARY": ["GOLD_LIGHT"],
 	"DANGER": ["DANGER_TEXT"],
 	"TRACK": ["TEXT_DIM"],  # a chart's empty-state line
@@ -80,6 +80,12 @@ func _run() -> void:
 			for ink in READ_ON[ground]:
 				var ratio := _contrast(roles[ink], roles[ground])
 				t.truth(ratio >= 4.5, "%s: %s reads on %s (%.2f:1)" % [scheme, ink, ground, ratio])
+		# A disabled control is read too: its theme colour, on every ground it sits on.
+		for row in UiPalette.THEME_COLORS:
+			if row[1] == "font_disabled_color":
+				for ground in ["WINDOW", "PANEL", "BUTTON"]:
+					var faint := _contrast(roles[row[2]], roles[ground])
+					t.truth(faint >= 4.5, "%s: disabled %s text reads on %s (%.2f:1)" % [scheme, row[0], ground, faint])
 		# The paused date at the bottom of its pulse: GOLD faded toward WINDOW.
 		var dimmed: Color = (roles["WINDOW"] as Color).lerp(roles["GOLD"], ClockDisplay.PULSE_LOW)
 		t.truth(_contrast(dimmed, roles["WINDOW"]) >= 4.5, "%s: the pulsing date still reads at its dimmest (%.2f:1)" % [scheme, _contrast(dimmed, roles["WINDOW"])])
@@ -88,7 +94,9 @@ func _run() -> void:
 		var unique := {}
 		for role in roles:
 			unique[(roles[role] as Color).to_html(false)] = true
-		t.truth(scheme == "terminal" or unique.size() == roles.size(), "%s: every role has its own colour, so a switch maps back" % scheme)
+		t.truth(unique.size() == roles.size(), "%s: every role has its own colour, so a switch maps back" % scheme)
+
+		t.truth(roles["GOLD"] != roles["WARN"], "%s: the accent is not the warning" % scheme)
 
 	# 3. Remap: a role's colour moves to the same role; anything else stays.
 	t.truth(_same(UiPalette.recolour(terminal["TEXT_DIM"], "terminal", "burgundy"), burgundy["TEXT_DIM"]), "remap moves a role to the same role")

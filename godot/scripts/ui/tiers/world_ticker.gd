@@ -4,7 +4,8 @@ extends Button
 ## The WORLD tier as one line along the bottom of the dashboard. It rotates
 ## through the month's world items every ROTATE_SECONDS, holds still under
 ## reduced motion, and opens the full wire when clicked. The line is the
-## band's Footer label, so status notices still land on it until the next turn.
+## band's Footer label, so status notices land on it: a notice gets a full tick
+## (see hold()), or, where nothing turns, stays until the next turn.
 
 const ROTATE_SECONDS := 6.0
 
@@ -15,6 +16,8 @@ var _index := 0
 var _turn := -1
 var _timer := Timer.new()
 var _line: Label
+## A status notice is on the line.
+var _held := false
 
 
 func _init() -> void:
@@ -42,29 +45,40 @@ func adopt(line: Label) -> void:
 	add_child(_line)
 
 
+## A status notice landed on the line: it gets a full tick from now.
+func hold() -> void:
+	_held = true
+	if not _timer.is_stopped():
+		_timer.start()
+
+
 ## A new turn takes the line back from any status notice left on it, even when
-## the items are the same ("Hidden in Options." never changes on its own).
+## the items are the same ("Hidden in Options." never changes on its own). A
+## change within a turn waits behind a held notice.
 func show_items(titles: Array, turn := -1) -> void:
 	if titles == _items and turn == _turn:
 		return
+	_held = _held and turn == _turn
 	_turn = turn
 	_items = titles.duplicate()
-	_index = 0
-	_show()
-	if _items.size() > 1 and not Overlay.reduced_motion(self):
-		_timer.start()
-	else:
+	_index = -1 if _held else 0
+	if not _held:
+		_show()
+	if _items.size() < 2 or Overlay.reduced_motion(self):
 		_timer.stop()
+	elif not _held or _timer.is_stopped():
+		_timer.start()
 
 
 func current() -> String:
-	return "" if _items.is_empty() else String(_items[_index])
+	return "" if _items.is_empty() else String(_items[maxi(_index, 0)])
 
 
 func _rotate() -> void:
 	if _items.is_empty() or Overlay.reduced_motion(self):
 		_timer.stop()
 		return
+	_held = false
 	_index = (_index + 1) % _items.size()
 	_show()
 

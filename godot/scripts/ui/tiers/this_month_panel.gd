@@ -27,7 +27,7 @@ func _init() -> void:
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		wrap_line(title)
 		# The cost never clips: the title gives way to it with an ellipsis.
-		var cost := TierFrame.line(line, "Cost", &"", UiPalette.GOLD)
+		var cost := TierFrame.line(line, "Cost", &"", UiPalette.TEXT)
 		cost.clip_text = false
 		cost.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 
@@ -71,6 +71,6 @@ static func cost_text(move: Dictionary) -> String:
 	if move.is_empty():
 		return ""
 	if String(move.get("currency", "")) == "ministry":
-		# Short, so the move's name keeps the row: "+12% Finance" adds 0.12 of Finance's capacity.
-		return "+%d%% %s" % [roundi(float(move.get("added_load", 0.0)) * 100.0), String(move.get("portfolio", ""))]
+		# Short, so the move's name keeps the row: "Finance work +12%" takes 12% of its capacity.
+		return "%s work +%d%%" % [String(move.get("portfolio", "")), roundi(float(move.get("added_load", 0.0)) * 100.0)]
 	return CostLabel.text(move)

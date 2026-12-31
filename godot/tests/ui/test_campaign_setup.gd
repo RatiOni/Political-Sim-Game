@@ -75,11 +75,15 @@ func _run() -> void:
 	t.equal(flow.pending_difficulty, first_difficulty, "which reach the campaign")
 	t.equal(flow.pending_background, String(last["id"]), "both of them")
 	t.equal(flow.pending_player_name, "Ada Lovelace", "and the player's name")
+	t.truth(Motion.leaving(self), "and the campaign is on its way, behind the fade")
+	(menu.find_child("OptionsButton", true, false) as Button).pressed.emit()  # else it loads under the checks below
+	t.truth(not Motion.leaving(self), "and a choice that stays on the menu, made in the fade, calls it off")
 	menu.queue_free()
 	await _frames()
 
 	# The contextual line reads whole at 1280x720.
 	root.size = Vector2i(1280, 720)
+	root.content_scale_size = root.size  # the canvas a campaign leaves behind; 1920x1080 before one
 	var ctx := CampaignSetupScreen.open(root, options, "contextual")
 	await _frames()
 	var ctx_line: Label = ctx.find_child("RoleLine", true, false)

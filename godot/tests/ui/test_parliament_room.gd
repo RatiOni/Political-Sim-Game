@@ -23,6 +23,7 @@ func _initialize() -> void:
 	_test_room_follows_the_seats()
 	_test_room_matches_the_seat_strip()
 	_test_well_clears_every_member()
+	_test_board_reads_the_count()
 	quit(t.finish())
 
 
@@ -128,3 +129,10 @@ func _test_well_clears_every_member() -> void:
 		if p.y - 16.0 * u - 1.0 <= RoomParliament.WELL_FOOT:
 			clear = false
 	t.truth(clear, "the well ends above every member, even one standing in a division")
+
+
+func _test_board_reads_the_count() -> void:
+	var data := RoomParliament.data_from({"factions": FACTIONS, "legislation": {
+		"pending": {"name": "Land Reform Act"},
+		"pending_preview": {"votes_for": 118, "votes_against": 59}}})
+	t.near(float(data["ayes"]), 2.0 / 3.0, 0.001, "the board lights the ayes of the real count")

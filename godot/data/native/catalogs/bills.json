@@ -2,7 +2,7 @@
   {
     "id": "minimum_wage_act",
     "name": "Minimum Wage Increase Act",
-    "description": "Raises the statutory minimum wage by 18%, indexed to inflation thereafter.",
+    "description": "Lifts the statutory minimum wage by 18% and ties it to inflation from then on.",
     "status": "draft",
     "tier": "statutory",
     "effects": {
@@ -36,7 +36,7 @@
   {
     "id": "telecom_privatization_act",
     "name": "Telecom Privatisation Act",
-    "description": "Sells the state telephone monopoly to private investors for a one-off payment to the treasury.",
+    "description": "Private investors buy the state telephone monopoly and the treasury gets a one-off payment.",
     "status": "draft",
     "tier": "statutory",
     "effects": {
@@ -72,7 +72,7 @@
   {
     "id": "land_reform_act",
     "name": "Land Redistribution Act",
-    "description": "Breaks up estates over 500 hectares. The state buys the surplus land and sells it on long credit to the families who farm it.",
+    "description": "The state breaks up estates over 500 hectares, buys the surplus land and sells it on long credit to the families who farm it.",
     "status": "draft",
     "tier": "constitutional",
     "effects": {
@@ -108,7 +108,7 @@
   {
     "id": "defense_spending_act",
     "name": "Defence Modernisation Act",
-    "description": "Raises the defence budget every year to replace Union-era tanks, aircraft and radar.",
+    "description": "Puts the defence budget up every year to replace Union-era tanks, aircraft and radar.",
     "status": "draft",
     "tier": "statutory",
     "effects": {
@@ -140,7 +140,7 @@
   {
     "id": "press_freedom_act",
     "name": "Press Freedom Act",
-    "description": "Writes press freedom into the constitution: no licensing of newspapers, no censorship before print, and legal protection for sources and whistleblowers.",
+    "description": "Writes press freedom into the constitution, which bans licensing newspapers or censoring them before print and protects sources and whistleblowers in law.",
     "status": "draft",
     "tier": "constitutional",
     "effects": {
@@ -206,7 +206,7 @@
   {
     "id": "emergency_price_controls",
     "name": "Emergency Price Controls",
-    "description": "Caps shop prices for bread, milk, fuel and other staples by decree, from the day it is signed.",
+    "description": "A decree caps shop prices on bread, milk, fuel and other staples from the day it's signed.",
     "status": "draft",
     "tier": "executive_order",
     "effects": {
@@ -299,7 +299,7 @@
   {
     "id": "infrastructure_investment_act",
     "name": "Infrastructure Investment Act",
-    "description": "Builds roads, railways and power lines over about three years, paid for by borrowing. The growth comes once they are in use.",
+    "description": "Borrows to build roads, railways and power lines over about three years. Growth arrives once they're in use.",
     "status": "draft",
     "tier": "statutory",
     "effects": {
@@ -360,7 +360,7 @@
   {
     "id": "education_modernisation_act",
     "name": "Education Modernisation Act",
-    "description": "Pays for new curricula, teacher training and school budgets. The cost starts now; better-trained workers reach the economy after about three years.",
+    "description": "Pays for new curricula, teacher training and school budgets. The cost starts now, and the better-trained workers reach the economy about three years later.",
     "status": "draft",
     "tier": "statutory",
     "effects": {
@@ -421,7 +421,7 @@
   {
     "id": "pension_indexation_act",
     "name": "Pension Indexation Act",
-    "description": "Raises state pensions every year in line with prices, so inflation no longer shrinks them.",
+    "description": "State pensions go up every year with prices, so inflation stops eating into them.",
     "status": "draft",
     "tier": "statutory",
     "effects": {
@@ -454,7 +454,7 @@
   {
     "id": "police_reform_act",
     "name": "Police Reform Act",
-    "description": "Puts the regional police under civilian oversight boards, with new rules on conduct and complaints.",
+    "description": "Regional police come under civilian oversight boards and get new rules on conduct and complaints.",
     "status": "draft",
     "tier": "constitutional",
     "effects": {
@@ -486,7 +486,7 @@
   {
     "id": "agricultural_credit_act",
     "name": "Agricultural Credit Act",
-    "description": "Sets up a state-backed bank that lends to small farmers and cooperatives at low rates.",
+    "description": "A new state-backed bank lends to small farmers and cooperatives at low rates.",
     "status": "draft",
     "tier": "statutory",
     "effects": {
@@ -518,7 +518,7 @@
   {
     "id": "civil_service_reform_act",
     "name": "Civil Service Reform Act",
-    "description": "Ends patronage hiring in the ministries. Posts are filled by open competitive examination.",
+    "description": "Ministries stop hiring through patronage and fill their posts by open competitive examination.",
     "status": "draft",
     "tier": "constitutional",
     "effects": {

@@ -66,8 +66,11 @@ static func _delivery(state: GameState) -> Dictionary:
 	var health := EconomySim.institutional_health(state)
 	var risk := EconomySim.cabinet_risk(state)
 	var ministries: Array = []
-	for portfolio in state.ministries:
-		var ministry: MinistryState = state.ministries[portfolio] as MinistryState
+	# Made on first use, and in a new opposition campaign none are made yet when this is read.
+	# Listed here without being stored: a ministry records its funding when it is made.
+	var held: Dictionary = state.ministries if not state.ministries.is_empty() else MinistriesSim.initial_ministry_states(state)
+	for portfolio in held:
+		var ministry: MinistryState = held[portfolio] as MinistryState
 		if ministry == null:
 			continue
 		var row := EconomySim.portfolio_delivery(state, String(portfolio))

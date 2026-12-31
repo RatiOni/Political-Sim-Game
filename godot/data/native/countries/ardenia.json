@@ -10,7 +10,7 @@
   "meta": {
     "paper": "The Vashtera Herald",
     "capital": "Vashtera",
-    "short_description": "Two years independent and forming a government from its fragmented first elected parliament. Whoever assembles a majority inherits a damaged economy, a frozen war in Vetrenka, and a predecessor who was never caught.",
+    "short_description": "Two years into independence, the country is forming a government out of its first elected parliament, which is fragmented. Whoever puts together a majority inherits a damaged economy, a frozen war in Vetrenka and a predecessor who was never caught.",
     "difficulty": "normal",
     "strengths": [
       "Educated workforce",
@@ -104,7 +104,7 @@
           "strength": 0.4,
           "loyalty": 0.82,
           "kind": "bloc",
-          "description": "The technocrats around Baran himself are credible abroad and disliked at home. They want the stabilisation programme and believe competence will eventually become a constituency.",
+          "description": "The technocrats closest to Baran have credibility abroad and few friends at home. They want the stabilisation programme and believe competence will eventually become a constituency.",
           "policy_biases": {
             "central_bank_independence_act": 0.3,
             "emergency_price_controls": -0.25,
@@ -121,7 +121,7 @@
           "strength": 0.27,
           "loyalty": 0.5,
           "kind": "bloc",
-          "description": "Diaspora money and diaspora certainty: hardest on the Union, softest on the market, and impatient for the country they remember to be restored in stone as well as policy.",
+          "description": "These members bring diaspora money and diaspora certainty. Nobody is harder on the Union or softer on the market, and they're impatient to see the country they remember restored in stone as well as in policy.",
           "policy_biases": {
             "telecom_privatization_act": 0.3,
             "central_bank_independence_act": 0.2,
@@ -138,7 +138,7 @@
           "strength": 0.33,
           "loyalty": 0.62,
           "kind": "bloc",
-          "description": "Vashtera lawyers, importers and the new banks, interested in government chiefly as a source of licences.",
+          "description": "Vashtera lawyers, importers and the new banks, mainly interested in government as a source of licences.",
           "policy_biases": {
             "telecom_privatization_act": 0.35,
             "central_bank_independence_act": 0.18,
@@ -176,7 +176,7 @@
           "strength": 0.35,
           "loyalty": 0.68,
           "kind": "bloc",
-          "description": "Kestrel Square veterans who are genuinely democratic and genuinely nationalist. They regard the republic as the achievement for which their dead friends paid.",
+          "description": "Veterans of Kestrel Square who are genuinely democratic and genuinely nationalist. To them the republic is the achievement their dead friends paid for.",
           "policy_biases": {
             "defense_spending_act": 0.18,
             "press_freedom_act": 0.18
@@ -192,7 +192,7 @@
           "strength": 0.35,
           "loyalty": 0.34,
           "kind": "bloc",
-          "description": "Irredentists with army connections, for whom Vetrenka is the only issue and Doncic's silence is a standing invitation.",
+          "description": "Irredentists with connections in the army. Vetrenka is the only issue for them, and Doncic's silence is a standing invitation.",
           "policy_biases": {
             "defense_spending_act": 0.45,
             "press_freedom_act": -0.12
@@ -208,7 +208,7 @@
           "strength": 0.3,
           "loyalty": 0.54,
           "kind": "bloc",
-          "description": "Anera and the Church: the current that would have to decide what to do if Dorin Vasca ever walked back into public life.",
+          "description": "The current of Anera and the Church. If Dorin Vasca ever walked back into public life, it would have to decide what to do.",
           "policy_biases": {
             "press_freedom_act": -0.28,
             "education_modernisation_act": -0.1
@@ -242,7 +242,7 @@
           "strength": 0.52,
           "loyalty": 0.42,
           "kind": "bloc",
-          "description": "The Zavost union machine delivers the party's votes and expects the party to protect the plants in return.",
+          "description": "The union machine in Zavost delivers the party's votes and expects the party to protect the plants in return.",
           "policy_biases": {
             "minimum_wage_act": 0.45,
             "telecom_privatization_act": -0.4,
@@ -261,7 +261,7 @@
           "strength": 0.48,
           "loyalty": 0.74,
           "kind": "bloc",
-          "description": "Former ministry cadres who know how the state functions and are among the few people in the Chamber capable of administering it. A breach with the Works would cost the government its majority.",
+          "description": "Former ministry cadres who know how the state works, and some of the few people in the Chamber able to run it. If they fell out with the Works, the government would lose its majority.",
           "policy_biases": {
             "central_bank_independence_act": 0.2,
             "press_freedom_act": 0.28,
@@ -297,7 +297,7 @@
           "strength": 0.55,
           "loyalty": 0.66,
           "kind": "bloc",
-          "description": "Those who received land when the collectives dissolved. They will trade on questions outside land, credit and diesel, and do not pretend otherwise.",
+          "description": "People who got land when the collectives dissolved. They'll trade on questions outside land, credit and diesel, and don't pretend otherwise.",
           "policy_biases": {
             "land_reform_act": 0.34,
             "infrastructure_investment_act": 0.34,
@@ -314,7 +314,7 @@
           "strength": 0.45,
           "loyalty": 0.36,
           "kind": "bloc",
-          "description": "Those who did not receive land in the dissolution, angrier than the Grange and available to whoever promises a second settlement.",
+          "description": "People who got no land in the dissolution. They're angrier than the Grange and will go with whoever promises a second settlement.",
           "policy_biases": {
             "land_reform_act": 0.56,
             "progressive_tax_reform_act": 0.24,
@@ -371,7 +371,7 @@
           "strength": 0.65,
           "loyalty": 0.3,
           "kind": "bloc",
-          "description": "Genuine industrial militancy with the organisational reach to call a general strike in Zavost.",
+          "description": "Real industrial militants with the organisation to call a general strike in Zavost.",
           "policy_biases": {
             "minimum_wage_act": 0.52,
             "telecom_privatization_act": -0.48,
@@ -390,7 +390,7 @@
           "strength": 0.35,
           "loyalty": 0.12,
           "kind": "bloc",
-          "description": "The residue of the Dravist old guard: the party's seats shared with the Shop Floor, and a memory of a state that paid wages.",
+          "description": "What's left of the Dravist old guard. They share the party's seats with the Shop Floor and remember a state that paid wages.",
           "policy_biases": {
             "minimum_wage_act": 0.34,
             "telecom_privatization_act": -0.56,
@@ -462,7 +462,7 @@
     {
       "id": "fiscal_consolidation_act",
       "name": "Fiscal Consolidation Act",
-      "description": "Spending cuts and revenue measures to narrow the deficit.",
+      "description": "Cuts spending and raises revenue to narrow the deficit.",
       "tier": "statutory",
       "portfolio": "Finance",
       "votes_for": 57,

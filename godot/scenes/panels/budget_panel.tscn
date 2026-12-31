@@ -25,7 +25,7 @@ autowrap_mode = 3
 [node name="ChartLabel" type="Label" parent="Content/Header"]
 layout_mode = 2
 theme_type_variation = &"Muted"
-text = "CHART"
+text = "Chart"
 
 [node name="ChartTypeChoice" type="OptionButton" parent="Content/Header"]
 custom_minimum_size = Vector2(168, 44)
@@ -50,7 +50,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.1
 clip_text = true
-text = "REVENUE —"
+text = "Revenue —"
 
 [node name="SpendFigure" type="Label" parent="Content/FiscalHeader"]
 custom_minimum_size = Vector2(0, 24)
@@ -58,7 +58,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.15
 clip_text = true
-text = "SPENDING —"
+text = "Spending —"
 
 [node name="FreeFigure" type="Label" parent="Content/FiscalHeader"]
 custom_minimum_size = Vector2(0, 24)
@@ -66,7 +66,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.15
 clip_text = true
-text = "BALANCE —"
+text = "Balance —"
 
 [node name="DebtFigure" type="Label" parent="Content/FiscalHeader"]
 custom_minimum_size = Vector2(0, 24)
@@ -74,21 +74,21 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.65
 clip_text = true
-text = "DEBT —"
+text = "Debt —"
 
 [node name="InterestFigure" type="Label" parent="Content/FiscalHeader"]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 size_flags_horizontal = 3
 clip_text = true
-text = "INTEREST —"
+text = "Interest —"
 
 [node name="LevelRow" type="HBoxContainer" parent="Content"]
 layout_mode = 2
 
 [node name="LevelLabel" type="Label" parent="Content/LevelRow"]
 layout_mode = 2
-text = "SPENDING LEVEL"
+text = "Spending level"
 
 [node name="LevelReadout" type="Label" parent="Content/LevelRow"]
 custom_minimum_size = Vector2(190, 0)
@@ -164,6 +164,17 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_chart")
+
+[node name="LEDGER" type="ScrollContainer" parent="Content/BudgetTabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 4
+
+[node name="LedgerBody" type="VBoxContainer" parent="Content/BudgetTabs/LEDGER"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
 
 [node name="BudgetSummary" type="Label" parent="Content"]
 layout_mode = 2

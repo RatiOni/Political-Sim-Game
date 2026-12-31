@@ -11,7 +11,7 @@
   ],
   "meta": {
     "paper": "The Valmora Sentinel",
-    "short_description": "A fracturing state on the edge of collapse. A hollow unity government clings to power while an ethnically divided north, an armed nationalist bloc, and a furious populist militia pull the country toward civil war. The hardest chair in the world.",
+    "short_description": "A state breaking apart on the edge of collapse. Its hollow unity government clings to power while an ethnically divided north, an armed nationalist bloc and a furious populist militia pull the country toward civil war. No chair in the world is harder to sit in.",
     "difficulty": "crisis",
     "stability_value": 0.22,
     "strengths": [
@@ -250,7 +250,7 @@
     {
       "id": "state_of_emergency",
       "name": "State of Emergency",
-      "description": "Temporary emergency powers granting the central government sweeping authority to hold the country together.",
+      "description": "Gives the central government sweeping emergency powers for a time, to hold the country together.",
       "tier": "statutory",
       "portfolio": "Interior",
       "votes_for": 52,

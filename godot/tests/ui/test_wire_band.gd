@@ -39,6 +39,26 @@ func _run() -> void:
 	t.equal(footer.text, String(world[1]), "and turns to the next")
 	t.equal(ticker.size, size, "without changing size")
 	t.truth(not ticker._timer.is_stopped(), "a timer turns it")
+	# A status notice gets a full tick, then the headlines return.
+	_seconds_left(ticker, 2.0)
+	app._notice.say("Saved to slot 1", false, "SAVED")
+	t.truth(ticker._timer.time_left > 5.0, "a notice gets a full tick (%.1f s left)" % ticker._timer.time_left)
+	_seconds_left(ticker, 2.0)
+	ticker.show_items(world + ["A late headline"], ticker._turn)
+	t.equal(footer.text, "Saved to slot 1", "a headline arriving in the same month waits behind it")
+	t.truth(ticker._timer.time_left <= 2.0, "without restarting the count (%.1f s left)" % ticker._timer.time_left)
+	ticker._rotate()
+	t.equal(footer.text, String(world[0]), "and the tick starts the new list from its first")
+	app._notice.say("Saved to slot 1", false, "SAVED")
+	ticker.show_items(world, ticker._turn)
+	t.equal(footer.text, "Saved to slot 1", "the same words said again count again")
+	ticker.show_items(world, ticker._turn + 1)
+	t.equal(footer.text, String(world[0]), "a new month takes the line back at once")
+	# The monthly autosave says so in the header alone.
+	app.autosave_slot = h.slot
+	app._autosave()
+	t.equal([app._notice._header.text, footer.text], ["Autosaved", String(world[0])], "an autosave leaves the line to the headlines")
+	app.autosave_slot = ""
 	# Reduced motion: the line holds still.
 	var settings := root.get_node("/root/Settings")
 	settings.set_value("display/reduced_motion", true)
@@ -47,6 +67,11 @@ func _run() -> void:
 	t.truth(ticker._timer.is_stopped(), "under reduced motion the ticker holds still")
 	ticker._rotate()
 	t.equal(footer.text, String(world[0]), "and a stray tick does not turn it")
+	app._notice.say("Saved to slot 1", false, "SAVED")
+	ticker.show_items(world + ["A late headline"])
+	t.equal(footer.text, "Saved to slot 1", "with nothing turning, a notice outlasts a same-month change")
+	ticker.show_items(world, 0)
+	t.equal(footer.text, String(world[0]), "and gives way to the next turn")
 	settings.set_value("display/reduced_motion", false)
 	ticker.pressed.emit()
 	await h.frames(2)
@@ -62,3 +87,9 @@ func _run() -> void:
 	t.truth(ticker._timer.is_stopped(), "and does not turn")
 	h.finish()
 	quit(t.finish())
+
+
+## Leaves `left` seconds on the running timer without changing its period.
+func _seconds_left(ticker: WorldTicker, left: float) -> void:
+	ticker._timer.start(left)
+	ticker._timer.wait_time = WorldTicker.ROTATE_SECONDS

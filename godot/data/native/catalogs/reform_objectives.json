@@ -4,7 +4,7 @@
       "id": "restore_purchasing_power",
       "name": "Restore household purchasing power",
       "portfolio": "Finance",
-      "body": "Stop prices rising faster than incomes, especially for pensioners and poor households.",
+      "body": "Keep prices from outrunning incomes, above all for pensioners and poor households.",
       "signals": [
         [
           "inflation_pressure",
@@ -24,7 +24,7 @@
       "id": "secure_work_and_wages",
       "name": "Secure work and wages",
       "portfolio": "Economy",
-      "body": "Make jobs more secure and raise earnings as well as cutting unemployment.",
+      "body": "Cut unemployment, but also make jobs more secure and better paid.",
       "signals": [
         [
           "unemployment_pressure",
@@ -68,7 +68,7 @@
       "id": "modernise_productive_economy",
       "name": "Modernise the productive economy",
       "portfolio": "Economy",
-      "body": "Raise output, skills and long-term growth, not a brief rise in the headline rate.",
+      "body": "Build output, skills and long-term growth rather than a short bump in the headline rate.",
       "signals": [
         [
           "growth_gap",
@@ -88,7 +88,7 @@
       "id": "restore_fiscal_room",
       "name": "Restore fiscal room",
       "portfolio": "Finance",
-      "body": "Bring spending, revenue and debt to a level that leaves room for the next crisis.",
+      "body": "Get spending, revenue and debt to where there's room left for the next crisis.",
       "signals": [
         [
           "deficit_pressure",

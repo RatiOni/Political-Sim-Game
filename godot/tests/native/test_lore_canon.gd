@@ -19,6 +19,34 @@ func _test_region_count_matches_the_records(t, lore: Dictionary) -> void:
 	t.equal(_count_named("the argument among the nine regions", "regions"), 9, "and the counter reads a number word")
 
 
+const UNITS := ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+const TENS := ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+
+## 1 to 999 in British words: "one hundred and seventy-seven".
+static func _words(n: int) -> String:
+	var rest := n % 100
+	var tail: String = UNITS[rest] if rest < 20 else TENS[rest / 10] + ("" if rest % 10 == 0 else "-" + UNITS[rest % 10])
+	if n < 100:
+		return tail
+	return UNITS[n / 100] + " hundred" + ("" if rest == 0 else " and " + tail)
+
+
+## The Chamber's size and majority follow the party seats (19 November cut it
+## from 343 and the Codex kept the old figures until 24 December).
+func _test_chamber_figures_match_the_parties(t, content: Dictionary) -> void:
+	var seats := 0
+	for party in content["countries"]["ardenia"]["factions"]:
+		seats += int(party["seats"])
+	var body := ""
+	for entry in content["lore"]["institutions"]["institutions"]:
+		if String(entry["id"]) == "national_assembly":
+			body = String(entry["body"]).to_lower()
+	t.truth(body.begins_with("%s seats" % _words(seats)), "the Chamber entry states the parties' seats")
+	t.truth(body.contains("requires %s seats" % _words(seats / 2 + 1)), "and the majority they imply")
+	t.equal([_words(89), _words(343), _words(100)], ["eighty-nine", "three hundred and forty-three", "one hundred"], "the word maker reads its own figures")
+
+
 func _test_timeline_rows_have_titles(t, lore: Dictionary) -> void:
 	var dup := []
 	var lower := []
@@ -199,7 +227,9 @@ func _test_descriptions_follow_the_map(t) -> void:
 
 func _initialize() -> void:
 	var t = TestSupportScript.new()
-	var lore: Dictionary = ContentRepository.load_all().get("lore", {})
+	var content := ContentRepository.load_all()
+	var lore: Dictionary = content.get("lore", {})
+	_test_chamber_figures_match_the_parties(t, content)
 	_test_region_count_matches_the_records(t, lore)
 	_test_timeline_rows_have_titles(t, lore)
 	_test_no_fixed_durations_or_cut_systems(t)

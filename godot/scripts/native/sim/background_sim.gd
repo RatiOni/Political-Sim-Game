@@ -14,11 +14,11 @@ static func definition(state: GameState) -> Dictionary:
 
 static func _reason(state: GameState, bg: Dictionary) -> String:
 	if bg.is_empty() or String(bg.get("action_label", "")) == "":
-		return "Your past offers no special lever here."
+		return "Nothing in your past gives you an edge here."
 	var last := int(state.campaign_meta.get(META_KEY, -9999))
 	var cooldown := int(bg.get("action_cooldown", 10))
 	if state.turn - last < cooldown:
-		return "Too soon; that card can be played again in %d month(s)." % (cooldown - (state.turn - last))
+		return "It is too soon to play that card again. Wait %d month(s)." % (cooldown - (state.turn - last))
 	if state.player.political_capital < float(bg.get("action_cost", 0.0)):
 		return "Not enough political capital (need %.0f)." % float(bg.get("action_cost", 0.0))
 	if String(bg["id"]) == "lawyer" and state.pending_law == null:

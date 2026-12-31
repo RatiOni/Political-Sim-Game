@@ -192,15 +192,15 @@ static func run(state: GameState, handler_id: String, target: String) -> String:
 		"concert_embrace":
 			state.foreign.western_qualifying_months = mini(OrientationActions.QUALIFYING_MONTHS_FOR_AGREEMENT,
 				state.foreign.western_qualifying_months + DELEGATION_MONTHS)
-			return "The government adopts the Concert's list of reforms."
+			return "The government takes up the Concert's list of reforms."
 		"union_accept":
 			return _through(OrientationActions.act(state, "union_observer"))
 		"union_play_west":
 			shift(state, "__western__", PLAY_WEST)
-			return "The Western embassies take note of the Union's letter."
+			return "The Western embassies have noticed the Union's letter."
 		"union_comply":
 			shift(state, "__western__", COMPLY_WEST)
-			return "Ardenia votes as the Union expects."
+			return "Ardenia casts the vote the Union expected."
 		"coup_recognise", "coup_wait":
 			return _coup(state, target)
 		"coup_condemn":
@@ -213,24 +213,24 @@ static func run(state: GameState, handler_id: String, target: String) -> String:
 			return line
 		"sanctions_abstain":
 			shift(state, "__western__", ABSTAIN_WEST)
-			return "Ardenia abstains. The Concert notices."
+			return "Ardenia abstains, and the Concert takes note."
 		"sanctions_oppose":
 			shift(state, "__western__", OPPOSE_WEST)
 			return "Ardenia speaks against the coalition."
 		"arms_buy":
 			state.insurgency_pressure = clampf(state.insurgency_pressure - ARMS_CALM, 0.0, 1.0)
 			shift(state, "__rival__", ARMS_RIVAL)
-			return "The arms arrive by rail, and the neighbours know it."
+			return "The arms come in by rail, and the neighbours know about it."
 		"interests_acknowledge":
 			shift(state, "__western__", -INTERESTS_WEST)
-			return "Ardenia's reply recognises its neighbour's interests. The West is uneasy."
+			return "The West is uneasy that Ardenia's reply recognises its neighbour's interests."
 		"crisis_back_asker":
 			return CrisisApproach.back(state, target, "asker")
 		"crisis_back_other":
 			return CrisisApproach.back(state, target, "other")
 		"interests_internationalise":
 			shift(state, "__western__", INTERESTS_WEST)
-			return "The note is published in the Western press."
+			return "The Western press prints the note."
 	return ""
 
 

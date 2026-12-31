@@ -2,7 +2,7 @@
   {
     "id": "easy",
     "name": "Easy",
-    "description": "A stronger economy, a contented public and a loyal coalition.",
+    "description": "The economy is stronger, the public is content and your coalition is loyal.",
     "approval_delta": 0.08,
     "political_capital_delta": 15.0,
     "growth_delta": 0.01,
@@ -16,7 +16,7 @@
   {
     "id": "normal",
     "name": "Normal",
-    "description": "The country as it stands, with no extra help or hardship.",
+    "description": "The country as it is, with nothing added to help or hinder you.",
     "approval_delta": 0.0,
     "political_capital_delta": 0.0,
     "growth_delta": 0.0,
@@ -30,7 +30,7 @@
   {
     "id": "hard",
     "name": "Hard",
-    "description": "A weak coalition, high debt and inflation, a strong opposition and little political capital.",
+    "description": "Your coalition is weak and the opposition strong, debt and inflation are high and you have little political capital.",
     "approval_delta": -0.06,
     "political_capital_delta": -12.0,
     "growth_delta": -0.01,

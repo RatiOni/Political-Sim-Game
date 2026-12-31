@@ -10,10 +10,10 @@ const LINES_KEY := "beat_lines"
 ## Foreign beats' lines: world news for the ticker, apart from reports and arrivals.
 const WORLD_LINES_KEY := "world_beat_lines"
 ## Same-day order: parliament first, then arrivals, then reports, the world, the poll.
-const KINDS := ["bill_verdicts", "bill_vote", "follow_up", "situation_arrives", "move_reports", "foreign_acts", "power_moves", "poll"]
+const KINDS := ["bill_verdicts", "bill_vote", "government_vote", "follow_up", "situation_arrives", "move_reports", "foreign_acts", "power_moves", "poll"]
 ## Beats the player may see coming. Arrivals and foreign plans are never announced.
-const KNOWN_KINDS := ["bill_verdicts", "bill_vote", "move_reports", "poll"]
-const LABELS := {"bill_verdicts": "Partners' verdicts", "bill_vote": "Vote", "move_reports": "Report", "poll": "Poll"}
+const KNOWN_KINDS := ["bill_verdicts", "bill_vote", "government_vote", "move_reports", "poll"]
+const LABELS := {"bill_verdicts": "Partners' verdicts", "bill_vote": "Vote", "government_vote": "Vote", "move_reports": "Report", "poll": "Poll"}
 const MONTHS := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 

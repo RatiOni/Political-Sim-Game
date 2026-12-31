@@ -81,8 +81,12 @@ func set_epilogue(data: Variant) -> void:
 	_scene.day_index = 12   # a gibbous moon over the river
 	_scene.setup(town, W, H)
 	_picture = RegionBake.bake(_scene)
+	var bare := _picture.duplicate() as Image
 	_layers = PackedStringArray(["sky", "skyline", "kesla", "windows"])
+	_scene.river_taken = vet == "settled" or vas == "exiled"   # a bridge or a boat has the river to itself
 	_layers.append(EpilogueProps.vetrenka(_picture, _scene, vet))
+	if vet in ["settled", "routed"]:   # the bridge and the tape; the others' lamplight would lie on the road like a lid
+		RegionTown.stand_near(_scene, bare, _picture)
 	_layers.append(EpilogueProps.vasca(_picture, _scene, vas))
 	if vet == "routed":   # the burnt quarter still burns, and nobody walks it
 		var edge := EpilogueProps.left(_scene)

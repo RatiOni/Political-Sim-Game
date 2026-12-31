@@ -14,11 +14,9 @@ const SKY_LOW := Color(0.10, 0.12, 0.18)
 const SKY_EMBER := Color(0.30, 0.13, 0.07)
 const RIDGE_FAR := Color(0.15, 0.16, 0.22)
 const RIDGE_NEAR := Color(0.08, 0.09, 0.11)
-const SNOW := Color(0.62, 0.65, 0.72)
 const SKYLINE := Color(0.07, 0.075, 0.095)
 const LAND := Color(0.06, 0.075, 0.05)
 const FIELD := Color(0.13, 0.12, 0.06)
-const PINE := Color(0.035, 0.07, 0.045)
 const PAVEMENT := Color(0.17, 0.165, 0.155)
 const KERB := Color(0.30, 0.29, 0.27)
 const ROAD := Color(0.075, 0.075, 0.085)
@@ -42,7 +40,30 @@ const WALLS: Array[Color] = [
 const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
 
-static func bake(s: RegionScene) -> Image:
+## The painter of a town that has its own daylight; null for one the shader lights.
+static func painter(img: Image, s: RegionScene, at_night: bool) -> RegionTown:
+	match s.id:
+		"sela": return RegionSela.new(img, s, at_night)
+		"vashtera": return RegionVashtera.new(img, s, at_night)
+		"kelvet": return RegionKelvet.new(img, s, at_night)
+		"vetrenka": return RegionVetrenka.new(img, s, at_night)
+		"zavost": return RegionZavost.new(img, s, at_night)
+		"mining_basin": return RegionMiningBasin.new(img, s, at_night)
+		"darev": return RegionDarev.new(img, s, at_night)
+		"lower_kesla": return RegionLowerKesla.new(img, s, at_night)
+		"karsen": return RegionKarsen.new(img, s, at_night)
+		"orvena": return RegionOrvena.new(img, s, at_night)
+		"anera": return RegionAnera.new(img, s, at_night)
+		"kostrel": return RegionKostrel.new(img, s, at_night)
+	return null
+
+
+## `keep`, if given a Dictionary, receives two copies for the tests that ask what
+## a house stands against: "behind", the picture before the houses went up, and
+## "houses", with them and nothing of the street in front.
+static func bake(s: RegionScene, keep: Variant = null) -> Image:
+	if painter(null, s, false) != null:
+		return RegionTown.bake(s, keep)
 	var img := Image.create_empty(s.cols, s.h, false, Image.FORMAT_RGBA8)
 	s.rng.seed = hash([s.id, "bake"])
 	_sky(img, s)
@@ -54,12 +75,16 @@ static func bake(s: RegionScene) -> Image:
 	_land(img, s)
 	_landmark(img, s)
 	var behind := img.get_data()
+	if keep is Dictionary:
+		keep["behind"] = img.duplicate()
 	for b in s.buildings:
 		_building(img, s, b)
 	RegionDetails.walls(img, s)
 	RegionDetails.washing(s)
 	RegionDetails.rooftops(img, s)
 	s.front_top = _front_top(img, behind, s)
+	if keep is Dictionary:
+		keep["houses"] = img.duplicate()
 	_street(img, s)
 	_foreground(img, s)
 	RegionDetails.harbour(img, s)
@@ -77,34 +102,41 @@ static func bake(s: RegionScene) -> Image:
 ## day grade turns exactly these pixels into day sky and nothing else.
 ## One pixel per column, value = sky bottom / height.
 static func _sky_mask(img: Image, sky: PackedByteArray, s: RegionScene) -> Image:
-	var done := img.get_data()
 	var mask := Image.create_empty(s.cols, 1, false, Image.FORMAT_L8)
+	var first := _first_change(img.get_data(), sky, s.cols, s.horizon)
 	for x in s.cols:
-		var y := 0
-		while y < s.horizon:
-			var i := (y * s.cols + x) * 4
-			if done[i] != sky[i] or done[i + 1] != sky[i + 1] or done[i + 2] != sky[i + 2]:
-				break
-			y += 1
-		mask.set_pixel(x, 0, Color(float(y) / s.h, 0, 0))
+		mask.set_pixel(x, 0, Color(float(first[x]) / s.h, 0, 0))
 	return mask
 
 
-## Per column, the highest row the street buildings painted: anything the
-## life layer draws behind them (the train on the viaduct) hides below it.
-static func _front_top(img: Image, behind: PackedByteArray, s: RegionScene) -> PackedInt32Array:
-	var done := img.get_data()
-	var top := PackedInt32Array()
-	top.resize(s.cols)
-	for x in s.cols:
-		var y := 0
-		while y < s.ground:
-			var i := (y * s.cols + x) * 4
-			if done[i] != behind[i] or done[i + 1] != behind[i + 1] or done[i + 2] != behind[i + 2]:
+## Per column, the first row down to `rows` where two pictures differ (`rows` if
+## none does). Whole runs of a row are compared at once, so open sky costs little.
+static func _first_change(now: PackedByteArray, before: PackedByteArray, cols: int, rows: int) -> PackedInt32Array:
+	var a := now.to_int32_array()                 # a pixel is one int, so one test
+	var b := before.to_int32_array()
+	var out := PackedInt32Array()
+	out.resize(cols)
+	out.fill(rows)
+	for x0 in range(0, cols, 16):
+		var x1 := mini(x0 + 16, cols)
+		var left := x1 - x0
+		for y in rows:
+			var from := y * cols
+			if a.slice(from + x0, from + x1) == b.slice(from + x0, from + x1):
+				continue
+			for x in range(x0, x1):
+				if out[x] == rows and a[from + x] != b[from + x]:
+					out[x] = y
+					left -= 1
+			if left == 0:
 				break
-			y += 1
-		top[x] = y
-	return top
+	return out
+
+
+## Per column, the highest row the street buildings painted: anything the
+## life layer draws behind them (the lorry on Karsen's bridge) hides below it.
+static func _front_top(img: Image, behind: PackedByteArray, s: RegionScene) -> PackedInt32Array:
+	return _first_change(img.get_data(), behind, s.cols, s.ground)
 
 
 # --- primitives ----------------------------------------------------------
@@ -180,11 +212,14 @@ static func ridge(s: RegionScene, base: float, amp: float, rough: float) -> Pack
 	return ys
 
 
+## The far line behind the town: two low swells of country. Ardenia has no
+## range anywhere (DECISIONS 7b), so the three towns that once stood under one
+## are `RegionLowland`'s.
 static func _ridges(img: Image, s: RegionScene) -> void:
-	var tall := s.land in [RegionScene.Land.HIGHLAND, RegionScene.Land.PASS]
-	var amp := 0.34 if tall else (0.18 if s.land == RegionScene.Land.FOOTHILL else 0.10)
-	if s.land == RegionScene.Land.COAST:
-		amp = 0.05
+	if RegionLowland.owns(s):
+		RegionLowland.horizon_line(img, s)
+		return
+	var amp := 0.05 if s.land == RegionScene.Land.COAST else 0.10
 	for layer in 2:
 		var base := s.horizon - s.horizon * (0.18 if layer == 0 else 0.06)
 		var ys := ridge(s, base, s.horizon * amp * (1.0 if layer == 0 else 0.55), 0.62)
@@ -195,11 +230,6 @@ static func _ridges(img: Image, s: RegionScene) -> void:
 			# Moonlit edge on the slopes that face up-left.
 			if x > 0 and ys[x] < ys[x - 1]:
 				dot(img, x, y, tone.lightened(0.35))
-			# Snow on the summits only: a cap a few pixels deep, never a band.
-			var snowline := base - s.horizon * amp * 0.62
-			if tall and layer == 0 and ys[x] < snowline:
-				var cap := mini(7, 1 + int((snowline - ys[x]) * 0.5))
-				fill(img, x, y, 1, cap, SNOW.darkened(0.3 if ys[x] >= ys[maxi(0, x - 1)] else 0.0))
 
 
 ## A far town on the horizon: low blocks with a scatter of lit windows. It
@@ -250,14 +280,8 @@ static func _land(img: Image, s: RegionScene) -> void:
 			for row in range(s.horizon + 3, s.ground - 2, 3):
 				var tone := FIELD if (row / 3) % 2 == 0 else FIELD.darkened(0.3)
 				fill(img, 0, row, s.cols, 1, tone)
-		RegionScene.Land.HIGHLAND, RegionScene.Land.PASS, RegionScene.Land.FOOTHILL:
-			# Pines climbing the slope behind the town.
-			for i in int(s.cols / 4):
-				var px := s.rng.randi_range(0, s.cols)
-				var py := s.rng.randi_range(s.horizon - 2, s.ground - 8)
-				var ph := s.rng.randi_range(5, 10)
-				for r in ph:
-					fill(img, px - r / 3, py + r, 1 + 2 * (r / 3), 1, PINE.lightened(0.15 * s.rng.randf()))
+		RegionScene.Land.BACKCOUNTRY, RegionScene.Land.CROSSING, RegionScene.Land.SMALLHOLD:
+			RegionLowland.land(img, s)
 		RegionScene.Land.STEPPE:
 			RegionDetails.steppe(img, s)
 		RegionScene.Land.INDUSTRY:
@@ -359,35 +383,9 @@ static func _landmark(img: Image, s: RegionScene) -> void:
 			fill(img, cx + 54, g - 120, 14, 120, Color(0.40, 0.38, 0.34))
 			fill(img, cx + 57, g - 112, 5, 5, LIT.darkened(0.2))
 		"monastery":
-			# A crag rising behind the town, the monastery seated on its crown.
-			var crown := s.horizon - int(s.horizon * 0.25)
-			var ys := ridge(s, float(crown) + 8.0, 6.0, 0.6)
-			for x in range(cx - 120, cx + 120):
-				if x < 0 or x >= s.cols:
-					continue
-				var k := absf(x - cx) / 120.0
-				var y := int(lerpf(ys[x], float(g), k * k))
-				fill(img, x, y, 1, g - y, RIDGE_NEAR.lightened(0.18))
-				if x % 3 == 0:
-					dot(img, x, y, RIDGE_NEAR.lightened(0.45))
-			var top := int(ys[clampi(cx, 0, s.cols - 1)]) + 2
-			fill(img, cx - 34, top - 26, 68, 26, stone)
-			fill(img, cx - 6, top - 60, 12, 34, stone.lightened(0.05))
-			for i in 8:
-				var inset := (7 - i) * 3 / 4
-				fill(img, cx - 6 + inset, top - 72 + i * 2, 12 - inset * 2, 2, ROOF)
-			for c in range(cx - 28, cx + 28, 8):
-				_window(img, s, c, top - 20, 3, 6, c * 3)
-			_window(img, s, cx - 2, top - 50, 4, 7, 991)
-		"viaduct":
-			var deck := s.horizon - 20
-			fill(img, 0, deck, s.cols, 4, stone.darkened(0.2))
-			fill(img, 0, deck - 1, s.cols, 1, stone.lightened(0.1))
-			for ax in range(0, s.cols, 34):
-				fill(img, ax, deck + 4, 8, s.ground - deck - 4, stone.darkened(0.35))
-				for r in 13:
-					var w := int(sqrt(float(169 - r * r)))
-					fill(img, ax + 8, deck + 4 + r, 26 - 2 * (13 - w), 1, stone.darkened(0.35))
+			RegionLowland.monastery(img, s)
+		"bridge":
+			RegionLowland.bridge(img, s)
 		"clocktower":
 			var th := mini(g - 36, 110)
 			fill(img, cx - 12, g - th, 24, th, stone)
@@ -401,23 +399,8 @@ static func _landmark(img: Image, s: RegionScene) -> void:
 				_window(img, s, cx - 2, wy, 4, 7, wy)
 		"market":
 			RegionDetails.market(img, s)
-		"fortress":
-			for x in range(cx - 130, cx + 130):
-				if x < 0 or x >= s.cols:
-					continue
-				# A flat-crowned hill, so the walls have ground under all of them.
-				var y := int(g - 30 - 40.0 * (1.0 - pow(absf(x - cx) / 130.0, 6.0)))
-				fill(img, x, y, 1, g - y, LAND.lightened(0.12))
-			var top := g - 68
-			fill(img, cx - 70, top - 24, 140, 24, stone.darkened(0.1))
-			fill(img, cx - 74, top, 150, 6, stone.darkened(0.35))   # footing
-			for k in range(cx - 70, cx + 70, 8):
-				fill(img, k, top - 28, 4, 4, stone.darkened(0.1))
-			for tx in [cx - 74, cx - 8, cx + 62]:
-				fill(img, tx, top - 48, 14, 48, stone)
-				for k in range(tx, tx + 14, 4):
-					fill(img, k, top - 52, 2, 4, stone)
-				_window(img, s, tx + 5, top - 38, 3, 6, tx)
+		"coop":
+			RegionLowland.coop(img, s)
 
 
 ## A filled half-disc, lit on its left shoulder.
@@ -473,10 +456,10 @@ static func _house(img: Image, s: RegionScene, b: Dictionary) -> void:
 		# Row i from the ridge down widens by a pixel each side; alternate
 		# rows read as courses of tile.
 		for i in half:
-			var row_tone := ROOF.darkened(0.25) if i % 2 == 0 else ROOF
+			var row_tone := s.roof.darkened(0.25) if i % 2 == 0 else s.roof
 			var inset := half - 1 - i
 			fill(img, x - 1 + inset, top - half + i, w + 2 - 2 * inset, 1, row_tone)
-		fill(img, x + w / 2 - 1, top - half, 2, 1, ROOF.lightened(0.3))
+		fill(img, x + w / 2 - 1, top - half, 2, 1, s.roof.lightened(0.3))
 		roof_top = top - half
 	if kind == RegionScene.Build.CHURCH:
 		var sx := x + w / 2 - 4
@@ -484,7 +467,7 @@ static func _house(img: Image, s: RegionScene, b: Dictionary) -> void:
 		fill(img, sx + 6, top - 30, 2, 30, wall.darkened(0.35))
 		for i in 6:   # spire: narrow at the tip, widening down to the tower
 			var inset := (5 - i) * 2 / 3
-			fill(img, sx + inset, top - 42 + i * 2, 8 - inset * 2, 2, ROOF)
+			fill(img, sx + inset, top - 42 + i * 2, 8 - inset * 2, 2, s.roof)
 		fill(img, sx + 3, top - 50, 2, 8, GOLD.darkened(0.2))
 		fill(img, sx + 1, top - 47, 6, 1, GOLD.darkened(0.2))
 		_window(img, s, sx + 2, top - 24, 4, 6, x)   # the lit belfry
@@ -710,26 +693,43 @@ static func _scaffold(img: Image, s: RegionScene) -> void:
 		dot(img, x + 15, top - 34 + k, GOLD.darkened(0.55))
 
 
+## The road shut from end to end: what people drag out, three kinds in turn at
+## uneven steps (a cart on its side, a heap of tyres, a burnt car), a striped pole
+## on trestles across each.
 static func _barricades(img: Image, s: RegionScene) -> void:
-	var bars := int(lerpf(1.0, 4.0, s.trouble))
-	for i in bars:
-		var bx := 30 + i * int(s.cols / (bars + 1))
+	var count := maxi(2, int(s.cols / 190.0))
+	var first := int(s.roll(701) * 3.0)
+	var rust := Color(0.36, 0.20, 0.14)
+	for i in count:
+		var x := int((i + 0.16 + 0.34 * s.roll(i, 702)) * s.cols / count)
 		var y := s.road_top + 2
-		for t in 3:                                      # a stack of tyres
-			fill(img, bx + t * 5, y + 6, 5, 4, Color(0.05, 0.05, 0.05))
-			dot(img, bx + t * 5 + 2, y + 7, Color(0.15, 0.15, 0.15))
-		fill(img, bx - 2, y + 3, 20, 2, BOARD.lightened(0.1))
-		fill(img, bx + 4, y, 2, 6, BOARD)
-		fill(img, bx + 10, y + 1, 9, 2, ALARM.darkened(0.15))
-		if s.trouble > 0.72:
-			# A full barricade across the road: an overturned cart on its side,
-			# planks and a striped pole, high enough to read from the dossier.
-			var cart := bx + 22
-			fill(img, cart, y - 6, 22, 14, Color(0.22, 0.20, 0.19))
-			fill(img, cart + 1, y - 5, 20, 1, Color(0.32, 0.30, 0.28))
-			for k in 3:
-				fill(img, cart + 3 + k * 7, y + 8, 4, 4, Color(0.05, 0.05, 0.05))
-			for k in 5:
-				fill(img, cart - 4 + k * 6, y - 9 + (k % 2) * 2, 2, 18, BOARD.lightened(0.05 * k))
-			for k in 8:
-				fill(img, bx - 4 + k * 6, y - 2, 3, 2, ALARM.darkened(0.1) if k % 2 == 0 else Color(0.85, 0.82, 0.74))
+		match (i + first) % 3:
+			0:
+				fill(img, x, y - 6, 22, 14, Color(0.22, 0.20, 0.19))
+				fill(img, x + 1, y - 5, 20, 1, Color(0.32, 0.30, 0.28))
+				for k in 3:
+					fill(img, x + 3 + k * 7, y + 8, 4, 4, Color(0.05, 0.05, 0.05))
+				for k in 5:
+					fill(img, x - 4 + k * 6, y - 9 + (k % 2) * 2, 2, 18, BOARD.lightened(0.05 * k))
+			1:
+				for row in 4:
+					for k in 6 - row:
+						var tx := x - 4 + k * 6 + row * 3
+						fill(img, tx, y + 6 - row * 4, 6, 4, Color(0.07, 0.07, 0.08))
+						fill(img, tx + 2, y + 7 - row * 4, 2, 1, Color(0.24, 0.24, 0.26))
+				fill(img, x + 26, y - 12, 2, 22, BOARD)
+				fill(img, x + 20, y - 7, 15, 2, BOARD.lightened(0.15))
+			2:
+				fill(img, x - 2, y - 1, 32, 8, rust)
+				fill(img, x + 5, y - 7, 16, 6, rust.darkened(0.2))
+				for wx in [x + 7, x + 14]:
+					fill(img, wx, y - 5, 5, 4, Color(0.05, 0.05, 0.06))
+				fill(img, x - 2, y - 1, 32, 1, rust.lightened(0.18))
+				for wx in [x + 2, x + 21]:
+					fill(img, wx, y + 6, 5, 3, Color(0.10, 0.09, 0.09))
+				for k in 4:
+					fill(img, x + 26 + k * 3, y - 10 + k * 2, 2, 18 - k * 2, Color(0.46, 0.48, 0.50).darkened(0.08 * k))
+		for leg in [x - 6, x + 32]:
+			fill(img, leg, y + 7, 2, 9, BOARD.lightened(0.1))
+		for k in 44:
+			fill(img, x - 8 + k, y + 8, 1, 3, ALARM.darkened(0.15) if k / 5 % 2 == 0 else Color(0.85, 0.82, 0.74))

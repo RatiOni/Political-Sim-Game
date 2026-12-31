@@ -35,4 +35,21 @@ func _initialize() -> void:
 	var act: Dictionary = BackgroundSim.act(game._state)
 	t.truth(String(act.get("message", "")).contains("Ana Petrovic"), "and a line that names the player uses it: %s" % act.get("message", act))
 	game.free()
+	# The front page after an election: the player leads their own party, so it
+	# is their name there, and the party's leader for any other winner.
+	var count := _state("Ana Petrovic")
+	var result := Elections.hold(count, false)
+	if count.domestic != null:
+		count.domestic.pending_formation.clear()
+	var own := Elections._faction(count, count.player.faction_id)
+	var rivals := count.country.factions.filter(func(f: Faction) -> bool: return f.id != own.id and f.leader != "")
+	t.truth(own.leader != "" and own.leader != "Ana Petrovic" and not rivals.is_empty(), "sanity: both parties have their own leaders")
+	for winner: Faction in [own, rivals[0]]:
+		result.ruling_faction_id = winner.id
+		count.monthly_news.clear()
+		Elections.report(count, result)
+		var body := String(Press.front_page(count)["lead"]["body"])
+		var named: String = "Ana Petrovic" if winner == own else winner.leader
+		t.truth(body.contains(named) and (winner != own or not body.contains(own.leader)),
+			"%s wins: the front page names %s (%s)" % [winner.name, named, body])
 	quit(t.finish())

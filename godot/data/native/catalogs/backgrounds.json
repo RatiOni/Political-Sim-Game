@@ -2,7 +2,7 @@
   {
     "id": "none",
     "name": "No Background",
-    "description": "No career bonus. You start with the country's own national traits only.",
+    "description": "You get no career bonus, so you start with only the country's own national traits.",
     "approval_delta": 0.0,
     "political_capital_delta": 0.0,
     "growth_delta": 0.0,
@@ -20,7 +20,7 @@
   {
     "id": "economist",
     "name": "Economist",
-    "description": "You ran monetary policy. Growth is a little higher and inflation a little lower.",
+    "description": "You used to run monetary policy, so growth is a little higher and inflation a little lower.",
     "approval_delta": 0.0,
     "political_capital_delta": 0.0,
     "growth_delta": 0.004,
@@ -30,7 +30,7 @@
     "labour_loyalty_delta": 0.0,
     "business_loyalty_delta": 0.0,
     "action_label": "Steady the Markets",
-    "action_blurb": "Meet banks and investors to talk down fears of rising prices.",
+    "action_blurb": "Meet banks and investors and calm their fears about rising prices.",
     "action_deed": "meets bankers and investors to talk down fears of rising prices",
     "action_cost": 8.0,
     "action_cooldown": 10
@@ -38,7 +38,7 @@
   {
     "id": "lawyer",
     "name": "Lawyer",
-    "description": "You were a lawyer. The civil service works a little better under you.",
+    "description": "As a former lawyer, you get a little more out of the civil service.",
     "approval_delta": 0.0,
     "political_capital_delta": 0.0,
     "growth_delta": 0.0,
@@ -48,7 +48,7 @@
     "labour_loyalty_delta": 0.0,
     "business_loyalty_delta": 0.0,
     "action_label": "Redraft the Pending Bill",
-    "action_blurb": "Rewrite the bill before parliament to win over more members.",
+    "action_blurb": "Rewrite the bill before parliament so that more members back it.",
     "action_deed": "rewrites the pending bill to answer its critics",
     "action_cost": 8.0,
     "action_cooldown": 10
@@ -56,7 +56,7 @@
   {
     "id": "former_general",
     "name": "Former General",
-    "description": "You were a general. Stability is a little higher and business-friendly parties trust you more.",
+    "description": "You were a general, so stability is a little higher and business-friendly parties trust you more.",
     "approval_delta": 0.0,
     "political_capital_delta": 0.0,
     "growth_delta": 0.0,
@@ -66,7 +66,7 @@
     "labour_loyalty_delta": 0.0,
     "business_loyalty_delta": 0.05,
     "action_label": "Invoke Military Prestige",
-    "action_blurb": "Appear in uniform to raise stability. Nationalists approve; liberals do not.",
+    "action_blurb": "Turn up in uniform to raise stability. Nationalists like it and liberals don't.",
     "action_deed": "appears in uniform at a military parade",
     "action_cost": 10.0,
     "action_cooldown": 12
@@ -74,7 +74,7 @@
   {
     "id": "business_executive",
     "name": "Business Executive",
-    "description": "You ran a large company. You start with more political capital, and business-friendly parties trust you more.",
+    "description": "Having run a large company, you start with extra political capital and more trust from business-friendly parties.",
     "approval_delta": 0.0,
     "political_capital_delta": 5.0,
     "growth_delta": 0.0,
@@ -84,7 +84,7 @@
     "labour_loyalty_delta": 0.0,
     "business_loyalty_delta": 0.1,
     "action_label": "Convene the Roundtable",
-    "action_blurb": "Meet the industrialists and get them to commit to new investment.",
+    "action_blurb": "Get the industrialists in a room and have them commit to new investment.",
     "action_deed": "meets the industrialists and gets them to sign investment pledges",
     "action_cost": 8.0,
     "action_cooldown": 10
@@ -92,7 +92,7 @@
   {
     "id": "union_leader",
     "name": "Trade Union Leader",
-    "description": "You led a trade union. Labour parties trust you and approval starts higher; business-friendly parties are wary.",
+    "description": "You led a trade union, so approval starts higher and labour parties trust you, though business-friendly parties are wary.",
     "approval_delta": 0.02,
     "political_capital_delta": 0.0,
     "growth_delta": 0.0,
@@ -102,7 +102,7 @@
     "labour_loyalty_delta": 0.12,
     "business_loyalty_delta": -0.05,
     "action_label": "Rally the Rank and File",
-    "action_blurb": "Meet the unions in person and settle their complaints.",
+    "action_blurb": "Go to the unions yourself and settle what they're complaining about.",
     "action_deed": "visits the union halls and settles their complaints",
     "action_cost": 8.0,
     "action_cooldown": 10
@@ -110,7 +110,7 @@
   {
     "id": "academic",
     "name": "Academic",
-    "description": "You were a professor. You start with more political capital.",
+    "description": "As a former professor, you start with more political capital.",
     "approval_delta": 0.0,
     "political_capital_delta": 8.0,
     "growth_delta": 0.0,
@@ -128,7 +128,7 @@
   {
     "id": "career_politician",
     "name": "Career Politician",
-    "description": "You have spent your whole life in politics. You start with more political capital and slightly higher approval.",
+    "description": "Politics has been your whole life, and you start with more political capital and slightly higher approval.",
     "approval_delta": 0.01,
     "political_capital_delta": 6.0,
     "growth_delta": 0.0,
@@ -138,7 +138,7 @@
     "labour_loyalty_delta": 0.0,
     "business_loyalty_delta": 0.0,
     "action_label": "Call in Favours",
-    "action_blurb": "Call in favours from old allies for political capital.",
+    "action_blurb": "Ring round old allies and call in favours for political capital.",
     "action_deed": "calls old allies and collects on past favours",
     "action_cost": 0.0,
     "action_cooldown": 12

@@ -60,7 +60,37 @@ static func access(region: RegionState) -> float:
 	return base * (1.0 - REACH_IN_ACCESS + REACH_IN_ACCESS * clampf(region.state_reach, 0.0, 1.0))
 
 
+## The campaign bus's plan (campaign_meta, {"stops": [{region_id, depart,
+## arrive}]}, written by actions/stage/campaign_bus.gd) until the vote is held.
+const BUS_KEY := "campaign_bus"
+## What a stop adds to the player's local share, times the region's access,
+## from the day the bus arrives until the vote is held: two thirds of a regional
+## campaign. Part of it outlasts the count (realign_base): the next term starts
+## from what people voted.
+const BUS_BONUS := 0.012
+
+
+## The region's shares today, with the campaign bus's lift where it has been.
 static func local_support(state: GameState, region: RegionState) -> Dictionary:
+	var out := base_support(state, region)
+	var gain := 0.0
+	var bus: Variant = state.campaign_meta.get(BUS_KEY)
+	if bus is Dictionary:
+		for stop in (bus as Dictionary).get("stops", []):
+			if String(stop.get("region_id", "")) == region.id and int(stop.get("arrive", 0)) <= state.day_index:
+				gain = BUS_BONUS * access(region)
+	if gain > 0.0:
+		var own := state.player.faction_id
+		var old := float(out.get(own, 0.0))
+		gain = minf(gain, maxf(0.0, 0.75 - old))
+		for id in out:
+			out[id] = old + gain if id == own else float(out[id]) * (1.0 - old - gain) / maxf(0.000001, 1.0 - old)
+	return out
+
+
+## The region's lasting shares, without the bus: what an action that changes
+## the region's support must start from.
+static func base_support(state: GameState, region: RegionState) -> Dictionary:
 	var raw := {}
 	var total := 0.0
 	for f in state.country.factions:
@@ -233,6 +263,7 @@ static func hold(state: GameState, snap: bool) -> ElectionResult:
 	var verdict := OppositionSim.judge_mandate(state)
 	var felt := VerdictReactor.react(state)
 	var count := tally(state)
+	state.campaign_meta.erase(BUS_KEY)  # the campaign is over once the vote is counted
 	realign_base(state, count["vote_share"])
 	var seats := allocate_seats(count["votes"], total_seats)
 	for f in state.country.factions:
@@ -269,6 +300,7 @@ static func hold(state: GameState, snap: bool) -> ElectionResult:
 	if not state.domestic.interactive_elections:
 		var coalition := form_government(state)
 		_complete_settlement(state, result, coalition, was_governing)
+	ReplayRecord.amend(state)  # a mid-month snap election: the new chamber, even before partners are chosen
 	return result
 
 
@@ -350,7 +382,7 @@ static func settle(state: GameState, faction_ids: Array, decline: bool = false) 
 	else:
 		var matches := coalition_options(state).filter(func(option: Dictionary): return option.faction_ids == faction_ids)
 		if matches.is_empty():
-			return {"ok": false, "message": "Choose one of the viable player-led majorities."}
+			return {"ok": false, "message": "Choose one of the majorities you can lead."}
 		if not bool(matches[0].willing):
 			return {"ok": false, "message": " ".join(matches[0].refusals)}
 		for id in faction_ids:
@@ -399,6 +431,7 @@ static func _complete_settlement(state: GameState, result: ElectionResult, coali
 	state.domestic.pending_formation.clear()
 	if governing:
 		TrailDemands.open_deal(state, result)
+	ReplayRecord.amend(state)  # the government this month formed
 
 static func report(state: GameState, result: ElectionResult) -> Array[String]:
 	var notes: Array[String] = []
@@ -413,11 +446,13 @@ static func report(state: GameState, result: ElectionResult) -> Array[String]:
 	notes.append(headline)
 	notes.append("Regions:\n%s" % "\n".join(_regional_lines(state, result)))
 	if state.domestic != null and not state.domestic.pending_formation.is_empty():
-		notes.append("The count is final. Choose your governing partners or remain in opposition at the domestic politics desk.")
+		notes.append("The count is final. At the domestic politics desk, choose your partners in government or stay in opposition.")
 		return notes
 	var winner := _faction(state, result.ruling_faction_id)
 	var winner_name := "a new coalition" if winner == null else winner.name
 	var leader := "its leadership" if winner == null or winner.leader == "" else winner.leader
+	if winner != null and winner.id == state.player.faction_id:
+		leader = PlayerIdentity.name_for(state)  # the player leads their own party
 	Voice.record(state, "election", {"tag": tag, "winner_party": winner_name, "winner_leader": leader,
 		"turnout": "%.1f" % (result.turnout * 100.0), "player_won": result.player_in_government,
 		"lost_office": result.player_lost_office, "gained_office": result.player_gained_office}, headline)
@@ -427,7 +462,7 @@ static func report(state: GameState, result: ElectionResult) -> Array[String]:
 	elif result.player_gained_office:
 		notes.append("You return to office at the head of a new government.")
 	elif result.player_in_government:
-		notes.append("Your government is returned to power.")
+		notes.append("Your government has been returned to power.")
 	else:
 		notes.append("You remain in opposition.")
 	var reports: Array = state.campaign_meta.get("term_reports", [])

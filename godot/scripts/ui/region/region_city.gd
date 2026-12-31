@@ -22,19 +22,51 @@ static func data_from(region: Dictionary) -> Dictionary:
 	var program := ""
 	if region.get("active_program") is Dictionary:
 		program = String((region["active_program"] as Dictionary).get("program_id", ""))
-	var pressure := _f(region, "pressure")
 	return {
 		"id": id,
 		"seed": absi(hash(id)),
 		"development": _f(region, "development", 0.5),
 		"reach": _f(region, "state_reach", 0.5),
-		"pressure": pressure,
+		"pressure": _f(region, "pressure"),
 		"unemployment": _f(region, "unemployment", 0.1),
 		"population": population,
-		"trouble": clampf(maxf(pressure, _f(region, "insurgency")) + (0.25 if bool(region.get("civil_war", false)) else 0.0), 0.0, 1.0),
+		"trouble": RegionScene.trouble_of(region),
 		"program": program,
 		"control": String(region.get("control", "full")),
 	}
+
+
+## One line under the dossier's picture, saying what the picture shows and why. It
+## reads the scene's own steps, so it cannot name what is not there.
+static func caption(region: Dictionary) -> String:
+	var parts: Array[String] = []
+	var development := _f(region, "development")
+	if development > 0.7:
+		parts.append("a well-kept street")
+	elif development < 0.35:
+		parts.append("little has been built here")
+	var unemployment := _f(region, "unemployment")
+	if unemployment >= RegionScene.WORK_STOPS:
+		parts.append("shuttered windows where the work went")
+	elif unemployment < 0.08:
+		parts.append("few are out of work")
+	var trouble := RegionScene.trouble_of(region)
+	if trouble > RegionScene.BARRICADE:
+		parts.append("barricades on the road")
+	elif trouble > RegionScene.PROTEST:
+		parts.append("a crowd in the street")
+	elif trouble > GrowthLayers.TROUBLE_FLOOR:
+		parts.append("smoke over the roofs")
+	elif trouble > 0.4:
+		parts.append("an uneasy quiet")
+	if String(region.get("control", "")) == "separatist":
+		parts.append("another flag over the town hall")
+	elif _f(region, "state_reach") <= RegionScene.HALL_OPEN:
+		parts.append("the town hall is shut")
+	if parts.is_empty():
+		return "An ordinary month."
+	var text := "; ".join(parts)
+	return text.substr(0, 1).to_upper() + text.substr(1) + "."
 
 
 ## The mood the figures put the street in.

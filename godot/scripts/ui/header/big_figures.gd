@@ -74,7 +74,7 @@ func show_snapshot(snapshot: Dictionary) -> void:
 		var shown := "%.0f%%" % (value * 100.0) if f[0] != CRISIS_SLOT or f[1] == "tension" else "!"
 		(slot.get_node("Value") as Label).text = shown
 		var key := slot.get_node("Key") as Label
-		key.text = String(f[1]).to_upper()
+		key.text = String(f[1]).capitalize()
 		var trend := ""
 		if _prev.has(f[0]) and f[0] != CRISIS_SLOT:
 			var delta := value - float(_prev[f[0]])

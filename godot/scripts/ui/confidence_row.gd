@@ -19,6 +19,7 @@ func _init() -> void:
 	heading.theme_type_variation = &"Section"
 	add_child(heading)
 	_tally.name = "ConfidenceTally"
+	_tally.focus_mode = Control.FOCUS_ALL  # F1 reaches the rules
 	add_child(_tally)
 	_last.name = "LastVote"
 	_last.theme_type_variation = &"Muted"
@@ -38,5 +39,9 @@ func show_model(model: Dictionary, in_government: bool) -> void:
 		if last is Dictionary else "No confidence vote this parliament."
 	_call.text = "%s — %.0f PC" % ["Call a confidence vote" if in_government else "Move no confidence", float(model.get("call_cost", 15.0))]
 	_call.disabled = not bool(model.get("call_eligible", false))
-	_call.tooltip_text = String(model.get("call_reason", "")) if _call.disabled \
-		else ("Losing brings the government down and calls an election." if in_government else "Winning brings the government down and calls an election.")
+	# The rules say when a vote can come and who backs whom: on the call, and on
+	# the tally, which still has them while the call is out of reach.
+	var rules: Array = model.get("rules", [])
+	EffectTooltip.attach(_call, "", String(model.get("call_reason", "")) if _call.disabled \
+		else ("Losing brings the government down and calls an election." if in_government else "Winning brings the government down and calls an election."), rules)
+	EffectTooltip.attach(_tally, "", "", rules)

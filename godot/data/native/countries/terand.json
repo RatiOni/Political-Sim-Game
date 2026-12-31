@@ -10,7 +10,7 @@
     "resource_rich"
   ],
   "meta": {
-    "short_description": "A militarist revanchist power that never accepted its diminished borders. The army is the state; national grievance is the official creed. It presses on its neighbours and waits for weakness.",
+    "short_description": "A militarist revanchist power that never accepted its smaller borders. The army is the state and national grievance is the official creed, and it presses on its neighbours while it waits for weakness.",
     "difficulty": "hard",
     "stability_value": 0.68,
     "strengths": [
@@ -218,7 +218,7 @@
     {
       "id": "national_mobilisation_act",
       "name": "National Mobilisation Act",
-      "description": "Permanent war footing: conscription, defense procurement, and militarised industry.",
+      "description": "A permanent war footing, with conscription, defence procurement and militarised industry.",
       "tier": "statutory",
       "portfolio": "Defense",
       "votes_for": 70,

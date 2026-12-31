@@ -33,7 +33,7 @@ func _run() -> void:
 	await h.frames(3)
 	var office: Label = app.find_child("OfficeLabel", true, false)
 	var font := office.get_theme_font("font")
-	var need := font.get_string_size(office.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, office.get_theme_font_size("font_size")).x
+	var need := font.get_string_size(office.text, HORIZONTAL_ALIGNMENT_LEFT, -1, office.get_theme_font_size("font_size")).x
 	t.truth(need <= office.size.x, "the leader's name fits at full width (%.0f of %.0f)" % [need, office.size.x])
 	t.truth(not app._vital_rows.has("capital"), "political capital shows once, in the header, not again in the left column")
 	var dusk: Button = app.find_child("ArdeniaMap", true, false).dusk_button

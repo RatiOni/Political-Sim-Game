@@ -211,7 +211,7 @@ static func ink(button: Button) -> Color:
 
 
 static func inner_text(button: Button) -> String:
-	var text := button.text.to_upper()
+	var text := button.text
 	var glyph := String(button.get_meta("skin_glyph", ""))
 	if glyph != "" and not text.begins_with(glyph):
 		text = glyph if text.is_empty() else "%s %s" % [glyph, text]

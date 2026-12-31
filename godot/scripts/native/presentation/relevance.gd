@@ -21,7 +21,7 @@ const THRESHOLDS := {"pc": 1.0, "treasury": 50.0, "approval": 0.005, "stability"
 	"region": 0.02, "faction": 0.02, "relation": 0.02, "polling": 0.005, "credibility": 0.01}
 const GOVERNMENT_FIGURES := ["pc", "treasury", "approval", "stability", "region", "faction", "relation"]
 const OPPOSITION_FIGURES := ["polling", "credibility", "faction"]
-## Words for tags: `loyalty −0.03`.
+## Words for tags: `loyalty −3`.
 const TAG_WORDS := {"pc": "PC", "treasury": "treasury", "approval": "approval", "stability": "stability",
 	"region": "pressure", "faction": "loyalty", "relation": "relations", "polling": "polling", "credibility": "credibility"}
 
@@ -52,7 +52,8 @@ static func _owned(figure: String, item: Dictionary, ctx: Dictionary) -> bool:
 	return OPPOSITION_FIGURES.has(figure)
 
 
-## The largest change against its own threshold, as `loyalty −0.03`.
+## The largest change against its own threshold, as `loyalty −3`. Shares read
+## in points of a hundred, as the desks show them; money and capital as they are.
 static func tag(item: Dictionary) -> String:
 	var effects: Dictionary = item.get("effects", {})
 	var best := ""
@@ -66,9 +67,9 @@ static func tag(item: Dictionary) -> String:
 		return ""
 	var value := float(effects[best])
 	var sign := "+" if value >= 0.0 else "−"
-	var magnitude := absf(value)
-	var number := "%.0f" % magnitude if magnitude >= 10.0 else ("%.1f" % magnitude if magnitude >= 1.0 else "%.2f" % magnitude)
-	return "%s %s%s" % [TAG_WORDS.get(best, best), sign, number]
+	var magnitude := absf(value) * (1.0 if best in ["pc", "treasury"] else 100.0)
+	var number := ("%.0f" % magnitude if magnitude >= 10.0 else "%.1f" % magnitude).trim_suffix(".0")
+	return "%s %s%s%s" % [TAG_WORDS.get(best, best), sign, number, " M" if best == "treasury" else ""]
 
 
 static func _weight(item: Dictionary) -> float:

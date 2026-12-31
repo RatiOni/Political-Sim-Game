@@ -12,11 +12,12 @@ theme_override_constants/separation = 8
 [node name="Header" type="HBoxContainer" parent="Content"]
 layout_mode = 2
 
-[node name="Heading" type="Label" parent="Content/Header"]
+[node name="SituationTitle" type="Label" parent="Content/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"Title"
-text = "SITUATION"
+theme_type_variation = &"BigFigure"
+text = "No situation selected"
+autowrap_mode = 3
 
 [node name="CloseSituationButton" type="Button" parent="Content/Header"]
 custom_minimum_size = Vector2(96, 44)
@@ -43,15 +44,15 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="SituationTitle" type="Label" parent="Content/SituationScroll/SituationBody"]
+[node name="Asker" type="HBoxContainer" parent="Content/SituationScroll/SituationBody"]
 layout_mode = 2
-theme_type_variation = &"Section"
-text = "No situation selected"
-autowrap_mode = 3
+theme_override_constants/separation = 16
 
-[node name="SituationDescription" type="Label" parent="Content/SituationScroll/SituationBody"]
+[node name="SituationDescription" type="Label" parent="Content/SituationScroll/SituationBody/Asker"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"Prose"
 text = ""
 autowrap_mode = 3
 

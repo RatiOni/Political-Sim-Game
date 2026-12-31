@@ -15,6 +15,7 @@ const HANDLERS := [
 	"vetrenka_normal", "vetrenka_backlash_lands", "vetrenka_line_defended",
 	"opposition_claims_retreat", "opposition_offers_alternative", "opposition_misses_retreat",
 	"by_election_national_push", "by_election_local_push", "by_election_stand_down",
+	"opposition_alternative_holds", "opposition_alternative_revised",
 ]
 
 const CONDITIONS := ["schemer_plotting", "vasca_stirring", "vetrenka_friction_due",
@@ -58,7 +59,7 @@ const SCHEMER_THRESHOLD := 0.5
 
 static func has_handler(handler_id: String) -> bool:
 	return handler_id in HANDLERS or handler_id in EventSubject.HANDLERS or handler_id in RegionDecisions.HANDLERS \
-		or ForeignArcs.handles(handler_id)
+		or handler_id in MovementsSim.HANDLERS or ForeignArcs.handles(handler_id)
 
 
 static func run(state: GameState, handler_id: String, target := "", subject := {}) -> String:
@@ -66,6 +67,8 @@ static func run(state: GameState, handler_id: String, target := "", subject := {
 		return EventSubject.run(state, handler_id, subject)
 	if handler_id in RegionDecisions.HANDLERS:
 		return RegionDecisions.run(state, handler_id, subject)
+	if handler_id in MovementsSim.HANDLERS:
+		return MovementsSim.run(state, handler_id, subject)
 	if ForeignArcs.handles(handler_id):
 		return ForeignArcs.run(state, handler_id, target)
 	if handler_id in OppositionSim.EVENT_HANDLERS:
@@ -73,13 +76,13 @@ static func run(state: GameState, handler_id: String, target := "", subject := {
 	match handler_id:
 		"schemer_noted":
 			var m := schemer_for(state, subject)
-			return "" if m == null else "%s's allies are counting votes in the parliamentary party." % m.name
+			return "" if m == null else "In the parliamentary party, %s's allies are counting votes." % m.name
 		"schemer_buy_off":
 			var m := schemer_for(state, subject)
 			if m == null:
 				return ""
 			CauseLedger.set_value(state, m, "loyalty", minf(0.95, m.loyalty + 0.35), CauseLedger.cause("gave", "schemer_bought_off", m.id, m.name))
-			return "%s accepts the offer and backs the government." % m.name
+			return "%s takes the offer and gets behind the government." % m.name
 		"schemer_resign", "schemer_expose":
 			return _dismiss_schemer(state, 0.0, subject)
 		"schemer_crush":
@@ -91,12 +94,12 @@ static func run(state: GameState, handler_id: String, target := "", subject := {
 			var wing := _own_dominant_wing(state)
 			if wing != null:
 				CauseLedger.set_value(state, wing, "loyalty", maxf(-1.0, wing.loyalty - 0.15), CauseLedger.cause("event", "arc_wing_slighted", m.id, m.name))
-			return "%s's allies now talk openly about replacing the leader." % m.name
+			return "Allies of %s are now openly talking about replacing the leader." % m.name
 		"challenge_face_down":
 			var wing := _own_dominant_wing(state)
 			if wing != null:
 				CauseLedger.set_value(state, wing, "loyalty", maxf(-1.0, wing.loyalty - 0.08), CauseLedger.cause("refused", "challenge_faced_down", wing.id, wing.name))
-			return "The leadership challenge fails. The wing backs down but resents it."
+			return "The challenge to the leader fails. The wing backs down, and it resents having to."
 		"challenge_accommodate":
 			var wing := _own_dominant_wing(state)
 			if wing == null:
@@ -105,7 +108,7 @@ static func run(state: GameState, handler_id: String, target := "", subject := {
 			state.player.ideology_social += (wing.ideology.social - state.player.ideology_social) * 0.15
 			CauseLedger.set_value(state, wing, "loyalty", minf(1.0, wing.loyalty + 0.25), CauseLedger.cause("gave", "challenge_accommodated", wing.id, wing.name))
 			Favours.make(state, wing, Favours.OWED_TO_YOU, "challenge_accommodated")
-			return "The leader adopts the wing's demands, and the wing returns to the fold."
+			return "The leader takes up what the wing wanted, and the wing comes back into line."
 		"challenge_purge":
 			var party := _own_party(state)
 			var wing := _own_dominant_wing(state)
@@ -116,7 +119,7 @@ static func run(state: GameState, handler_id: String, target := "", subject := {
 			for w in party.wings:
 				CauseLedger.set_value(state, w, "loyalty", maxf(-1.0, w.loyalty - 0.10), CauseLedger.cause("event", "arc_wing_slighted", wing.id, wing.name))
 			state.stability_value = maxf(0.05, state.stability_value - 0.05)
-			return "The rebels are expelled. The party is smaller and more disciplined."
+			return "Expelling the rebels leaves a smaller party with more discipline."
 		"vasca_crackdown":
 			return _vasca_operation(state, 0.0)
 		"vasca_lead_personally":
@@ -125,30 +128,30 @@ static func run(state: GameState, handler_id: String, target := "", subject := {
 			if state.rng.next_float() < 0.35 + state.player.approval * 0.5:
 				_insurgency(state, -0.15)
 				_schedule(state, "vasca_amnesty_holds", 3)
-				return "Fighters start surrendering under the amnesty."
+				return "Under the amnesty, fighters are beginning to give themselves up."
 			_schedule(state, "vasca_regroups", 4)
-			return "No fighters in Anera take up the amnesty."
+			return "Not one fighter in Anera takes up the amnesty."
 		"vasca_downplay":
 			_insurgency(state, 0.15)
 			_schedule(state, "vasca_emboldened", 4)
-			return "The government says Anera is calm. Local people disagree."
+			return "Anera is calm, says the government, but the people living there disagree."
 		"vasca_taken":
 			return _vasca_end(state, "captured", -0.45, "Vasca is in custody.")
 		"vasca_storm":
-			return _vasca_end(state, "dead", -0.40, "Vasca is found dead after the assault. The cause of death is disputed.")
+			return _vasca_end(state, "dead", -0.40, "After the assault Vasca is found dead, and how he died is disputed.")
 		"vasca_exile":
-			return _vasca_end(state, "exiled", -0.35, "Vasca crosses the border into exile.")
+			return _vasca_end(state, "exiled", -0.35, "Vasca goes over the border into exile.")
 		"vasca_amnesty_worked":
-			return _vasca_end(state, "isolated", -0.25, "Vasca has a handful of loyalists left and no movement.")
+			return _vasca_end(state, "isolated", -0.25, "Vasca has only a handful of loyalists left and no movement.")
 		"vasca_unresolved":
-			return _vasca_end(state, "unresolved", 0.10, "The Vasca insurgency is not resolved. The west stays outside state control.")
+			return _vasca_end(state, "unresolved", 0.10, "Nothing settles the Vasca insurgency, and the west stays beyond the state's control.")
 		"vasca_backlash":
 			_insurgency(state, 0.20)
 			state.stability_value = maxf(0.05, state.stability_value - 0.04)
-			return "The fighting in Anera spreads to villages that had stayed out of it."
+			return "Villages that had stayed out of it are now drawn into the fighting in Anera."
 		"vasca_pull_back":
 			_insurgency(state, 0.05)
-			return "The operation ends. Some of Vasca's fighters survive."
+			return "The operation is over, but some of Vasca's fighters have survived."
 		"vasca_grows":
 			_insurgency(state, 0.20)
 			return "Vasca's following grows."
@@ -164,17 +167,17 @@ static func run(state: GameState, handler_id: String, target := "", subject := {
 				_schedule(state, "vetrenka_settled", 4)
 			else:
 				_schedule(state, "vetrenka_talks_fail", 3)
-			return "Talks over Vetrenka open under international mediation."
+			return "International mediators open talks over Vetrenka."
 		"vetrenka_launch_offensive":
 			var odds := clampf(0.25 + (security_effectiveness(state) - 0.25) * 1.8, 0.08, 0.70)
 			if state.rng.next_float() < odds:
 				_schedule(state, "vetrenka_retaken", 3)
 			else:
 				_schedule(state, "vetrenka_rout", 2)
-			return "The army crosses the ceasefire line."
+			return "The army has crossed the ceasefire line."
 		"vetrenka_formalise":
 			_schedule(state, "vetrenka_partition", 2)
-			return "The government treats the ceasefire line as permanent."
+			return "As far as the government is concerned, the ceasefire line is now permanent."
 		"vetrenka_partitioned":
 			_insurgency(state, -0.10)
 			var total := 0
@@ -189,28 +192,28 @@ static func run(state: GameState, handler_id: String, target := "", subject := {
 				_schedule(state, "vetrenka_normalised", 5)
 			else:
 				_schedule(state, "vetrenka_backlash", 4)
-			return "The ceasefire line now works like a border."
+			return "The ceasefire line has started to work like a border."
 		"vetrenka_settle":
 			_insurgency(state, -0.20)
-			return _vetrenka_end(state, "settled", "Vetrenka returns as an autonomous region under a postwar framework.")
+			return _vetrenka_end(state, "settled", "Under a postwar framework, Vetrenka comes back as an autonomous region.")
 		"vetrenka_talks_failed":
 			_insurgency(state, 0.10)
 			state.stability_value = maxf(0.05, state.stability_value - 0.03)
-			return _vetrenka_end(state, "talks_failed", "The talks collapse. The ceasefire still holds.")
+			return _vetrenka_end(state, "talks_failed", "The talks have collapsed, though the ceasefire is still holding.")
 		"vetrenka_won":
 			_insurgency(state, OCCUPATION_INSURGENCY)
-			return _vetrenka_end(state, "retaken", "Vetrenka is back under state control, held by the army.")
+			return _vetrenka_end(state, "retaken", "The army holds Vetrenka, and it is back under state control.")
 		"vetrenka_lost":
 			_insurgency(state, 0.35)
 			state.stability_value = maxf(0.05, state.stability_value - 0.08)
-			return _vetrenka_end(state, "routed", "The offensive fails, and the army loses ground.")
+			return _vetrenka_end(state, "routed", "The offensive fails and costs the army ground.")
 		"vetrenka_normal":
 			return _vetrenka_end(state, "partitioned", "Partition becomes permanent.")
 		"vetrenka_line_defended":
-			return _vetrenka_end(state, "partitioned", "The government defends the line, and the campaign loses its edge.")
+			return _vetrenka_end(state, "partitioned", "Once the government defends the line, the campaign loses its edge.")
 		"vetrenka_backlash_lands":
 			state.stability_value = maxf(0.05, state.stability_value - 0.05)
-			return _vetrenka_end(state, "partitioned_contested", "Partition stands, but no side accepts it.")
+			return _vetrenka_end(state, "partitioned_contested", "The partition stays in place, and nobody accepts it.")
 	return ""
 
 
@@ -230,7 +233,7 @@ static func vetrenka_open(state: GameState) -> bool:
 
 static func _vetrenka_incident(state: GameState) -> String:
 	state.campaign_meta["vetrenka_incidents"] = int(state.campaign_meta.get("vetrenka_incidents", 0)) + 1
-	return "Another incident on the Vetrenka line."
+	return "There has been another incident on the Vetrenka line."
 
 
 static func _vetrenka_end(state: GameState, status: String, line: String) -> String:
@@ -263,7 +266,7 @@ static func _vasca_operation(state: GameState, bonus: float) -> String:
 		return "Security forces sweep the Anera forests and close in."
 	_insurgency(state, 0.30)
 	_schedule(state, "vasca_crackdown_fails", 2)
-	return "The sweep finds empty camps and angers local villages."
+	return "The sweep finds empty camps and leaves the villages nearby angry."
 
 
 static func _vasca_end(state: GameState, status: String, pressure_delta: float, line: String) -> String:
@@ -332,7 +335,7 @@ static func _dismiss_schemer(state: GameState, stability_cost: float, subject: D
 	state.ministers.erase(m)
 	if stability_cost > 0.0:
 		state.stability_value = maxf(0.05, state.stability_value - stability_cost)
-	return "%s is out of the cabinet; the %s portfolio is vacant." % [m.name, m.portfolio]
+	return "%s has left the cabinet, and the %s portfolio stands vacant." % [m.name, m.portfolio]
 
 
 static func _own_party(state: GameState) -> Faction:

@@ -36,7 +36,8 @@ func _run() -> void:
 	for piece in ["Chairman Valen", "Krasova", "Hawk", "Territory", "20%"]:
 		t.truth(row_text.contains(piece), "the row says %s (%s)" % [piece, row_text])
 	t.equal(moves.get_child_count(), 2, "a row per move")
-	t.truth(moves.get_index() < people.get_index(), "the moves come before the leaders")
+	t.truth(not desk.find_child("WorldScroll", true, false).is_ancestor_of(moves), "the moves have their own place, never below the leaders")
+	t.truth((moves.get_child(0).find_child("MoveText", true, false) as Label).text.begins_with("6 Mar · Krasova"), "dated, and in full")
 	var buttons := moves.get_child(0).find_children("*", "BaseButton", true, false)
 	t.equal(buttons.size(), 3, "an open move offers three lines")
 	t.truth((buttons[0] as BaseButton).has_meta("effect_hover"), "each with its effects on hover")

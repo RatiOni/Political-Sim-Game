@@ -116,7 +116,7 @@ func refresh(snapshot: Dictionary) -> void:
 	var enacted_names: Array[String] = []
 	for law in model.get("enacted", []):
 		enacted_names.append(str(law.get("name", law.get("id", "Law"))))
-	_panel.find_child("ActiveLaws").text = "ENACTED / %s" % ", ".join(enacted_names) if not enacted_names.is_empty() else "No laws enacted during this campaign."
+	_panel.find_child("ActiveLaws").text = "Enacted / %s" % ", ".join(enacted_names) if not enacted_names.is_empty() else "No laws enacted during this campaign."
 	_apply_actions(snapshot, model.get("actions", {}))
 	_update_lobby_control()
 	_extras.show_repeal(model.get("repeal", []))
@@ -153,12 +153,22 @@ func call_vote() -> void:
 	var result: Dictionary = _app._game.call_law_vote()
 	_app._flush_snapshot()
 	if result.get("ok", false):
-		var passed := bool(result.get("passed", false))
-		set_status("LAW ENACTED — now in force, listed under On the books" if passed else "BILL DEFEATED")
-		_app._notice.say("Law enacted" if passed else "Bill defeated", not passed, "ENACTED" if passed else "DEFEATED")
-		_app.ui_event.emit("bill_voted", "")
-	else:
-		set_status("Vote refused: %s" % result.get("error", "Unknown error"))
+		announce_vote(result)
+		return
+	set_status("Vote refused: %s" % result.get("error", "Unknown error"))
+	_app._sfx_result(result, true)
+
+
+## A vote decided by hand or by the clock: the desk and the guide hear it, and
+## unless Options has votes quiet, so do the header and the player. `also` ends
+## the notice's sentence with what else the day brought.
+func announce_vote(result: Dictionary, aloud := true, also := "") -> void:
+	var passed := bool(result.get("passed", false))
+	set_status("Law enacted — now in force, listed under On the books" if passed else "Bill defeated")
+	_app.ui_event.emit("bill_voted", "")
+	if not aloud:
+		return
+	_app._notice.say(("Law enacted" if passed else "Bill defeated") + also, not passed, "ENACTED" if passed else "DEFEATED")
 	_app._sfx_result(result, true)
 
 
@@ -172,6 +182,29 @@ func withdraw() -> void:
 func _on_bill_choice_selected(index: int) -> void:
 	_app._sfx_cue("selection")
 	_on_bill_selected(index)
+
+
+## A Find result: an open bill is picked in the choice, one that cannot be tabled
+## says why, and a law in force is shown on its row on the books.
+func show_law(id: String) -> void:
+	var choice: OptionButton = _panel.find_child("BillChoice")
+	for index in choice.item_count:
+		var bill: Dictionary = choice.get_item_metadata(index)
+		if str(bill.get("id", "")) != id:
+			continue
+		if choice.disabled:
+			return  # a tabled bill holds the desk
+		if choice.is_item_disabled(index):
+			set_status("%s: %s" % [bill.get("name", id), bill.get("disabled_reason", "")])
+			return
+		choice.select(index)
+		_on_bill_selected(index)
+		return
+	var row: Control = _panel.find_child("Repeal_%s" % id, true, false)
+	if row != null:
+		row.grab_focus()
+		await row.get_tree().process_frame  # rows are laid out at the end of the frame
+		(_panel.find_child("BillScroll") as ScrollContainer).ensure_control_visible(row)
 
 
 func _on_bill_selected(index: int) -> void:
@@ -206,6 +239,13 @@ func _display_preview(shown: Dictionary) -> void:
 	_panel.find_child("BillProjection").text = "%s · %s for / %s against · %s needed" % [verdict, shown.get("votes_for", 0), shown.get("votes_against", 0), shown.get("threshold", 0)]
 	_panel.find_child("ProposeBillButton").text = "Table — %.0f PC" % shown.get("political_capital_cost", 0.0)
 	_fill_bill_sections(shown)
+	_show_record_rule()
+
+
+## Tabling opens a record: the Table button says how Records will judge the law.
+func _show_record_rule() -> void:
+	var button: Button = _panel.find_child("ProposeBillButton")
+	EffectTooltip.attach(button, "", button.tooltip_text, [preview["record_rule"]] if preview.has("record_rule") else [])
 
 
 ## A previewed bill's effects as the engine's toned rows {text, tone}: the
@@ -229,10 +269,11 @@ func _apply_actions(snapshot: Dictionary, actions: Dictionary) -> void:
 		var action: Dictionary = actions.get(pair[1], {})
 		button.disabled = not bool(action.get("eligible", false))
 		button.tooltip_text = str(action.get("disabled_reason", ""))
+	_show_record_rule()
 	# A dated vote is a wait, not a refusal.
 	var pending: Variant = snapshot.get("legislation", {}).get("pending")
 	var date := str(pending.get("vote_date_text", "")) if pending is Dictionary else ""
-	_panel.find_child("VoteBillButton").text = "VOTE ON %s" % date.to_upper() if date != "" else "Call vote"
+	_panel.find_child("VoteBillButton").text = "Vote on %s" % date if date != "" else "Call vote"
 
 
 func _on_lobby_selected(index: int) -> void:
@@ -325,6 +366,11 @@ func _fill_bill_sections(shown: Dictionary) -> void:
 		var line: Label = gets.get_child(i)
 		line.text = "%s: %s" % [delivery[i]["label"], delivery[i]["text"]] if i < delivery.size() else ""
 		line.tooltip_text = line.text
+	# Who a law covers is the longest line: with room it has two.
+	var covers: Label = gets.get_child(0)
+	covers.autowrap_mode = TextServer.AUTOWRAP_OFF if _app._is_compact() else TextServer.AUTOWRAP_WORD_SMART
+	covers.clip_text = _app._is_compact()  # a wrapped label that clips has no height of its own
+	covers.max_lines_visible = -1 if _app._is_compact() else 2
 	gets.visible = not delivery.is_empty()
 	(body.find_child("BillCost", false, false) as Label).text = cost_text(shown)
 

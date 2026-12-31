@@ -23,6 +23,8 @@ func _run() -> void:
 	notice.say("Saved to Slot 1", false, "SAVED")
 	t.equal(header.text, "SAVED", "the header shows the short form")
 	t.equal(footer.text, "Saved to Slot 1", "and the footer the whole sentence")
+	notice.say("Autosaved", false, "", false)
+	t.equal([header.text, footer.text], ["Autosaved", "Saved to Slot 1"], "a header-only notice leaves the footer be")
 	notice.say("Autosaved")
 	t.equal(header.text, "Autosaved", "a notice inside the budget shows whole")
 	notice.say("Refused: not enough political capital", true)

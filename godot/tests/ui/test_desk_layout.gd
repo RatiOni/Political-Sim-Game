@@ -35,7 +35,7 @@ func _run() -> void:
 	var room: Control = app.find_child("BudgetPanel", true, false).find_child("Room", true, false)
 	var column: Control = room.get_parent().get_child(0)
 	var share := column.size.x / (column.size.x + room.size.x)
-	t.truth(share >= 0.4 and share <= 0.6, "the desk splits evenly between its controls and its room (controls %.0f%%)" % (share * 100.0))
+	t.truth(share >= 0.58 and share <= 0.66, "the desk gives its controls three fifths, its room the rest (controls %.0f%%)" % (share * 100.0))
 
 	# At 1280x720 the desk fits the window and shows several lines.
 	root.size = Vector2i(1280, 720)

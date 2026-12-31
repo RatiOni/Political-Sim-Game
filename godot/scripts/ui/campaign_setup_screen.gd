@@ -15,16 +15,26 @@ const ROLE_PHRASES := {"government": "in government", "opposition": "in oppositi
 const DEFAULT_NAME := "Maren Steele"
 const NAME_MAX := 32
 const NAME_WIDTH := 280.0
+## The highest seed the field takes: the top of randi()'s range, ten digits.
+const SEED_MAX := 4294967295
+const SEED_DIGITS := 10
+const SEED_WIDTH := 140.0
 
 var difficulty_id := "normal"
 var background_id := ""
 var player_name := ""
+## What the campaign starts from; -1 (an empty field) draws a fresh one.
+var campaign_seed := -1
 var _options: Dictionary = {}
 var _difficulties := VBoxContainer.new()
 var _backgrounds := VBoxContainer.new()
 var _reading_title := Label.new()
 var _reading_body := Label.new()
 var _name := LineEdit.new()
+var _seed := LineEdit.new()
+## The last all-digit seed text, put back when an edit brings anything else.
+var _seed_text := ""
+var _not_digit := RegEx.create_from_string("[^0-9]")
 var _go := CellButton.new()
 
 
@@ -79,7 +89,7 @@ func _build(role: String) -> void:
 	var footer := HBoxContainer.new()
 	footer.alignment = BoxContainer.ALIGNMENT_END
 	footer.add_theme_constant_override("separation", 12)
-	# The name sits on the footer row, so the screen gains no line at 720.
+	# The name and seed sit on the footer row, so the screen gains no line at 720.
 	var name_label := Label.new()
 	name_label.text = "Your name"
 	footer.add_child(name_label)
@@ -87,9 +97,19 @@ func _build(role: String) -> void:
 	_name.max_length = NAME_MAX
 	_name.custom_minimum_size = Vector2(NAME_WIDTH, 44)
 	_name.text = String(_options.get("default_player_name", DEFAULT_NAME))
-	_name.text_changed.connect(func(_text: String) -> void: _check_name())
+	_name.text_changed.connect(func(_text: String) -> void: _check_inputs())
 	_name.text_submitted.connect(func(_text: String) -> void: _begin())
 	footer.add_child(_name)
+	var seed_label := Label.new()
+	seed_label.text = "Seed"
+	footer.add_child(seed_label)
+	_seed.name = "SeedField"
+	_seed.custom_minimum_size = Vector2(SEED_WIDTH, 44)
+	_seed.text = str(randi())
+	_seed.tooltip_text = "The same seed and choices give you the same campaign. Leave it empty to draw a new one."
+	_seed.text_changed.connect(func(_text: String) -> void: _check_inputs())
+	_seed.text_submitted.connect(func(_text: String) -> void: _begin())
+	footer.add_child(_seed)
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(gap)
@@ -107,7 +127,7 @@ func _build(role: String) -> void:
 	body.add_child(footer)
 	_mark()
 	_read_background()
-	_check_name()
+	_check_inputs()
 
 
 ## Trimmed, inner spaces collapsed, control characters dropped, at most
@@ -124,13 +144,33 @@ static func clean_name(raw: String) -> String:
 	return " ".join(words).substr(0, NAME_MAX)
 
 
-func _check_name() -> void:
+## The name and the seed share Begin's one gate. A seed edit that brings
+## anything but digits is undone whole, since stripping it would turn "-42" or
+## "1,234" into another seed; a number too big stays on show and is refused.
+func _check_inputs() -> void:
 	player_name = clean_name(_name.text)
-	_go.disabled = player_name == ""
-	_go.tooltip_text = "Name yourself to begin." if _go.disabled else ""
+	var typed := _seed.text.strip_edges()
+	if _not_digit.search(typed) != null:
+		typed = _seed_text
+	if typed != _seed.text:
+		var caret := _seed.caret_column - (_seed.text.length() - typed.length())
+		_seed.text = typed
+		_seed.caret_column = caret
+	_seed_text = typed
+	# Length first: to_int() wraps past int64.
+	var seed_ok := typed.length() <= SEED_DIGITS and typed.to_int() <= SEED_MAX
+	campaign_seed = typed.to_int() if seed_ok and typed != "" else -1
+	var why := ""
+	if player_name == "":
+		why = "Name yourself to begin."
+	elif not seed_ok:
+		why = "A seed runs from 0 to %d." % SEED_MAX
+	_go.disabled = why != ""
+	_go.tooltip_text = why
 
 
 func _begin() -> void:
+	_check_inputs()  # text_changed arrives deferred: read the fields as they are now
 	if _go.disabled:
 		return
 	begin.emit(difficulty_id, background_id)

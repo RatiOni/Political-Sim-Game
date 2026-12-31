@@ -5,9 +5,9 @@ extends RefCounted
 ## numbers and what each figure means on hover.
 
 const FIGURES := [
-	["dependence", "We depend", "Dependence", "How much of the country's debt and exports runs through this power.", -1],
-	["commitment", "Commitment", "Commitment", "How far agreements and treaties already bind Ardenia to this power.", 0],
-	["leverage", "Leverage", "Leverage", "The pressure this power can actually apply: dependence, eased by good relations.", -1],
+	["dependence", "We depend", "Dependence", "The share of the country's debt and exports that runs through this power.", -1],
+	["commitment", "Commitment", "Commitment", "How tightly agreements and treaties already tie Ardenia to this power.", 0],
+	["leverage", "Leverage", "Leverage", "The pressure this power can really apply, which is the country's dependence on it, eased by good relations.", -1],
 ]
 
 

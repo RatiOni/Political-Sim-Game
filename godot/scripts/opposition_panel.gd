@@ -1,9 +1,15 @@
 extends PanelContainer
 
+## A loyal bloc would refuse the courting and rally to the government (the row's `listens`).
+const WOULD_REFUSE := "Would refuse you and rally to the government."
+const CALL_HINTS := {"confidence": "Saved for the next confidence vote, which means no bill can use it.", "bill": "Spent when this bill is voted on."}
+
 signal requested(action: String, argument: String)
 signal close_requested
 
 const PLEDGE_SLOTS := 3
+const CLAIM_SLOTS := 3
+const NO_CLAIM := "No claim yet"
 const RESPONSE_BUTTONS := {"support": "SupportButton", "oppose": "OpposeButton", "amend": "AmendButton"}
 const NO_BILL := "No government bill is before parliament."
 ## The desk opens on the platform.
@@ -21,15 +27,24 @@ func _ready() -> void:
 		_button("DropButton%d" % slot).pressed.connect(func() -> void: requested.emit("drop", _pledge_ids[slot - 1]))
 	_button("AddPledgeButton").pressed.connect(func() -> void: requested.emit("pledge", _selected_id("PledgeChoice")))
 	_button("AppointShadowButton").pressed.connect(func() -> void: requested.emit("shadow", _selected_id("ShadowChoice")))
+	for pair in [["CourtButton", "court"], ["CallConfidenceButton", "call_confidence"], ["CallBillButton", "call_bill"]]:
+		_button(pair[0]).pressed.connect(func() -> void: requested.emit(pair[1], _selected_id("CourtChoice")))
 	_choice("PledgeChoice").item_selected.connect(func(_i: int) -> void: _sync_choice_buttons())
 	_choice("ShadowChoice").item_selected.connect(func(_i: int) -> void: _sync_choice_buttons())
+	_choice("CourtChoice").item_selected.connect(func(_i: int) -> void: _sync_court())
 
 
-func show_model(model: Dictionary) -> void:
-	_label("Standing").text = "Your credibility is %d%%. It is worth %+.1f points at the next election." % [
+## `factions` is the snapshot's list: it names the party of each government bloc.
+## `digest` is this month's, for the government's move on one of your claims.
+func show_model(model: Dictionary, factions: Array = [], digest: Array = []) -> void:
+	_label("Standing").text = "Your credibility is %d%%, worth %+.1f points at the next election." % [
 		roundi(float(model.get("credibility", 0.5)) * 100.0), float(model.get("electoral_edge", 0.0)) * 100.0]
 	_show_bill(model.get("government_bill"))
 	_show_pledges(model.get("pledges", []))
+	_show_claims(model.get("claims", []))
+	var counter := counter_line(digest)
+	_label("CounterLine").text = counter
+	_label("CounterLine").tooltip_text = counter
 	_fill_choice("PledgeChoice", model.get("pledge_options", []), "id",
 		func(row: Dictionary) -> String: return "%s  · %.0f PC" % [row["name"], float(row["cost"])])
 	_fill_choice("ShadowChoice", model.get("portfolios", []), "portfolio",
@@ -38,7 +53,13 @@ func show_model(model: Dictionary) -> void:
 	for row in model.get("portfolios", []):
 		lines.append("%s — %s" % [row["portfolio"], row["holder"] if String(row["holder"]) != "" else "vacant"])
 	_label("ShadowList").text = "\n".join(lines)
+	var parties := {}
+	for f in factions:
+		parties[String(f["id"])] = String(f["short_name"])
+	_fill_choice("CourtChoice", model.get("court", []), "wing_id",
+		func(row: Dictionary) -> String: return "%s  · %s" % [row["name"], parties.get(String(row["party_id"]), "")])
 	_sync_choice_buttons()
+	_sync_court()
 
 
 func set_status(text: String) -> void:
@@ -70,6 +91,8 @@ func _show_pledges(pledges: Array) -> void:
 			name_label.text = EMPTY_SLOT
 			_set_button("CampaignButton%d" % number, false, "An empty place in the platform.")
 			_set_button("DropButton%d" % number, false, "An empty place in the platform.")
+			_preview("CampaignButton%d" % number, [])
+			_preview("DropButton%d" % number, [])
 			continue
 		var cooldown := int(row.get("cooldown", 0))
 		_label("PledgeName%d" % number).text = "%s  · %s, %d campaign%s" % [row["name"], row["status"],
@@ -77,6 +100,48 @@ func _show_pledges(pledges: Array) -> void:
 		_set_button("CampaignButton%d" % number, cooldown == 0,
 			"" if cooldown == 0 else "Rests for %d more month%s." % [cooldown, "" if cooldown == 1 else "s"])
 		_set_button("DropButton%d" % number, true, "")
+		_preview("CampaignButton%d" % number, row.get("campaign_preview", []))
+		_preview("DropButton%d" % number, row.get("drop_preview", []))
+
+
+## The button's hover shows what the click will change, from the engine's rows.
+func _preview(name: String, rows: Array) -> void:
+	var button := _button(name)
+	EffectTooltip.attach(button, button.text, button.tooltip_text, rows)
+
+
+## The issues you have made yours, the engine's heaviest first. The bar is how
+## far the claim is built (0 to 1); the tooltip adds how strong the problem is now.
+func _show_claims(claims: Array) -> void:
+	for slot in range(CLAIM_SLOTS):
+		var number := slot + 1
+		var row: Dictionary = claims[slot] if slot < claims.size() else {}
+		var name_label := _label("ClaimName%d" % number)
+		var bar: StatBar = find_child("ClaimBar%d" % number)
+		name_label.theme_type_variation = &"Muted" if row.is_empty() else &""
+		if row.is_empty():
+			name_label.text = NO_CLAIM
+			name_label.tooltip_text = ""
+			bar.set_figure("", "")
+			bar.tooltip_text = ""
+			continue
+		var built := float(row["weight"])
+		var tip := "Built up to %d%%. The problem is %d%% strong now, and the claim counts for less as it eases.\nIt fades each month, and campaigning on it again rebuilds it." % [
+			roundi(built * 100.0), roundi(float(row["salience"]) * 100.0)]
+		name_label.text = String(row["label"])
+		name_label.tooltip_text = "%s\n%s" % [row["label"], tip]
+		bar.set_meter("", built, "%d%%" % roundi(built * 100.0), UiPalette.GOLD)
+		bar.tooltip_text = tip
+
+
+## The government's move on one of your claims this month, in the engine's
+## words, or "" when it made none.
+static func counter_line(digest: Array) -> String:
+	var ends := OppositionSim.words("claims.counter").split("{issue}")
+	for line in digest:
+		if String(line).begins_with(ends[0]) and String(line).ends_with(ends[ends.size() - 1]):
+			return String(line)
+	return ""
 
 
 func _fill_choice(name: String, rows: Array, id_key: String, label: Callable) -> void:
@@ -87,7 +152,7 @@ func _fill_choice(name: String, rows: Array, id_key: String, label: Callable) ->
 		choice.add_item(label.call(row))
 		var index := choice.item_count - 1
 		choice.set_item_metadata(index, {"id": String(row[id_key]), "eligible": bool(row["eligible"]),
-			"reason": String(row["disabled_reason"]), "label": label.call(row), "effects_preview": row.get("effects_preview", [])})
+			"reason": String(row["disabled_reason"]), "label": label.call(row), "effects_preview": row.get("effects_preview", []), "row": row})
 		if String(row[id_key]) == keep:
 			choice.select(index)
 	if choice.selected < 0 and choice.item_count > 0:
@@ -102,6 +167,52 @@ func _sync_choice_buttons() -> void:
 		_set_button(pair[1], ok, "" if ok or not (meta is Dictionary) else String(meta["reason"]))
 		if meta is Dictionary:
 			EffectTooltip.attach(_button(pair[1]), String(meta.get("label", meta.get("name", ""))), _button(pair[1]).tooltip_text, meta.get("effects_preview", []))
+
+
+## The chosen government bloc: court it, see where it stands, call in its favour.
+func _sync_court() -> void:
+	var choice := _choice("CourtChoice")
+	var meta: Variant = choice.get_item_metadata(choice.selected) if choice.selected >= 0 else null
+	var row: Dictionary = meta["row"] if meta is Dictionary else {}
+	_button("CourtButton").text = "Court" if row.is_empty() else "Court  · %.0f PC" % float(row["cost"])
+	_set_button("CourtButton", bool(row.get("eligible", false)), WOULD_REFUSE if _would_refuse(row) else String(row.get("disabled_reason", "")))
+	var state_line := court_state(row)
+	_label("CourtState").text = state_line
+	_label("CourtState").tooltip_text = state_line  # a narrow desk trims it
+	var calls: Dictionary = row.get("call_in", {})
+	for pair in [["CallConfidenceButton", "confidence"], ["CallBillButton", "bill"]]:
+		var reason := String(calls.get(pair[1], ""))
+		# A favour is spent once, so an open button says on what before the click.
+		var held: String = reason if reason != "" or not calls.has(pair[1]) else CALL_HINTS[pair[1]]
+		_set_button(pair[0], calls.has(pair[1]) and reason == "", held)
+
+
+## What this bloc will do and what it owes, from the engine's row.
+static func court_state(row: Dictionary) -> String:
+	if row.is_empty():
+		return ""
+	var parts: Array[String] = []
+	# First, so a narrow desk never trims it: said before the capital is spent.
+	if _would_refuse(row):
+		parts.append(WOULD_REFUSE)
+	if bool(row.get("defects", false)):
+		parts.append("Will vote against the government on a confidence vote.")
+	var called := String(row.get("called_on", ""))
+	match String(row.get("favour", "")):
+		"owed":
+			if called == "":
+				parts.append("Owes you a favour.")
+			else:
+				parts.append("Favour called in on the %s." % ("next confidence vote" if called == "confidence" else "government bill"))
+		"spent":
+			parts.append("Their favour is spent.")
+		_:
+			parts.append("Owes you no favour.")
+	return "  ".join(parts)
+
+
+static func _would_refuse(row: Dictionary) -> bool:
+	return bool(row.get("eligible", false)) and not bool(row.get("listens", true))
 
 
 func _selected_id(name: String) -> String:

@@ -4,7 +4,7 @@ extends RefCounted
 ## DomesticPoliticsState.promises, so saves stay hand-readable and old saves
 ## need no migration: a missing "trail" key is an empty ledger.
 
-const KINDS := ["law", "programme", "budget", "appointment", "promise", "deal", "favour"]
+const KINDS := ["law", "programme", "budget", "appointment", "promise", "deal", "favour", "movement"]
 const OPEN_STATUSES := ["pending", "delivering", "on_track", "lagging"]
 const SETTLED_STATUSES := ["kept", "partly_kept", "broken", "abandoned"]
 

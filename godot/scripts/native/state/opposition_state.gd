@@ -17,6 +17,10 @@ var bill_introduced_turn: int = -1
 var response: String = ""
 var next_bill_turn: int = FIRST_GOVERNMENT_BILL_TURN
 var last_government_defeat_turn: int = -999
+## L10: signal id -> {weight, last_turn}. An issue the opposition has made its own.
+var claims: Dictionary = {}
+## L10: wing id -> {last_turn, favour ("" none, "owed", "spent"), called_on ("", "confidence" or a bill id)}.
+var courted: Dictionary = {}
 
 
 func pledge_for(bill_id: String) -> Dictionary:
@@ -48,6 +52,8 @@ func to_dict() -> Dictionary:
 		"response": response,
 		"next_bill_turn": next_bill_turn,
 		"last_government_defeat_turn": last_government_defeat_turn,
+		"claims": claims.duplicate(true),
+		"courted": courted.duplicate(true),
 	}
 
 
@@ -89,4 +95,20 @@ static func from_dict(data: Variant) -> OppositionState:
 	out.response = String(data.get("response", ""))
 	out.next_bill_turn = GameState._int_field(data, "next_bill_turn", FIRST_GOVERNMENT_BILL_TURN)
 	out.last_government_defeat_turn = GameState._int_field(data, "last_government_defeat_turn", -999)
+	var claim_rows: Variant = data.get("claims", {})
+	var court_rows: Variant = data.get("courted", {})
+	if not (claim_rows is Dictionary) or not (court_rows is Dictionary):
+		push_error("OppositionState.from_dict: malformed claims or courtships")
+		return null
+	for key in claim_rows:
+		var row: Variant = claim_rows[key]
+		if not (row is Dictionary):
+			return null
+		out.claims[String(key)] = {"weight": float(row.get("weight", 0.0)), "last_turn": GameState._int_field(row, "last_turn", -1)}
+	for key in court_rows:
+		var row: Variant = court_rows[key]
+		if not (row is Dictionary):
+			return null
+		out.courted[String(key)] = {"last_turn": GameState._int_field(row, "last_turn", -1),
+			"favour": String(row.get("favour", "")), "called_on": String(row.get("called_on", ""))}
 	return out

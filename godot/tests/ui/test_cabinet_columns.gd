@@ -42,7 +42,7 @@ func _run() -> void:
 			if incumbent is Dictionary:
 				t.truth(button.text.contains(String(incumbent["name"])), "%s: names the minister" % tag)
 				t.equal((row.find_child("Loyalty", false, false) as Label).text, CabinetDesk._figure(incumbent.get("loyalty", 0.0)), "%s: loyalty out of 100" % tag)
-				t.equal((row.find_child("Threat", false, false) as Label).text, CabinetDesk._threat_word(float(incumbent.get("threat", 0.0))), "%s: threat in a word" % tag)
+				t.equal((row.find_child("Threat", false, false) as Label).text, CabinetDesk._threat_word(float(incumbent.get("threat", 0.0)), float(incumbent["threat_threshold"])), "%s: threat in a word" % tag)
 			for column in ["Loyalty", "Workload", "Threat"]:
 				var cell: Control = row.find_child(column, false, false)
 				var head: Control = heads.find_child("Head_%s" % column, false, false)

@@ -2,7 +2,7 @@
   {
     "id": "regional_allocation",
     "name": "Regional allocation",
-    "description": "Earmarks part of the money for the poorer provinces and the countryside.",
+    "description": "Sets part of the money aside for the poorer provinces and the countryside.",
     "portfolios": [],
     "pc_cost": 3.0,
     "ideology": {"economic": -0.1, "social": 0.0},
@@ -12,7 +12,7 @@
   {
     "id": "means_testing",
     "name": "Means testing",
-    "description": "Targets support at those who need it, trimming the cost and the reach.",
+    "description": "Only people who need the support get it, which makes it cheaper and narrower.",
     "portfolios": ["Economy", "Finance", "Interior"],
     "pc_cost": 2.0,
     "ideology": {"economic": 0.1, "social": 0.0},
@@ -22,7 +22,7 @@
   {
     "id": "independent_audit",
     "name": "Independent audit",
-    "description": "Puts the programme under an auditor answerable to parliament rather than the ministry.",
+    "description": "An auditor who answers to parliament, not to the ministry, watches over the programme.",
     "portfolios": [],
     "pc_cost": 2.0,
     "ideology": {"economic": 0.0, "social": 0.05},
@@ -32,7 +32,7 @@
   {
     "id": "worker_safeguards",
     "name": "Worker safeguards",
-    "description": "Binds employers to consult the unions and protects jobs during the transition.",
+    "description": "Employers have to consult the unions, and jobs are protected through the transition.",
     "portfolios": ["Economy", "Finance"],
     "pc_cost": 3.0,
     "ideology": {"economic": -0.15, "social": 0.0},
@@ -42,7 +42,7 @@
   {
     "id": "business_relief",
     "name": "Business relief",
-    "description": "Softens the cost to employers with a temporary tax allowance.",
+    "description": "A temporary tax allowance takes some of the cost off employers.",
     "portfolios": ["Economy", "Finance"],
     "pc_cost": 3.0,
     "ideology": {"economic": 0.15, "social": 0.0},
@@ -52,7 +52,7 @@
   {
     "id": "national_preference",
     "name": "National preference",
-    "description": "Reserves contracts and posts for Ardenian firms and citizens.",
+    "description": "Contracts and posts are kept for Ardenian firms and citizens.",
     "portfolios": ["Economy", "Defense", "Interior"],
     "pc_cost": 2.0,
     "ideology": {"economic": 0.0, "social": -0.15},
@@ -62,7 +62,7 @@
   {
     "id": "family_and_parish",
     "name": "Family and parish",
-    "description": "Routes delivery through parish councils and family associations.",
+    "description": "Parish councils and family associations do the delivering.",
     "portfolios": ["Interior", "Justice"],
     "pc_cost": 2.0,
     "ideology": {"economic": 0.0, "social": -0.2},
@@ -71,7 +71,7 @@
   {
     "id": "dedicated_levy",
     "name": "Dedicated levy",
-    "description": "Pays for the measure with a new earmarked levy instead of borrowing.",
+    "description": "A new earmarked levy pays for the measure, so nothing has to be borrowed.",
     "portfolios": ["Economy", "Finance", "Defense"],
     "pc_cost": 2.0,
     "ideology": {"economic": -0.1, "social": 0.0},

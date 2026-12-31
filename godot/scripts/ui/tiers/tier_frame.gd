@@ -108,13 +108,12 @@ static func line(row: Control, label_name: String, variation: StringName, colour
 
 
 ## An empty panel is quiet: its frame and heading go dim (red or amber means
-## something is there), and `title` reads a short mixed-case line instead of
-## a headline in capitals. Pass `quiet = false` to give the title back.
+## something is there), and `title` reads a short plain line instead of
+## a headline. Pass `quiet = false` to give the title back.
 func set_quiet(quiet: bool, title: Label, variation: StringName, colour: Color) -> void:
 	var tone := UiPalette.TEXT_DIM if quiet else _colour
 	_frame.border_color = UiPalette.TRACK if quiet else _colour
 	_heading.add_theme_color_override("font_color", tone)
-	title.uppercase = not quiet
 	title.theme_type_variation = &"" if quiet else variation
 	title.add_theme_color_override("font_color", UiPalette.TEXT_DIM if quiet else colour)
 

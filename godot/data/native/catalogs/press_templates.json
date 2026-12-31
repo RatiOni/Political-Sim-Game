@@ -84,13 +84,13 @@
       "amnesty offered in {region}"
     ],
     "vasca_captured": [
-      "VASCA TAKEN ALIVE"
+      "Vasca taken alive"
     ],
     "vasca_isolated": [
       "western insurgency loses support"
     ],
     "vasca_dead": [
-      "VASCA DEAD; cause disputed"
+      "Vasca dead; cause disputed"
     ],
     "vasca_exiled": [
       "Vasca flees the country"
@@ -105,19 +105,19 @@
       "Ardenia opens talks on {region}"
     ],
     "vetrenka_offensive": [
-      "THE ARMY MOVES ON {region}"
+      "The army moves on {region}"
     ],
     "vetrenka_settled": [
-      "PEACE DEAL SIGNED ON {region}"
+      "Peace deal signed on {region}"
     ],
     "vetrenka_talks_failed": [
       "{region} talks collapse"
     ],
     "vetrenka_retaken": [
-      "ARMY RETAKES {region}"
+      "Army retakes {region}"
     ],
     "vetrenka_rout": [
-      "OFFENSIVE COLLAPSES"
+      "Offensive collapses"
     ],
     "vetrenka_partition": [
       "ceasefire line made border"
@@ -126,7 +126,7 @@
       "{region} border crossing reopens"
     ],
     "vetrenka_backlash": [
-      "\"WHO GAVE {region} AWAY?\""
+      "\"Who gave {region} away?\""
     ],
     "schemer_arc": [
       "{minister} of {portfolio} builds a faction"
@@ -192,33 +192,33 @@
     ],
     "government_bill": [
       "{party} bring \"{bill}\" before the chamber",
-      "government tables \"{bill}\"; vote due next month"
+      "government tables \"{bill}\"; vote due this month"
     ]
   },
   "leads": {
-    "verdict_felt": ["Voters in {region} had felt \"{law}\" for themselves, and it showed in the result."],
-    "leader_statement": ["{speaker} has answered in public."],
-    "budget_change": ["The budget for {line} has been changed this month."],
-    "civil_war_ongoing": ["The civil war has gone on for another month. Armed groups still hold ground the government cannot reach."],
+    "verdict_felt": ["The result in {region} showed that voters had felt \"{law}\" for themselves."],
+    "leader_statement": ["{speaker} has now responded publicly."],
+    "budget_change": ["This month the government changed the budget for {line}."],
+    "civil_war_ongoing": ["Another month has passed and the civil war has not stopped. Armed groups still hold ground the government cannot reach."],
     "civil_war_end": ["The civil war is over. The fighting has stopped and the state begins to rebuild."],
-    "world_civil_war_out": ["Civil war has broken out in {country}."],
-    "world_civil_war_end": ["A ceasefire is holding in {country}, and the civil war there is over."],
+    "world_civil_war_out": ["{country} is now in civil war."],
+    "world_civil_war_end": ["The civil war in {country} has ended, and a ceasefire is holding."],
     "vote_passed": ["Parliament passed \"{bill}\", {vfor} for and {vagainst} against. It is now law.", "\"{bill}\" is law. It passed {vfor} for and {vagainst} against, with {threshold} votes needed."],
     "law_repealed": ["\"{bill}\" has been repealed. Its effects end this month."],
-    "vote_rebellion": ["{leader} ({wing}) led a revolt in the {party}: {count} of its deputies voted {direction} on \"{bill}\", against the whip."],
+    "vote_rebellion": ["A revolt in the {party}, led by {leader} ({wing}), saw {count} of its deputies defy the whip and vote {direction} on \"{bill}\"."],
     "minister_appointed": ["{minister} of the {party} is the new minister at {portfolio}."],
-    "minister_dismissed": ["{minister} of the {party} has been dropped from {portfolio} in a reshuffle."],
-    "minister_restless": ["{minister} is unhappy at {portfolio}, and colleagues have noticed."],
+    "minister_dismissed": ["A reshuffle has cost {minister} of the {party} the {portfolio} ministry."],
+    "minister_restless": ["Colleagues have noticed that {minister} is not happy at {portfolio}."],
     "vasca_operation": ["Army units have moved into {region}. The government will not confirm an operation against Vasca."],
     "vasca_amnesty": ["The government has offered an amnesty to Vasca's fighters in {region}. It does not cover Vasca himself."],
     "vasca_captured": ["Dorin Vasca is in custody. Many in {region} doubt the official photographs.", "Security forces have taken Vasca alive, and {region} is divided over it."],
     "vasca_isolated": ["The fighting in {region} has stopped. Vasca has only a few men left.", "Vasca's insurgency in {region} has lost its support and most of its fighters."],
-    "vasca_dead": ["Dorin Vasca was killed in the assault on his compound. Across {region}, the security forces' account is disputed.", "Vasca is dead. Most of {region} believes his followers, who say he was taken alive."],
-    "vasca_exiled": ["Vasca has left the country after reading a statement the government wrote.", "Vasca is in exile. His supporters in {region} say he will return."],
-    "vasca_unresolved": ["The government has taken no action on Vasca, and {region} stays outside its control."],
+    "vasca_dead": ["Dorin Vasca died when security forces stormed his compound, and their account is disputed across {region}.", "Vasca is dead. Most of {region} believes his followers, who say he was taken alive."],
+    "vasca_exiled": ["Vasca read a statement that the government wrote, and then he left the country.", "Vasca is in exile. His supporters in {region} say he will return."],
+    "vasca_unresolved": ["Nothing has been done about Vasca, and {region} is still out of the government's control."],
     "vetrenka_incident": ["There has been a new incident on the {region} ceasefire line. Each side blames the other."],
     "vetrenka_talks": ["Ardenia has joined talks on the future of {region}."],
-    "vetrenka_offensive": ["The army has begun an offensive to retake {region}. Reservists have been called up.", "Tanks are moving toward the {region} corridor. The offensive has begun."],
+    "vetrenka_offensive": ["Reservists have been called up as the army begins its offensive to retake {region}.", "Tanks are moving toward the {region} corridor. The offensive has begun."],
     "vetrenka_settled": ["A framework on {region} has been signed. The shooting stops, and the region's status is left undecided.", "The {region} agreement is signed. The region is neither returned to Ardenia nor given up."],
     "vetrenka_talks_failed": ["The {region} talks have ended without agreement. The ceasefire line stays where it was.", "Talks on {region} have collapsed, and the government's authority has suffered."],
     "vetrenka_retaken": ["Ardenian troops hold {region} for the first time since 1992. A third of its people have fled.", "The army has retaken {region}. Now the government has to govern it."],
@@ -241,10 +241,10 @@
     "world_arc_ends": ["The {kind} between {a} and {b} is over."],
     "world_deepen": ["{actor} and {target} are drawing closer."],
     "world_undermine": ["{actor} is working against {target}."],
-    "world_condemn": ["{actor} has condemned {target}."],
+    "world_condemn": ["{target} has drawn a condemnation from {actor}."],
     "world_trade_pact": ["{actor} and {target} have signed a trade pact."],
     "world_court_player": ["{actor} wants closer ties with Ardenia."],
-    "world_pressure_player": ["{actor} is putting more pressure on Ardenia."],
+    "world_pressure_player": ["Ardenia is under more pressure from {actor}."],
     "world_condemn_player": ["{actor} has condemned the government."],
     "economy_move": ["Official figures show the economy {direction} {pct}% this month."],
     "world_deliberates": ["{actor} has not yet decided what to do about {target}."],
@@ -291,7 +291,7 @@
       "A major issue needs a decision from the government this month."
     ],
     "situation_lapsed": [
-      "The government did not decide in time. The issue has played out without it."
+      "The government did not decide in time, so the issue has played out without it."
     ],
     "world_axis": [
       "{a} and {b} are now acting as allies."
@@ -304,7 +304,7 @@
       "The quietest month in some time. No minister resigned."
     ],
     "government_bill": [
-      "The government has put \"{bill}\" before parliament and expects a vote next month. The opposition must decide whether to support it, oppose it or seek amendments first."
+      "The government has put \"{bill}\" before parliament and expects a vote this month. The opposition must decide whether to support it, oppose it or seek amendments first."
     ]
   },
   "sample_fields": {

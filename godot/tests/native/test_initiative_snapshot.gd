@@ -73,7 +73,7 @@ func _test_the_hover_is_the_effect(t) -> void:
 	t.equal(int(shown[0]["tone"]), 1, "in green")
 	var hold := (trade["effects_preview"] as Array).filter(func(r: Dictionary) -> bool: return String(r["text"]).contains("hold on"))
 	t.truth(not hold.is_empty() and int(hold[0]["tone"]) == 0, "and the sphere shift, neutral")
-	t.truth((trade["effects_preview"] as Array).any(func(r: Dictionary) -> bool: return String(r["text"]).begins_with("Foreign Affairs load")), "and the ministry's load")
+	t.truth((trade["effects_preview"] as Array).any(func(r: Dictionary) -> bool: return String(r["text"]).begins_with("Foreign Affairs workload")), "and the ministry's load")
 	var before := float(state.foreign.leaders["hanlin"]["trust"])
 	InitiativeSim.start(state, "trade", "hanlin")
 	for _m in range(6):

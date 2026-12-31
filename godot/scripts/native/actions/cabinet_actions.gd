@@ -27,7 +27,7 @@ static func issue_shortlist(state: GameState, portfolio: String) -> Dictionary:
 		return _error(blocked)
 	var factions := _candidate_factions(state)
 	if factions.size() < 1:
-		return _error("No eligible political factions can supply a minister.")
+		return _error("No faction that qualifies can supply a minister.")
 	var picks: Array[Faction] = []
 	picks.append(_own_faction(state))
 	picks.append(_partner_or_outreach_faction(state, picks[0]))
@@ -37,7 +37,7 @@ static func issue_shortlist(state: GameState, portfolio: String) -> Dictionary:
 		var faction: Faction = picks[index] if index < picks.size() and picks[index] != null else factions[index % factions.size()]
 		candidates.append(generate_candidate(state, portfolio, faction, index == 2))
 	state.cabinet_shortlists[portfolio] = candidates
-	return {"ok": true, "message": "Three candidates are ready for %s." % portfolio}
+	return {"ok": true, "message": "You have three candidates ready for %s." % portfolio}
 
 ## With `favour_wing_id`, that bloc's favour is called in (L3): its party takes
 ## the loss of its minister without the loyalty cost. Spent only if it does.
@@ -46,12 +46,12 @@ static func appoint(state: GameState, portfolio: String, candidate_id: String, f
 	if reason != "":
 		return _error(reason)
 	if candidate_id == "":
-		return _error("Choose a named candidate before appointing.")
+		return _error("Pick a named candidate before you appoint.")
 	if favour_wing_id != "" and Favours.call_in_reason(state, favour_wing_id) != "":
 		return _error(Favours.call_in_reason(state, favour_wing_id))
 	var shortlist: Variant = state.cabinet_shortlists.get(portfolio, null)
 	if not (shortlist is Array):
-		return _error("Issue a shortlist before making this appointment.")
+		return _error("This appointment needs a shortlist first.")
 	var overloaded := MinistryGate.reason(state, portfolio, MinistryGate.CABINET_LOAD)
 	if overloaded != "":
 		return _error(overloaded)
@@ -122,7 +122,7 @@ static func _action_reason(state: GameState, portfolio: String) -> String:
 static func _issue_block_reason(state: GameState, portfolio: String) -> String:
 	var waiting := _cooldown_left(state, portfolio)
 	if waiting > 0:
-		return "The %s post was filled recently; another reshuffle is possible in %d month%s." % [
+		return "The %s post was filled only recently, and you can reshuffle it again in %d month%s." % [
 			portfolio, waiting, "" if waiting == 1 else "s"]
 	return MinistryGate.reason(state, portfolio, MinistryGate.CABINET_LOAD)
 
@@ -189,6 +189,7 @@ static func _minister_row(state: GameState, minister: Minister) -> Dictionary:
 		"competence": minister.competence, "effective_competence": minister.effective_competence(),
 		"loyalty": minister.loyalty, "ambition": minister.ambition, "trait": minister.trait_label(),
 		"implementation_quality": minister.implementation_quality(), "threat": minister.threat_level(),
+		"threat_threshold": Arcs.SCHEMER_THRESHOLD,
 		"why": {"loyalty": CauseLedger.explain(state, minister, "loyalty")}}
 
 static func _minister_for(state: GameState, portfolio: String) -> Minister:

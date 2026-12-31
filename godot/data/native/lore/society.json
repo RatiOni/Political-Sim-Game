@@ -3,86 +3,86 @@
     {
       "id": "ardenians",
       "name": "Ardenians — 72%",
-      "body": "The national majority is strongest in Anera and the Sela and less settled in the industrial east and coastal south. The figure comes from a 1989 census taken by an authority nobody now trusts."
+      "body": "The national majority is strongest in Anera and the Sela and less settled in the industrial east and coastal south. The figure comes from a 1989 census, taken by an authority nobody trusts now."
     },
     {
       "id": "kolvenians",
       "name": "Kolvenians — 14%",
-      "body": "Union-era industrial settlement made Kolvenian-speakers a plurality in Zavost's cities. They are disproportionately young, qualified and likely to have left since independence, through a border that went uncounted for two years."
+      "body": "The Union's industrial settlement made Kolvenian-speakers a plurality in Zavost's cities. They're disproportionately young and qualified, and likely to have left since independence, over a border where nobody counted crossings for two years."
     },
     {
       "id": "vetreni",
       "name": "Vetreni — 7%",
-      "body": "Almost all Vetreni now live beyond the ceasefire line. Their dialect and history of autonomy are distinct; their relationship to Ardenia has rarely been one of uncomplicated consent."
+      "body": "Almost all Vetreni now live beyond the ceasefire line. Their dialect and history of autonomy are distinct, and they've rarely been easy about belonging to Ardenia."
     },
     {
       "id": "tavri_muslims",
       "name": "Tavri Muslims — 4%",
-      "body": "An urban and mercantile southern community present since the Sarine period. It has supported every government since independence in exchange for being left alone."
+      "body": "An urban, mercantile community in the south since the Sarine period, it has backed every government since independence in return for being left alone."
     },
     {
       "id": "other_peoples",
       "name": "Others — 3%",
-      "body": "Sela Roma, a residual Aurine-descended merchant community in Tavri, and the remainder produced by an obsolete census."
+      "body": "Sela Roma, a surviving Aurine-descended merchant community in Tavri, and the remainder thrown up by an obsolete census."
     }
   ],
   "demography": {
     "id": "demographic_collapse",
     "name": "The demography of collapse",
-    "body": "The birth rate has halved since 1989. Somewhere between 200,000 and 400,000 people have left since independence, disproportionately the young, the qualified and the Kolvenian. Male life expectancy has fallen by four years since 1990, a statistic about alcohol and despair rather than medicine."
+    "body": "The birth rate has halved since 1989. Somewhere between 200,000 and 400,000 people have left since independence, and the young, the qualified and the Kolvenian went in the greatest numbers. Male life expectancy has fallen by four years since 1990, more from drink and despair than from any failing in medicine."
   },
   "social_order": [
     {
       "id": "transition_winners",
       "name": "The transition's winners",
-      "body": "A small stratum did extremely well when state assets became sellable: Union-era plant directors, foreign-trade officials and the Falcons."
+      "body": "When state assets became sellable, a small stratum did extremely well out of them: Union-era plant directors, foreign-trade officials and the Falcons."
     },
     {
       "id": "professional_class",
       "name": "The professional class",
-      "body": "Doctors, teachers and administrators have been comprehensively wiped out. A Vashtera doctor's monthly salary buys less than a coastal customs clerk earns off the books in a week."
+      "body": "Doctors, teachers and administrators have been comprehensively wiped out. A Vashtera doctor's monthly salary buys less than what a customs clerk on the coast makes off the books in a week."
     },
     {
       "id": "industrial_workforce",
       "name": "The industrial workforce",
-      "body": "Zavost's workers remain employed on paper by enterprises that have not paid wages in four months. They retain scarce skills, real unions and the capacity to stop the eastern economy."
+      "body": "On paper Zavost's workers are still employed, by enterprises that haven't paid wages in four months. They still have scarce skills, real unions and the means to stop the eastern economy."
     },
     {
       "id": "countryside",
       "name": "The countryside",
-      "body": "The countryside has land and no credit, and is eating better than the towns for the first time in seventy years."
+      "body": "The countryside has land and no credit, and for the first time in seventy years it's eating better than the towns."
     },
     {
       "id": "pension_cohort",
       "name": "The pension cohort",
-      "body": "Some 1.1 million people saw their life savings erased by the ruble's collapse in 1991. They vote at nearly ninety per cent."
+      "body": "The ruble's collapse in 1991 wiped out the life savings of some 1.1 million people, and nearly ninety per cent of them vote."
     }
   ],
   "language_and_script": {
     "id": "ardenian_language_and_verzhan_script",
     "name": "Language and script",
-    "body": "Ardenian is written in the Verzhan alphabet standardised by the Lamplight writers in the 1860s. The Union imposed a Kolvenian-based official script in 1938; the Assembly restored Verzhan in 1990. The working administration reads the other alphabet more fluently, while textbooks, land registers, criminal files, pension rolls and old deeds sit in three scripts without a concordance. This is not merely a cultural grievance. It is why land reform cannot be executed."
+    "body": "Ardenian is written in the Verzhan alphabet, which the Lamplight writers standardised in the 1860s. The Union imposed a Kolvenian-based official script in 1938, and the Assembly restored Verzhan in 1990. The working administration still reads the other alphabet more fluently, while textbooks, land registers, criminal files, pension rolls and old deeds sit in three scripts without a concordance. That is a practical problem as much as a cultural one, and it's why land reform can't be carried out."
   },
   "religion": [
     {
       "id": "ardenian_apostolic_church",
       "name": "The Ardenian Apostolic Church",
-      "body": "Autocephalous and claiming a ninth-century foundation, the Church is the country's most trusted institution. The Union shut its seminaries in 1929 and a Patriarch died in custody in 1937, then domesticated the surviving hierarchy through appointments vetted by the Third Directorate. It organises Anera, could contain or legitimise the Vasca remnant, opposes recognition of Vetrenka and the loss of twelve monasteries beyond the line, and holds views on schools, script and the seventy per cent of its pre-1921 property now serving as sanatoria or tractor depots."
+      "body": "The Church is autocephalous, claims a ninth-century foundation and is the most trusted institution in the country. The Union shut its seminaries in 1929, a Patriarch died in custody in 1937, and after that the Third Directorate vetted appointments to domesticate what was left of the hierarchy. Today the Church organises Anera and could either contain or legitimise the Vasca remnant. It opposes recognising Vetrenka and losing twelve monasteries beyond the line, and it has views on schools, script and the seventy per cent of its pre-1921 property now serving as sanatoria or tractor depots."
     },
     {
       "id": "kolvenian_orthodox_exarchate",
       "name": "The Kolvenian Orthodox Exarchate",
-      "body": "The Exarchate serves most of Zavost and answers to a synod in Krasova. The National Conservatives want it expelled; doing so would radicalise the industrial east and give Krasova an enduring international grievance."
+      "body": "The Exarchate serves most of Zavost and answers to a synod in Krasova. The National Conservatives want it expelled, which would radicalise the industrial east and hand Krasova a lasting international grievance."
     },
     {
       "id": "tavri_islam",
       "name": "The Tavri Muslim community",
-      "body": "Four per cent of the country, urban, mercantile and studiedly unaligned. Its arrangement with the state remains stable precisely while nobody turns it into a symbol."
+      "body": "Four per cent of the country, urban, mercantile and careful not to pick a side. Its arrangement with the state holds as long as nobody turns it into a symbol."
     },
     {
       "id": "functional_irreligion",
       "name": "The irreligious third",
-      "body": "Roughly a third of Ardenia is functionally irreligious, a Union-era inheritance concentrated in Zavost and the Vashtera professional class."
+      "body": "Roughly a third of Ardenia is functionally irreligious. It's a Union-era inheritance, concentrated in Zavost and among Vashtera's professional class."
     }
   ]
 }

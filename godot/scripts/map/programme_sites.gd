@@ -68,14 +68,17 @@ static func ring(region: int, geo: MapGeometry, tiles: Dictionary) -> Array[Vect
 			centre = Vector2i(Vector2(city["point"]) * Vector2(TileBaker.GRID))
 			break
 	var cells: Array[Vector2i] = []
-	# Lesser rivers are drawn over the tile kinds; a building there would sit in the water.
+	# Lesser rivers and marsh pools are drawn over the tile kinds; a building there would sit in the water.
 	var streams := MapDetails.river_cells()
+	# An estate is drawn over whatever shares its plot, so those are left alone too.
+	var estates := MapDetails.estate_plots()
 	if centre.x < 0:
 		return cells
 	for dy in range(-FAR, FAR + 1):
 		for dx in range(-FAR, FAR + 1):
 			var cell := centre + Vector2i(dx, dy)
 			if maxi(absi(dx), absi(dy)) >= NEAR and TileBaker.region_at_tile(tiles, cell) == region \
-					and not streams.has(cell) and GrowthLayers.kind_at(tiles, cell) in GrowthLayers.BUILDABLE:
+					and not streams.has(cell) and not MapDetails.in_marsh(cell) \
+					and not estates.has(cell) and GrowthLayers.kind_at(tiles, cell) in GrowthLayers.BUILDABLE:
 				cells.append(cell)
 	return GrowthLayers.hash_order(cells, SALT)

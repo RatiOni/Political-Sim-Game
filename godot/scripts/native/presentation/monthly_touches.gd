@@ -79,7 +79,7 @@ static func _item(id: String, title: String, effects: Dictionary, route: Diction
 
 
 static func _title(figure: String) -> String:
-	return {"pc": "Political capital", "treasury": "The treasury balance",
+	return {"pc": "Political capital", "treasury": "The treasury",
 		"approval": "Public approval", "stability": "Government stability", "polling": "Your party's polling",
 		"credibility": "Your credibility"}.get(figure, figure.capitalize())
 

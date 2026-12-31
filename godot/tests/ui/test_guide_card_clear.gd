@@ -16,7 +16,22 @@ func _run() -> void:
 	var h = AppHarness.new(self, "test_guide_card_clear")
 	h.guided = true
 	var app: Node = await h.fresh()
+	# At 1920 the offer docks in the report band; the report's first lines read whole beside it.
+	root.size = Vector2i(1920, 1080)
+	app._resize_layout()
+	await h.frames(6)
+	t.truth(app._guide.card.is_showing() and app._guide.card.is_docked(), "wide, the offer docks in the report band")
+	t.truth(app.get_combined_minimum_size().x <= 1920.0, "and the dashboard still fits 1920 (%.0f)" % app.get_combined_minimum_size().x)
+	var report_lead: Node = app.find_child("MonthlyReport", true, false).find_child("Lead")
+	for row_name in ["Changed", "Because"]:
+		var value: Label = report_lead.find_child(row_name).find_child("Value")
+		var need := value.get_theme_font("font").get_string_size(value.text, HORIZONTAL_ALIGNMENT_LEFT, -1, value.get_theme_font_size("font_size")).x
+		t.truth(value.text.length() > 10 and need <= value.size.x + 1.0, "the report's %s line reads whole beside the offer ('%s', %.0f of %.0f px)" % [row_name, value.text, need, value.size.x])
+	for button_name in ["FrontPageButton", "FindButton", "CodexButton"]:
+		var beside: Button = app.find_child(button_name, true, false)
+		t.truth(beside.is_visible_in_tree() and not CellFit.elided(beside), "%s shows whole there too" % button_name)
 	root.size = Vector2i(1280, 720)
+	app._resize_layout()
 	await h.frames(4)
 	t.equal(app._guide.mode(), "offered", "a new campaign offers the guide")
 	await app._go_to_desk("budget")
