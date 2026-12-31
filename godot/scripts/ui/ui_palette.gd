@@ -13,8 +13,8 @@ const ORDER: Array[String] = ["terminal", "burgundy"]
 const NAMES := {"terminal": "Terminal", "burgundy": "Burgundy"}
 
 ## Terminal: a Third Bloc-style control-room terminal. Near-black glass,
-## outlined panels, cream ink, pale blue for the live thing, amber for a
-## warning only, red for alarm (UI review of 31 Dec 2026).
+## outlined panels, cream ink, amber for the live thing and for a warning, red
+## for alarm.
 ## Burgundy: the outside review's mockup (warm brown-red ground, brass gold),
 ## with the roles the mockup never drew derived to match, and warning amber.
 const SCHEMES := {
@@ -24,9 +24,9 @@ const SCHEMES := {
 		"BUTTON": Color(0.085, 0.095, 0.085),
 		"RAISED": Color(0.09, 0.10, 0.09), # hovered rows
 		"NAV": Color(0.075, 0.085, 0.075),
-		"NAV_HOVER": Color(0.08, 0.11, 0.12),
-		"PRIMARY": Color(0.06, 0.12, 0.15),
-		"PRIMARY_HOVER": Color(0.09, 0.19, 0.23),
+		"NAV_HOVER": Color(0.12, 0.11, 0.08),
+		"PRIMARY": Color(0.16, 0.11, 0.05),
+		"PRIMARY_HOVER": Color(0.26, 0.17, 0.07),
 		"DANGER": Color(0.10, 0.05, 0.04),
 		"DANGER_HOVER": Color(0.20, 0.07, 0.05),
 		"EDGE": Color(0.39, 0.40, 0.37), # frame lines
@@ -45,12 +45,12 @@ const SCHEMES := {
 		"QUIET_TEXT": Color(0.62, 0.62, 0.57),
 		"DANGER_TEXT": Color(0.92, 0.55, 0.47),
 		"DANGER_TEXT_HOVER": Color(1.0, 0.70, 0.62),
-		"GOLD": Color(0.55, 0.75, 0.82), # the accent: selected, focused, live. Not a warning
-		"GOLD_LIGHT": Color(0.74, 0.89, 0.94),
-		"GOLD_BRIGHT": Color(0.88, 0.96, 0.98),
-		"GOLD_DARK": Color(0.25, 0.39, 0.45),
+		"GOLD": Color(0.89, 0.60, 0.23), # amber, the accent: selected, focused, live
+		"GOLD_LIGHT": Color(0.96, 0.78, 0.45),
+		"GOLD_BRIGHT": Color(1.0, 0.88, 0.62),
+		"GOLD_DARK": Color(0.55, 0.36, 0.13),
 		"GOOD": Color(0.56, 0.66, 0.38),
-		"WARN": Color(0.89, 0.60, 0.23), # amber, and nothing else is
+		"WARN": Color(0.90, 0.60, 0.23), # the same amber to the eye; a hair off GOLD so `recolour` can tell them apart
 		"BAD": Color(0.87, 0.37, 0.30), # lifted to read on button grounds (accessibility, 24 Dec)
 	},
 	"burgundy": {

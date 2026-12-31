@@ -39,8 +39,7 @@ func _run() -> void:
 	t.equal(pc.label_text(), "PC  42 ▲3.1", "capital reads its value and monthly gain")
 	t.truth(pc.tooltip_text.contains("Commitments") and pc.tooltip_text.contains("Minimum Wage Increase Act"), "capital explains its gain and its unsettled laws")
 	t.equal(CurrencyReadout.change_tone(3.1, 42.0, false), UiPalette.GOOD, "a rising pool is green")
-	t.equal(CurrencyReadout.change_tone(-1.0, 42.0, false), UiPalette.WARN, "a falling one is the warning colour, not the accent")
-	t.truth(UiPalette.WARN != UiPalette.GOLD, "which the accent no longer is")
+	t.equal(CurrencyReadout.change_tone(-1.0, 42.0, false), UiPalette.WARN, "a falling one is the warning colour")
 	t.equal(CurrencyReadout.change_tone(0.5, 2.0, true), UiPalette.BAD, "and a gain at its floor in a nearly empty pool is red")
 	for w in [1920, 1280]:
 		root.size = Vector2i(w, 720 if w == 1280 else 1080)

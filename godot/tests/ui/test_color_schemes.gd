@@ -96,7 +96,11 @@ func _run() -> void:
 			unique[(roles[role] as Color).to_html(false)] = true
 		t.truth(unique.size() == roles.size(), "%s: every role has its own colour, so a switch maps back" % scheme)
 
-		t.truth(roles["GOLD"] != roles["WARN"], "%s: the accent is not the warning" % scheme)
+		# Terminal's accent and warning look alike; a switch must still tell them apart.
+		for role: String in ["GOLD", "WARN"]:
+			for other in UiPalette.ORDER:
+				t.truth(_same(UiPalette.recolour(roles[role], scheme, other), UiPalette.SCHEMES[other][role]), "%s: %s stays %s when the scheme changes to %s" % [scheme, role, role, other])
+	t.truth(terminal["GOLD"].h < 0.15 and terminal["GOLD"].h > 0.05, "Terminal's accent is amber")
 
 	# 3. Remap: a role's colour moves to the same role; anything else stays.
 	t.truth(_same(UiPalette.recolour(terminal["TEXT_DIM"], "terminal", "burgundy"), burgundy["TEXT_DIM"]), "remap moves a role to the same role")
