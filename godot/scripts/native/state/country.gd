@@ -95,6 +95,13 @@ func get_relation(other_country_id: String) -> BilateralRelation:
 	return relations.get(other_country_id)
 
 
+func faction(faction_id: String) -> Faction:
+	for f in factions:
+		if f.id == faction_id:
+			return f
+	return null
+
+
 static func from_json(data: Dictionary, p_is_player: bool) -> Country:
 	var c := Country.new()
 	c.id = String(data.get("id", ""))

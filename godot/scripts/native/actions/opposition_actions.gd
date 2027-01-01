@@ -164,7 +164,7 @@ static func pledge_reason(state: GameState, bill_id: String) -> String:
 	var reason := _opposition_reason(state, PLEDGE_COST)
 	if reason == "" and state.opposition.pledges.size() >= MAX_PLEDGES:
 		reason = "Your platform already carries %d pledges." % MAX_PLEDGES
-	var law := _law(bill_id)
+	var law := LawActions.catalog_law(bill_id)
 	if reason == "" and (law == null or law.tier == "executive_order"):
 		reason = "That policy cannot be pledged."
 	if reason == "" and not state.opposition.pledge_for(bill_id).is_empty():
@@ -178,7 +178,7 @@ static func add_pledge(state: GameState, bill_id: String) -> Dictionary:
 	var reason := pledge_reason(state, bill_id)
 	if reason != "":
 		return _error(reason)
-	var law := _law(bill_id)
+	var law := LawActions.catalog_law(bill_id)
 	state.player.political_capital -= PLEDGE_COST
 	state.opposition.pledges.append({"bill_id": bill_id, "status": "pledged", "campaigns": 0})
 	OppositionSim.shift_credibility(state, PLEDGE_CREDIBILITY)
@@ -225,7 +225,7 @@ static func campaign(state: GameState, bill_id: String) -> Dictionary:
 	DomesticPolitics.count_pledge_campaign(state, bill_id)
 	var who := "An untested spokesperson" if speaker == null else speaker.name
 	return {"ok": true, "message": "%s campaigns on \"%s\", lifting support by %.1f points." % [
-		who, _law(bill_id).name, gain * 100.0], "gain": gain}
+		who, LawActions.catalog_law(bill_id).name, gain * 100.0], "gain": gain}
 
 
 ## L7: take up a live movement's cause (MovementsSim owns the rule and its refusal).
@@ -264,7 +264,7 @@ static func cooldown_left(state: GameState, bill_id: String) -> int:
 
 
 static func pledge_portfolio(bill_id: String) -> String:
-	var law := _law(bill_id)
+	var law := LawActions.catalog_law(bill_id)
 	return law.portfolio if law != null and CabinetActions.CORE_PORTFOLIOS.has(law.portfolio) else DEFAULT_PORTFOLIO
 
 
@@ -281,7 +281,7 @@ static func read_model(state: GameState) -> Dictionary:
 			"response": opp.response, "responses": responses}
 	var pledges: Array = []
 	for p in opp.pledges:
-		var law := _law(String(p["bill_id"]))
+		var law := LawActions.catalog_law(String(p["bill_id"]))
 		pledges.append({"bill_id": p["bill_id"], "name": "" if law == null else law.name,
 			"status": p["status"], "campaigns": p["campaigns"], "cooldown": cooldown_left(state, String(p["bill_id"])),
 			"campaign_preview": campaign_preview(state, String(p["bill_id"])), "drop_preview": drop_preview(p)})
@@ -316,10 +316,6 @@ static func _opposition_reason(state: GameState, cost: float) -> String:
 	if state.player.political_capital < cost:
 		return "Requires %.0f political capital." % cost
 	return ""
-
-
-static func _law(bill_id: String) -> Law:
-	return LawActions.catalog_law(bill_id)
 
 
 static func _error(message: String) -> Dictionary:

@@ -27,7 +27,7 @@ static func _deal(loyalty: float) -> GameState:
 	var state := E._state()
 	for f in state.country.factions:
 		f.in_coalition = f.id in [state.player.faction_id, PARTNER, EXTRA]
-	E._faction(state, PARTNER).loyalty = loyalty
+	state.country.faction(PARTNER).loyalty = loyalty
 	var result := ElectionResult.new()
 	result.turn = state.turn
 	result.coalition_faction_ids.assign([state.player.faction_id, PARTNER, EXTRA])
@@ -60,7 +60,7 @@ func _who_asks(t) -> void:
 	t.truth(String(options[0].if_unmet).contains("next bill that touches them"), "and says plainly what an unmet demand risks: a related bill, not any bill")
 	t.truth(_row(state).claim.preview.any(func(r: Dictionary) -> bool: return String(r.text) == String(demands[0].if_unmet)), "the deal row says it too")
 	state.ministers = state.ministers.filter(func(m: Minister) -> bool: return m.faction_id != PARTNER)
-	t.equal(String(TrailDemands.demand_for(state, E._faction(state, PARTNER)).kind), "ministry", "a partner with no minister asks for one")
+	t.equal(String(TrailDemands.demand_for(state, state.country.faction(PARTNER)).kind), "ministry", "a partner with no minister asks for one")
 	var before = state.to_dict()["rng"]
 	TrailDemands.for_coalition(state, [state.player.faction_id, PARTNER])
 	Trail.monthly(state)
@@ -78,15 +78,15 @@ func _met(t) -> void:
 		if bool(o["eligible"]) and not started:
 			started = bool(RegionalProgramActions.start(state, region, String(o["id"]), content).get("ok", false))
 	t.truth(started, "sanity: a programme starts in %s" % region)
-	var loyalty := E._faction(state, PARTNER).loyalty
+	var loyalty := state.country.faction(PARTNER).loyalty
 	state.turn += 1
 	Trail.monthly(state)
 	t.equal(String(_demand(state).status), "met", "starting the programme meets the demand")
-	t.near(E._faction(state, PARTNER).loyalty, loyalty + TrailReactors.DEMAND_MET_LOYALTY, 1e-9, "and the partner's loyalty rises once")
+	t.near(state.country.faction(PARTNER).loyalty, loyalty + TrailReactors.DEMAND_MET_LOYALTY, 1e-9, "and the partner's loyalty rises once")
 	t.near(float(_row(state).reading.share), 1.0, 1e-9, "the deal reads fully kept")
 	state.turn += 1
 	Trail.monthly(state)
-	t.near(E._faction(state, PARTNER).loyalty, loyalty + TrailReactors.DEMAND_MET_LOYALTY, 1e-9, "and only once")
+	t.near(state.country.faction(PARTNER).loyalty, loyalty + TrailReactors.DEMAND_MET_LOYALTY, 1e-9, "and only once")
 
 
 func _withholds(t) -> void:
@@ -101,7 +101,7 @@ func _withholds(t) -> void:
 	LawActions.vote(state)
 	t.equal(String(_demand(state).status), "withheld", "the withheld votes are spent on that one bill")
 	t.equal(TrailDemands.withholding(state), [] as Array[String], "and the next bill gets them back")
-	t.truth(E._faction(state, PARTNER).in_coalition, "it stays in the coalition")
+	t.truth(state.country.faction(PARTNER).in_coalition, "it stays in the coalition")
 
 
 ## Review S9: a partner withholds only on a related bill (one that moves its
@@ -124,7 +124,7 @@ func _withholds_only_related(t) -> void:
 
 
 static func _votes_for(state: GameState) -> int:
-	for row in LawActions._projection(state, state.pending_law)["breakdown"]:
+	for row in LawActions.projection(state, state.pending_law)["breakdown"]:
 		if String(row["faction_id"]) == PARTNER:
 			return int(row["votes_for"])
 	return -1
@@ -144,11 +144,11 @@ func _walks(t) -> void:
 	_to_deadline(state)
 	var row := _row(state)
 	t.equal(String(_demand(state).status), "walked", "a disloyal partner walks out")
-	t.truth(not E._faction(state, PARTNER).in_coalition, "and leaves the coalition")
+	t.truth(not state.country.faction(PARTNER).in_coalition, "and leaves the coalition")
 	t.truth(not state.ministers.any(func(m: Minister) -> bool: return m.faction_id == PARTNER), "taking its ministers with it")
 	t.equal(String(row.status), "broken", "the deal is broken")
 	var kept := _deal(0.9)
-	E._faction(kept, EXTRA).in_coalition = false
+	kept.country.faction(EXTRA).in_coalition = false
 	kept.turn += 1
 	Trail.monthly(kept)
 	t.equal(String(_row(kept).status), "broken", "any partner leaving breaks the deal")

@@ -230,7 +230,7 @@ static func _settled(s: GameState, m: Dictionary) -> Dictionary:
 func _test_refuse(t) -> void:
 	var s := _live_formed("line")
 	var m := _formed(s)
-	var ruling := M._faction(s, s.ruling_faction_id)
+	var ruling := s.country.faction(s.ruling_faction_id)
 	var before := ruling.support
 	M.run(s, "movement_refuse", {"movement_id": m.id})
 	t.equal(String(_settled(s, m).verdict), "broken", "refused: broken")
@@ -249,7 +249,7 @@ static func _cause_kind(s: GameState, f: Faction) -> String:
 func _test_ignore(t) -> void:
 	var s := _live_formed("line")
 	var m := _formed(s)
-	var ruling := M._faction(s, s.ruling_faction_id)
+	var ruling := s.country.faction(s.ruling_faction_id)
 	var before := ruling.support
 	s.turn = int(m.deadline_turn) - 1
 	_month(s, [KEY], M.FORM_HARDSHIP)
@@ -267,14 +267,14 @@ func _test_ignore(t) -> void:
 func _test_support_only_for_lines(t) -> void:
 	var line := _live_formed("line")
 	var lm := _formed(line)
-	var ruling := M._faction(line, line.ruling_faction_id)
+	var ruling := line.country.faction(line.ruling_faction_id)
 	var before := ruling.support
 	BudgetSim.ensure_budget_state(line).shares[String(lm.demand.id)] = float(lm.demand.target)
 	_month(line, [KEY], M.FORM_HARDSHIP)
 	t.near(ruling.support - before, M.MET_SUPPORT, 1e-6, "a met line demand moves support")
 	var bill := _live_formed()
 	var bm := _formed(bill)
-	var r2 := M._faction(bill, bill.ruling_faction_id)
+	var r2 := bill.country.faction(bill.ruling_faction_id)
 	var b2 := r2.support
 	bill.enacted_laws.append(LawActions.catalog_law(String(bm.demand.id)))
 	_month(bill, [KEY], M.FORM_HARDSHIP)
@@ -282,7 +282,7 @@ func _test_support_only_for_lines(t) -> void:
 	t.near(r2.support, b2, 1e-9, "but moves no support (its own verdict pays that)")
 	var cap := _live_formed("line")
 	M.data(cap)["cap"] = {"term": cap.last_election_turn, "moved": {cap.ruling_faction_id: M.TERM_SUPPORT_CAP}}
-	var r3 := M._faction(cap, cap.ruling_faction_id)
+	var r3 := cap.country.faction(cap.ruling_faction_id)
 	var b3 := r3.support
 	M.run(cap, "movement_refuse", {"movement_id": _formed(cap).id})
 	t.near(r3.support, b3, 1e-9, "past the term cap: nothing more moves")
@@ -310,10 +310,10 @@ func _test_fade(t) -> void:
 	var m := _formed(s)
 	_hold(s, [KEY], M.FORM_HARDSHIP - M.HYSTERESIS - 0.01, M.FADE_MONTHS - 1)
 	t.equal(M.live(s).size(), 1, "low for FADE_MONTHS - 1: still live")
-	var support := M._faction(s, s.ruling_faction_id).support
+	var support := s.country.faction(s.ruling_faction_id).support
 	_month(s, [KEY], M.FORM_HARDSHIP - M.HYSTERESIS - 0.01)
 	t.truth(M.live(s).is_empty() and String(_settled(s, m).verdict) == "abandoned", "one more: it fades, no verdict against you")
-	t.near(M._faction(s, s.ruling_faction_id).support, support, 1e-9, "fading costs nothing")
+	t.near(s.country.faction(s.ruling_faction_id).support, support, 1e-9, "fading costs nothing")
 
 
 func _test_opposition(t) -> void:
@@ -324,9 +324,9 @@ func _test_opposition(t) -> void:
 	t.truth(Trail.find_open(s, "movement", String(m.id)).is_empty(), "no trail record against the opposition player")
 	t.truth(Agenda.has_kind(s, "follow_up", "event_id", "movement_formed_opposition"), "the opposition situation is queued")
 	var pc := s.player.political_capital
-	var own := M._faction(s, s.player.faction_id).support
+	var own := s.country.faction(s.player.faction_id).support
 	M.run(s, "movement_leave", {"movement_id": m.id})
-	t.truth(is_equal_approx(s.player.political_capital, pc) and is_equal_approx(M._faction(s, s.player.faction_id).support, own), "leaving it costs nothing")
+	t.truth(is_equal_approx(s.player.political_capital, pc) and is_equal_approx(s.country.faction(s.player.faction_id).support, own), "leaving it costs nothing")
 	t.equal(M.champion_reason(s, String(m.id)), "", "champion allowed on a live, unmet movement")
 	var gov := _live_formed()
 	t.truth(M.champion_reason(gov, String(_formed(gov).id)) != "", "refused in government")
@@ -353,12 +353,12 @@ func _test_opposition(t) -> void:
 	ai.enacted_laws.append(LawActions.catalog_law("minimum_wage_act"))
 	_hold(ai, [KEY], M.FORM_HARDSHIP, M.FORM_MONTHS + 1)
 	var am := _formed(ai)
-	var ruling := M._faction(ai, ai.ruling_faction_id)
+	var ruling := ai.country.faction(ai.ruling_faction_id)
 	var on_side: bool = ruling.ideology.economic <= M.AI_LINE_LEAN and BudgetSim.AI_LEFT_TILT.has(String(am.demand.id))
 	t.equal(String(am.answer), "ai_meet" if on_side else "ai_refuse", "a line demand is met only when the ruling party's budget leans that way")
 	var left := _state("opposition")
 	left.enacted_laws.append(LawActions.catalog_law("minimum_wage_act"))
-	M._faction(left, left.ruling_faction_id).ideology.economic = M.AI_LINE_LEAN
+	left.country.faction(left.ruling_faction_id).ideology.economic = M.AI_LINE_LEAN
 	_hold(left, [KEY], M.FORM_HARDSHIP, M.FORM_MONTHS + 1)
 	var lm := _formed(left)
 	var tilted: bool = String(lm.demand.kind) == "line" and BudgetSim.AI_LEFT_TILT.has(String(lm.demand.id))
@@ -366,7 +366,7 @@ func _test_opposition(t) -> void:
 	t.equal(String(lm.answer), "ai_meet", "a left-leaning ruling party meets a line demand its budget tilts towards")
 	var locked := _state("opposition")
 	locked.enacted_laws.append(LawActions.catalog_law("minimum_wage_act"))
-	M._faction(locked, locked.ruling_faction_id).ideology.economic = M.AI_LINE_LEAN
+	locked.country.faction(locked.ruling_faction_id).ideology.economic = M.AI_LINE_LEAN
 	_hold(locked, [KEY], M.FORM_HARDSHIP, M.FORM_MONTHS)  # formed; answered next month
 	var lid := String(_formed(locked).demand.id)
 	var desk := BudgetSim.ensure_budget_state(locked)
@@ -643,7 +643,7 @@ func _test_leaving_office(t) -> void:
 	var m := _formed(s)
 	m["answer"] = "meet"
 	s.turn += M.DEMAND_MONTHS - 2  # near the old deadline
-	var support := M._faction(s, s.player.faction_id).support
+	var support := s.country.faction(s.player.faction_id).support
 	_change_government(s, false)
 	_month(s, [KEY], M.FORM_HARDSHIP)
 	t.equal(String(_settled(s, m).get("verdict", "")), "abandoned", "the open promise closes as dropped, not broken")
@@ -651,7 +651,7 @@ func _test_leaving_office(t) -> void:
 	t.equal(int(m.deadline_turn), s.turn + M.DEMAND_MONTHS, "with the full time again")
 	t.truth(String(m.answer) in ["ai_meet", "ai_refuse"], "and the new government's own answer")
 	t.truth(Agenda.has_kind(s, "follow_up", "event_id", "movement_formed_opposition"), "the player, now out, hears of it")
-	t.near(M._faction(s, s.player.faction_id).support, support, 1e-9, "leaving office costs nothing")
+	t.near(s.country.faction(s.player.faction_id).support, support, 1e-9, "leaving office costs nothing")
 	var met := _live_formed("line")
 	var mm := _formed(met)
 	BudgetSim.ensure_budget_state(met).shares[String(mm.demand.id)] = float(mm.demand.target)
@@ -692,11 +692,11 @@ func _test_taking_office(t) -> void:
 	t.equal(String(dm.demand.kind), "line", "guard: a line demand")
 	BudgetSim.ensure_budget_state(done).shares[String(dm.demand.id)] = float(dm.demand.target)  # the last government got there
 	_change_government(done, true)
-	var own := M._faction(done, done.player.faction_id).support
+	var own := done.country.faction(done.player.faction_id).support
 	_month(done, [KEY], M.FORM_HARDSHIP)
 	t.equal(String(dm.status), "met", "a demand the last government met is met")
 	t.truth(Trail.find_open(done, "movement", String(dm.id)).is_empty(), "it is not the new government's promise")
-	t.near(M._faction(done, done.player.faction_id).support, own, 1e-9, "and earns it nothing")
+	t.near(done.country.faction(done.player.faction_id).support, own, 1e-9, "and earns it nothing")
 	var late := _state("opposition")
 	_hold(late, [KEY], M.FORM_HARDSHIP, M.FORM_MONTHS)
 	var lm := _formed(late)
@@ -775,7 +775,7 @@ static func _demanded_bill(t, sound: bool) -> void:
 	econ.unemployment = 0.05 if sound else OppositionSim.UNEMPLOYMENT_ALARM
 	econ.budget.expenditure = econ.budget.revenue + (-1000.0 if sound else 1000.0)
 	var law := LawActions.catalog_law("minimum_wage_act")
-	var ruling := M._faction(s, s.ruling_faction_id)
+	var ruling := s.country.faction(s.ruling_faction_id)
 	ruling.wings.clear()  # its ideology is then the bill's own, so it brings the bill
 	ruling.ideology.economic = law.ideology_economic
 	ruling.ideology.social = law.ideology_social

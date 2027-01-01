@@ -312,11 +312,11 @@ static func _appointment(use_favour: bool) -> Dictionary:
 		var old := CabinetActions._minister_for(state, portfolio)
 		if old == null:
 			continue
-		var party: Faction = Elections._faction(state, old.faction_id)
+		var party: Faction = state.country.faction(old.faction_id)
 		if party == null or party.wings.is_empty() or not CabinetActions.issue_shortlist(state, portfolio).get("ok", false):
 			continue
 		for c in state.cabinet_shortlists.get(portfolio, []):
-			var incoming: Faction = Elections._faction(state, (c as Minister).faction_id)
+			var incoming: Faction = state.country.faction((c as Minister).faction_id)
 			if incoming == null or incoming.id == party.id or incoming.wings.is_empty():
 				continue
 			var wing: Faction.Wing = party.wings[0]

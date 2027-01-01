@@ -69,7 +69,6 @@ func _fit_window() -> void:
 func _reveal_title() -> void:
 	var title: Label = $Center/Plate/Layout/Title
 	var reveal := TitleReveal.new()
-	reveal.cols = 11
 	title.custom_minimum_size.y = reveal.rows * reveal.font_size * 1.05
 	title.self_modulate = Color(1, 1, 1, 0)
 	reveal.set_anchors_preset(Control.PRESET_FULL_RECT)

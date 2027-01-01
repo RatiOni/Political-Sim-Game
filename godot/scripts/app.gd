@@ -2380,10 +2380,6 @@ func _withdraw_bill() -> void:
 	_legislation.withdraw()
 
 
-static func bill_cost_text(preview: Dictionary) -> String:
-	return LegislationDeskController.cost_text(preview)
-
-
 func _close_legislation() -> void:
 	_sfx_cue("navigation")
 	_legislation_open = false

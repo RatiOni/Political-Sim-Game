@@ -73,10 +73,10 @@ func _defection(t) -> void:
 		state.player.political_capital = 100.0
 		var total: int = state.country.factions.reduce(func(a: int, f: Faction) -> int: return a + f.seats, 0)
 		var s := _land(state, "defection_drama")
-		var from := E._faction(state, String(s.subject["party_id"]))
+		var from := state.country.faction(String(s.subject["party_id"]))
 		t.truth(from != null and from.id != state.player.faction_id, "the defector leaves a party other than yours (%s)" % s.subject.get("party", ""))
 		t.truth(_description(state, s).contains(String(s.subject["deputy"])) and _description(state, s).contains(from.name), "the story names the deputy and the party")
-		var to := E._faction(state, state.player.faction_id) if option == "woo_defector" else EventSubject._rival(state, from.id)
+		var to := state.country.faction(state.player.faction_id) if option == "woo_defector" else EventSubject._rival(state, from.id)
 		var from_seats := from.seats
 		var to_seats := to.seats
 		EventActions.resolve(state, "defection_drama", option)
@@ -110,7 +110,7 @@ func _court(t) -> void:
 		t.truth(_description(state, s).contains(String(Clauses.find(CLAUSE)["name"])) and _description(state, s).contains(law.name), "the ruling names the clause and the law")
 		var spend := state.country.economy.law_expenditure
 		var spend_on_law := float(law.effects.get("budget_expenditure_delta", 0.0))
-		var ld := E._faction(state, "liberal_democrats")
+		var ld := state.country.faction("liberal_democrats")
 		var ld_before := ld.loyalty
 		var reform_loyalty := float(EventsSim.option_by_id(EventsSim.event_by_id("judicial_crisis"), option)["effects"]["faction_loyalty_deltas"].get("@reform", 0.0))
 		EventActions.resolve(state, "judicial_crisis", option)
@@ -223,7 +223,7 @@ func _trade(t) -> void:
 		t.truth(text.contains("%.0f M" % duty) and text.contains(String(s.subject["sector"])), "the demand states its terms (%s)" % text)
 		t.equal(EventSubject.pick(state, EventsSim.event_by_id("approach_trade_demand"), "krasova")["sector_id"], s.subject["sector_id"], "the same country always wants the same sector")
 		var sector_factions: Array = EventSubject._sector_factions(state, String(s.subject["sector_id"]))
-		var aligned := E._faction(state, String(sector_factions[0]))
+		var aligned := state.country.faction(String(sector_factions[0]))
 		var loyalty := aligned.loyalty
 		var revenue := state.country.economy.structural_revenue
 		EventActions.resolve(state, "approach_trade_demand", option)

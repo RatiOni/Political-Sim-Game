@@ -49,7 +49,7 @@ func _test_lapse(t) -> void:
 	var left: GameState = Fixtures._state()
 	var lp := _make_budget_promise(left)
 	t.truth(t_ok, "a budget promise is made in government")
-	var lf := Elections._faction(left, String(DomesticPolitics.counterpart(left, String(lp.counterpart_id)).faction_id))
+	var lf := left.country.faction(String(DomesticPolitics.counterpart(left, String(lp.counterpart_id)).faction_id))
 	var loyalty := lf.loyalty
 	var approval := left.player.approval
 	OppositionSim.leave_office(left)
@@ -64,7 +64,7 @@ func _test_lapse(t) -> void:
 	# Staying in office and missing the target: a real break still breaks.
 	var stayed: GameState = Fixtures._state()
 	var sp := _make_budget_promise(stayed)
-	var sf := Elections._faction(stayed, String(DomesticPolitics.counterpart(stayed, String(sp.counterpart_id)).faction_id))
+	var sf := stayed.country.faction(String(DomesticPolitics.counterpart(stayed, String(sp.counterpart_id)).faction_id))
 	loyalty = sf.loyalty
 	stayed.turn = int(sp.due_turn)
 	stayed.active_budget.allocations[String(sp.target)] = 0.0

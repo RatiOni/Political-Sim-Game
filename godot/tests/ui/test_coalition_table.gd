@@ -183,7 +183,7 @@ func _test_forming_at_the_table(t, h, app: Node) -> void:
 	if view == null:
 		return
 	var s: GameState = game._state
-	var own := Elections._faction(s, s.player.faction_id)
+	var own := s.country.faction(s.player.faction_id)
 	var option := _shared_offer(s)
 	t.truth(not option.is_empty(), "the count leaves a government two parties share")
 	if option.is_empty():

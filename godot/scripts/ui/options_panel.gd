@@ -47,7 +47,7 @@ static func open(host: Node) -> OptionsPanel:
 			scale.select(scale.item_count - 1)
 	scale.item_selected.connect(func(index: int) -> void: settings.set_value("display/ui_scale", SettingsScript.UI_SCALES[index]))
 	panel.body.add_child(scale)
-	panel._note("Bigger scales need a bigger window, so Ardenia picks the largest one that fits.")
+	panel._note("Bigger scales need a bigger window, so the game picks the largest one that fits.")
 	var text_size := OptionButton.new()
 	text_size.name = "TextSize"
 	text_size.custom_minimum_size = Vector2(400, 32)

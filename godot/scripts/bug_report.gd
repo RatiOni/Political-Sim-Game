@@ -52,6 +52,6 @@ static func copy_build_info(window: Vector2i) -> void:
 
 
 ## Shown from %APPDATA%, never as a full path, so the user name stays out. The
-## project sets no custom user folder, so this is where Godot keeps it.
+## project pins its user folder, so this is where Godot keeps it.
 static func saves_folder_text() -> String:
-	return "%APPDATA%\\Godot\\app_userdata\\" +String(ProjectSettings.get_setting("application/config/name"))
+	return "%APPDATA%\\" + String(ProjectSettings.get_setting("application/config/custom_user_dir_name")).replace("/", "\\")

@@ -96,7 +96,7 @@ static func run(state: GameState, handler_id: String, subject: Dictionary) -> St
 			state.ministers.erase(m)
 			return "%s has resigned, leaving the %s portfolio vacant." % [m.name, m.portfolio]
 		"defector_joins_us":
-			return _move_seat(state, subject, _faction(state, state.player.faction_id))
+			return _move_seat(state, subject, state.country.faction(state.player.faction_id))
 		"defector_joins_rival":
 			return _move_seat(state, subject, _rival(state, String(subject.get("party_id", ""))))
 		"court_strikes_clause":
@@ -125,8 +125,8 @@ static func preview_rows(state: GameState, handler_id: String, subject: Dictiona
 			if minister(state, subject) != null:
 				return [{"text": "%s resigns and the %s portfolio falls vacant" % [String(subject["minister"]), String(subject["portfolio"])], "tone": 0}]
 		"defector_joins_us", "defector_joins_rival":
-			var to := _faction(state, state.player.faction_id) if handler_id == "defector_joins_us" else _rival(state, String(subject.get("party_id", "")))
-			var from := _faction(state, String(subject.get("party_id", "")))
+			var to := state.country.faction(state.player.faction_id) if handler_id == "defector_joins_us" else _rival(state, String(subject.get("party_id", "")))
+			var from := state.country.faction(String(subject.get("party_id", "")))
 			if from != null and to != null and from != to and from.seats > 0:
 				return [{"text": "One seat moves from the %s to the %s" % [from.name, to.name], "tone": 1 if to.id == state.player.faction_id else 0}]
 		"governor_cap_accept":
@@ -141,7 +141,7 @@ static func preview_rows(state: GameState, handler_id: String, subject: Dictiona
 			if subject.has("duty_m"):
 				var out: Array = [{"text": "Revenue -%s M a year: the duty on their goods is halved" % String(subject["duty"]), "tone": -1}]
 				for id in _sector_factions(state, String(subject["sector_id"])):
-					var f := _faction(state, String(id))
+					var f := state.country.faction(String(id))
 					if f != null:
 						out.append({"text": "%s loyalty -%.0f: their firms enter %s" % [f.name, SECTOR_RESENTMENT * 100.0, String(subject["sector"]).to_lower()], "tone": -1})
 				return out
@@ -206,15 +206,9 @@ static func _rival(state: GameState, old_id: String) -> Faction:
 	return best
 
 
-static func _faction(state: GameState, id: String) -> Faction:
-	for f in state.country.factions:
-		if f.id == id:
-			return f
-	return null
-
 
 static func _move_seat(state: GameState, subject: Dictionary, to: Faction) -> String:
-	var from := _faction(state, String(subject.get("party_id", "")))
+	var from := state.country.faction(String(subject.get("party_id", "")))
 	if from == null or to == null or from == to or from.seats < 1:
 		return ""
 	from.seats -= 1
@@ -287,7 +281,7 @@ static func _trade(state: GameState, handler_id: String, subject: Dictionary) ->
 	state.country.economy.structural_revenue -= duty
 	state.country.economy.budget.revenue -= duty
 	for id in _sector_factions(state, String(subject.get("sector_id", ""))):
-		var f := _faction(state, String(id))
+		var f := state.country.faction(String(id))
 		if f != null:
 			CauseLedger.shift(state, f, "loyalty", -SECTOR_RESENTMENT, CauseLedger.cause("event", "sector_resentment", c.id, c.name))
 	return "%s halves the duty on %s's goods and opens its %s to %s firms." % [state.country.name, c.name, String(subject.get("sector", "")).to_lower(), c.name]

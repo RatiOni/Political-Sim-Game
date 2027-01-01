@@ -73,7 +73,7 @@ func _test_the_read_model(t, game: Node) -> void:
 	s = _to_election(game)
 	t.truth(not s.domestic.pending_formation.is_empty(), "the election waits for a government")
 	var model: Dictionary = Model.read_model(s)
-	var own := Elections._faction(s, s.player.faction_id)
+	var own := s.country.faction(s.player.faction_id)
 	var others := 0
 	for f in s.country.factions:
 		if f == own or f.seats <= 0:

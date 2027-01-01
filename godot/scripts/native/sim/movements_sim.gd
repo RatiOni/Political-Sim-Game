@@ -401,7 +401,7 @@ static func _meet(state: GameState, d: Dictionary, m: Dictionary, notes: Array[S
 	if credit and String(m.demand.kind) == "line":
 		var why := CauseLedger.cause("gave", "movement_met", String(m.id), String(m.name))
 		_support(state, d, rid, MET_SUPPORT, why)
-		var bloc := _faction(state, String(_catalog().get("blocs", {}).get(String(m.group_id), "")))
+		var bloc := state.country.faction(String(_catalog().get("blocs", {}).get(String(m.group_id), "")))
 		if bloc != null:
 			CauseLedger.shift(state, bloc, "loyalty", MET_LOYALTY, why, 0.0, 1.0)
 	if String(d.championed) == String(m.id):
@@ -452,7 +452,7 @@ static func _end(state: GameState, d: Dictionary, m: Dictionary, verdict: String
 # --- Support: national through the ledger, regional as a fading credit -------
 
 static func _support(state: GameState, d: Dictionary, region_id: String, delta: float, why: Dictionary) -> void:
-	var ruling := _faction(state, state.ruling_faction_id)
+	var ruling := state.country.faction(state.ruling_faction_id)
 	if ruling == null:
 		return
 	var cap: Dictionary = d.get("cap", {})
@@ -579,7 +579,7 @@ static func _ai_answer(state: GameState, m: Dictionary, notes: Array[String]) ->
 	if String(m.answer) == "ai_refuse" or String(m.answer) == "ai_meet":
 		return
 	var demand: Dictionary = m.demand
-	var ruling := _faction(state, state.ruling_faction_id)
+	var ruling := state.country.faction(state.ruling_faction_id)
 	var meet := false
 	match String(demand.kind):
 		"bill":
@@ -665,10 +665,3 @@ static func read_model(state: GameState, region_id: String) -> Array:
 			"championed": String((state.campaign_meta.get(KEY, {}) as Dictionary).get("championed", "")) == String(m.id),
 			"champion_reason": champion_reason(state, String(m.id))})
 	return out
-
-
-static func _faction(state: GameState, id: String) -> Faction:
-	for f in state.country.factions:
-		if f.id == id:
-			return f
-	return null

@@ -361,9 +361,5 @@ static func preview(state: GameState, verb: String, other: Country, treaty: Dict
 	return out
 
 
-static func _read_reason(state: GameState, verb: String, other: Country, rel: Country.BilateralRelation, treaty_id := "") -> String:
-	return "No campaign is active." if state.player == null else _reason(state, verb, other, rel, treaty_id)
-
-
 static func _has_treaty(rel: Country.BilateralRelation, kind: String) -> bool:
 	return rel.treaties.any(func(tr): return tr is Dictionary and String(tr.get("type", "")) == kind)

@@ -33,13 +33,13 @@ theme_override_constants/separation = 8
 [node name="Title" type="Label" parent="Center/Plate/Layout"]
 layout_mode = 2
 theme_type_variation = &"Masthead"
-text = "ARDENIA"
+text = "STATE OF THE REPUBLIC"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Center/Plate/Layout"]
 layout_mode = 2
 theme_type_variation = &"Section"
-text = "MINISTERIAL WIRE  ·  MARCH 1993"
+text = "MARCH 1993"
 horizontal_alignment = 1
 
 [node name="Rule" type="HSeparator" parent="Center/Plate/Layout"]

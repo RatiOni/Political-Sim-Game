@@ -10,7 +10,7 @@ static func build(state: GameState) -> Dictionary:
 	var counterparts: Array[Dictionary] = []
 	for cp in DomesticPolitics.counterpart_rows(state):
 		var row: Dictionary = cp.duplicate(true)
-		var f := Elections._faction(state, String(cp.faction_id))
+		var f := state.country.faction(String(cp.faction_id))
 		row.loyalty = f.loyalty if f != null else 0.0
 		if f != null:
 			for w in f.wings:
@@ -52,7 +52,7 @@ static func build(state: GameState) -> Dictionary:
 			continue
 		var partners: Array[String] = []
 		for id in r.coalition_faction_ids:
-			var f := Elections._faction(state, id)
+			var f := state.country.faction(id)
 			partners.append(id if f == null else f.name)
 		var office := "retained government" if r.player_in_government else "remained in opposition"
 		if r.player_gained_office:

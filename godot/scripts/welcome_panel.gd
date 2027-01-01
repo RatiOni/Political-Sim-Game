@@ -41,8 +41,7 @@ static func open(host: Node) -> WelcomePanel:
 	for item: Array in PARAGRAPHS:
 		panel._section(item[0])
 		panel._prose(item[1])
-	# The folder follows the project's name, so the line cannot drift from it.
-	panel._prose("Saves and logs are kept in %APPDATA%\\Godot\\app_userdata\\" + String(ProjectSettings.get_setting("application/config/name")) + "\\")
+	panel._prose("Saves and logs are kept in " + BugReport.saves_folder_text() + "\\")
 	if FEEDBACK != "":
 		panel._section("Feedback")
 		panel._prose(FEEDBACK)

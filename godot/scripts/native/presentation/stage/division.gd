@@ -79,7 +79,7 @@ static func _blocs(state: GameState, bill_id: String, projection: Dictionary) ->
 	var favours := Favours.wings_on(state, bill_id)
 	var out: Array = []
 	for row in projection["breakdown"]:
-		var f := Elections._faction(state, String(row["faction_id"]))
+		var f := state.country.faction(String(row["faction_id"]))
 		if (row["wings"] as Array).is_empty():
 			out.append(_bloc(state, bill_id, f, "", f.name, int(row["seats"]), float(row["lean"]), favours))
 			continue

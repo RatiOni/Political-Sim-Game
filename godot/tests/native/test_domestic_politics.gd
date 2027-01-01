@@ -30,7 +30,7 @@ func _initialize() -> void:
 	var offer: Dictionary = cp.offers.filter(func(o): return o.kind == "budget")[0]
 	t.truth(DomesticPoliticsActions.act(state, "promise", {"counterpart_id": cp.id, "offer_id": offer.id}).ok, "specific actual-budget promise is negotiated")
 	var promise: Dictionary = state.domestic.promises[-1]
-	var f: Faction = Elections._faction(state, String(cp.faction_id))
+	var f: Faction = state.country.faction(String(cp.faction_id))
 	var loyalty := f.loyalty
 	t.equal(String(promise.status), "open", "promise alone has no verdict")
 	t.equal(f.loyalty, loyalty, "promise alone gives no loyalty")
@@ -50,7 +50,7 @@ func _initialize() -> void:
 	var boffer: Dictionary = bcp.offers.filter(func(o): return o.kind == "budget")[0]
 	DomesticPoliticsActions.act(broken, "promise", {"counterpart_id": bcp.id, "offer_id": boffer.id})
 	var bp: Dictionary = broken.domestic.promises[-1]
-	var bf: Faction = Elections._faction(broken, String(bcp.faction_id))
+	var bf: Faction = broken.country.faction(String(bcp.faction_id))
 	loyalty = bf.loyalty
 	broken.turn = int(bp.due_turn)
 	broken.active_budget.allocations[String(bp.target)] = 0.0
@@ -108,7 +108,7 @@ func _test_formation(t) -> void:
 	Elections.hold(decline, false)
 	t.truth(Elections.settle(decline, [], true).ok, "player may decline office")
 	t.truth(not decline.player.in_government, "declining leaves player in opposition")
-	t.truth(not Elections._faction(decline, decline.player.faction_id).in_coalition, "declining never props up rival government")
+	t.truth(not decline.country.faction(decline.player.faction_id).in_coalition, "declining never props up rival government")
 	t.truth(not DomesticPolitics.read_model(state).record.is_empty(), "settled election exposes a political retrospective")
 
 func _test_consent(t) -> void:
@@ -121,7 +121,7 @@ func _test_consent(t) -> void:
 			region.party_support[f.id] = f.support
 			region.support_anchor[f.id] = f.support
 	Elections.hold(state, false)
-	var own := Elections._faction(state, state.player.faction_id)
+	var own := state.country.faction(state.player.faction_id)
 	var options: Array = Elections.coalition_options(state)
 	var willing: Array = options.filter(func(o: Dictionary) -> bool: return o.willing)
 	var refused: Array = options.filter(func(o: Dictionary) -> bool: return not o.willing)
@@ -132,7 +132,7 @@ func _test_consent(t) -> void:
 		for id in o.faction_ids:
 			if id == own.id:
 				continue
-			var reason := Elections.partner_refusal(own, Elections._faction(state, id))
+			var reason := Elections.partner_refusal(own, state.country.faction(id))
 			if reason != "":
 				t.truth(not o.willing and o.refusals.has(reason), "refusal of %s is recorded on the option" % id)
 	t.truth(refused.all(func(o: Dictionary) -> bool: return not o.refusals.is_empty() and String(o.refusals[0]) != ""),

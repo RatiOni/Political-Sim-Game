@@ -11,15 +11,15 @@ signal revealed
 
 const ALPHABET := "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 const ROLL_SECONDS := 0.07
-const LETTER_GAP := 0.22
+const LETTER_GAP := 0.08
 const START := 0.35
 ## How long after the word is found the wall keeps rolling before it freezes.
 const SETTLE_SECONDS := 1.5
 
-var word := "ARDENIA"
+var word := "STATE OF THE REPUBLIC"
 var font_size := 52
 var rows := 3
-var cols := 15
+var cols := 21
 ## What the wall of capitals sinks to once the word is found (0 = gone).
 var wall_rest := 0.10
 var _clock := 0.0

@@ -106,7 +106,7 @@ func _test_single_party(t) -> void:
 			r.party_support[f.id] = f.support
 			r.support_anchor[f.id] = maxf(f.support, 0.0001)
 	Elections.hold(s, false)
-	var player := Elections._faction(s, s.player.faction_id)
+	var player := s.country.faction(s.player.faction_id)
 	t.equal(player.seats, 177, "single-party election gives the player every seat")
 	var refused: Dictionary = game.domestic_action("decline", {})
 	t.truth(not refused.get("ok", true), "declining office is refused when no other party has seats")

@@ -72,13 +72,6 @@ static func fit(columns: int, row_count: int, cell_aspect: float, logical: Vecto
 	return {"cell": Vector2i(cw, ch), "origin": (phys - span) / 2, "span": span, "physical": phys, "dpr": dpr}
 
 
-## The cell size a tier would have across the whole screen; nested surfaces
-## of that tier use it so a tier means the same density wherever it appears.
-static func tier_cell(grid_tier: int, cell_aspect: float, logical: Vector2, dpr := 1.0) -> Vector2i:
-	var c := TIER_COLUMNS[grid_tier]
-	return fit(c, rows_for(c, cell_aspect), cell_aspect, logical, dpr)["cell"]
-
-
 func index(c: int, r: int) -> int:
 	return r * cols + c
 

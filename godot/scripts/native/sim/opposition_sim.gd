@@ -141,11 +141,11 @@ static func monthly(state: GameState) -> Array[String]:
 
 
 static func ruling_party(state: GameState) -> Faction:
-	return _faction(state, state.ruling_faction_id)
+	return state.country.faction(state.ruling_faction_id)
 
 
 static func own_party(state: GameState) -> Faction:
-	return _faction(state, state.player.faction_id)
+	return state.country.faction(state.player.faction_id)
 
 
 const PROGRAMME_SHORTLIST := 3
@@ -720,11 +720,4 @@ static func _catalog_law(bill_id: String) -> Law:
 	for law in LawActions.catalog_laws():
 		if law.id == bill_id:
 			return law
-	return null
-
-
-static func _faction(state: GameState, faction_id: String) -> Faction:
-	for f in state.country.factions:
-		if f.id == faction_id:
-			return f
 	return null

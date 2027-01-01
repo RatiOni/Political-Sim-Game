@@ -47,7 +47,7 @@ func _run() -> void:
 			t.truth((line as Label).size.y >= 14.0, "%s: %s is on screen" % [tag, (line as Label).text.left(9)])
 		var preview: Dictionary = game.preview_bill("minimum_wage_act", [])["preview"]
 		var cost: Label = body.find_child("BillCost", false, false)
-		t.equal(cost.text, app.bill_cost_text(preview), "%s: the cost line is read from the preview" % tag)
+		t.equal(cost.text, LegislationDeskController.cost_text(preview), "%s: the cost line is read from the preview" % tag)
 		t.truth(cost.text.contains("%.0f political capital" % float(preview["political_capital_cost"])) and cost.text.contains("Spending +120 M a year"), "%s: capital and money (%s)" % [tag, cost.text])
 		var effects: Control = body.find_child("BillEffects", false, false)
 		var toggle: Button = body.find_child("BillDetailsToggle", false, false)
@@ -72,7 +72,7 @@ func _run() -> void:
 		t.truth(not (body.find_child("BillGetsIt", false, false) as Control).visible, "%s: a law with no delivery has no gets-it lines" % tag)
 		await app._go_to_desk("legislation")
 		await h.frames(2)
-	t.equal(app.bill_cost_text({"political_capital_cost": 10.0, "effects": [{"key": "budget_revenue", "value": 500.0}, {"key": "one_time_debt_pct_delta", "value": 0.025}]}),
+	t.equal(LegislationDeskController.cost_text({"political_capital_cost": 10.0, "effects": [{"key": "budget_revenue", "value": 500.0}, {"key": "one_time_debt_pct_delta", "value": 0.025}]}),
 		"To table it: 10 political capital. Revenue +500 M a year. Debt +2.5% of GDP, once.", "revenue and one-off debt are named too")
 	var legislation := {"bills": [{"id": "b", "effects_preview": [{"text": "Growth +0.5 pts", "tone": 1}]}],
 		"clauses": [{"id": "c", "effects_preview": [{"text": "Spending +30 M", "tone": -1}]}, {"id": "d", "effects_preview": [{"text": "Unused", "tone": 0}]}]}

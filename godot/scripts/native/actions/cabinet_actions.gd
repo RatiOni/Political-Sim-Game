@@ -71,7 +71,7 @@ static func appoint(state: GameState, portfolio: String, candidate_id: String, f
 	state.cabinet_shortlists.erase(portfolio)
 	if old != null:
 		_dismiss(state, old, selected.faction_id, portfolio, favour_wing_id, revolving)
-	var incoming := _faction(state, selected.faction_id)
+	var incoming := state.country.faction(selected.faction_id)
 	if incoming != null:
 		var reward := 0.0
 		if incoming.id != state.player.faction_id:
@@ -141,7 +141,7 @@ static func _candidate_factions(state: GameState) -> Array[Faction]:
 	return out
 
 static func _own_faction(state: GameState) -> Faction:
-	return _faction(state, state.player.faction_id)
+	return state.country.faction(state.player.faction_id)
 
 static func _partner_or_outreach_faction(state: GameState, own: Faction) -> Faction:
 	var candidates: Array[Faction] = []
@@ -183,7 +183,7 @@ static func generate_candidate(state: GameState, portfolio: String, faction: Fac
 	return minister
 
 static func _minister_row(state: GameState, minister: Minister) -> Dictionary:
-	var faction := _faction(state, minister.faction_id)
+	var faction := state.country.faction(minister.faction_id)
 	return {"id": minister.id, "name": minister.name, "gender": minister.gender, "faction_id": minister.faction_id,
 		"faction_name": minister.faction_id if faction == null else faction.name, "portfolio": minister.portfolio,
 		"competence": minister.competence, "effective_competence": minister.effective_competence(),
@@ -197,11 +197,6 @@ static func _minister_for(state: GameState, portfolio: String) -> Minister:
 		if candidate is Minister and (candidate as Minister).portfolio == portfolio: return candidate as Minister
 	return null
 
-static func _faction(state: GameState, faction_id: String) -> Faction:
-	for faction in state.country.factions:
-		if faction.id == faction_id: return faction
-	return null
-
 ## The cabinet's price (L4 section 2): the outgoing minister's bloc (the
 ## dominant wing of their party; the party itself when it has none) loses
 ## DISMISSAL_COST in every case. When the post goes to another party, the
@@ -210,7 +205,7 @@ static func _faction(state: GameState, faction_id: String) -> Faction:
 ## ruling). Within REVOLVING_DOOR_MONTHS of their appointment the player loses
 ## REVOLVING_DOOR_APPROVAL. The minister's party is named in the press.
 static func _dismiss(state: GameState, old: Minister, incoming_id: String, portfolio: String, favour_wing_id: String, revolving: bool) -> void:
-	var party := _faction(state, old.faction_id)
+	var party := state.country.faction(old.faction_id)
 	if party != null:
 		var bloc: Object = party.dominant_wing()
 		if bloc == null:
@@ -247,7 +242,7 @@ static func _paid_this_term(state: GameState) -> Array:
 
 
 static func _adjust_loyalty(state: GameState, faction_id: String, amount: float, why: Dictionary) -> void:
-	var faction := _faction(state, faction_id)
+	var faction := state.country.faction(faction_id)
 	if faction != null: CauseLedger.shift(state, faction, "loyalty", amount, why)
 
 static func _error(message: String) -> Dictionary:

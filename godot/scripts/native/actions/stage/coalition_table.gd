@@ -39,5 +39,5 @@ static func _rename_stories(state: GameState, moved: Array) -> void:
 
 
 static func _partner(state: GameState, m: Minister) -> bool:
-	var f := Elections._faction(state, m.faction_id)
+	var f := state.country.faction(m.faction_id)
 	return f != null and f.in_coalition

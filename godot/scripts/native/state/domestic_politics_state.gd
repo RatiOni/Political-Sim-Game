@@ -64,7 +64,7 @@ func validation_errors(state: GameState) -> Array[String]:
 		errors.append("domestic favours exceed their bounds")
 	var cp_ids := {}
 	for cp in counterparts:
-		var f := Elections._faction(state, String(cp.get("faction_id", "")))
+		var f := state.country.faction(String(cp.get("faction_id", "")))
 		var id := String(cp.get("id", ""))
 		if id == "" or cp_ids.has(id) or f == null or String(cp.get("name", "")) == "":
 			errors.append("domestic counterpart is invalid")

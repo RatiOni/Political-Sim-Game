@@ -54,7 +54,7 @@ static func _named(rows: Array[Dictionary]) -> Array[Dictionary]:
 
 
 static func counterpart_target(state: GameState, cp: Dictionary) -> Object:
-	var f := Elections._faction(state, String(cp.get("faction_id", "")))
+	var f := state.country.faction(String(cp.get("faction_id", "")))
 	if f == null or String(cp.get("wing_id", "")) == "":
 		return f
 	for w in f.wings:
@@ -70,7 +70,7 @@ static func counterpart(state: GameState, id: String) -> Dictionary:
 
 static func offers(state: GameState, cp: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var f := Elections._faction(state, String(cp.get("faction_id", "")))
+	var f := state.country.faction(String(cp.get("faction_id", "")))
 	if f == null:
 		return out
 	var ideology := f.effective_ideology()
@@ -192,7 +192,7 @@ static func monthly(state: GameState) -> Array[String]:
 		p.status = "kept" if delivered else "broken"
 		p.resolved_turn = state.turn
 		var cp := counterpart(state, String(p.counterpart_id))
-		var f := Elections._faction(state, String(cp.get("faction_id", "")))
+		var f := state.country.faction(String(cp.get("faction_id", "")))
 		var shift := KEPT_LOYALTY if delivered else BROKEN_LOYALTY
 		var why := CauseLedger.cause("kept" if delivered else "broke", "promise_kept" if delivered else "promise_broken", String(p.target))
 		if f != null:

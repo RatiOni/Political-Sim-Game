@@ -41,7 +41,7 @@ func _initialize() -> void:
 	var result := Elections.hold(count, false)
 	if count.domestic != null:
 		count.domestic.pending_formation.clear()
-	var own := Elections._faction(count, count.player.faction_id)
+	var own := count.country.faction(count.player.faction_id)
 	var rivals := count.country.factions.filter(func(f: Faction) -> bool: return f.id != own.id and f.leader != "")
 	t.truth(own.leader != "" and own.leader != "Ana Petrovic" and not rivals.is_empty(), "sanity: both parties have their own leaders")
 	for winner: Faction in [own, rivals[0]]:

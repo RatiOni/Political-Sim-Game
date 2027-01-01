@@ -312,7 +312,7 @@ static func coalition_options(state: GameState) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if state.domestic == null or state.domestic.pending_formation.is_empty():
 		return out
-	var own := _faction(state, state.player.faction_id)
+	var own := state.country.faction(state.player.faction_id)
 	if own == null or own.seats <= 0:
 		return out
 	var others: Array[Faction] = []
@@ -386,7 +386,7 @@ static func settle(state: GameState, faction_ids: Array, decline: bool = false) 
 		if not bool(matches[0].willing):
 			return {"ok": false, "message": " ".join(matches[0].refusals)}
 		for id in faction_ids:
-			coalition.append(_faction(state, String(id)))
+			coalition.append(state.country.faction(String(id)))
 		for f in state.country.factions:
 			f.in_coalition = coalition.has(f)
 		state.ruling_faction_id = state.player.faction_id
@@ -448,7 +448,7 @@ static func report(state: GameState, result: ElectionResult) -> Array[String]:
 	if state.domestic != null and not state.domestic.pending_formation.is_empty():
 		notes.append("The count is final. At the domestic politics desk, choose your partners in government or stay in opposition.")
 		return notes
-	var winner := _faction(state, result.ruling_faction_id)
+	var winner := state.country.faction(result.ruling_faction_id)
 	var winner_name := "a new coalition" if winner == null else winner.name
 	var leader := "its leadership" if winner == null or winner.leader == "" else winner.leader
 	if winner != null and winner.id == state.player.faction_id:
@@ -488,13 +488,6 @@ static func _regional_lines(state: GameState, result: ElectionResult) -> Array[S
 		for id in shares:
 			if best == "" or float(shares[id]) > float(shares[best]):
 				best = id
-		var party := _faction(state, best)
+		var party := state.country.faction(best)
 		lines.append("  %s — %s %.0f%%" % [name, best if party == null else party.name, float(shares.get(best, 0.0)) * 100.0])
 	return lines
-
-
-static func _faction(state: GameState, id: String) -> Faction:
-	for f in state.country.factions:
-		if f.id == id:
-			return f
-	return null

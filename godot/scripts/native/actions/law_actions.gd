@@ -86,7 +86,7 @@ static func vote(state: GameState) -> Dictionary:
 	var law := _pending(state)
 	if law == null:
 		return _error("No government bill is awaiting a vote.")
-	law = _canonicalized_record(law)
+	law = canonical(law)
 	if law == null:
 		return _error("This bill is not in the catalogue.")
 	state.pending_law = law
@@ -111,7 +111,7 @@ static func vote(state: GameState) -> Dictionary:
 		"message": "%s %s." % [law.name, "passed" if passed else "was defeated"]}
 
 static func resolve(state: GameState, law: Law) -> Dictionary:
-	var projection := _projection(state, law)
+	var projection := projection(state, law)
 	law.votes_for = int(projection["votes_for"])
 	law.votes_against = int(projection["votes_against"])
 	if bool(projection["passed"]):
@@ -124,12 +124,6 @@ static func resolve(state: GameState, law: Law) -> Dictionary:
 	state.law_history.append(Law.from_dict(law.to_dict()))
 	_apply_rebellion_penalties(state, projection["rebellions"])
 	return projection
-
-static func projection(state: GameState, law: Law) -> Dictionary:
-	return _projection(state, law)
-
-static func canonical(source: Law) -> Law:
-	return _canonicalized_record(source)
 
 static func catalog_laws() -> Array[Law]:
 	var out: Array[Law] = []
@@ -161,7 +155,7 @@ static func withdraw(state: GameState) -> Dictionary:
 ## WITHDRAWAL_LOYALTY_COST and remembers why; blocs leaning against are untouched.
 static func _charge_backers(state: GameState, law: Law) -> void:
 	var why := CauseLedger.cause("withdrew", "bill_withdrawn", law.id, law.name)
-	for row in _projection(state, law)["breakdown"]:
+	for row in projection(state, law)["breakdown"]:
 		for wing_row in row["wings"]:
 			if float(wing_row["lean"]) < 0.0:
 				continue
@@ -243,7 +237,7 @@ static func partner_verdicts(state: GameState) -> Array:
 	if law == null:
 		return []
 	var out: Array = []
-	for row in _projection(state, law)["breakdown"]:
+	for row in projection(state, law)["breakdown"]:
 		var f: Faction = null
 		for candidate in state.country.factions:
 			if candidate.id == row["faction_id"]:
@@ -324,7 +318,7 @@ static func read_model(state: GameState) -> Dictionary:
 	var pending_preview: Variant = null
 	var pending_record: Variant = null
 	if state.pending_law != null:
-		var canonical_pending := _canonicalized_record(state.pending_law)
+		var canonical_pending := canonical(state.pending_law)
 		if canonical_pending == null:
 			return _error("This bill no longer exists.")
 		pending_preview = _preview(state, canonical_pending)
@@ -336,14 +330,14 @@ static func read_model(state: GameState) -> Dictionary:
 			pending_record["partner_verdicts"] = (state.campaign_meta.get(VERDICTS_KEY, []) as Array).duplicate(true)
 	var enacted: Array = []
 	for law in state.enacted_laws:
-		var canonical_enacted := _canonicalized_record(law)
+		var canonical_enacted := canonical(law)
 		if canonical_enacted != null:
 			var record := canonical_enacted.to_dict()
 			record["policy_delivery"] = PolicyConsequences.preview_rows(state, law.id)
 			enacted.append(record)
 	var history: Array = []
 	for law in state.law_history:
-		var canonical_history := _canonicalized_record(law)
+		var canonical_history := canonical(law)
 		if canonical_history != null:
 			history.append(canonical_history.to_dict())
 	var pending_reason := "" if _pending(state) != null else "No government bill is awaiting a vote."
@@ -388,10 +382,10 @@ static func proposal_cost(law: Law) -> float:
 	return base + (Clauses.pc_cost(law.clause_ids) if law != null else 0.0)
 
 static func _preview(state: GameState, law: Law) -> Dictionary:
-	var canonical := _canonicalized_record(law)
+	var canonical := canonical(law)
 	if canonical != null:
 		law = canonical
-	var projection := _projection(state, law)
+	var projection := projection(state, law)
 	var effect_rows: Array = []
 	for key in ["gdp_growth_delta", "unemployment_delta", "inflation_delta",
 		"budget_revenue_delta", "budget_expenditure_delta", "one_time_debt_pct_delta"]:
@@ -426,26 +420,22 @@ static func _preview(state: GameState, law: Law) -> Dictionary:
 static func _candidate(state: GameState, bill_id: String) -> Dictionary:
 	if state == null or state.country == null:
 		return _error("No campaign is active.")
-	var law := _canonical_law(bill_id)
+	var law := catalog_law(bill_id)
 	if law == null:
 		return _error("Unknown bill: %s." % bill_id)
 	var reason := _availability_reason(state, law)
 	return _error(reason) if reason != "" else {"ok": true, "law": law}
 
-## The authored bill as a fresh Law, or null.
 static func catalog_law(bill_id: String) -> Law:
-	return _canonical_law(bill_id)
-
-static func _canonical_law(bill_id: String) -> Law:
 	var catalog := _catalog()
 	if catalog.is_empty() or not _catalog_index.has(bill_id):
 		return null
 	return Law.from_catalog(catalog[int(_catalog_index[bill_id])])
 
-static func _canonicalized_record(source: Law) -> Law:
+static func canonical(source: Law) -> Law:
 	if source == null:
 		return null
-	var law := _canonical_law(source.id)
+	var law := catalog_law(source.id)
 	if law == null:
 		return null
 	law = Clauses.compose(law, source.clause_ids)
@@ -487,7 +477,7 @@ static func _pending(state: GameState) -> Law:
 		return null
 	return state.pending_law
 
-static func _projection(state: GameState, law: Law) -> Dictionary:
+static func projection(state: GameState, law: Law) -> Dictionary:
 	var ideology := Faction.Ideology.new()
 	ideology.economic = law.ideology_economic
 	ideology.social = law.ideology_social
@@ -616,7 +606,7 @@ static func drop_clause(state: GameState, clause_id: String) -> Dictionary:
 	if law == null or not clause_id in law.clause_ids:
 		return {"ok": false}
 	law.clause_ids.erase(clause_id)
-	state.pending_law = _canonicalized_record(law)
+	state.pending_law = canonical(law)
 	var record := Trail.find_open(state, "law", law.id)
 	if not record.is_empty():  # the open promise follows the bill it is now about
 		var bill := state.pending_law

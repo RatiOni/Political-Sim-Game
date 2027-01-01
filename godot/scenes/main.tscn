@@ -293,5 +293,5 @@ layout_mode = 2
 [node name="Footer" type="Label" parent="Margin/Layout"]
 layout_mode = 2
 theme_type_variation = &"Muted"
-text = "MINISTERIAL WIRE  /  PRESENTATION STUDY     •     No simulation worker is running."
+text = "PRESENTATION STUDY     •     No simulation worker is running."
 text_overrun_behavior = 3

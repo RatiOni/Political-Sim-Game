@@ -38,10 +38,6 @@ static func to_world(uv: Vector2) -> Vector2:
 	return drawing_to_world(domestic_to_drawing(uv))
 
 
-static func to_domestic(world: Vector2) -> Vector2:
-	return drawing_to_domestic(world_to_drawing(world))
-
-
 ## Miles across one domestic tile (the grid is square-celled on the frame).
 static func miles_per_tile() -> float:
 	return FRAME.size.x / TileBaker.GRID.x

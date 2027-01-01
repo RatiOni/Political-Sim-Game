@@ -444,7 +444,7 @@ static func _dismissal(kind: String) -> Dictionary:
 	var old := CabinetActions._minister_for(s, "Finance")
 	if kind != "own":
 		old.faction_id = _partner(s).id
-	var party := CabinetActions._faction(s, old.faction_id)
+	var party := s.country.faction(old.faction_id)
 	var bloc := party.dominant_wing()
 	bloc.loyalty = 0.5
 	party.loyalty = 0.5

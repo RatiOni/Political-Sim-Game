@@ -8,7 +8,7 @@ extends RefCounted
 static func read_model(state: GameState) -> Dictionary:
 	if state.domestic == null or state.domestic.pending_formation.is_empty() or state.player == null:
 		return {}
-	var own := Elections._faction(state, state.player.faction_id)
+	var own := state.country.faction(state.player.faction_id)
 	if own == null:
 		return {}
 	# Coming from opposition the cabinet is staffed only after forming, so no ask

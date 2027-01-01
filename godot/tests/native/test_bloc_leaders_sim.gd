@@ -71,12 +71,12 @@ func _test_the_stance_band(t) -> void:
 		BlocLeaders.update(state)
 		t.equal(BlocLeaders.form(state, w.id), String(c[1]), "loyalty %.2f reads %s" % [float(c[0]), String(c[1])])
 	var stance := BlocLeaders.stance(state, f, w)
-	t.truth(stance == String(BlocLeaders.row_for(w.id)["stance_loyal"]).format({"leader": BlocLeaders.party_leader_surname(state, f)}),
+	t.truth(stance == String(BlocLeaders.row_for(w.id)["stance_loyal"]).format({"leader": PlayerIdentity.leader_surname(state, f)}),
 		"the stance is the current form's line")
 	t.truth(not stance.contains("{"), "with the party leader's name filled in: %s" % stance)
 	var own: Faction = EffectBundle.resolve_faction(state, state.player.faction_id)
-	t.equal(BlocLeaders.party_leader_surname(state, own), String(state.player.name).split(" ")[-1], "the player's own party is led by the player")
-	t.equal(BlocLeaders.party_leader_surname(state, f) if f != own else "skip", String(f.leader).split(" ")[-1] if f != own else "skip",
+	t.equal(PlayerIdentity.leader_surname(state, own), String(state.player.name).split(" ")[-1], "the player's own party is led by the player")
+	t.equal(PlayerIdentity.leader_surname(state, f) if f != own else "skip", String(f.leader).split(" ")[-1] if f != own else "skip",
 		"another party is led by its own leader")
 
 

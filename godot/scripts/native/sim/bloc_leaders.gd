@@ -25,11 +25,6 @@ static func row_for(wing_id: String) -> Dictionary:
 	return rows().get(wing_id, {})
 
 
-## The surname a stance names: the player's chosen one for the player's own party, else the party's leader.
-static func party_leader_surname(state: GameState, faction: Faction) -> String:
-	return PlayerIdentity.leader_surname(state, faction)
-
-
 ## "loyal" or "restive": the form last shown, else the catalogue's opening form.
 static func form(state: GameState, wing_id: String) -> String:
 	var shown: Dictionary = state.campaign_meta.get(STANCE_KEY, {})
@@ -59,7 +54,7 @@ static func stance(state: GameState, faction: Faction, wing: Faction.Wing) -> St
 	var row := row_for(wing.id)
 	if row.is_empty():
 		return ""
-	return String(row.get("stance_" + form(state, wing.id), "")).format({"leader": party_leader_surname(state, faction)})
+	return String(row.get("stance_" + form(state, wing.id), "")).format({"leader": PlayerIdentity.leader_surname(state, faction)})
 
 
 ## The block the Politics desk shows under a bloc: {} for a bloc with no leader.

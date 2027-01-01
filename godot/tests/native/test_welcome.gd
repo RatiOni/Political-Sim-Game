@@ -47,8 +47,11 @@ func _run() -> void:
 	var words := "\n".join(panel.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text))
 	t.equal(words.contains("a month at a time"), false, "the clock is not described as a month at a time")
 	t.truth(words.contains("Next"), "it names the Next button that moves time")
-	var folder := "%APPDATA%\\Godot\\app_userdata\\" + String(ProjectSettings.get_setting("application/config/name"))
+	# The game was renamed on 1 Jan 2027; the folder was not, so saves from the released builds still load.
+	var folder := "%APPDATA%\\Godot\\app_userdata\\Ardenia — Ministerial Wire"
 	t.truth(words.contains(folder), "it says where saves and logs are kept")
+	t.truth(OS.get_user_data_dir().ends_with("Godot/app_userdata/Ardenia — Ministerial Wire"), "and the game really keeps them there (%s)" % OS.get_user_data_dir().get_file())
+	t.equal(String(ProjectSettings.get_setting("application/config/name")), "State of the Republic", "under its new name")
 	var headings :=panel.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text == "Feedback")
 	t.equal(headings.size(), 0 if WelcomePanel.FEEDBACK == "" else 1, "the feedback section shows only when a channel is set")
 	toggle.button_pressed = true

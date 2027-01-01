@@ -101,12 +101,6 @@ static func _name(state: GameState, id: String) -> String:
 	return id
 
 
-static func _faction(state: GameState, id: String) -> Faction:
-	for f in state.country.factions:
-		if f.id == id:
-			return f
-	return null
-
 
 static func met(state: GameState, d: Dictionary, since: int) -> bool:
 	match String(d.kind):
@@ -130,7 +124,7 @@ static func _share(demands: Array) -> float:
 static func sync(state: GameState, row: Dictionary) -> void:
 	var claim: Dictionary = row.claim
 	for id in claim.partners:
-		var f := _faction(state, String(id))
+		var f := state.country.faction(String(id))
 		if f == null or not f.in_coalition:
 			Trail.settle(state, row, "broken", "The %s left the coalition." % _name(state, String(id)))
 			return
@@ -147,13 +141,13 @@ static func sync(state: GameState, row: Dictionary) -> void:
 
 static func _meet(state: GameState, d: Dictionary) -> void:
 	d["status"] = "met"
-	var f := _faction(state, String(d.faction_id))
+	var f := state.country.faction(String(d.faction_id))
 	if f != null:
 		CauseLedger.set_value(state, f, "loyalty", minf(1.0, f.loyalty + TrailReactors.DEMAND_MET_LOYALTY), CauseLedger.cause("kept", "demand_met", String(d.get("kind", ""))))
 
 
 static func _react(state: GameState, d: Dictionary) -> void:
-	var f := _faction(state, String(d.faction_id))
+	var f := state.country.faction(String(d.faction_id))
 	if f == null:
 		d["status"] = "unmet"
 		return

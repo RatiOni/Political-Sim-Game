@@ -10,8 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Ardenia — Ministerial Wire"
-config/version="0.3.0-playtest.2"
+config/name="State of the Republic"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/Ardenia — Ministerial Wire"
+config/version="0.3.0-playtest.3"
 run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.7")
 config/icon="res://assets/icon/ardenia.png"

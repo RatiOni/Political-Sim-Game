@@ -99,7 +99,7 @@ static func _update_sectors(state: GameState) -> void:
 
 	for sector in econ.sectors:
 		for fid in sector.aligned_faction_ids:
-			var faction := _faction_by_id(state, fid)
+			var faction := state.country.faction(fid)
 			if faction != null:
 				faction.power = clampf(faction.power + sector_power_pull(sector), 0.0, 1.0)
 
@@ -113,12 +113,6 @@ static func workforce_growth_effect(econ: Economy) -> float:
 static func sector_power_pull(sector: Economy.Sector) -> float:
 	return sector.growth_rate * SECTOR_POWER_PER_GROWTH
 
-
-static func _faction_by_id(state: GameState, faction_id: String) -> Faction:
-	for f in state.country.factions:
-		if f.id == faction_id:
-			return f
-	return null
 
 
 static func _update_fiscal_baseline(state: GameState) -> void:
