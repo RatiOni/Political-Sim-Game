@@ -30,7 +30,10 @@ static func spec(kind: String, terms := "") -> Dictionary:
 
 
 static func line(key: String, fields := {}) -> String:
-	return String(catalog().get("lines", {}).get(key, key)).format(fields)
+	var text := String(catalog().get("lines", {}).get(key, key))
+	if int(fields.get("months", 0)) == 1:
+		text = text.replace("{months} months", "1 month")
+	return text.format(fields)
 
 
 ## A fresh row. Out of office only a meeting is possible and it takes no time, so

@@ -74,7 +74,7 @@ func _run() -> void:
 		await h.frames(3)
 		var panel: Control = app.find_child("RecordsPanel", true, false)
 		var list: TrailList = app.find_child("TrailList", true, false)
-		t.truth(list != null and list.is_visible_in_tree() and list.get_index() == 0, "%s: the Record desk opens on the commitments list" % tag)
+		t.truth(list != null and list.is_visible_in_tree() and list.get_index() > app._charts["standing"].get_index(), "%s: with nothing committed the charts lead the Record desk" % tag)
 		t.equal(_rows(list).size(), 0, "%s: no commitments, no rows" % tag)
 		t.truth(_texts(list).contains("Nothing committed yet"), "%s: and it says so" % tag)
 		var width := panel.size.x
@@ -88,6 +88,7 @@ func _run() -> void:
 		await h.frames(3)
 		var rows := _rows(list)
 		t.equal(rows.size(), 2, "%s: an open row and a settled row" % tag)
+		t.equal(list.get_index(), 0, "%s: and the desk opens on them" % tag)
 		t.truth(_texts(list).contains("COMMITMENTS  /  1 of 12") and _texts(list).contains("Settled"), "%s: under their headings" % tag)
 		var row: TrailRow = rows[0]
 		var height := row.size.y

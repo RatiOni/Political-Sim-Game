@@ -93,7 +93,7 @@ func _draw() -> void:
 	draw_string(font, Vector2(x, y), key_text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiPalette.TEXT_DIM)
 	x += font.get_string_size(key_text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var value_text := ("%.0f" if _compact else "%.0f ") % value
-	draw_string(font, Vector2(x, y), value_text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiPalette.TEXT)
+	draw_string(font, Vector2(x, y), value_text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiPalette.hue("SKY"))
 	x += font.get_string_size(value_text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	draw_string(font, Vector2(x, y), "%s%.1f" % ["▲" if gain >= 0.0 else "▼", absf(gain)],
 		HORIZONTAL_ALIGNMENT_LEFT, maxf(0.0, size.x - x), px, change_tone(gain, value, at_floor))

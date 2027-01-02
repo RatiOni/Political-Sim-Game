@@ -51,11 +51,11 @@ func _run() -> void:
 	await app._go_to_desk("budget")
 	app._budget_level_draft = 1.0
 	await h.frames()
-	var gold: Color = UiPalette.GOLD
 	var bb := app.find_child("BudgetButton", true, false) as Button
 	# What the cell skin paints, not how the app asks for it (see test_nav_quiet).
-	t.equal(ButtonSkin.ink(bb), gold, "the open desk's button is lit in the accent")
-	t.truth(ButtonSkin.ink(app.find_child("RecordsButton", true, false) as Button) != gold, "and another destination is not")
+	t.truth(ButtonSkin.is_here(bb), "the open desk's button carries the tint and underline")
+	t.equal(ButtonSkin.ink(bb), UiPalette.hue("COIN"), "in its own colour")
+	t.truth(not ButtonSkin.is_here(app.find_child("RecordsButton", true, false) as Button), "and another destination does not")
 	var esc := InputEventAction.new()
 	esc.action = "back"
 	esc.pressed = true

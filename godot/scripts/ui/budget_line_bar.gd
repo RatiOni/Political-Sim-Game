@@ -89,7 +89,10 @@ func _draw() -> void:
 	var target_cell := clampi(floori(ratio * cells), 0, cells - 1)
 	var cell_h := minf(size.y * 0.5, 12.0)
 	var top := (size.y - cell_h) * 0.5
-	var lit := UiPalette.TEXT_FAINT if not editable else UiPalette.TEXT
+	# A line whose money is not moving steps back; one that moves, or is being set, is bright.
+	var lit := UiPalette.TEXT_FAINT if not editable else (UiPalette.TEXT if trend != "" or has_focus() else UiPalette.TEXT_DIM)
+	if hue.a > 0.0:  # the line's own colour, as in the strip above; a moving line is the brighter
+		lit = hue.lightened(0.25) if trend != "" or has_focus() else hue if editable else hue.darkened(0.35)
 	for i in cells:
 		draw_rect(Rect2(CELL_PX * (i + 1), top, CELL_PX - 2, cell_h), _cell_colour(i, filled, target_cell, lit))
 	# Last, so no band can cover the target.

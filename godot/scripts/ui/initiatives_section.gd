@@ -33,11 +33,12 @@ func _init() -> void:
 	add_child(_note)
 	# What you can do comes first: at 720 it is the decision, and it must be on screen.
 	var options_heading := Label.new()
-	options_heading.text = "WHAT YOU CAN DO"
-	options_heading.theme_type_variation = &"Section"
+	options_heading.name = "OptionsHeading"
+	options_heading.text = "What you can do"
+	options_heading.theme_type_variation = &"Headline"
 	add_child(options_heading)
 	_options.name = "InitiativeOptions"
-	_options.add_theme_constant_override("separation", 6)
+	_options.add_theme_constant_override("separation", 2)
 	add_child(_options)
 	var heading := Label.new()
 	heading.text = "RUNNING"
@@ -110,7 +111,7 @@ func _running_row(row: Dictionary) -> Control:
 	label.name = "RowLabel"
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_child(label)
-	var progress := _cell("%d of %d months" % [int(row["months"]) - int(row["months_left"]), int(row["months"])], PROGRESS_WIDTH)
+	var progress := _cell("%d of %s" % [int(row["months"]) - int(row["months_left"]), OptionPreview.months(int(row["months"]))], PROGRESS_WIDTH)
 	progress.name = "RowProgress"
 	box.add_child(progress)
 	var cancel := CellButton.new()
@@ -171,7 +172,7 @@ func focus_next_step() -> void:
 
 func _option_button(option: Dictionary) -> Button:
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(0, 44)
+	button.custom_minimum_size = Vector2(0, 36)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Words start at the left, over trade-off lines that do (review 18 Nov, U7).
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT

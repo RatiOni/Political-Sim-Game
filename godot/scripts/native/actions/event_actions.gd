@@ -55,8 +55,8 @@ static func read_model(state: GameState) -> Array:
 			var currency := EventsSim.answer_currency(event)
 			var row := {
 				"id": String(option.get("id", "")),
-				"label": String(option.get("label", "")),
-				"description": String(option.get("description", "")),
+				"label": EventsSim.filled(state, event, String(option.get("label", "")), situation.target_country_id, situation.subject),
+				"description": EventsSim.filled(state, event, String(option.get("description", "")), situation.target_country_id, situation.subject),
 				"currency": currency,
 				"eligible": reason == "",
 				"disabled_reason": reason,

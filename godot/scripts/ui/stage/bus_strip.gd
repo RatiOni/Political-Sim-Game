@@ -94,7 +94,6 @@ func fit() -> void:
 	reset_size()
 
 
-## In the colour scheme in use; a change of scheme re-shows the snapshot.
 func _tint() -> void:
 	_box.bg_color = UiPalette.PANEL
 	_box.border_color = UiPalette.GOLD_DARK

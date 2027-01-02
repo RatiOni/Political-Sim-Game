@@ -199,7 +199,8 @@ static func vote_wait_reason(state: GameState) -> String:
 	var day := vote_day_index(state)
 	if day < 0 or state.day_index >= day:
 		return ""
-	return "The vote is set for %d days from now." % (day - state.day_index)
+	# The date, not a countdown: an ordinary day reuses the month's snapshot.
+	return "The vote is set for %s." % Agenda.date_text(state, day)
 
 
 ## Day index of the pending bill's vote beat, or -1.

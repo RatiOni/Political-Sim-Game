@@ -58,16 +58,6 @@ static func open(host: Node) -> OptionsPanel:
 			text_size.select(text_size.item_count - 1)
 	text_size.item_selected.connect(func(index: int) -> void: settings.set_value("display/text_size", SettingsScript.TEXT_SIZES[index]))
 	panel.body.add_child(text_size)
-	var scheme := OptionButton.new()
-	scheme.name = "ColorScheme"
-	scheme.custom_minimum_size = Vector2(400, 32)
-	scheme.tooltip_text = "Colours of the panels, text and buttons"
-	for id: String in UiPalette.ORDER:
-		scheme.add_item("Colours: %s" % UiPalette.NAMES[id])
-		if id == String(settings.get_value("display/color_scheme")):
-			scheme.select(scheme.item_count - 1)
-	scheme.item_selected.connect(func(index: int) -> void: settings.set_value("display/color_scheme", UiPalette.ORDER[index]))
-	panel.body.add_child(scheme)
 
 	panel._section("Sound")
 	var master := SoundControl.new()
@@ -144,7 +134,7 @@ static func open(host: Node) -> OptionsPanel:
 		row.add_child(button)
 	panel.body.add_child(row)
 	host.add_child(panel)
-	done.grab_focus.call_deferred()
+	fullscreen.grab_focus.call_deferred()  # the top: Done would scroll the panel to its end
 	return panel
 
 

@@ -83,6 +83,7 @@ static func build(state: GameState) -> Dictionary:
 		var rival_seated := state.country.factions.any(func(f: Faction): return f.id != state.player.faction_id and f.seats > 0)
 		formation = {"title": "Election counted — choose your next government", "count": "; ".join(seats),
 			"turnout": r.turnout, "options": Elections.coalition_options(state), "can_decline": rival_seated,
+			"leaving_office": bool(d.pending_formation.get("was_governing", false)),
 			"decline_reason": "No other party won a seat, so there is no alternative government." if not rival_seated else ""}
 	return {"priority_bill_id": "" if d == null else d.priority_bill_id, "priorities": priorities, "counterparts": counterparts,
 		"regions": regions, "promises": promises, "record": record, "formation": formation,

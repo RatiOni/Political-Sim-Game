@@ -86,6 +86,13 @@ static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 		_console_row(v, t, r)
 	_foreground(v, t)
 	_near_floor(v)
+	# No window: the room is always half dark, lit by its screens.
+	v.dusk(0.7, true)
+	var cold := Color(0.72, 0.90, 1.0)
+	v.light(SCREEN.get_center() + Vector2(0, 20), Vector2(300, 180), 0.8, cold)
+	for b: Rect2 in BOARDS:
+		v.light(b.get_center(), Vector2(120, 130), 0.7, cold)
+	v.light(Vector2(v.right - 36, 388), Vector2(90, 50), 0.9)
 
 
 # --- architecture -----------------------------------------------------------
@@ -326,6 +333,8 @@ static func _console_row(v: DeskView, t: float, r: int) -> void:
 		v.rect(x0, y - 4 * s, x1 - x0, 12 * s, CONSOLE.darkened(0.45))
 		v.rect(x0, y - 4 * s, x1 - x0, 2.5 * s, DeskView.METAL.lightened(0.05))
 		v.rect(x0, y + 8 * s, x1 - x0, 3 * s, SHADOW)
+		# The monitors' cold light along the row.
+		v.light(Vector2((maxf(x0, v.left) + minf(x1, v.right)) * 0.5, y - 12 * s), Vector2((x1 - x0) * 0.62, 46 * s), 0.75, Color(0.72, 0.90, 1.0))
 		# Monitors, then the officers in front of them, stepping out from the aisle.
 		var k := 0
 		var x: float = inner + side * pitch * 0.55

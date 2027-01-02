@@ -92,6 +92,12 @@ static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 	_courier(v, t)
 	_foreground(v, t)
 	_chandeliers(v, t)
+	# After dark: the picture lamps on the map, the corridor through the door, the cable room that never closes.
+	v.dusk()
+	v.light(MAP.get_center(), Vector2(260, 130), 0.9)
+	v.light(Vector2(83, 160), Vector2(44, 90), 0.9)
+	v.light(Vector2(580, 150), Vector2(100, 110), 0.7, Color(0.78, 0.92, 1.0))
+	v.light(Vector2(320, 310), Vector2(230, 140), 0.65)
 
 
 static func _span(v: DeskView, step: float, offset: float) -> Array:
@@ -452,6 +458,7 @@ static func _table(v: DeskView, t: float) -> void:
 			v.rect(cx - 0.75 * s, cy - 12 * s, 1.5 * s, 12 * s, DeskView.METAL.darkened(0.1))
 			v.poly(PackedVector2Array([Vector2(cx - 6 * s, cy - 12 * s), Vector2(cx + 6 * s, cy - 12 * s), Vector2(cx + 3 * s, cy - 17 * s), Vector2(cx - 3 * s, cy - 17 * s)]), Color(0.22, 0.4, 0.27))
 			v.rect(cx - 4 * s, cy - 12 * s, 8 * s, 1.5 * s, DeskView.LAMP * Color(p, p, p))
+			v.light(Vector2(cx, cy - 4 * s), Vector2(90, 42) * s, 0.9)
 
 
 ## One delegate at place `k`: a high-backed chair outside the table edge and
@@ -493,6 +500,8 @@ static func _chandeliers(v: DeskView, t: float) -> void:
 	for c: Vector2 in [Vector2(104, 32), Vector2(540, 32)]:
 		v.rect(c.x - 0.75, c.y - 100, 1.5, 60, DeskView.METAL.darkened(0.2))
 		v.disc(c + Vector2(0, -40), 4, brass)
+		v.light(c, Vector2(110, 70), 0.9)
+		v.light(c + Vector2(0, 170), Vector2(170, 170), 0.6)
 		v.rect(c.x - 2, c.y - 40, 4, 48, brass)
 		v.disc(c + Vector2(0, 10), 6, brass)
 		for tier in 3:
@@ -536,6 +545,7 @@ static func _foreground(v: DeskView, t: float) -> void:
 	v.rect(40, top - 18, 2, 18, DeskView.METAL.darkened(0.2))
 	v.poly(PackedVector2Array([Vector2(33, top - 18), Vector2(49, top - 18), Vector2(45, top - 25), Vector2(37, top - 25)]), Color(0.22, 0.4, 0.27))
 	v.rect(39, top - 18, 4, 2, DeskView.LAMP)
+	v.light(Vector2(50, top - 8), Vector2(70, 46))
 	# The globe on its stand, turning very slowly, and the waiting attaché.
 	var g := v.on_pixel(Vector2(552, 360))
 	v.rect(g.x - 2, g.y + 16, 4, 30, TIMBER.darkened(0.3))

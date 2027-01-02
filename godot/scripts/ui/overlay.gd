@@ -64,7 +64,16 @@ func _init() -> void:
 	_panel.draw.connect(_draw_frame)
 
 
+## Keeps the keyboard focus on screen. Turned on only once the panel has laid
+## out: on the opening grab it scrolls against a zero-height frame.
+func _follow_the_focus() -> void:
+	for i in 2:
+		await get_tree().process_frame
+	_frame_scroll.follow_focus = true
+
+
 func _ready() -> void:
+	_follow_the_focus()
 	get_viewport().size_changed.connect(_fit_height)
 	_fit_height.call_deferred()
 	_uppercase_labels(body)
@@ -111,7 +120,7 @@ func _draw_frame() -> void:
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	_panel.draw_rect(Rect2(14 - 6, -2, w + 12, 4), UiPalette.WINDOW, true)
 	_panel.draw_string(font, Vector2(14, font.get_ascent(px) * 0.5 - 1), text,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiPalette.GOLD)
+		HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiPalette.TEXT)
 
 
 ## The scroll is as tall as the body, up to the window less WINDOW_GAP.

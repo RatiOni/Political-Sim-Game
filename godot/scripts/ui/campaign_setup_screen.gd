@@ -120,6 +120,7 @@ func _build(role: String) -> void:
 	back.pressed.connect(close)
 	footer.add_child(back)
 	_go.name = "BeginButton"
+	_go.theme_type_variation = &"PrimaryButton"
 	_go.text = "Begin"
 	_go.custom_minimum_size = Vector2(160, 44)
 	_go.pressed.connect(_begin)
@@ -233,6 +234,7 @@ func _row(row_name: String, text: String, on_press: Callable) -> CellButton:
 	var button := CellButton.new()
 	button.name = row_name
 	button.text = text
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.custom_minimum_size = ROW
 	button.pressed.connect(on_press)
 	return button

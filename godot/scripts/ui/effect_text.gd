@@ -9,8 +9,9 @@ extends RichTextLabel
 ## RichTextLabel has no line cap or ellipsis of its own, so this keeps the two
 ## the dashboard's fit rules rely on:
 ## - `max_lines_visible`: the block is that many lines tall and clips the rest;
-## - `one_line`: no wrap, and the effects that do not fit are cut with an
-##   ellipsis, the whole line on hover.
+## - `one_line`: no wrap. When the line is too long the effects drop their
+##   explanations (after ": ") so every figure stays; only then is it cut with
+##   an ellipsis, the whole line on hover.
 ## `plain()` is the text as read; `text` holds the colours.
 
 const SEP := " · "
@@ -33,6 +34,18 @@ func _init() -> void:
 	selection_enabled = false
 	autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	resized.connect(_rebuild)
+
+
+## An effect without its explanation: what follows ": ", " (" or ", " goes when
+## the figure stands before it. "Revenue -23 M a year: why" loses its why;
+## "Met: hardship -3" and "services +2, hardship -3" stay whole.
+static func short(effect: String) -> String:
+	for cut: Array in [[": ", "[+-][0-9]"], [" (", "[+-][0-9]"], [", ", "[0-9]"]]:
+		var at := effect.find(cut[0])
+		if at > 0 and RegEx.create_from_string("[0-9]").search(effect.left(at)) != null \
+				and RegEx.create_from_string(cut[1]).search(effect.substr(at)) == null:
+			effect = effect.left(at)
+	return effect
 
 
 ## `parts`: rows {text, tone} (the engine's effects_preview), tone 1 good,
@@ -81,8 +94,11 @@ func _rebuild() -> void:
 	var room := size.x
 	var shown_plain := _head
 	var code := escape(_head)
+	var brief := room > 0.0 and font.get_string_size(plain(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room
 	for i in _parts.size():
 		var piece := String(_parts[i].get("text", ""))
+		if brief:
+			piece = short(piece)
 		var sep := SEP if i > 0 else ""
 		var tail := ELLIPSIS if i < _parts.size() - 1 else ""
 		if room > 0.0 and font.get_string_size(shown_plain + sep + piece + tail, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room:
@@ -94,7 +110,7 @@ func _rebuild() -> void:
 			text = code
 			return
 		shown_plain += sep + piece
-		code += sep + part_code(_parts[i])
+		code += sep + part_code({"text": piece, "tone": _parts[i].get("tone", 0)})
 	text = code
 
 

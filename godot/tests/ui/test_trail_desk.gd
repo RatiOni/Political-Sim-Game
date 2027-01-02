@@ -33,6 +33,10 @@ func _at_size(t, h, app: Node, game: Node, size: Vector2i) -> void:
 	var list: Control = app.find_child("TrailList", true, false)
 	t.truth(list != null and list.is_visible_in_tree(), "%s: the Record desk shows a commitments list" % tag)
 	t.equal(list.find_children("TrailRow*", "PanelContainer", true, false).size(), 0, "%s: no commitments, no rows" % tag)
+	# The second pass already has a withdrawn bill on file, so its list leads.
+	var settled: int = app.snapshot["trail"]["settled"].size()
+	t.equal(settled, 1 if size.y == 720 else 0, "%s: what is settled so far" % tag)
+	t.equal(list.get_index() < app._charts["standing"].get_index(), settled > 0, "%s: an empty list waits below the charts, one with a past leads" % tag)
 	var width_before := panel.size.x
 
 	# Table a bill through the real game call: a row appears, waiting for the vote.
@@ -43,6 +47,7 @@ func _at_size(t, h, app: Node, game: Node, size: Vector2i) -> void:
 	await h.frames(3)
 	var rows := list.find_children("TrailRow*", "PanelContainer", true, false)
 	t.equal(rows.size(), 1, "%s: one row for one commitment" % tag)
+	t.equal(list.get_index(), 0, "%s: and the list heads the desk" % tag)
 	var row: Control = rows[0]
 	t.truth(String(app.snapshot["trail"]["open"][0]["status_label"]) != "" and _texts(row).contains("Waiting for the vote"), "%s: it says it is waiting for the vote" % tag)
 	var row_height := row.size.y

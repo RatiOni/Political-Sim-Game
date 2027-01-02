@@ -360,9 +360,9 @@ static func coalition_options(state: GameState) -> Array[Dictionary]:
 ## when it is willing: hostility (negative loyalty), then ideological distance.
 static func partner_refusal(lead: Faction, partner: Faction) -> String:
 	if partner.loyalty < PARTNER_MIN_LOYALTY:
-		return "%s is hostile to you and will not serve." % partner.name
+		return "%s will not serve: too hostile to you." % partner.name
 	if lead.ideology.distance_to(partner.ideology) > PARTNER_MAX_DISTANCE:
-		return "%s is too far from you on policy to join." % partner.name
+		return "%s will not join: too far from you on policy." % partner.name
 	return ""
 
 
@@ -446,7 +446,7 @@ static func report(state: GameState, result: ElectionResult) -> Array[String]:
 	notes.append(headline)
 	notes.append("Regions:\n%s" % "\n".join(_regional_lines(state, result)))
 	if state.domestic != null and not state.domestic.pending_formation.is_empty():
-		notes.append("The count is final. At the domestic politics desk, choose your partners in government or stay in opposition.")
+		notes.append("The count is final. At the domestic politics desk, choose your partners in government, or opposition.")
 		return notes
 	var winner := state.country.faction(result.ruling_faction_id)
 	var winner_name := "a new coalition" if winner == null else winner.name

@@ -50,6 +50,8 @@ func _run() -> void:
 	name_field.text = "  Ada  Lovelace "
 	name_field.text_changed.emit(name_field.text)
 	t.truth(not begin_button.disabled, "a name lets it begin")
+	t.truth(ButtonSkin.is_main(begin_button), "and Begin is the setup's one solid block")
+	t.truth(setup.find_children("Background_*", "CellButton", true, false).all(func(b: Button) -> bool: return b.alignment == HORIZONTAL_ALIGNMENT_LEFT), "the choices start at one left edge")
 	t.equal(setup.player_name, "Ada Lovelace", "the cleaned name is the one carried")
 	t.truth(name_field.focus_mode == Control.FOCUS_ALL, "the name field is a Tab stop")
 

@@ -184,6 +184,24 @@ static func main_scope(button: Button) -> Node:
 	return scope
 
 
+## Where you are: the open desk's entry, the chosen speed.
+static func is_here(button: Button) -> bool:
+	var on: bool = button.button_pressed or button.get_meta("active", false) or button.get_meta("skin_lit", false)
+	return on and not button.disabled and (is_pip(button) or button.theme_type_variation == &"NavButton")
+
+
+## The mark for where you are: a tint and an underline, so it reads by shape as
+## well as colour and never outshouts the one solid block, the main action.
+static func paint_here(on: CanvasItem, size: Vector2, hue := UiPalette.GOLD) -> void:
+	on.draw_rect(Rect2(Vector2.ZERO, size), UiPalette.hue("PRIMARY") if hue == UiPalette.GOLD else UiPalette.WINDOW.lerp(hue, 0.25), true)
+	on.draw_rect(Rect2(0.0, size.y - 3.0, size.x, 3.0), hue, true)
+
+
+## A desk's menu entry wears its subject's colour, open or not.
+static func subject_ink(button: Button, plain: Color) -> Color:
+	return UiPalette.hue(String(button.get_meta("subject"))) if button.has_meta("subject") else plain
+
+
 static func is_pip(button: Button) -> bool:
 	return button.text.length() == 1 and button.text.is_valid_int()
 
@@ -198,16 +216,39 @@ static func ink(button: Button) -> Color:
 	var lit := button.is_hovered() or button.has_focus()
 	match button.theme_type_variation:
 		&"NavButton":
-			return UiPalette.GOLD if on else UiPalette.TEXT
+			return subject_ink(button, UiPalette.GOLD if on else UiPalette.TEXT)
 		&"PrimaryButton":
 			if is_main(button):
-				return _role("GOLD_BRIGHT") if lit else _role("GOLD_LIGHT")
-			return UiPalette.GOLD
+				return UiPalette.WINDOW  # dark ink on the amber block
+			# A primary that is not its panel's main action is plain ink, amber only
+			# while it wants the player (meta "wants": Play while the clock is stopped).
+			if button.get_meta("wants", false):
+				return UiPalette.WARN
+			return UiPalette.GOLD if lit else UiPalette.TEXT
 		&"DangerButton":
 			return UiPalette.BAD if button.is_hovered() or button.is_pressed() else UiPalette.TEXT
 		&"QuietButton":
 			return UiPalette.GOLD if button.is_hovered() else UiPalette.TEXT_DIM
 	return UiPalette.GOLD if lit else UiPalette.TEXT
+
+
+## The one solid block on a desk, in amber: this is what it wants from you.
+static func paint_main(button: Button) -> void:
+	if is_main(button):
+		button.draw_rect(Rect2(Vector2.ZERO, button.size), UiPalette.WARN.lightened(0.25) if button.is_hovered() else UiPalette.WARN, true)
+
+
+## On the solid block the ring is dark and set inside the edge: a light one is lost on amber.
+static func paint_ring(button: Button) -> void:
+	if is_main(button):
+		button.draw_rect(Rect2(Vector2(4, 4), button.size - Vector2(8, 8)), ring(button), false, 2.0)
+	else:
+		button.draw_rect(Rect2(Vector2.ZERO, button.size), ring(button), false, 1.0)
+
+
+## The keyboard focus ring's colour.
+static func ring(button: Button) -> Color:
+	return UiPalette.WINDOW if is_main(button) else UiPalette.GOLD
 
 
 static func inner_text(button: Button) -> String:
@@ -220,7 +261,7 @@ static func inner_text(button: Button) -> String:
 
 static func label_text(button: Button) -> String:
 	var inner := inner_text(button)
-	if is_pip(button):
+	if is_pip(button) or button.has_meta("answer"):
 		return inner
 	# A single glyph (zoom, day/night) sits tight in its brackets.
 	return ("[%s]" if inner.length() <= 2 else "[ %s ]") % inner
@@ -236,26 +277,30 @@ static func fitted_text(inner: String, font: Font, px: int, avail: float) -> Str
 	return "[…]"
 
 
+## An answer to a decision (meta "answer", its size in pixels) is set in the
+## headline face without brackets: its own framed card says it can be pressed.
+static func face(button: Button) -> Font:
+	return button.get_theme_font("font", &"Headline" if button.has_meta("answer") else &"Label")
+
+
+static func face_px(button: Button) -> int:
+	return int(button.get_meta("answer")) if button.has_meta("answer") else button.get_theme_font_size("font_size", "Label")
+
+
 static func _paint(button: Button) -> void:
-	var font := button.get_theme_font("font", "Label")
-	var px := button.get_theme_font_size("font_size", "Label")
+	var font := face(button)
+	var px := face_px(button)
 	var size := button.size
 	if over_art(button):
 		var back := UiPalette.WINDOW
 		back.a = 0.85
 		button.draw_rect(Rect2(Vector2.ZERO, size), back, true)
 		button.draw_rect(Rect2(Vector2(0.5, 0.5), size - Vector2.ONE), UiPalette.EDGE, false, 1.0)
-	var main := is_main(button)
-	if main:
-		var plate := Rect2(Vector2.ZERO, size)
-		button.draw_rect(plate, _role("PRIMARY_HOVER") if button.is_hovered() else _role("PRIMARY"), true)
-		button.draw_rect(Rect2(Vector2(0.5, 0.5), size - Vector2.ONE), UiPalette.GOLD, false, 1.0)
+	if is_here(button):
+		paint_here(button, size, subject_ink(button, UiPalette.GOLD))
+	paint_main(button)
 	if button.has_focus():
-		# On a filled button the focus ring is brighter and thicker than its own edge.
-		if main:
-			button.draw_rect(Rect2(Vector2.ONE, size - Vector2(2, 2)), _role("GOLD_BRIGHT"), false, 2.0)
-		else:
-			button.draw_rect(Rect2(Vector2.ZERO, size), UiPalette.GOLD, false, 1.0)
+		paint_ring(button)
 	# A button with nothing to say (an unused row slot) draws nothing, not "[]".
 	if inner_text(button).strip_edges().is_empty():
 		return
@@ -263,7 +308,7 @@ static func _paint(button: Button) -> void:
 	var w := font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var left := button.alignment == HORIZONTAL_ALIGNMENT_LEFT
 	var avail := _avail(button)
-	if not is_pip(button) and (w > avail or button.get_meta("skin_tight", false)):
+	if not is_pip(button) and not button.has_meta("answer") and (w > avail or button.get_meta("skin_tight", false)):
 		# Tight brackets before an ellipsis: the stock button was sized for the
 		# bare word, and "[SAVE]" still says it whole.
 		s = "[%s]" % inner_text(button)
@@ -271,11 +316,18 @@ static func _paint(button: Button) -> void:
 	if w > avail:
 		s = fitted_text(inner_text(button), font, px, avail)
 		w = font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-	var x := 12.0 if left else maxf(4.0, (size.x - w) * 0.5)
+	var x := 0.0 if button.has_meta("answer") else 12.0 if left else maxf(4.0, (size.x - w) * 0.5)
 	var y := (size.y + font.get_ascent(px) - font.get_descent(px)) * 0.5
-	button.draw_string(font, Vector2(x, y), s, HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 4.0, px, ink(button))
+	draw_words(button, font, Vector2(x, y), s, size.x - x - 4.0, px, ink(button))
 
 
-## A colour role of the scheme in force that UiPalette keeps no variable for.
-static func _role(name: String) -> Color:
-	return UiPalette.SCHEMES[UiPalette.current][name]
+## A button's words: what it does in its ink, and what it costs, after the dash,
+## dim behind it. Lit, disabled and filled buttons keep one ink throughout.
+static func draw_words(on: CanvasItem, font: Font, at: Vector2, words: String, width: float, px: int, colour: Color) -> void:
+	var cost := maxi(words.find(" — "), words.find("   · ")) if colour == UiPalette.TEXT else -1
+	if cost <= 0:
+		on.draw_string(font, at, words, HORIZONTAL_ALIGNMENT_LEFT, width, px, colour)
+		return
+	var step := font.get_string_size(words.left(cost), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	on.draw_string(font, at, words.left(cost), HORIZONTAL_ALIGNMENT_LEFT, width, px, colour)
+	on.draw_string(font, at + Vector2(step, 0.0), words.substr(cost), HORIZONTAL_ALIGNMENT_LEFT, width - step, px, UiPalette.TEXT_DIM)

@@ -63,10 +63,8 @@ static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 	_pools(v, t)
 	for side: float in [-1.0, 1.0]:
 		_stacks(v, side, fill)
-	# Night comes down the aisle; the lamps and the desk under them stay lit.
-	v.dusk(0.5)
-	if v.daylight < 0.5:
-		_pools(v, t)
+	# Night comes down the aisle between the lamps.
+	v.dusk(0.95)
 	_lamps(v, t)
 	_ladder(v, t, -1.0, 2.75, 0.0)
 	_far_people(v, t)
@@ -295,6 +293,8 @@ static func _lamps(v: DeskView, t: float) -> void:
 			v.rect(bulb.x - w, bulb.y - 1, w * 2, 1.5, _dim(DeskView.METAL.lightened(0.2), z))
 			var pulse := 0.82 + 0.18 * sin(t * 0.55 + i * 1.7)
 			v.rect(bulb.x - 1.5, bulb.y + 0.5, 3, 3, DeskView.LAMP * Color(pulse, pulse, pulse))
+			v.light(bulb + Vector2(0, 30.0 / z), Vector2(120, 110) / z, 0.6)
+			v.light(_p(x, FLOOR_Y, z), Vector2(130, 46) / z, 0.7)
 			i += 1
 
 
@@ -462,6 +462,7 @@ static func _reading_desk(v: DeskView, t: float) -> void:
 	v.poly(PackedVector2Array([head + Vector2(-34, 0), head + Vector2(24, 0), head + Vector2(16, -14), head + Vector2(-26, -14)]), SHADE.lightened(0.12))
 	v.rect(head.x - 28, head.y - 14, 46, 2, SHADE.lightened(0.35))
 	v.rect(head.x - 32, head.y, 54, 4, DeskView.LAMP * Color(pulse, pulse, pulse))
+	v.light(head + Vector2(-20, 26), Vector2(130, 80), 1.0)
 	# The empty reading chair on our side of the desk.
 	var cz := 0.78
 	_face(v, 154 + o, 188 + o, top - 22, top + 6, cz, wood.darkened(0.62))

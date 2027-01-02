@@ -50,10 +50,11 @@ func _run() -> void:
 	var before := first.size
 	var bar: BudgetLineBar = first.find_child("Target_line_0", true, false)
 	t.truth(is_equal_approx(bar.value, 0.08), "the bar holds the target")
-	t.equal(String((first.find_child("LineReadout", true, false) as Label).text), "8.0% →", "a settled line says where its money is")
+	t.equal(String((first.find_child("LineReadout", true, false) as Label).text), "", "a settled line does not say one figure twice")
 	var target: Label = first.find_child("LineTarget", true, false)
-	t.equal(target.text, "8.0%", "and that it stays there")
-	t.equal(target.get_theme_color("font_color"), UiPalette.TEXT, "plainly, not in gold")
+	t.equal(target.text, "8.0%", "it says where its money is and stays")
+	t.equal(target.get_theme_color("font_color"), UiPalette.TEXT_DIM, "dimly, so a moving line stands out")
+	t.equal((first.find_child("LineName", true, false) as Label).get_theme_color("font_color"), UiPalette.TEXT_DIM, "its name too")
 
 	var moving := _lines()
 	moving[0] = _line(0, {"target_share": 0.12, "target_money": 1500.0, "actual_share": 0.09, "actual_money": 1100.0, "trend": "up", "months_left": 3})
@@ -65,7 +66,8 @@ func _run() -> void:
 	var figure: Label = first.find_child("LineReadout", true, false)
 	t.equal(String(figure.text), "9.0% →", "a moving line says where its money is now")
 	t.equal(target.text, "12.0%", "and where it is heading")
-	t.equal(target.get_theme_color("font_color"), UiPalette.GOLD, "in gold while it moves")
+	t.equal(target.get_theme_color("font_color"), UiPalette.GOLD, "in the accent while it moves")
+	t.equal((first.find_child("LineName", true, false) as Label).get_theme_color("font_color"), UiPalette.TEXT, "with its name bright")
 	t.truth(not CellFit.elided(figure) and not CellFit.elided(target), "both read whole")
 	t.truth(figure.tooltip_text.contains("reaches 12.0% (1500 M) in 3 months"), "and the hover tells the whole story (%s)" % figure.tooltip_text)
 

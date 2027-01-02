@@ -93,7 +93,7 @@ func refresh(snapshot: Dictionary) -> void:
 		choice.select(selected_index)
 		if pending is Dictionary and model.get("pending_preview") is Dictionary:
 			var selected_bill: Dictionary = choice.get_item_metadata(selected_index)
-			_panel.find_child("BillTitle").text = ("%s / %s" % [str(selected_bill.get("tier", "bill")), selected_bill.get("name", "Bill")]).to_upper()
+			_name_bill(selected_bill)
 			_panel.find_child("BillDescription").text = str(selected_bill.get("description", ""))
 			preview = model["pending_preview"].duplicate(true)
 			_display_preview(preview)
@@ -218,7 +218,7 @@ func _on_bill_selected(index: int) -> void:
 		selected_clauses.clear()
 	selected_bill_id = str(bill.get("id", ""))
 	_show_clauses(_app.snapshot.get("legislation", {}))
-	_panel.find_child("BillTitle").text = ("%s / %s" % [str(bill.get("tier", "bill")), bill.get("name", "Bill")]).to_upper()
+	_name_bill(bill)
 	_panel.find_child("BillDescription").text = str(bill.get("description", ""))
 	var result: Dictionary = _app._game.preview_bill(selected_bill_id, selected_clauses)
 	if not result.get("ok", false):
@@ -229,14 +229,24 @@ func _on_bill_selected(index: int) -> void:
 	_display_preview(preview)
 
 
+## The bill's name leads the desk in the selector; this label keeps it for readers of the tree.
+func _name_bill(bill: Dictionary) -> void:
+	var title: Label = _panel.find_child("BillTitle")
+	title.text = str(bill.get("name", "Bill"))
+
+
 func _display_preview(shown: Dictionary) -> void:
-	# The heading in capitals like the desk's other headings; each effect on its line, in sentence case.
+	# "CONSEQUENCES" in capitals like the desk's other headings; each effect on its line, in sentence case.
 	var parts := toned_effects(shown, _app.snapshot.get("legislation", {}))
 	if parts.is_empty():
 		parts = [{"text": "No immediate quantified effect.", "tone": 0}]
 	(_panel.find_child("BillEffects") as EffectText).show_effects("CONSEQUENCES\n", parts)
-	var verdict := "LIKELY PASS" if shown.get("passed", false) else "LIKELY DEFEAT"
-	_panel.find_child("BillProjection").text = "%s · %s for / %s against · %s needed" % [verdict, shown.get("votes_for", 0), shown.get("votes_against", 0), shown.get("threshold", 0)]
+	var passes := bool(shown.get("passed", false))
+	var projection: Label = _panel.find_child("BillProjection")
+	projection.theme_type_variation = &"Headline"
+	projection.add_theme_font_size_override("font_size", 19 if _app._is_compact() else 24)
+	projection.add_theme_color_override("font_color", UiPalette.GOOD if passes else UiPalette.BAD)
+	projection.text = "%s: %s for, %s against, %s needed" % ["Likely to pass" if passes else "Likely to fail", shown.get("votes_for", 0), shown.get("votes_against", 0), shown.get("threshold", 0)]
 	_panel.find_child("ProposeBillButton").text = "Table — %.0f PC" % shown.get("political_capital_cost", 0.0)
 	_fill_bill_sections(shown)
 	_show_record_rule()
@@ -337,6 +347,7 @@ func _build_bill_sections() -> void:
 		line.clip_text = true
 		line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		line.mouse_filter = Control.MOUSE_FILTER_STOP
+		line.add_theme_color_override("font_color", UiPalette.TEXT_DIM)  # the detail under the name and the verdict
 		gets.add_child(line)
 	var cost := Label.new()
 	cost.name = "BillCost"

@@ -22,11 +22,6 @@ var _primed := false
 var _settling: Dictionary = {}
 
 
-## A colour scheme change: the resting ink follows it (UiPalette.refresh_tree).
-func _scheme_changed(from: String, to: String) -> void:
-	REST = UiPalette.recolour(REST, from, to)
-
-
 func _init() -> void:
 	name = "WireLog"
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL

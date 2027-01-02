@@ -282,6 +282,7 @@ func _portfolio_row(row: Dictionary) -> Control:
 		bar.step = 0.01
 		bar.set_value_no_signal(clampf(share, 0.0, 1.0))
 		bar.editable = false
+		bar.hue = UiPalette.risk_scale(share, OVERLOAD, 1.0)
 		bar.focus_mode = Control.FOCUS_NONE
 		if "show_readout" in bar:
 			bar.set("show_readout", false)
@@ -476,7 +477,8 @@ func _meters(minister: Dictionary, stacked: bool) -> Array[Control]:
 			["Loyalty", minister.get("loyalty", 0.0)], ["Ambition", minister.get("ambition", 0.0)]]:
 		var bar := StatBar.new()
 		bar.name = "File%s" % row[0]
-		bar.set_meter(METER_NAME % row[0] if stacked else String(row[0]), float(row[1]), _figure(row[1]), UiPalette.TEXT_DIM)
+		bar.set_meter(METER_NAME % row[0] if stacked else String(row[0]), float(row[1]), _figure(row[1]),
+			UiPalette.hue("LAW") if row[0] == "Ambition" else UiPalette.good_scale(float(row[1])))  # ambition is neither good nor bad
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.tooltip_text = "%s: %s out of 100." % [row[0], _figure(row[1])]
 		out.append(bar)

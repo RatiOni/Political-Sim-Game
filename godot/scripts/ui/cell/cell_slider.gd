@@ -18,6 +18,8 @@ var show_readout := true:
 		queue_redraw()
 var _dragging := false
 var _press_value := 0.0
+## The filled cells' colour; clear keeps the plain ink.
+var hue := Color(0, 0, 0, 0)
 
 
 func _init() -> void:
@@ -71,6 +73,8 @@ func _draw() -> void:
 	var px := get_theme_font_size("font_size", "Label")
 	var y := (size.y + font.get_ascent(px) - font.get_descent(px)) * 0.5
 	var lit := UiPalette.TEXT_FAINT if not editable else (UiPalette.GOLD if has_focus() else UiPalette.TEXT)
+	if hue.a > 0.0:
+		lit = hue
 	var edge := UiPalette.GOLD if has_focus() else UiPalette.EDGE
 	draw_string(font, Vector2(0, y), "[", HORIZONTAL_ALIGNMENT_LEFT, -1, px, edge)
 	var cells := _cells()

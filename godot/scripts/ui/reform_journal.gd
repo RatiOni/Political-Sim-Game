@@ -71,7 +71,7 @@ func _build() -> void:
 	columns.add_child(CharRule.new())
 	var reading := VBoxContainer.new()
 	_name.name = "ObjectiveName"
-	_name.add_theme_color_override("font_color", UiPalette.GOLD)
+	_name.add_theme_color_override("font_color", UiPalette.TEXT)
 	_body.name = "ObjectiveBody"
 	_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_body.custom_minimum_size.x = READING_WIDTH
@@ -81,6 +81,7 @@ func _build() -> void:
 	_facts.name = "ObjectiveFacts"
 	reading.add_child(_facts)
 	_adopt.name = "AdoptButton"
+	_adopt.theme_type_variation = &"PrimaryButton"
 	_adopt.custom_minimum_size = Vector2(240, 32)
 	_adopt.pressed.connect(func() -> void: adopt_requested.emit(_selected_id()))
 	reading.add_child(_adopt)
@@ -118,6 +119,7 @@ func show_model(model: Dictionary) -> void:
 		var row := CellButton.new()
 		row.name = "Objective_%d" % i
 		row.text = String(objectives[i]["name"])
+		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		EffectTooltip.attach(row, row.text, "How urgent: %s." % _urgency_word(objectives[i]), objectives[i].get("effects_preview", []))
 		row.custom_minimum_size = ROW
 		row.pressed.connect(_select.bind(i))

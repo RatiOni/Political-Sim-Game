@@ -407,9 +407,14 @@ static func _is_pending(state: GameState, event_id: String) -> bool:
 		or Agenda.has_kind(state, "follow_up", "event_id", event_id)
 
 
-## An approach's text with its speaker filled in; anything else unchanged.
 static func worded(state: GameState, event: Dictionary, field: String, target: String, subject := {}) -> String:
-	var text := String(event.get(field, "")).format(EventSubject.fields(subject))
+	return filled(state, event, String(event.get(field, "")), target, subject)
+
+
+## A text of `event` (its own or an option's) with its subject and, for an
+## approach, its speaker filled in. Anything the player reads comes through here.
+static func filled(state: GameState, event: Dictionary, raw: String, target: String, subject := {}) -> String:
+	var text := raw.format(EventSubject.fields(subject))
 	if not event.has("approach"):
 		return text
 	var leader := LeaderSim.leader_for(state, event, target)
@@ -464,7 +469,8 @@ static func _diplomatic_target(state: GameState, event: Dictionary) -> String:
 static func apply_option(state: GameState, event: Dictionary, option: Dictionary,
 		situation: Situation, lapsed: bool) -> String:
 	var event_id := String(event.get("id", ""))
-	EffectBundle.apply(state, option.get("effects", {}), String(event.get("title", event_id)), "event:" + event_id, false)
+	var title := worded(state, event, "title", situation.target_country_id, situation.subject)
+	EffectBundle.apply(state, option.get("effects", {}), title if title != "" else event_id, "event:" + event_id, false)
 	var deltas: Dictionary = option.get("relation_deltas", {})
 	for key in deltas:
 		var country_id := situation.target_country_id if String(key) in TARGET_KEYS else String(key)

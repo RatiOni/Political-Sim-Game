@@ -35,7 +35,7 @@ func _run() -> void:
 	app._open_diplomacy()
 	await h.frames(4)
 	var section: Node = app.find_child("DiplomacyPanel", true, false).find_children("*", "InitiativesSection", true, false)[0]
-	var buttons: Array = section.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.size_flags_horizontal == Control.SIZE_EXPAND_FILL and b.custom_minimum_size.y == 44.0)
+	var buttons: Array = section.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.size_flags_horizontal == Control.SIZE_EXPAND_FILL and b.custom_minimum_size.y == 36.0)
 	t.truth(buttons.size() >= 2, "sanity: diplomacy has option buttons (%d)" % buttons.size())
 	t.truth(buttons.all(func(b: Button) -> bool: return b.alignment == HORIZONTAL_ALIGNMENT_LEFT), "diplomacy options start at the left")
 	h.finish()

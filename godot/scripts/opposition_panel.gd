@@ -37,6 +37,7 @@ func _ready() -> void:
 ## `factions` is the snapshot's list: it names the party of each government bloc.
 ## `digest` is this month's, for the government's move on one of your claims.
 func show_model(model: Dictionary, factions: Array = [], digest: Array = []) -> void:
+	_label("Standing").theme_type_variation = &"Headline"
 	_label("Standing").text = "Your credibility is %d%%, worth %+.1f points at the next election." % [
 		roundi(float(model.get("credibility", 0.5)) * 100.0), float(model.get("electoral_edge", 0.0)) * 100.0]
 	_show_bill(model.get("government_bill"))
@@ -130,6 +131,7 @@ func _show_claims(claims: Array) -> void:
 			roundi(built * 100.0), roundi(float(row["salience"]) * 100.0)]
 		name_label.text = String(row["label"])
 		name_label.tooltip_text = "%s\n%s" % [row["label"], tip]
+		bar.subject = String(row["signal"])
 		bar.set_meter("", built, "%d%%" % roundi(built * 100.0), UiPalette.GOLD)
 		bar.tooltip_text = tip
 

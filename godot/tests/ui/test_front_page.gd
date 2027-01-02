@@ -81,13 +81,6 @@ func _print_checks(t, h, app: Node) -> void:
 	t.truth(cont.has_focus(), "Continue has the focus")
 	t.truth(_contrast(cont.ink(), (cont.get_theme_stylebox("normal") as StyleBoxFlat).bg_color) >= 4.5, "and reads on its block")
 
-	# A printed page keeps its colours when the scheme changes under it.
-	var before := [_paper(page)] + _inks(page)
-	for scheme in ["burgundy", "terminal"]:
-		UiPalette.apply(scheme, app.theme, self)
-		await h.frames(1)
-		t.equal([_paper(page)] + _inks(page), before, "paper and ink stand under %s" % scheme)
-		t.truth(_contrast(cont.ink(), FrontPage.INK) >= 4.5, "Continue reads under %s" % scheme)
 	await _close(h, page)
 
 	var home := FrontPage.open(app, PAGE)

@@ -15,7 +15,7 @@ signal move_requested(move_id: String)
 
 
 func _init() -> void:
-	_setup("ThisMonthPanel", "This month", UiPalette.GOLD, ROWS, ROW_HEIGHT, WIDE_ROWS)  # GOLD_DARK is a border colour: 2.7:1 as text
+	_setup("ThisMonthPanel", "This month", UiPalette.hue("LAND"), ROWS, ROW_HEIGHT, WIDE_ROWS)  # offers, not demands: never amber
 	wrap_compact = true
 	route_requested.connect(func(route: Dictionary) -> void: move_requested.emit(String(route.get("move", ""))))
 	for row in _rows:
@@ -27,7 +27,7 @@ func _init() -> void:
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		wrap_line(title)
 		# The cost never clips: the title gives way to it with an ellipsis.
-		var cost := TierFrame.line(line, "Cost", &"", UiPalette.TEXT)
+		var cost := TierFrame.line(line, "Cost", &"", UiPalette.hue("SKY"))  # political capital's colour, as in the header
 		cost.clip_text = false
 		cost.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 

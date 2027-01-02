@@ -6,6 +6,11 @@ extends RefCounted
 ## `Section` label, which is then hidden so the title is not printed twice.
 
 
+## How much of a subject's colour its frame line and its ground take.
+const FRAME_SHADE := 0.62
+const GROUND_TINT := 0.045
+
+
 static func adopt_all(root: Node) -> void:
 	for node in root.find_children("*", "PanelContainer", true, false):
 		var panel := node as PanelContainer
@@ -50,16 +55,43 @@ static func _draw_title(panel: PanelContainer) -> void:
 	var text := String(panel.get_meta("frame_text", "")).to_upper()
 	if heading != null:
 		text = heading.text.to_upper()
+	_draw_subject(panel)
 	if text.is_empty():
 		return
 	var font := panel.get_theme_font("font", "Label")
 	var size := panel.get_theme_font_size("font_size", "Label")
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	var x := 14.0
-	# Erase the frame line under the title, with a space either side.
-	panel.draw_rect(Rect2(x - 6, -1, w + 12, 3), UiPalette.WINDOW, true)
+	var role := UiPalette.subject_of(panel)
+	var ink := UiPalette.TEXT_DIM
+	if role == "":
+		panel.draw_rect(Rect2(x - 6, -1, w + 12, 3), UiPalette.WINDOW, true)
+	else:
+		# A solid tab in the subject's colour over the frame line, its words in dark ink.
+		panel.draw_rect(Rect2(x - 6, -font.get_ascent(size) * 0.5 - 2.0, w + 12, font.get_ascent(size) + 4.0), UiPalette.hue(role), true)
+		ink = UiPalette.WINDOW
 	panel.draw_string(font, Vector2(x, font.get_ascent(size) * 0.5 - 1), text,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, size, UiPalette.TEXT_DIM)
+		HORIZONTAL_ALIGNMENT_LEFT, -1, size, ink)
+
+
+## Gives `panel` a subject: its frame, its ground and the headings in it take
+## that colour. Headings made later take it as they join the tree.
+static func set_subject(panel: Control, role: String) -> void:
+	panel.set_meta("subject", role)
+	if panel is PanelContainer and not panel.has_meta("framed"):
+		panel.draw.connect(_draw_subject.bind(panel))
+	for label in panel.find_children("*", "Label", true, false):
+		_capitalise_label(label as Label)
+	panel.queue_redraw()
+
+
+static func _draw_subject(panel: Control) -> void:
+	var role := UiPalette.subject_of(panel)
+	if role == "":
+		return
+	var hue := UiPalette.hue(role)
+	panel.draw_rect(Rect2(Vector2.ZERO, panel.size), Color(hue, GROUND_TINT), true)
+	panel.draw_rect(Rect2(Vector2(0.5, 0.5), panel.size - Vector2.ONE), UiPalette.WINDOW.lerp(hue, FRAME_SHADE), false, 1.0)
 
 
 ## Keeps every button in the cell skin, just before each frame is drawn: after
@@ -94,3 +126,7 @@ static func _on_node_added(node: Node) -> void:
 ## rows built at runtime.
 static func _capitalise_label(label: Label) -> void:
 	label.uppercase = UiPalette.is_heading(label)
+	if label.theme_type_variation in [&"Title", &"Section"] and not label.has_theme_color_override("font_color"):
+		var role := UiPalette.subject_of(label)
+		if role != "":
+			label.add_theme_color_override("font_color", UiPalette.hue(role))

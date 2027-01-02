@@ -138,7 +138,7 @@ func _run() -> void:
 		elif _title(row) == "Decision 3":
 			plain = row.find_child("Detail", true, false)
 	t.equal(five.text, "5 days left", "a need shows its days left")
-	t.equal(five.get_theme_color("font_color"), UiPalette.TEXT, "with time to spare it is plain")
+	t.equal(five.get_theme_color("font_color"), UiPalette.WARN, "in amber: a deadline wants the player")
 	t.equal(three.get_theme_color("font_color"), UiPalette.BAD, "three days or fewer is red")
 	t.equal(overload.text, "Ministry overloaded", "a row that is not a situation keeps its own wording, not a day count")
 	t.equal(overload.get_theme_color("font_color"), UiPalette.TEXT_DIM, "and is not red for a days_left it does not mean")
@@ -168,9 +168,16 @@ func _run() -> void:
 		t.truth(not title.uppercase and title.get_theme_color("font_color") == UiPalette.TEXT_DIM, "%s says it is empty in a dim mixed-case line" % panel.name)
 		t.truth(title.get_minimum_size().x <= 0.0 or title.get_combined_minimum_size().x <= title.size.x, "%s's line is clipped to its row" % panel.name)
 		t.truth(title.get_theme_font("font").get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title.get_theme_font_size("font_size")).x <= title.size.x, "%s's empty line fits without truncating (%s)" % [panel.name, title.text])
-		t.equal(panel._frame.border_color, UiPalette.TRACK, "%s's frame is not lit when empty" % panel.name)
+		t.truth(panel._frame.border_color.get_luminance() < panel._colour.get_luminance() * 0.6, "%s's frame is not lit when empty" % panel.name)
 	needs.show_items(range(2).map(_need), 0)
 	t.equal(needs._frame.border_color, UiPalette.BAD, "and lights red again with something in it")
+	t.equal(needs._band.bg_color, UiPalette.BAD, "its heading is a solid red bar")
+	t.equal(needs._heading.get_theme_color("font_color"), UiPalette.WINDOW, "with dark words on it")
+	for other: TierFrame in [touches, month_panel]:
+		t.truth(other._band.bg_color != needs._band.bg_color, "%s is another colour: red is Needs You's alone" % other.name)
+	needs.show_items([_need(0).merged({"days_left": 2, "due_text": "2 days left"}, true)], 0)
+	t.equal(needs._frame.border_color, UiPalette.BAD, "and stays red with a deadline two days off")
+	needs.show_items(range(2).map(_need), 0)
 	t.equal((needs._rows[0].find_child("Title", true, false) as Label).theme_type_variation, &"Headline", "with its headline back")
 
 	# The situation desk counts its deadline in days once the engine does.

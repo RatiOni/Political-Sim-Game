@@ -91,6 +91,11 @@ static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 	_stage(v, t, int(d.get("shadow", 0)), party)
 	_floor(v)
 	_press(v, t, fill)
+	# After dark the rally is lit from the truss: the stage and the banner bright, the hall a shape in front of it.
+	v.dusk()
+	v.light(Vector2(320, 190), Vector2(270, 170), 0.95, Color(1.0, 0.93, 0.80))
+	v.light(Vector2(320, 76), Vector2(280, 80), 0.7, Color(1.0, 0.93, 0.80))
+	v.light(Vector2(320, 300), Vector2(330, 120), 0.35)
 
 
 # --- geometry -----------------------------------------------------------
@@ -150,6 +155,7 @@ static func _hall(v: DeskView, t: float) -> void:
 			var glow := 0.85 + 0.15 * sin(t * 0.5 + k * 1.3 + side)
 			var s := _p(x, 40, zz + 0.12)
 			v.rect(s.x - 1.5, s.y, 3, 3, DeskView.LAMP * Color(glow, glow, glow))
+			v.light(s, Vector2(90, 110) / zz, 0.7)
 	# Panelling: a dado rail, a picture rail and a cornice across the back.
 	for y: float in [-120.0, 250.0]:
 		v.line(_p(-HALL, y, z), _p(HALL, y, z), DeskView.STONE.darkened(0.35), 1.5)
@@ -478,3 +484,4 @@ static func _flash(v: DeskView, t: float, x: float, z: float, i: int) -> void:
 		k = 1.0 - smoothstep(0.045, 0.6, local)
 	if k > 0.0:
 		v.rect(p.x - 4, p.y - 9, 8, 6, DeskView.METAL.lerp(FLASH, k))
+		v.light(p, Vector2(70, 50) / z, k * 0.8, FLASH)

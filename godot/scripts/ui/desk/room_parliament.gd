@@ -82,8 +82,14 @@ static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 	_press_rail(v, t)
 	# The parapet's panelled face, below the core picture on a tall frame.
 	v.apron(DARK_WOOD.darkened(0.2), STONE.darkened(0.1), DESK_FACE, 72.0)
-	# Night over all of it, then the lamps: they are what the chamber is lit by after dark.
+	# After dark the chandeliers light the benches under them, and the Speaker sits in the light.
 	v.dusk()
+	v.light(Vector2(320, 300), Vector2(330, 135), 0.72)
+	v.light(Vector2(320, 176), Vector2(74, 92), 0.7)
+	for x: float in [40.0, 600.0]:
+		v.light(Vector2(x, 372), Vector2(64, 40), 0.8)
+	if division:
+		v.light(BOARD.get_center(), Vector2(80, 90), 0.8)
 	_board_lamps(v, t, division, ayes, float(d.get("noes", -1.0)))
 	_chandeliers(v, t)
 
@@ -171,7 +177,7 @@ static func _chandeliers(v: DeskView, t: float) -> void:
 		var x: float = [104.0, 236.0, 404.0, 536.0][i]
 		var drop: float = [62.0, 50.0, 50.0, 62.0][i]
 		v.line(Vector2(x, 22), Vector2(x, drop - 10), BRASS.darkened(0.35), 1.5)
-		v.glow(Vector2(x, drop), 34.0)
+		v.light(Vector2(x, drop), Vector2(92, 84), 0.95)
 		var breathe := 0.87 + 0.13 * sin(t * 0.6 + i * 1.9)
 		var lamp := DeskView.LAMP * Color(breathe, breathe, breathe)
 		# Two tiers of arms, a lit candle-bulb at each tip.

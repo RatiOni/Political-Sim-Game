@@ -68,7 +68,7 @@ func advance_day() -> Dictionary:
 		return {"ok": false, "error": "no campaign is active"}
 	if not _state.domestic.pending_formation.is_empty():
 		var held: Array[String] = ["state"]  # an election still waits for its government
-		return {"ok": false, "error": "Choose a government or stay in opposition before you carry on.", "stop": true,
+		return {"ok": false, "error": "Choose a government, or opposition, before you carry on.", "stop": true,
 			"why": held}
 	_set_busy()
 	var heard := Agenda.world_lines(_state).size()
@@ -648,7 +648,7 @@ func _guarded(action: Callable, label := "the latest move", allow_formation := f
 	if _state == null:
 		return {"ok": false, "error": "no campaign is active"}
 	if not allow_formation and not _state.domestic.pending_formation.is_empty():
-		return {"ok": false, "error": "Choose a government or stay in opposition before you carry on."}
+		return {"ok": false, "error": "Choose a government, or opposition, before you carry on."}
 	_set_busy()
 	var before := ReactionsSim.capture(_state)
 	var raw: Variant = action.call()
@@ -728,6 +728,7 @@ func invalidate_snapshot() -> void:
 static func _refresh_day(snap: Dictionary, state: GameState, world_moved := false) -> void:
 	snap["date"] = _date_section(state)
 	snap["stage"] = _stage_section(state)
+	snap["world_moves"] = PowerSim.read_model(state)  # a public line closes on its 31st day
 	if world_moved:
 		snap["diplomacy"] = DiplomacyActions.read_model(state).duplicate(true)
 	if state.pending_situations.is_empty():

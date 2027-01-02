@@ -7,12 +7,12 @@ extends RefCounted
 ## buttons — speed pips, list entries, pickers — keep the plain style.
 
 const ROLES := {
-	"NavButton": ["BudgetButton", "LegislationButton", "DiplomacyButton", "RecordsButton"],
+	"NavButton": ["BudgetButton", "LegislationButton", "DiplomacyButton", "WorldButton", "RecordsButton"],
 	"PrimaryButton": ["PlayButton", "NextDecision", "RegionAction",
 		"ProposeBillButton", "VoteBillButton", "SupportButton",
-		"AddPledgeButton", "AppointShadowButton", "OppositionCampaignButton",
+		"AddPledgeButton", "AppointShadowButton",
 		"CampaignButton1", "CampaignButton2", "CampaignButton3",
-		"ContinueButton", "NewCampaignButton"],
+		"ContinueButton"],
 	"DangerButton": ["WithdrawBillButton", "OpposeButton",
 		"DropButton1", "DropButton2", "DropButton3", "QuitButton"],
 	"QuietButton": ["SaveButton", "LoadButton", "CloseBudgetButton",

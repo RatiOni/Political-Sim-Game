@@ -3,6 +3,7 @@ extends PanelContainer
 const NativeGameScript = preload("res://scripts/native/native_game.gd")
 
 var _sfx: Node
+var _reveal: TitleReveal
 
 func _ready() -> void:
 	_fit_window()
@@ -17,7 +18,13 @@ func _ready() -> void:
 	%NewCampaignButton.pressed.connect(_new_campaign.bind("contextual"))
 	%OppositionCampaignButton.pressed.connect(_new_campaign.bind("opposition"))
 	%ContinueButton.pressed.connect(_continue_campaign)
-	%ContinueButton.disabled = SaveStore.most_recent_slot(SaveStore.player_slots()) == ""
+	# One solid block: go on with the campaign you have, or start one.
+	var saved: bool = SaveStore.most_recent_slot(SaveStore.player_slots()) != ""
+	%ContinueButton.disabled = not saved
+	%ContinueButton.theme_type_variation = &"PrimaryButton" if saved else &""
+	%NewCampaignButton.theme_type_variation = &"" if saved else &"PrimaryButton"
+	if saved:
+		%ContinueButton.get_parent().move_child(%ContinueButton, %NewCampaignButton.get_index())
 	%OptionsButton.pressed.connect(func() -> void:
 		_sfx_cue("navigation")
 		Motion.cancel_change(get_tree())
@@ -37,7 +44,7 @@ func _ready() -> void:
 	%QuitButton.add_sibling(sound)
 	# Keyboard first: the title screen opens with a focused entry so arrows
 	# and Enter work without touching the mouse.
-	%NewCampaignButton.grab_focus()
+	(%ContinueButton if saved else %NewCampaignButton).grab_focus()
 	_reveal_title()
 	# The build's version in the bottom-right corner. It fills the screen and
 	# aligns itself there; a Label would otherwise shrink to the middle.
@@ -61,18 +68,27 @@ func _ready() -> void:
 ## and one-pixel frames vanished.
 func _fit_window() -> void:
 	get_window().content_scale_size = get_window().size
+	# The plate stands at the side, clear of the parliament in the picture, and
+	# the name gives up size in a small window so the plate stays there.
+	var small := get_window().size.x < 1600
+	($Side as MarginContainer).add_theme_constant_override("margin_left", 48 if small else 96)
+	if _reveal != null:
+		_reveal.font_size = 30 if small else 40
+		($Side/Plate/Layout/Title as Label).add_theme_font_size_override("font_size", _reveal.font_size)
+		($Side/Plate/Layout/Title as Label).custom_minimum_size.y = _reveal.rows * _reveal.font_size * 1.05
+		_reveal.queue_redraw()
 
 
 ## The title surfaces from a wall of rolling capitals, then the picture behind
 ## burns white and settles. The label keeps its text for layout and tests;
 ## only its ink is hidden.
 func _reveal_title() -> void:
-	var title: Label = $Center/Plate/Layout/Title
-	var reveal := TitleReveal.new()
-	title.custom_minimum_size.y = reveal.rows * reveal.font_size * 1.05
+	var title: Label = $Side/Plate/Layout/Title
+	_reveal = TitleReveal.new()
 	title.self_modulate = Color(1, 1, 1, 0)
-	reveal.set_anchors_preset(Control.PRESET_FULL_RECT)
-	title.add_child(reveal)
+	_reveal.set_anchors_preset(Control.PRESET_FULL_RECT)
+	title.add_child(_reveal)
+	_fit_window()
 
 func _sfx_cue(cue: String) -> void:
 	if _sfx != null and _sfx.has_method(cue):

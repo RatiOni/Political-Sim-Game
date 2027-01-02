@@ -59,7 +59,7 @@ static func _reasons(state: GameState, was_governing: bool) -> Array[String]:
 			["Household confidence", HouseholdsSim.national_confidence(state), "confidence"],
 			["Stability", state.stability_value, "stability"]]:
 		var gap := roundi((float(row[1]) - float(ordinary[row[2]])) * 100.0)
-		out.append("%s %s an ordinary government by %d points." % [row[0], "beat" if gap >= 0 else "trailed", absi(gap)])
+		out.append("%s %s an ordinary government by %d point%s." % [row[0], "beat" if gap >= 0 else "trailed", absi(gap), "" if absi(gap) == 1 else "s"])
 	return out
 
 
@@ -124,9 +124,9 @@ static func settle_result(state: GameState, was_governing: bool, seat_change: in
 	report["headline"] = HEADLINES["opposition"][g]
 	var reasons: Array = report.get("reasons", [])
 	if seat_change > 0:
-		reasons.append("Your party gained %d seats." % seat_change)
+		reasons.append("Your party gained %d seat%s." % [seat_change, "" if seat_change == 1 else "s"])
 	elif seat_change < 0:
-		reasons.append("Your party lost %d seats." % -seat_change)
+		reasons.append("Your party lost %d seat%s." % [-seat_change, "" if seat_change == -1 else "s"])
 	else:
 		reasons.append("Your party held its seats.")
 	report["reasons"] = reasons

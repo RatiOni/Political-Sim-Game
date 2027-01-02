@@ -48,6 +48,9 @@ func _run() -> void:
 	var t = T.new()
 	var index := FindIndex.build(_snapshot(), _sections())
 
+	var one := FindIndex.build({"factions": [{"id": "a", "name": "A", "seats": 1}, {"id": "b", "name": "B", "seats": 2}]}, [])
+	t.equal(one.map(func(r: Dictionary) -> String: return r.line), ["1 seat", "2 seats"], "one seat is singular")
+
 	# Every kind is read, and what is not a row is skipped.
 	var kinds := {}
 	for row: Dictionary in index:

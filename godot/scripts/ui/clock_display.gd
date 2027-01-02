@@ -8,7 +8,7 @@ extends Node
 
 const PULSE_SECONDS := 0.6
 ## The paused date dims to this and back; at 0.45 it read 3.2:1, under the
-## 4.5:1 every text holds (test_color_schemes checks the floor).
+## 4.5:1 every text holds (test_palette checks the floor).
 const PULSE_LOW := 0.85
 
 var _play: Button
@@ -27,6 +27,7 @@ func bind(play: Button, date: Label, pips: Array[Button]) -> void:
 func show_state(date_text: String, paused: bool, speed: int, ready: bool, held: String = "") -> void:
 	_play.text = "▶ Play" if paused else "❚❚ Pause"
 	_play.tooltip_text = "Start the clock (Space)" if paused else "Stop the clock (Space)"
+	_play.set_meta("wants", paused)  # amber while the game waits on the player
 	var state_line := "❚❚ Paused" if paused else held if held != "" else "%s Speed %d" % ["▸".repeat(speed), speed]
 	_date.text = "%s\n%s" % [date_text, state_line]
 	for i in _pips.size():

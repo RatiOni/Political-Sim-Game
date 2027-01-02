@@ -89,7 +89,7 @@ static func make_lines(heading: String, list: Array, lead: String = "") -> Contr
 	var box := VBoxContainer.new()
 	box.name = "CauseList"
 	box.add_theme_constant_override("separation", 2)
-	_label(box, "Title", heading, UiPalette.GOLD)
+	_label(box, "Title", heading, UiPalette.TEXT)
 	# The lead's first line is cut to the list's width; a second line (a
 	# leader's stance) wraps under it, two lines at most.
 	if lead != "":

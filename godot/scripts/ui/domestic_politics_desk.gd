@@ -49,7 +49,7 @@ func _init() -> void:
 	var header := HBoxContainer.new()
 	header.name = "Header"
 	var title := Label.new()
-	title.text = "Politics and elections"
+	title.text = "People"  # the window's frame already says Politics and elections
 	title.theme_type_variation = &"Title"
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
@@ -70,10 +70,10 @@ func _init() -> void:
 	body.add_theme_constant_override("separation", 8)
 	scroll.add_child(body)
 	_explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_explanation.theme_type_variation = &"Muted"
 	body.add_child(_explanation)
 	_formation.name = "FormationOptions"
 	body.add_child(_formation)
-	body.add_child(_heading("People"))
 	_people.name = "Counterparts"
 	_people.add_theme_constant_override("separation", 10)
 	body.add_child(_people)
@@ -450,7 +450,7 @@ func _refresh_formation() -> void:
 	_formation.add_child(_line("%s  Turnout %.1f%%." % [formation.get("count", ""), float(formation.get("turnout", 0.0)) * 100.0]))
 	var options: Array = formation.get("options", [])
 	if options.is_empty():
-		_formation.add_child(_line("You cannot lead a majority. Stay in opposition to carry on."))
+		_formation.add_child(_line("You cannot lead a majority. Go into opposition to carry on." if formation.get("leaving_office", false) else "You cannot lead a majority. Stay in opposition to carry on."))
 	for option: Dictionary in options:
 		var button := Button.new()
 		button.name = "CoalitionOption"
@@ -491,7 +491,7 @@ func _refresh_formation() -> void:
 	if bool(formation.get("can_decline", false)):
 		var decline := Button.new()
 		decline.name = "DeclineOffice"
-		decline.text = "Remain in opposition"
+		decline.text = "Go into opposition" if formation.get("leaving_office", false) else "Remain in opposition"
 		decline.pressed.connect(func(): action_requested.emit("decline", {}))
 		_formation.add_child(decline)
 	elif String(formation.get("decline_reason", "")) != "":

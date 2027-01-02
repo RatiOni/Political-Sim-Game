@@ -60,6 +60,15 @@ uniform int accent_count = 0;
 // Physical pixels per picture pixel. A smooth source (a room, the menu) is
 // sampled in blocks this big, so it reads as pixel art; 1 leaves it as drawn.
 uniform float pixel = 1.0;
+// Night in a room (DeskView.dusk and light): the picture sinks toward the dark
+// by `night`, and each lamp gives back the colours near it. Light falls on
+// whole picture pixels, in a few steps with a dithered edge, never as a blur.
+uniform float night = 0.0;
+uniform vec2 full_from = vec2(0.0);      // this control on screen, in physical pixels
+uniform vec2 full_size = vec2(1.0);
+uniform int light_count = 0;
+uniform vec4 lights[48];                 // centre and radii, in local UV
+uniform vec4 light_tones[48];            // colour, already times its strength
 
 const vec3 CREAM = vec3(0.93, 0.90, 0.80);
 const float QUAD = 15.0;
@@ -113,6 +122,34 @@ vec3 quarter(vec2 o, vec2 q, vec2 tx) {
 	return 0.5 * (source(a, tx) + source(b, tx));
 }
 
+// Ordered 4x4 threshold, 0..1.
+float bayer(vec2 p) {
+	vec2 i = mod(p, 2.0);
+	vec2 j = mod(floor(p * 0.5), 2.0);
+	float low = abs(i.x - i.y) * 2.0 + i.y;
+	float high = abs(j.x - j.y) * 2.0 + j.y;
+	return (low * 4.0 + high + 0.5) / 16.0;
+}
+
+const vec3 DARK = vec3(0.20, 0.23, 0.40);
+const float LIGHT_STEPS = 10.0;
+
+// The picture pixel `c` at `uv` as the lamps leave it.
+vec3 lamplit(vec3 c, vec2 uv, vec2 index) {
+	vec3 sum = vec3(0.0);
+	for (int i = 0; i < light_count; i++) {
+		vec2 d = (uv - lights[i].xy) / lights[i].zw;
+		float a = max(1.0 - dot(d, d), 0.0);
+		sum += light_tones[i].rgb * a * a;
+	}
+	float most = max(sum.r, max(sum.g, sum.b));
+	if (most > 0.0) {
+		float held = min(most, 1.0);
+		sum *= floor(held * LIGHT_STEPS + bayer(index)) / LIGHT_STEPS / most;
+	}
+	return mix(c, min(c * (DARK + sum), vec3(1.0)), night);
+}
+
 void fragment() {
 	vec2 gp = (FRAGCOORD.xy - grid_origin) / cell_px;
 	vec2 cell = floor(gp);
@@ -138,7 +175,9 @@ void fragment() {
 
 	vec3 col;
 	if (masked) {
-		vec2 block = (floor((FRAGCOORD.xy - grid_origin) / pixel) + 0.5) * pixel + grid_origin;
+		// On a screen pixel, never between two: the middle of an even block is the corner
+		// of four, which blended them and smeared every edge.
+		vec2 block = floor((FRAGCOORD.xy - grid_origin) / pixel) * pixel + floor(pixel * 0.5) + 0.5 + grid_origin;
 		vec3 px = texture(screen, block * tx).rgb;
 		float lum = luma(avg) * gain;
 		float g;
@@ -158,6 +197,11 @@ void fragment() {
 		for (int i = 0; i < accent_count; i++) {
 			vec4 a = accent_rects[i];
 			sky = sky || (UV.x >= a.x && UV.y >= a.y && UV.x < a.x + a.z && UV.y < a.y + a.w);
+		}
+		// A lamp's own yellow shines, and the sky or a screen in a window; its frame does not.
+		bool shines = px.r - px.b > 0.35 && px.g > px.r * 0.7 && px.r > (sky ? 0.6 : 0.97);
+		if (night > 0.0 && !shines && (!sky || px.r > px.b)) {
+			px = lamplit(px, (block - full_from) / full_size, floor((block - grid_origin) / pixel));
 		}
 		if (accent && !sky && UV.y <= water_from) {
 			col = px;

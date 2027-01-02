@@ -83,7 +83,7 @@ func show_snapshot(snapshot: Dictionary) -> void:
 				key.add_theme_color_override("font_color", UiPalette.GOOD if delta > 0.0 else UiPalette.BAD)
 			else:
 				key.remove_theme_color_override("font_color")
-		(slot.get_node("Value") as Label).add_theme_color_override("font_color", UiPalette.BAD if f[0] == CRISIS_SLOT else UiPalette.TEXT)
+		(slot.get_node("Value") as Label).add_theme_color_override("font_color", UiPalette.BAD if f[0] == CRISIS_SLOT else UiPalette.good_scale(value) if f[0] in ["approval", "stability"] else UiPalette.TEXT)
 		key.text += trend
 
 

@@ -32,6 +32,16 @@ static func apply_all(tree: SceneTree) -> void:
 			_size(node as Label, scale)
 
 
+## `label` has taken another style, or wants `px` of its own as its base size
+## (a desk sets its question larger when there is room): the setting scales that.
+static func rebase(label: Label, px: int = 0) -> void:
+	label.remove_theme_font_size_override("font_size")
+	label.set_meta("reading_base", px if px > 0 else label.get_theme_font_size("font_size"))
+	label.set_meta("reading_own", px > 0)
+	if label.is_inside_tree():
+		_size(label, _scale(label.get_tree()))
+
+
 static func _scale(tree: SceneTree) -> float:
 	var settings := tree.root.get_node_or_null("Settings")
 	return float(settings.get_value("display/text_size")) if settings != null else 1.0
@@ -41,7 +51,8 @@ static func _size(label: Label, scale: float) -> void:
 	if not label.has_meta("reading_base"):
 		label.remove_theme_font_size_override("font_size")
 		label.set_meta("reading_base", label.get_theme_font_size("font_size"))
-	if is_equal_approx(scale, 1.0):
+	# At 100% the style decides, unless the label has a size of its own.
+	if is_equal_approx(scale, 1.0) and not label.get_meta("reading_own", false):
 		label.remove_theme_font_size_override("font_size")
 	else:
 		label.add_theme_font_size_override("font_size", roundi(int(label.get_meta("reading_base")) * scale))

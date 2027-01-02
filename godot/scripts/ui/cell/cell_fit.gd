@@ -38,9 +38,9 @@ static func elided(control: Control) -> bool:
 	# then cuts. Mirror that, so whole tight text is not called cut.
 	if control is Button and not control is CellButton and control.has_meta("cell_skin"):
 		var b := control as Button
-		var font := b.get_theme_font("font", "Label")
-		var px := b.get_theme_font_size("font_size", "Label")
-		var tight := "[%s]" % ButtonSkin.inner_text(b)
+		var font := ButtonSkin.face(b)
+		var px := ButtonSkin.face_px(b)
+		var tight := ("%s" if b.has_meta("answer") else "[%s]") % ButtonSkin.inner_text(b)
 		return font.get_string_size(tight, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > ButtonSkin._avail(b) + 0.5
 	var room := control.size.x
 	if control is Button:

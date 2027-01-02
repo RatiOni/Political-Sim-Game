@@ -23,6 +23,24 @@ func _run() -> void:
 	t.truth(app._clock_held(), "the clock holds while reading")
 	var title: Label = codex.find_child("EntryTitle", true, false)
 	t.truth(title.text.contains("TERZHAN"), "it opens on the first entry of history (%s)" % title.text)
+	# No entry's title is cut, in any section, at either size.
+	for size in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
+		codex.close()
+		root.size = size
+		app._resize_layout()
+		await h.frames(20)
+		button.pressed.emit()
+		await h.frames(3)
+		codex = get_nodes_in_group(Overlay.GROUP)[0]
+		for s in codex._sections.size():
+			codex.show_section(s)
+			await h.frames(2)
+			for row: CellButton in codex._entry_list.get_children():
+				var words := row.label_text()
+				var width := row.get_theme_font("font", "Label").get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, row.get_theme_font_size("font_size", "Label")).x
+				t.truth(width <= row.size.x - 16.0, "%d: '%s' reads whole (%.0f of %.0f)" % [size.y, row.text, width, row.size.x - 16.0])
+		var pane: Control = codex.find_child("EntryBody", true, false)
+		t.truth(pane.size.x >= 380.0 and pane.get_global_rect().end.x <= codex.find_child("Columns", true, false).get_global_rect().end.x, "%d: and the reading pane keeps its room (%.0f px)" % [size.y, pane.size.x])
 	(codex.find_child("Section_6", true, false) as Button).pressed.emit()
 	await h.frames(1)
 	t.truth(bool((codex.find_child("Section_6", true, false) as Button).get_meta("active")), "choosing a section marks it")

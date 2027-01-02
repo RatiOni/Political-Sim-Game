@@ -26,6 +26,27 @@ const GILT := Color(0.86, 0.70, 0.32)
 const SHADE := Color(0.22, 0.36, 0.26)
 const LAND := Color(0.52, 0.52, 0.36)
 const LOST := Color(0.56, 0.40, 0.30)
+## The country as the map draws it: Vetrenka in the west, the rest, and the line
+## between them, in one set of units (MAP_FROM is their top left corner).
+const MAP_FROM := Vector2(315, 207)
+const MAP_SIZE := Vector2(983, 661)
+const VETRENKA: Array[Vector2] = [
+	Vector2(512, 207), Vector2(570, 216), Vector2(586, 232), Vector2(547, 265), Vector2(556, 290), Vector2(560, 340), Vector2(562, 440),
+	Vector2(535, 512), Vector2(430, 525), Vector2(427, 490), Vector2(445, 445), Vector2(430, 405), Vector2(380, 385), Vector2(315, 328),
+	Vector2(360, 303), Vector2(415, 290), Vector2(487, 236),
+]
+const MAINLAND: Array[Vector2] = [
+	Vector2(597, 270), Vector2(622, 308), Vector2(690, 300), Vector2(735, 340), Vector2(800, 355), Vector2(833, 335), Vector2(880, 358),
+	Vector2(940, 365), Vector2(1015, 347), Vector2(1140, 350), Vector2(1148, 380), Vector2(1205, 347), Vector2(1242, 362), Vector2(1297, 420),
+	Vector2(1285, 470), Vector2(1240, 482), Vector2(1257, 545), Vector2(1235, 560), Vector2(1230, 590), Vector2(1190, 630), Vector2(1160, 640),
+	Vector2(1165, 715), Vector2(1080, 755), Vector2(1010, 785), Vector2(950, 835), Vector2(895, 822), Vector2(882, 867), Vector2(850, 867),
+	Vector2(840, 830), Vector2(790, 835), Vector2(700, 825), Vector2(650, 795), Vector2(572, 790), Vector2(560, 830), Vector2(530, 838),
+	Vector2(485, 765), Vector2(428, 735), Vector2(450, 625), Vector2(430, 525), Vector2(535, 512), Vector2(562, 440), Vector2(560, 340),
+	Vector2(556, 290),
+]
+const SEAM: Array[Vector2] = [
+	Vector2(556, 290), Vector2(560, 340), Vector2(562, 440), Vector2(535, 512), Vector2(430, 525),
+]
 const LEATHER := [Color(0.40, 0.13, 0.12), Color(0.14, 0.27, 0.21), Color(0.15, 0.20, 0.36),
 	Color(0.46, 0.33, 0.13), Color(0.30, 0.20, 0.14)]
 ## The glint on a new object: from when, how long, and the stagger between.
@@ -46,7 +67,11 @@ static func layout(objects: Array) -> Array:
 	_grid(out, kinds.get("book", []), SHELVES, BOOK)
 	_grid(out, kinds.get("front", []), FRONTS, Vector2(64, 76))
 	_grid(out, kinds.get("plaque", []), PLAQUES, Vector2(28, 26))
-	_grid(out, kinds.get("flag", []), FLAGS, Vector2(24, 38))
+	# One row, whatever their number: a second would hang in the air over the desk.
+	var flags: Array = kinds.get("flag", [])
+	var flag := Vector2(24, 38) * minf(1.0, FLAGS.size.x / (24.0 * maxi(1, flags.size())))
+	for i in flags.size():
+		out.append({"object": flags[i], "rect": Rect2(FLAGS.position.x + i * flag.x, FLAGS.end.y - flag.y, flag.x, flag.y)})
 	for single in [["lamp", LAMP_AT], ["vasca", FILE_AT], ["vetrenka", MAP_AT]]:
 		for o in kinds.get(single[0], []):
 			out.append({"object": o, "rect": single[1]})
@@ -89,6 +114,15 @@ static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 			"vasca": _case_file(v, r, o)
 			"vetrenka": _line_map(v, r, o)
 	_glint(v, t, slots, d.get("glint", {}))
+	# It is always evening here: the reading lamp on the desk, a picture light over the
+	# front pages and the brass, one on the bookcase.
+	v.dusk(0.62, true)
+	v.light(Vector2(232, 290), Vector2(190, 130), 1.0)
+	v.light(FLAGS.get_center(), Vector2(130, 60), 0.6)
+	v.light(Vector2(524, 100), Vector2(190, 150), 0.9)
+	v.light(PLAQUES.get_center(), Vector2(110, 70), 0.5)
+	v.light(Vector2(111, 130), Vector2(150, 190), 0.7)
+	v.light(MAP_AT.get_center(), Vector2(110, 60), 0.5)
 
 
 static func _box(v: DeskView, r: Rect2, c: Color) -> void:
@@ -130,8 +164,8 @@ static func _window(v: DeskView, t: float) -> void:
 	for k in 14:
 		var p := Vector2(252.0 + fposmod(k * 53.0, 136.0), 38.0 + fposmod(k * 29.0, 58.0))
 		var twinkle := 0.75 + 0.25 * sin(t * 0.8 + k)
-		v.rect(p.x, p.y, 2, 2, DeskView.PAPER.darkened(0.3) * Color(twinkle, twinkle, twinkle))
-	v.disc(Vector2(364, 60), 10, Color(0.86, 0.86, 0.76))          # a crescent moon
+		v.rect(p.x, p.y, 2, 2, Color(0.55, 0.58, 0.66) * Color(twinkle, twinkle, twinkle))
+	v.disc(Vector2(364, 60), 10, Color(0.84, 0.87, 0.90))          # a crescent moon
 	v.disc(Vector2(369, 56), 9, NIGHT)
 	var roof := DeskView.INK.lerp(NIGHT, 0.4)
 	var blocks: Array = [Rect2(248, 128, 24, 48), Rect2(272, 116, 14, 60), Rect2(286, 134, 22, 42),
@@ -320,6 +354,7 @@ static func _miners_lamp(v: DeskView, r: Rect2, t: float) -> void:
 	v.line(Vector2(cx - 5, y - 32), Vector2(cx, y - 36), BRASS, 2.0)
 	v.line(Vector2(cx, y - 36), Vector2(cx + 5, y - 32), BRASS, 2.0)
 	v.accent(cx - 6, y - 20, 12, 11)
+	v.light(Vector2(cx, y - 14), Vector2(70, 46), 0.6 * flicker)
 
 
 ## The Vasca case file: a photograph and a stamp, red while still open.
@@ -341,22 +376,23 @@ static func _line_map(v: DeskView, r: Rect2, o: Dictionary) -> void:
 	_box(v, r.grow(-3), BRASS.darkened(0.3))
 	var p := r.grow(-5)
 	_box(v, p, DeskView.PAPER)
-	var at := func(x: float, y: float) -> Vector2: return p.position + p.size * Vector2(x, y)
+	var scale := (p.size.y - 4.0) / MAP_SIZE.y
+	var corner := p.get_center() - MAP_SIZE * scale * 0.5
+	var at := func(tile: Vector2) -> Vector2: return corner + (tile - MAP_FROM) * scale
 	var status := String(o.get("status", ""))
-	v.poly(PackedVector2Array([at.call(0.08, 0.30), at.call(0.30, 0.10), at.call(0.62, 0.14), at.call(0.66, 0.55), at.call(0.50, 0.90), at.call(0.14, 0.76)]), LAND)
-	v.poly(PackedVector2Array([at.call(0.62, 0.14), at.call(0.92, 0.30), at.call(0.88, 0.72), at.call(0.50, 0.90), at.call(0.66, 0.55)]),
-		LAND if status in ["settled", "retaken"] else LOST)
-	var seam: Array = [at.call(0.62, 0.14), at.call(0.66, 0.55), at.call(0.50, 0.90)]
+	v.poly(PackedVector2Array(MAINLAND.map(at)), LAND)
+	v.poly(PackedVector2Array(VETRENKA.map(at)), LAND if status in ["settled", "retaken"] else LOST)
+	var seam: Array = SEAM.map(at)
 	match status:
 		"settled":
-			v.disc(at.call(0.76, 0.50), 6, GILT)
+			v.disc(at.call(Vector2(500, 400)), 4, GILT)
 		"retaken":
-			var pole: Vector2 = at.call(0.74, 0.30)
-			v.rect(pole.x, pole.y, 2, 18, DeskView.INK)
-			v.rect(pole.x + 2, pole.y, 9, 6, DeskView.ALARM)
+			var pole: Vector2 = at.call(Vector2(470, 290))
+			v.rect(pole.x, pole.y, 2, 12, DeskView.INK)
+			v.rect(pole.x + 2, pole.y, 7, 5, DeskView.ALARM)
 		"routed":
 			for i in seam.size() - 1:
-				v.line((seam[i] as Vector2) - Vector2(10, 0), (seam[i + 1] as Vector2) - Vector2(10, 0), DeskView.ALARM, 2.0)
+				v.line((seam[i] as Vector2) + Vector2(6, 0), (seam[i + 1] as Vector2) + Vector2(6, 0), DeskView.ALARM, 2.0)
 		"partitioned":
 			for i in seam.size() - 1:
 				v.line(seam[i], seam[i + 1], DeskView.INK, 2.0)

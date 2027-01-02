@@ -246,7 +246,7 @@ static func _monthly_step(state: GameState) -> void:
 	if op.progress >= float(spec.months):
 		_succeed(state)
 	elif op.stalled >= MAX_STALLS or op.ticks >= MAX_MONTHS:
-		_finish(state, "withdrawn", "%s ends after %d months without reaching its objective. Funding or delivery could not keep it going, and the civilian costs remain." % [spec.label, op.ticks])
+		_finish(state, "withdrawn", "%s ends after %s without reaching its objective. Funding or delivery could not keep it going, and the civilian costs remain." % [spec.label, OptionPreview.months(op.ticks)])
 	else:
 		report(state, op.kind, "stalled" if pace < 0.35 else "progress", progress_line)
 

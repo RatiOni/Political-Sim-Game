@@ -73,7 +73,10 @@ static func react(state: GameState, label: String, before: Dictionary) -> Array:
 		if f == null:
 			continue
 		var speaker := f.leader if f.leader != "" else f.name
-		lines.append(_line(state, speaker, f.id, pair[1], _pick(pair[2], label, f.id, state) % [speaker, label]))
+		if f.id == state.player.faction_id:
+			speaker = "your own party"  # the player leads it, so its written leader cannot speak
+		var text: String = _pick(pair[2], label, f.id, state) % [speaker, label]
+		lines.append(_line(state, speaker, f.id, pair[1], text.left(1).to_upper() + text.substr(1)))
 	if lines.is_empty():
 		lines.append(_line(state, "the press", "", "neutral", _pick(NEUTRAL, label, "", state) % label))
 	var rival := _rival(state)

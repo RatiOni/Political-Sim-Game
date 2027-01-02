@@ -8,8 +8,6 @@ extends Node
 signal changed(key: String)
 
 const PATH := "user://settings.cfg"
-## The one theme every screen uses; a colour scheme is written into it.
-const THEME := "res://theme/ardenia_theme.tres"
 const UI_SCALES: Array[float] = [1.0, 1.15, 1.3]
 ## Reading text (prose only; see ReadingText).
 const TEXT_SIZES: Array[float] = [1.0, 1.15, 1.3]
@@ -21,7 +19,6 @@ const DEFAULTS := {
 	"display/ui_scale": 1.0,
 	"display/reduced_motion": false,
 	"display/text_size": 1.0,
-	"display/color_scheme": "terminal",
 	"audio/music": 0.8,
 	"audio/effects": 0.8,
 	"gameplay/autosave": true,
@@ -42,10 +39,6 @@ const DEFAULTS := {
 var path := PATH
 var _values := {}
 var _applied_scale := 1.0
-## Held for the whole run: a scheme is written into this resource, and if
-## nothing held it, it would be freed and the next scene would load a fresh,
-## Terminal-coloured copy (a saved Burgundy was once lost at launch).
-var _theme: Theme = load(THEME)
 
 
 func _ready() -> void:
@@ -98,7 +91,6 @@ func apply_all() -> void:
 	_apply_ui_scale()
 	if is_inside_tree():
 		ReadingText.apply_all(get_tree())
-		UiPalette.apply(String(get_value("display/color_scheme")), _theme, get_tree())
 
 
 ## What apply_all does to a window currently in `current`: -1 leaves it alone.

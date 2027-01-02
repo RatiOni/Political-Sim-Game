@@ -25,6 +25,7 @@ const TEXT := {
 	"none": "No majority is open to you",
 	"form": "Form government",
 	"decline": "Stay in opposition",
+	"leave": "Go into opposition",  # for a player who was in government
 	"done": "Continue",
 	"staying": "Staying on: %s",  # ministers from parties outside the new government
 }
@@ -163,7 +164,7 @@ func _build() -> void:
 	row.size = Vector2(600, 34)
 	_board.add_child(row)
 	_form_button = _button(row, "TableForm", TEXT.form, _form)
-	_decline_button = _button(row, "TableDecline", TEXT.decline, _decline)
+	_decline_button = _button(row, "TableDecline", TEXT.leave if host.snapshot.get("domestic", {}).get("formation", {}).get("leaving_office", false) else TEXT.decline, _decline)
 	_decline_button.visible = bool(host.snapshot.get("domestic", {}).get("formation", {}).get("can_decline", false))
 	_done_button = _button(row, "TableContinue", TEXT.done, skip)
 	_done_button.visible = false

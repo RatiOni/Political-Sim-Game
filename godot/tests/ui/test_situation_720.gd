@@ -58,6 +58,24 @@ func _run() -> void:
 	t.equal(app.situation_lapse_parts(toned, false), {"head": "If you do nothing, your answer is \"Refuse\".\n", "parts": [{"text": "Growth -0.1 pts", "tone": -1}, {"text": "Krasova relations +5", "tone": 1}]}, "the lapse block takes the engine's tones")
 	t.equal(app.situation_trade_off_parts(toned), [{"text": "Growth -0.1 pts", "tone": -1}, {"text": "Krasova relations +5", "tone": 1}], "and so does the trade-off line")
 	t.equal(app.situation_trade_off_parts({"label": "Wait", "preview": [], "description": "Say nothing."}), [{"text": "Say nothing.", "tone": 0}], "a line without effects is plain")
+	var three := {"label": "Accept", "preview": ["Revenue -23 M a year: the duty is halved", "Loyalty -4: their firms enter", "Growth -0.1 pts"]}
+	t.equal(app.situation_trade_off_parts(three, false).size(), 3, "with room, an answer lists every effect")
+	t.equal(app.situation_trade_off_parts(three).size(), 2, "on one line, the first two")
+	var tight := EffectText.new()
+	tight.one_line = true
+	tight.size = Vector2(400, 22)
+	root.add_child(tight)
+	tight.show_effects("", app.situation_trade_off_parts(three))
+	t.equal(tight.shown(), "Revenue -23 M a year · Loyalty -4", "a line too long drops its explanations before any figure")
+	tight.size = Vector2(300, 22)
+	tight.show_effects("", app.situation_trade_off_parts({"label": "Promise", "preview": ["Trust +2: they wait", "Met: hardship -3 for 12 months"]}))
+	t.truth(tight.shown().begins_with("Trust +2 · Met: hardship -3"), "a figure after the colon is not dropped with it (%s)" % tight.shown())
+	tight.show_effects("", app.situation_trade_off_parts(three))
+	t.equal(app.record_lead([]), "The record starts with your first month.", "the empty Record's line suits an opposition too")
+	tight.size = Vector2(900, 22)
+	await h.frames(1)
+	t.equal(tight.shown(), tight.plain(), "and keeps them when they fit")
+	tight.queue_free()
 	var game: Node = root.get_node("NativeGame")
 	var notes: Array[String] = []
 	for pair in EVENTS:
@@ -131,8 +149,16 @@ func _run() -> void:
 					t.truth(_on_screen(button) and _on_screen(line), "%s: option %s is on screen with its trade-off" % [tag, (button as Button).text])
 				else:
 					t.truth(button.is_visible_in_tree() and line.is_visible_in_tree(), "%s: option %s is in the scroll with its trade-off" % [tag, (button as Button).text])
+				if size.y > 720:
+					t.truth(not line.one_line and line.get_line_count() <= line.max_lines_visible and line.shown() == line.plain(), "%s: every effect reads whole (%d of %d lines)" % [tag, line.get_line_count(), line.max_lines_visible])
+					continue
 				t.truth(line.one_line and line.get_line_count() <= 1 and line.tooltip_text.length() >= line.shown().length(), "%s: one trimmed line, the rest on hover (%s)" % [tag, line.shown()])
 				var font2 := line.get_theme_font("normal_font")
 				t.truth(font2.get_string_size(line.shown(), HORIZONTAL_ALIGNMENT_LEFT, -1, line.get_theme_font_size("normal_font_size")).x <= line.size.x + 0.5, "%s: and it fits its width (%s)" % [tag, line.shown()])
+				# Real answers whose figure follows a colon, on a real card.
+				if card == cards[0]:
+					for rows2: Array in [MovementsSim.preview_rows(game._state, "movement_meet", {}), RegionDecisions.preview_rows(game._state, "haldovo_winter", {"id": "x"})]:
+						line.show_effects("", rows2.slice(0, 2))
+						t.truth(line.shown().contains(": hardship -"), "%s: the figure after the colon shows (%s)" % [tag, line.shown()])
 	h.finish()
 	quit(t.finish())

@@ -181,8 +181,15 @@ func _test_loading_resets_the_desks(t) -> void:
 	app._selected_country_id = "krasova"
 	app._open_diplomacy()
 	app._known_situations = {"ghost@1": true}
+	# What the left panel last showed belongs to the game left behind.
+	var approval: StatBar = app._vital_rows["approval"]
+	approval.set_meter("Approval", 1.0, "100%", approval.fill_color)
+	app._trend_current = {"balance": -1000000000.0}
+	app._trend_date = "the month left behind"
 	app._do_load()
 	await _frames(2)
+	t.truth(approval.lost_from < 0.0, "a loaded game marks no gauge as just fallen")
+	t.equal((app._vital_rows["balance"] as StatBar).trend, 0, "and draws no arrow against the game left behind")
 	t.truth(not app._desk_open(), "loading a campaign closes any open desk")
 	t.equal(app._selected_country_id, "", "and forgets selections from the previous state")
 	t.truth(not app._known_situations.has("ghost@1"), "and what situations it had already seen")

@@ -50,8 +50,9 @@ static func paint(v: DeskView, t: float, d: Dictionary) -> void:
 	_cabinets(v, t)
 	_vault(v, t)
 	_floor(v)
-	# Night falls on the hall itself; the desks keep their own lamps.
+	# After dark the hall is lit by its board, its pendants and the clerks' lamps.
 	v.dusk()
+	v.light(BOARD.get_center(), Vector2(200, 130), 0.75, Color(0.80, 0.95, 0.84))
 	_pendants(v, t)
 	_desk_row(v, t, 254.0, 0.72, 0.28, 0)
 	_desk_row(v, t, 298.0, 1.05, 0.12, 1)
@@ -315,7 +316,7 @@ static func _pendants(v: DeskView, t: float) -> void:
 		v.poly(PackedVector2Array([Vector2(x - 13, 84), Vector2(x - 5, 74), Vector2(x + 5, 74), Vector2(x + 13, 84)]), DeskView.METAL.darkened(0.25))
 		var p := 0.88 + 0.12 * sin(t * 0.6 + x)
 		v.rect(x - 3, 84, 6, 3, DeskView.LAMP * Color(p, p, p))
-		v.glow(Vector2(x, 88), 48.0)
+		v.light(Vector2(x, 96), Vector2(74, 92), 0.8)
 
 
 ## One row of paired desks across the hall at a given depth: `s` scales the
@@ -372,7 +373,7 @@ static func _desk(v: DeskView, t: float, x: float, top: float, s: float, dim: fl
 	v.rect(lx2 + 3 * s, top - 10 * s, 1.5 * s, 10 * s, DeskView.METAL.darkened(0.25 + dim))
 	v.poly(PackedVector2Array([Vector2(lx2 - 4 * s, top - 10 * s), Vector2(lx2 + 10 * s, top - 10 * s), Vector2(lx2 + 7 * s, top - 15 * s), Vector2(lx2 - 1 * s, top - 15 * s)]), SHADE.darkened(dim))
 	v.rect(lx2 + 1 * s, top - 10 * s, 4 * s, 2 * s, DeskView.LAMP * Color(pulse, pulse, pulse))
-	v.glow(Vector2(lx2 + 3 * s, top - 6 * s), 17.0 * s, 0.2)
+	v.light(Vector2(lx2 - 4 * s, top - 4 * s), Vector2(58, 34) * s, 1.0 - dim * 0.5)
 	# Ledgers stacked at the desk's end.
 	for k in 3:
 		v.rect(x + 2 * s, top - (k + 1) * 3 * s, 10 * s, 2.5 * s, [TIMBER.lightened(0.2), SHADE.darkened(0.2), DeskView.PAPER.darkened(0.4)][k].darkened(dim))

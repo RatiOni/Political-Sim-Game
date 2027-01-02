@@ -5,6 +5,7 @@ extends SceneTree
 ## nothing; forming at the table equals the list's own call; the ministries slide
 ## to their parties and two can be swapped; reduced motion keeps everything still.
 
+const DomesticDesk = preload("res://scripts/ui/domestic_politics_desk.gd")
 const T = preload("res://scripts/native/testing/test_support.gd")
 const Harness = preload("res://tests/ui/app_harness.gd")
 
@@ -293,6 +294,16 @@ func _test_reduced_motion(t, h, app: Node) -> void:
 	settings.set_value("display/reduced_motion", false)
 
 
+## The desk list's own button, built from the same snapshot as the table.
+func _desk_decline(app: Node) -> String:
+	var desk: Control = DomesticDesk.new()
+	desk.apply_snapshot(app.snapshot.domestic)
+	var button := desk.find_child("DeclineOffice", true, false) as Button
+	var text := "" if button == null else button.text
+	desk.free()
+	return text
+
+
 func _test_staying_in_opposition(t, h, app: Node) -> void:
 	var game: Node = app._game
 	await _reach_election(t, h, app)
@@ -301,6 +312,8 @@ func _test_staying_in_opposition(t, h, app: Node) -> void:
 	if view == null:
 		return
 	var pending: Dictionary = game._state.to_dict()
+	t.equal((_find(view, "TableDecline") as Button).text, "Go into opposition", "a government is offered the way out in those words")
+	t.equal(_desk_decline(app), "Go into opposition", "and so on the desk")
 	(_find(view, "TableDecline") as Button).pressed.emit()
 	await h.frames(20)
 	t.truth(_table(app) == null, "staying in opposition clears the table")
@@ -319,6 +332,8 @@ func _test_coming_from_opposition(t, h, app: Node) -> void:
 	var view := _table(app)
 	var offers := Elections.coalition_options(game._state).filter(func(o: Dictionary) -> bool:
 		return bool(o.willing) and (o.faction_ids as Array).size() > 1)
+	t.equal((_find(view, "TableDecline") as Button).text, "Stay in opposition", "an opposition stays where it is")
+	t.equal(_desk_decline(app), "Remain in opposition", "and so on the desk")
 	t.truth(view != null and not offers.is_empty(), "an opposition table with a partner to bring")
 	if view == null or offers.is_empty():
 		return

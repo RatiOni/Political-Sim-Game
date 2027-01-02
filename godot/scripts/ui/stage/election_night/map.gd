@@ -96,7 +96,8 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), MapPalette.DUSK[MapPalette.DEEP_SEA])
+	# The page round it: a panel taller than the map showed a strip of sea across the land.
+	draw_rect(Rect2(Vector2.ZERO, size), UiPalette.WINDOW)
 	if _base == null or size.x <= 0.0 or size.y <= 0.0:
 		return
 	if _repaint:

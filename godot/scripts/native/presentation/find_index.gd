@@ -34,7 +34,8 @@ static func build(snapshot: Dictionary, codex_sections: Array) -> Array:
 			String(bill.get("description", "")) + " " + String(bill.get("portfolio", ""))))
 	for faction: Dictionary in _rows(snapshot.get("factions", [])):
 		var name := String(faction.get("short_name", faction.get("name", "")))
-		rows.append(_row("party", name, "%d seats" % int(faction.get("seats", 0)), {"desk": "politics"},
+		var seats := int(faction.get("seats", 0))
+		rows.append(_row("party", name, "%d seat%s" % [seats, "" if seats == 1 else "s"], {"desk": "politics"},
 			String(faction.get("name", ""))))
 	for post: Dictionary in _rows(snapshot.get("cabinet", {}).get("portfolios", [])):
 		var minister: Dictionary = post.get("incumbent", {}) if post.get("incumbent") is Dictionary else {}

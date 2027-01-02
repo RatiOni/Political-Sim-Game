@@ -54,12 +54,6 @@ static func cover(target: Control, palette: String = "night") -> AsciiConvert:
 	return node
 
 
-## The colour scheme switched: the ground follows the new room colour.
-func _scheme_changed(_from: String, _to: String) -> void:
-	if material is ShaderMaterial:
-		(material as ShaderMaterial).set_shader_parameter("ground", Vector3(UiPalette.WINDOW.r, UiPalette.WINDOW.g, UiPalette.WINDOW.b))
-
-
 func _init() -> void:
 	name = "AsciiConvert"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -69,8 +63,8 @@ func _init() -> void:
 	mat.set_shader_parameter("ramp", ImageTexture.create_from_image(AsciiRamp.strip()))
 	mat.set_shader_parameter("ramp_count", float(AsciiRamp.count()))
 	mat.set_shader_parameter("cell_px", Vector2(GlyphBank.PICTURE_CELL))
-	# The ground behind every picture is the room colour, so it follows the
-	# colour scheme (it was a fixed #0b0e09 in the shader).
+	# The ground behind every picture is the room colour (it was a fixed
+	# #0b0e09 in the shader).
 	mat.set_shader_parameter("ground", Vector3(UiPalette.WINDOW.r, UiPalette.WINDOW.g, UiPalette.WINDOW.b))
 	material = mat
 	set_notify_transform(true)
@@ -112,6 +106,8 @@ func _align() -> void:
 		return
 	var full := get_viewport().get_final_transform() * get_global_transform_with_canvas()
 	_param("grid_origin", grid_origin(full, size, GlyphBank.PICTURE_CELL))
+	_param("full_from", full.origin)
+	_param("full_size", (size * full.get_scale()).max(Vector2.ONE))
 	if _pixel_rows > 0:
 		var block := maxf(2.0, floorf(size.y * full.get_scale().x / _pixel_rows))
 		pixel_size = block / full.get_scale().x
@@ -152,6 +148,22 @@ func set_accent(places: Array = [], pixel_rows := 0) -> void:
 	_param("accent_rects", rects)
 	_pixel_rows = pixel_rows
 	_align()
+
+
+## Night over the picture (0 none, 1 dark) and the lamps in it: `places` holds
+## each one's centre and radii in local UV, `tones` its colour times its
+## strength. At most `MAX_LIGHTS`.
+const MAX_LIGHTS := 48
+
+
+func set_night(depth: float, places: PackedVector4Array = [], tones: PackedVector4Array = []) -> void:
+	_param("night", depth)
+	_param("light_count", mini(places.size(), MAX_LIGHTS))
+	if depth > 0.0 and not places.is_empty():
+		places.resize(MAX_LIGHTS)
+		tones.resize(MAX_LIGHTS)
+		_param("lights", places)
+		_param("light_tones", tones)
 
 
 ## Local UV row from which the picture is water, drawn in streaks. >1 = none.

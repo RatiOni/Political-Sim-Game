@@ -81,6 +81,8 @@ func _init() -> void:
 	header.add_theme_constant_override("separation", 24)
 	header.add_child(heading)
 	_player.name = "PlayerLine"
+	_player.theme_type_variation = &"Headline"  # the desk's answer: who pulls at the country
+	_player.add_theme_font_size_override("font_size", 22)
 	_player.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_player.clip_text = true
 	_player.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -242,9 +244,10 @@ static func _person_row(leader: Dictionary) -> Control:
 	face.set_person(String(leader["portrait_seed"]), MapModes.SPHERE_COLOURS.get(String(leader["sphere"]), UiPalette.TEXT_DIM), "", String(leader["gender"]))
 	row.add_child(face)
 	row.add_child(_cell(String(leader["name"]), LEADER_COLUMNS[0][1] - FACE.x - 8.0))
-	row.add_child(_cell(String(leader["country_name"]), LEADER_COLUMNS[1][1]))
-	row.add_child(_cell(String(leader["stance"]).capitalize(), LEADER_COLUMNS[2][1]))
-	row.add_child(_cell(String(leader["want"]).capitalize(), LEADER_COLUMNS[3][1]))
+	# Who they are and how far they trust you are bright; the rest supports it.
+	row.add_child(_dim(_cell(String(leader["country_name"]), LEADER_COLUMNS[1][1])))
+	row.add_child(_dim(_cell(String(leader["stance"]).capitalize(), LEADER_COLUMNS[2][1])))
+	row.add_child(_dim(_cell(String(leader["want"]).capitalize(), LEADER_COLUMNS[3][1])))
 	var trust := _cell("%d%%" % roundi(float(leader["trust"]) * 100.0), LEADER_COLUMNS[4][1])
 	trust.tooltip_text = _memory_text(leader.get("memory", []))
 	trust.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -351,6 +354,11 @@ static func _followers(power: Dictionary) -> String:
 	if not (power["contested"] as Array).is_empty():
 		parts.append("Contested: %s" % ", ".join(power["contested"]))
 	return "\n".join(parts)
+
+
+static func _dim(label: Label) -> Label:
+	label.theme_type_variation = &"Muted"
+	return label
 
 
 static func _cell(text: String, width: float) -> Label:

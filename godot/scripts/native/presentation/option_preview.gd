@@ -66,7 +66,7 @@ static func rows(state: GameState, option: Dictionary, target_country_id: String
 			out.append(_row("%s relations %+.0f" % [name, float(relations[key]) * 100.0], 1, float(relations[key])))
 	out.append_array(ApproachSim.preview_rows(state, event, option, target_country_id))
 	if option.get("follow_up") is Dictionary:
-		out.append({"text": _follow_up_line(option["follow_up"]), "tone": 0})
+		out.append({"text": _follow_up_line(state, option["follow_up"], target_country_id, subject), "tone": 0})
 	return out
 
 
@@ -106,7 +106,7 @@ static func _country_name(state: GameState, country_id: String) -> String:
 
 ## Name the consequence rather than hint at it.
 ## Except the schemer's chain: it hints and never names the next scene.
-static func _follow_up_line(follow: Dictionary) -> String:
+static func _follow_up_line(state: GameState, follow: Dictionary, target: String, subject: Dictionary) -> String:
 	var months := int(follow.get("delay", 1))
 	if String(follow.get("event_id", "")).begins_with("a_schemer"):
 		# The softer line when the follow-up may not come.
@@ -114,9 +114,11 @@ static func _follow_up_line(follow: Dictionary) -> String:
 		if float(follow.get("chance", 1.0)) < 1.0:
 			return "The minister may not be finished. You could hear from them again in %d month%s." % [months, plural]
 		return "The minister is not finished. Expect to hear from them again in %d month%s." % [months, plural]
-	var title := String(EventsSim.event_by_id(String(follow.get("event_id", ""))).get("title", "a further crisis"))
+	var title := EventsSim.worded(state, EventsSim.event_by_id(String(follow.get("event_id", ""))), "title", target, subject)
+	if title == "":
+		title = "a further crisis"
 	var chance := float(follow.get("chance", 1.0))
-	var when := "in %d month%s" % [months, "" if months == 1 else "s"]
+	var when := "in %s" % OptionPreview.months(months)
 	if chance >= 1.0:
 		return "Leads to \"%s\" %s" % [title, when]
 	return "%d%% chance of \"%s\" %s" % [roundi(chance * 100.0), title, when]

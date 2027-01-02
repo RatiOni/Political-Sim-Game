@@ -34,11 +34,14 @@ func _get_minimum_size() -> Vector2:
 func ink() -> Color:
 	if disabled or get_meta("struck", false):
 		return UiPalette.TEXT_FAINT
+	if ButtonSkin.is_main(self):
+		return UiPalette.WINDOW  # dark ink on the solid block
 	if get_meta("active", false):
 		return UiPalette.GOLD
 	if has_focus() or is_hovered():
 		return UiPalette.GOLD
-	return UiPalette.TEXT
+	# Meta "quiet": a small control repeated down a list, dim until it is wanted.
+	return UiPalette.TEXT_DIM if get_meta("quiet", false) else UiPalette.TEXT
 
 
 func label_text() -> String:
@@ -61,8 +64,11 @@ func _draw() -> void:
 	var font := get_theme_font("font", "Label")
 	var px := get_theme_font_size("font_size", "Label")
 	var colour := ink()
+	if get_meta("active", false) and not disabled:
+		ButtonSkin.paint_here(self, size)
+	ButtonSkin.paint_main(self)
 	if has_focus():
-		draw_rect(Rect2(Vector2.ZERO, size), UiPalette.GOLD, false, 1.0)
+		ButtonSkin.paint_ring(self)
 	var s := label_text()
 	var w := font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var avail := size.x - (16.0 if alignment == HORIZONTAL_ALIGNMENT_LEFT else 8.0)
@@ -71,7 +77,7 @@ func _draw() -> void:
 		w = font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var x := 12.0 if alignment == HORIZONTAL_ALIGNMENT_LEFT else maxf(4.0, (size.x - w) * 0.5)
 	var y := (size.y + font.get_ascent(px) - font.get_descent(px)) * 0.5
-	draw_string(font, Vector2(x, y), s, HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 4.0, px, colour)
+	ButtonSkin.draw_words(self, font, Vector2(x, y), s, size.x - x - 4.0, px, colour)
 	if get_meta("struck", false):
 		# Done items: one rule through the text, inside the brackets.
 		var bracket := font.get_string_size("[ ", HORIZONTAL_ALIGNMENT_LEFT, -1, px).x

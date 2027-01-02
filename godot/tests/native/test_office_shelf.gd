@@ -401,6 +401,11 @@ func _test_a_long_campaign_fits_the_room(t) -> void:
 			objects.append({"id": "%s:%d" % [kind, i], "kind": kind})
 	var slots: Array = RoomOffice.layout(objects)
 	t.equal(slots.size(), objects.size(), "every object gets a place")
+	var hanging := slots.filter(func(s: Dictionary) -> bool:
+		return s["object"]["kind"] == "flag" and not is_equal_approx((s["rect"] as Rect2).end.y, RoomOffice.FLAGS.end.y))
+	t.equal(hanging, [], "every flag stands on the desk")
+	t.truth(RoomOffice.VETRENKA.all(func(p: Vector2) -> bool: return p.x < RoomOffice.MAP_FROM.x + RoomOffice.MAP_SIZE.x * 0.3),
+		"the framed map has Vetrenka in the west")
 	var room := Rect2(Vector2.ZERO, DeskView.SPACE)
 	var outside := slots.filter(func(s: Dictionary) -> bool: return not room.encloses(s["rect"]))
 	t.equal(outside, [], "inside the room")

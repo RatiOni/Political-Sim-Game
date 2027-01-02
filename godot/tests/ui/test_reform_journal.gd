@@ -44,6 +44,8 @@ func _run() -> void:
 	await h.frames(1)
 	var adopt: Button = journal.find_child("AdoptButton", true, false)
 	t.truth(not adopt.disabled, "an objective can be adopted")
+	t.truth(ButtonSkin.is_main(adopt) and adopt.ink() == UiPalette.WINDOW, "and adopting is the window's one solid block")
+	t.truth(not (journal.find_children("*", "CellButton", true, false).any(func(b: CellButton) -> bool: return b != adopt and ButtonSkin.is_main(b))), "the only one")
 	adopt.pressed.emit()
 	await h.frames(3)
 	var active: Variant = game.snapshot()["reform"]["active"]
@@ -53,6 +55,7 @@ func _run() -> void:
 	(journal.find_child("Objective_1", true, false) as Button).pressed.emit()
 	await h.frames(1)
 	t.truth((journal.find_child("AdoptButton", true, false) as Button).disabled, "the active objective cannot be adopted twice")
+	t.truth(not ButtonSkin.is_main(journal.find_child("AdoptButton", true, false)), "and is no block while there is nothing to press")
 	journal.close()
 	await h.frames(2)
 

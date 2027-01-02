@@ -12,8 +12,8 @@ const LONE_WIDTH := 880.0
 const SIDE_MARGIN := 120.0
 const RULE_CHARS := 160
 const QUOTE_FACE := Vector2(64, 64)
-## A printed page is a picture, not part of a colour scheme: these match no
-## `UiPalette` role, so a scheme change leaves them alone.
+## A printed page is a picture, not part of the chrome: these are no
+## `UiPalette` role.
 const PAPER := Color("#efe6d0")
 const INK := Color("#1d1813")
 const FADED_INK := Color("#574c3e")

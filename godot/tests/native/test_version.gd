@@ -45,7 +45,7 @@ func _run() -> void:
 	# The menu draws at the window's own size, as the campaign does: on the
 	# 1920x1080 canvas its 15 px text shrank to 10 px in a 1280x720 window.
 	t.equal(root.content_scale_size, root.size, "at 1280x720 the menu's text keeps its full size")
-	var plate: Control = menu.get_node("Center/Plate")
+	var plate: Control = menu.get_node("Side/Plate")
 	t.truth(Rect2(0, 0, 1280, 720 - 40).encloses(plate.get_global_rect()), "and its buttons still fit above the footer (%s)" % plate.get_global_rect())
 	root.size = Vector2i(1600, 900)
 	await process_frame

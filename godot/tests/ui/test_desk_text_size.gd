@@ -86,6 +86,12 @@ func _run() -> void:
 			for label: Label in grown:
 				t.equal(label.get_theme_font_size("font_size"), roundi(int(base.get(label, label.get_meta("reading_base"))) * largest), "%s: %s grows" % [tag, label.name])
 				t.truth(_in_scroll(label, panel), "%s: %s grows inside the desk's scroll" % [tag, label.name])
+			# Opened again at the large size, a desk keeps it (the desks that set their
+			# own sizes used to drop the setting).
+			if desk in PROSE_DESKS:
+				var sizes := grown.map(func(l: Label) -> Array: return [l.name, l.get_theme_font_size("font_size")])
+				await _open(desk)
+				t.equal(_reading(panel).map(func(l: Label) -> Array: return [l.name, l.get_theme_font_size("font_size")]), sizes, "%s: and it opens at that size too" % tag)
 	settings.set_value("display/text_size", 1.0)
 	DirAccess.remove_absolute(OWN_SETTINGS)
 	h.finish()

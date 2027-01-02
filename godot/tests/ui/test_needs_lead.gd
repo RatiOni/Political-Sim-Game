@@ -130,6 +130,26 @@ func _run() -> void:
 					var tag := "%d, %d waiting, +%d, %s" % [size.y, count, more, "a long cost" if not lapse.is_empty() else "no cost"]
 					t.equal(_clash(needs, size.y == 720 and more > 0), "", "%s: every line is clear" % tag)
 					t.equal(needs.get_global_rect(), rect, "%s: the panel the same size" % tag)
+		# A first row with no question under it keeps its deadline right below its title.
+		needs.show_items([_need(0, {}), _need(1, {})], 0)
+		await h.frames(4)
+		for part in ["Due", "Detail"]:
+			t.equal((needs._rows[0].find_child(part, true, false) as Label).vertical_alignment, VERTICAL_ALIGNMENT_TOP, "%d: its %s sits at the top" % [size.y, part.to_lower()])
+		# The largest title is no use cut: a long one gives up size or takes a second
+		# line, and the next short one is large again (Krasova's was cut).
+		var short_px := 0
+		for case: Array in [["Decision 0", 1], ["Krasova provokes a border incident", 1], ["Krasova provokes a border incident", 2], ["Decision 0", 1]]:
+			needs.show_items(range(case[1]).map(func(i: int) -> Dictionary: return _need(i, LEAD if i == 0 else {}).merged({"title": case[0]} if i == 0 else {}, true)), 0)
+			await h.frames(4)
+			var head: Label = needs._rows[0].find_child("Title", true, false)
+			var px := head.get_theme_font_size("font_size")
+			short_px = px if short_px == 0 else short_px
+			var tag := "%d, '%s', %d waiting (%d px)" % [size.y, case[0], case[1], px]
+			t.truth(_whole(head) and head.size.y + 1.0 >= head.get_line_height() * head.get_line_count(), "%s: the title reads whole" % tag)
+			t.equal(_clash(needs), "", "%s: over its own line" % tag)
+			t.equal(needs.get_global_rect(), rect, "%s: the panel the same size" % tag)
+			if case[0] == "Decision 0":
+				t.equal([px, head.get_line_count()], [short_px, 1], "%s: a short title is at full size on one line" % tag)
 		needs.show_items([], 0, {"region_id": "anera", "text": "100% in Vashtera are jobless. What do the market towns lack?"}, DATES)
 		await h.frames(4)
 		t.equal(_clash(needs), "", "%d: the invitation's question stays over the dates" % size.y)

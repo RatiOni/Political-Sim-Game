@@ -8,16 +8,41 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 
+func _seen(scroll: ScrollContainer) -> bool:
+	var focus := root.gui_get_focus_owner()
+	return focus != null and scroll.get_global_rect().grow(1.0).encloses(focus.get_global_rect())
+
+
 func _run() -> void:
 	var t = TestSupportScript.new()
 	var settings: Node = root.get_node("Settings")
 	var saved_path: String = settings.path
 	settings.path = "user://test_options_settings.cfg"
+	root.size = Vector2i(1280, 720)  # the smallest window: Options has to scroll
+	root.content_scale_size = root.size
 	var host := Control.new()
 	root.add_child(host)
 	var panel := OptionsPanel.open(host)
-	await process_frame
+	for i in 4:
+		await process_frame
 	t.truth(Overlay.any_open(self), "options open as an overlay")
+
+	# The keyboard focus is on screen from the start and after every Tab.
+	var scroll: ScrollContainer = panel.find_child("OverlayScroll", true, false)
+	t.truth(scroll.get_v_scroll_bar().visible, "at 720 the panel scrolls")
+	t.truth(root.gui_get_focus_owner() == panel.find_child("Fullscreen", true, false), "the focus starts on the first setting")
+	t.truth(_seen(scroll), "and it is on screen")
+	var hidden := 0
+	var deepest := 0
+	for i in FocusRing.stops(panel).size():
+		FocusRing.step(panel, true, true)
+		await process_frame
+		await process_frame
+		deepest = maxi(deepest, scroll.scroll_vertical)
+		if not _seen(scroll):
+			hidden += 1
+	t.equal(hidden, 0, "no Tab stop is off screen")
+	t.truth(deepest > 0 and scroll.scroll_vertical < deepest, "the panel follows the focus down and back up")
 
 	var autosave: CellToggle = panel.find_child("Autosave", true, false)
 	autosave.button_pressed = not bool(settings.get_value("gameplay/autosave"))

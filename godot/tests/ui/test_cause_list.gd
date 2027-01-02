@@ -112,7 +112,7 @@ func _run() -> void:
 	# The list as drawn: title, optional lead, inked rows.
 	var plain := CauseList.make("Loyalty", FEW, WORDS)
 	t.equal((plain.get_child(0) as Label).text, "Loyalty 38", "the title line")
-	t.equal((plain.get_child(0) as Label).get_theme_color("font_color"), UiPalette.GOLD, "in gold")
+	t.equal((plain.get_child(0) as Label).get_theme_color("font_color"), UiPalette.TEXT, "in plain ink: a title is not a highlight")
 	t.truth(plain.find_child("Lead", false, false) == null, "no lead line unless one is given")
 	t.equal(plain.find_children("Row*", "Label", false, false).map(func(l: Label) -> Color: return l.get_theme_color("font_color")),
 		[UiPalette.TEXT, UiPalette.GOOD, UiPalette.BAD], "rows ink plain, good, bad")

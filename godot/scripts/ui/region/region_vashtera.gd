@@ -138,6 +138,12 @@ func landmark() -> void:
 	box(cx - half - 1, g - 15, half * 2 + 2, 1, STONE.lightened(0.3))
 	box(cx - half - 2, g - 44, half * 2 + 4, 3, STONE)
 	box(cx - half - 2, g - 41, half * 2 + 4, 1, STONE.darkened(0.34))
+	# Behind the balustrade, the roof, and the square base that comes up through it
+	# to carry the drum.
+	roof(cx - half + 12, g - 44, half * 2 - 24, 9, 6, COPPER, 6)
+	box(cx - 34, g - 55, 69, 11, STONE.darkened(0.24))
+	box(cx - 34, g - 54, 69, 1, STONE.darkened(0.34))
+	box(cx + 29, g - 53, 6, 9, STONE.darkened(0.38))
 	for x in range(cx - half, cx + half, 3):
 		box(x, g - 48, 1, 4, STONE.darkened(0.05))
 	box(cx - half - 1, g - 49, half * 2 + 2, 1, STONE.lightened(0.3) if season != "winter" else SNOW)

@@ -28,7 +28,7 @@ const WHY := {
 
 
 func _init() -> void:
-	_setup("TouchesPanel", "Touches you", UiPalette.GOLD, ROWS, ROW_HEIGHT, WIDE_ROWS)
+	_setup("TouchesPanel", "Touches you", UiPalette.hue("SKY"), ROWS, ROW_HEIGHT, WIDE_ROWS)
 	for row in _rows:
 		var line := HBoxContainer.new()
 		line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

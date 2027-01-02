@@ -66,7 +66,7 @@ static func _block_reason(state: GameState) -> String:
 		return "Parliament has only just been elected."
 	var last := int(state.campaign_meta.get("confidence_vote_turn", -9999))
 	if state.turn - last < COOLDOWN_MONTHS:
-		return "There was a confidence vote not long ago, so the next is possible in %d months." % (COOLDOWN_MONTHS - (state.turn - last))
+		return "There was a confidence vote not long ago, so the next is possible in %s." % OptionPreview.months(COOLDOWN_MONTHS - (state.turn - last))
 	return ""
 
 

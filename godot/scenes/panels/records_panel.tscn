@@ -25,8 +25,8 @@ text = "Close"
 
 [node name="Intro" type="Label" parent="Content"]
 layout_mode = 2
-theme_type_variation = &"Muted"
-text = "What the republic has done so far, month by month and year by year."
+theme_type_variation = &"Headline"
+text = ""
 autowrap_mode = 3
 
 [node name="Rule" type="HSeparator" parent="Content"]

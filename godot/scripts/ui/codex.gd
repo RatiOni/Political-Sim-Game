@@ -8,8 +8,8 @@ extends Overlay
 ## stays empty rather than stretching the text.
 
 const ROW_HEIGHT := 28.0
-const SECTION_WIDTH := 220.0
-const ENTRY_WIDTH := 260.0
+const SECTION_WIDTH := 170.0
+const ENTRY_WIDTH := 480.0  # the longest title reads whole
 const READING_CHARS := 70
 const MARGIN := Vector2(120, 240)
 const MAX_SIZE := Vector2(1400, 820)
@@ -110,6 +110,7 @@ func _row(row_name: String, text: String, on_press: Callable) -> Button:
 	var button := CellButton.new()
 	button.name = row_name
 	button.text = text
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.custom_minimum_size = Vector2(0, ROW_HEIGHT)
 	button.pressed.connect(on_press)
 	return button

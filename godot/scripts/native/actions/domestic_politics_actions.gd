@@ -4,7 +4,7 @@ extends RefCounted
 static func act(state: GameState, kind: String, args: Dictionary = {}) -> Dictionary:
 	# Refusal checks deliberately precede ensure(): a failed action never seeds state.
 	if state.domestic != null and not state.domestic.pending_formation.is_empty() and kind not in ["coalition", "decline"]:
-		return _error("Choose a coalition or stay in opposition before you carry on.")
+		return _error("Choose a coalition, or opposition, before you carry on.")
 	match kind:
 		"coalition", "decline":
 			var ids: Variant = args.get("faction_ids", [])

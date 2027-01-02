@@ -23,6 +23,9 @@ const MARK_ROOM := 20.0
 const COMPACT_CLOSE_UP := -5
 const COMPACT_ROW := 41.0  # a headline over its line at 720, neither touching
 const COMPACT_TITLE := 17
+## The soonest decision's title, wide: the largest words in the column. At 720
+## any larger and the question under it loses its last words.
+const LEAD_TITLE := 24
 const COMPACT_ASKED := 15
 
 ## Choices the lead decision lists; the most any event has is four.
@@ -42,7 +45,7 @@ var _showing: Array = []  # what `show_items` was last given
 
 
 func _init() -> void:
-	_setup("NeedsPanel", "Needs you", UiPalette.BAD, ROWS, ROW_HEIGHT, WIDE_ROWS)
+	_setup("NeedsPanel", "Needs you", UiPalette.BAD, ROWS, ROW_HEIGHT, WIDE_ROWS)  # always red, the one red box
 	for row in _rows:
 		var stack := VBoxContainer.new()
 		stack.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -86,7 +89,7 @@ func _init() -> void:
 	var asked := TierFrame.line(_lead, "Asked", &"Prose", UiPalette.TEXT)
 	asked.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	for i in CHOICES:
-		var choice := TierFrame.line(_lead, "Choice%d" % i, &"Prose", UiPalette.TEXT_DIM)
+		var choice := TierFrame.line(_lead, "Choice%d" % i, &"Prose", UiPalette.TEXT)
 		choice.set_meta("keep_case", true)
 		# The price on its own label at the right edge, so a long choice never cuts
 		# it: beside the choice, not in it, for a clipping label hides its children.
@@ -121,6 +124,7 @@ func set_wide(wide: bool) -> void:
 		asked.add_theme_font_size_override("font_size", COMPACT_ASKED)
 		asked.add_theme_constant_override("line_spacing", 0)
 	_wide = wide
+	_size_lead(_rows[0].get_meta("waiting", false))
 	_fit_lead()
 	# The rows are laid out by what they hold, and this runs whenever a desk opens
 	# or closes: without it every row came back, closed up, until the next day.
@@ -176,13 +180,13 @@ func show_items(items: Array, more: int, invitation: Dictionary = {}, ahead: Dic
 		var due := row.find_child("Due", true, false) as Label
 		var words := String(item.get("due_text", ""))
 		# The soonest decision has room for two lines of costs; the rows under it have one.
-		# With four waiting only a tall window without "+N more" has it.
-		var roomy := i == 0 and (items.size() == 1 or _lead.visible) and (items.size() < ROWS or (_wide and more <= 0))
+		# With four waiting it has one too: the headline takes the rest.
+		var roomy := i == 0 and (items.size() == 1 or _lead.visible) and items.size() < ROWS
 		var cost := _lapse_words(lapse, lines, LAPSE_CHARS_TWO_LINES if roomy else LAPSE_CHARS) if lapse != "" and days >= 0 else ""
 		var two_lines := roomy and cost.length() > LAPSE_CHARS
 		due.text = "" if days < 0 else (words if cost == "" else "1 day:" if days == 1 else "%d days:" % days)
 		due.visible = due.text != ""
-		due.add_theme_color_override("font_color", UiPalette.BAD if days <= 3 else UiPalette.TEXT)
+		due.add_theme_color_override("font_color", UiPalette.BAD if days <= 3 else UiPalette.WARN)
 		line.text = cost if cost != "" else (lapse if lapse != "" and days < 0 else (words if days < 0 and words != "" else detail))
 		line.add_theme_color_override("font_color", UiPalette.BAD if cost != "" or (lapse != "" and days < 0) else UiPalette.TEXT_DIM)
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if _wide or two_lines else TextServer.AUTOWRAP_OFF
@@ -190,7 +194,11 @@ func show_items(items: Array, more: int, invitation: Dictionary = {}, ahead: Dic
 		# The lead sits right under its two lines; a row alone keeps them together at the top.
 		(due.get_parent() as Control).size_flags_vertical = Control.SIZE_FILL if i == 0 and _lead.visible else Control.SIZE_EXPAND_FILL
 		for label in [due, line]:
-			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER if items.size() > 1 else VERTICAL_ALIGNMENT_TOP
+			label.vertical_alignment = VERTICAL_ALIGNMENT_TOP if i == 0 else VERTICAL_ALIGNMENT_CENTER
+	_rows[0].set_meta("waiting", not items.is_empty())
+	_size_lead(not items.is_empty())
+	if _wide and not items.is_empty():
+		_fit_title.call_deferred(String(items[0].get("title", "")), [LEAD_TITLE, 22] if items.size() == 1 else [LEAD_TITLE, 22, 19, 17], items.size() == 1)
 	set_quiet(items.is_empty(), _rows[0].find_child("Title", true, false), &"Headline", UiPalette.TEXT)
 	if items.is_empty() and String(invitation.get("text", "")) != "" and String(invitation.get("region_id", "")) != "":
 		var title := _rows[0].find_child("Title", true, false) as Label
@@ -204,8 +212,14 @@ func show_items(items: Array, more: int, invitation: Dictionary = {}, ahead: Dic
 		question.text = "" if cut < 0 else text.substr(cut + 2)
 		question.add_theme_color_override("font_color", UiPalette.TEXT)
 		# A clipped, wrapping label has no height of its own: with the dates under it, it vanished.
-		question.custom_minimum_size.y = float(question.get_line_height())
+		question.custom_minimum_size.y = float(question.get_line_height()) if question.text != "" else 0.0
+		# Wide, a quiet month opens on this line.
+		if _wide:
+			_fit_title.call_deferred(title.text, [22, 19], false)
 		_rows[0].disabled = false
+		# It can be taken up, so the box is lit like any other that wants the player.
+		_quiet = false
+		_shade(_colour)
 		_rows[0].tooltip_text = String(invitation["text"])
 		_routes[0] = {"region_id": String(invitation["region_id"])}
 	# At 720 four rows over "+N more" get 38 px each: only then do a headline and
@@ -235,6 +249,37 @@ static func _lapse_words(lapse: String, lines: Array, room: int) -> String:
 			break
 		out = next
 	return out + " …" if out != "" else ""
+
+
+## The first row's title in the headline face, at the largest of `sizes` that its
+## row holds. When none does it keeps the smallest, or with `wrap` (a decision
+## with the panel to itself) takes a second line. Called after the layout pass:
+## before it the row has no width to fit.
+func _fit_title(words: String, sizes: Array, wrap: bool) -> void:
+	var title := _rows[0].find_child("Title", true, false) as Label
+	if not _wide or title.text != words or title.size.x < 1.0:
+		return
+	var face := title.get_theme_font("font", &"Headline")
+	var fitting := sizes.filter(func(px: int) -> bool: return face.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= title.size.x)
+	title.theme_type_variation = &"Headline"
+	title.add_theme_font_size_override("font_size", fitting[0] if not fitting.is_empty() else sizes[-1])
+	if fitting.is_empty() and wrap:
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		title.max_lines_visible = 2
+		title.custom_minimum_size.y = 2.0 * title.get_line_height() + title.get_theme_constant("line_spacing")
+
+
+## Only a waiting decision speaks up; the quiet line keeps its plain size.
+func _size_lead(waiting: bool) -> void:
+	var title := _rows[0].find_child("Title", true, false) as Label
+	title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	title.custom_minimum_size.y = 0.0
+	if not _wide:
+		return
+	if waiting:
+		title.add_theme_font_size_override("font_size", LEAD_TITLE)
+	else:
+		title.remove_theme_font_size_override("font_size")
 
 
 ## `lead`: {text, choices: [[label, price]]}.

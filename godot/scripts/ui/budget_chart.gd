@@ -49,7 +49,6 @@ static func color_for(index: int) -> Color:
 	return all[index % all.size()]
 
 
-## Read at call time, so the tones follow the colour scheme.
 static func tones() -> Array[Color]:
 	return [UiPalette.GOLD, UiPalette.TEXT_DIM, UiPalette.TEXT, UiPalette.EDGE]
 

@@ -41,6 +41,8 @@ var look := "accent"
 ## Picture rows a room is pixelled to over the height of its `space` (the
 ## dossier town has 180); a tall frame has more, so its pixels are no coarser.
 const PIXEL_ROWS := 210
+## This picture's own; a painter with finer drawing asks for more.
+var picture_rows := PIXEL_ROWS
 ## The authoring space fitted to the control. Rooms keep `SPACE`; a wider
 ## picture (the regional city scenes) sets its own.
 var space := SPACE
@@ -72,9 +74,18 @@ var _pushed_rows := 0
 ## One picture pixel in the control's units. Nothing is drawn thinner: a line
 ## finer than that falls between two samples and drops out of the picture.
 var _pixel := 1.0
+## A disc, one unit across the radius, made once: the
+## engine builds new GPU buffers for every `draw_circle`, every frame.
+var _disc_mesh: ArrayMesh
+## This frame's night and lamps, for the converter (see `dusk` and `light`).
+var _night := 0.0
+var _sky_line: Texture2D
+var _lights := PackedVector4Array()
+var _tones := PackedVector4Array()
 
 
 func _init() -> void:
+	_disc_mesh = _ring()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip_contents = true
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -116,13 +127,18 @@ func _draw() -> void:
 	_accents.clear()
 	_pixel = ascii.pixel_size if look == "accent" and ascii != null else 1.0
 	daylight = DayCycle.daylight()
+	_night = 0.0
+	_lights.clear()
+	_tones.clear()
 	if painter.is_valid():
 		painter.call(self, _clock, data)
-	var rows := roundi(PIXEL_ROWS * (bottom - top) / space.y)
+	var rows := roundi(picture_rows * (bottom - top) / space.y)
 	if look == "accent" and ascii != null and (_accents != _pushed or rows != _pushed_rows):
 		_pushed = _accents.duplicate()
 		_pushed_rows = rows
 		ascii.set_accent(_accents, rows)
+	if look == "accent" and ascii != null:
+		ascii.set_night(_night, _lights, _tones)
 
 
 # --- helpers, all in authoring space ------------------------------------
@@ -140,12 +156,19 @@ func accent(x: float, y: float, w: float, h: float) -> void:
 	_accents.append(Rect2(a / size, Vector2(w, h) * _scale / size))
 
 
+## An open sky over the whole picture, down to `line`: one texel to a column, how
+## far it reaches as a share of the height.
+func sky_line(line: Texture2D) -> void:
+	if ascii != null and line != _sky_line:
+		_sky_line = line
+		(ascii.material as ShaderMaterial).set_shader_parameter("sky_mask", line)
+
+
 ## The sky through a window, top to bottom of the pane: the towns' own blues by
 ## day, their night with a few stars after dark.
 const SKY_DAY := [Color(0.22, 0.46, 0.76), Color(0.62, 0.80, 0.90)]
 const SKY_NIGHT := [Color(0.03, 0.05, 0.12), Color(0.12, 0.17, 0.30)]
-const DUSK := Color(0.05, 0.06, 0.16)
-const GLOW := Color(1.0, 0.86, 0.56)
+const GLOW := Color(1.0, 0.84, 0.56)
 
 
 func sky_tone(depth: float) -> Color:
@@ -170,20 +193,21 @@ func sky(x: float, y: float, w: float, h: float, seed: float = 0.0) -> void:
 				Color(0.86, 0.88, 0.96, (0.5 - daylight) * 1.6))
 
 
-## Night falls over the room: everything painted so far sinks toward blue. Call
-## it before the lamps, so that they are what is left bright.
-func dusk(strength: float = 0.34) -> void:
-	if daylight < 0.98:
-		rect(left, top, right - left, bottom - top, Color(DUSK.r, DUSK.g, DUSK.b, strength * (1.0 - daylight)))
+## Night falls over the whole room as the windows darken, wherever in the painter
+## it is called; what `light` reaches keeps its colours. `always` is for a room
+## the day never enters.
+func dusk(depth: float = 0.9, always := false) -> void:
+	_night = depth * (1.0 if always else 1.0 - daylight)
 
 
-## Lamplight around a point: nothing at noon, a warm pool at night.
-func glow(centre: Vector2, r: float, strength: float = 0.16) -> void:
-	var a := strength * (1.0 - daylight)
-	if a <= 0.0:
+## A lamp: `r` is how far it reaches across and down, `strength` 1 gives back the
+## full colours at its centre. Costs nothing by day.
+func light(centre: Vector2, r: Vector2, strength: float = 1.0, tone: Color = GLOW) -> void:
+	if size.x < MIN_DRAW or size.y < MIN_DRAW:
 		return
-	for k in 8:   # many thin steps, so that the pool has no edge
-		disc(centre, r * (1.0 - k / 8.0), Color(GLOW.r, GLOW.g, GLOW.b, a * 0.19))
+	var c := at(centre) / size
+	_lights.append(Vector4(c.x, c.y, r.x * _scale / size.x, r.y * _scale / size.y))
+	_tones.append(Vector4(tone.r, tone.g, tone.b, 0.0) * strength)
 
 
 ## The middle of the picture pixel `p` falls in: something round is drawn even
@@ -222,11 +246,42 @@ func poly(points: PackedVector2Array, c: Color) -> void:
 	var out := PackedVector2Array()
 	for p in points:
 		out.append(at(p))
-	draw_colored_polygon(out, c)
+	# The same pixels either way, but the renderer batches primitives: a polygon
+	# is a draw call and a set of GPU buffers of its own, every frame.
+	if _halves(out):
+		draw_primitive(out, PackedColorArray([c, c, c, c]), PackedVector2Array())
+	else:
+		draw_colored_polygon(out, c)
+
+
+## Four corners that the line from the first to the third parts in two, which is
+## how `draw_primitive` cuts them.
+static func _halves(q: PackedVector2Array) -> bool:
+	if q.size() != 4:
+		return false
+	var across := q[2] - q[0]
+	return across.cross(q[1] - q[0]) * across.cross(q[3] - q[0]) < 0.0
 
 
 func disc(centre: Vector2, r: float, c: Color) -> void:
-	draw_circle(at(centre), r * _scale, c)
+	draw_mesh(_disc_mesh, null, Transform2D(0.0, Vector2.ONE * r * _scale, 0.0, at(centre)), c)
+
+
+## A disc as `draw_circle` cuts it: a fan of 64 corners.
+static func _ring() -> ArrayMesh:
+	var points := PackedVector2Array()
+	var index := PackedInt32Array()
+	for i in 64:
+		points.append(Vector2.from_angle(i * TAU / 64.0))
+	for i in range(1, 63):
+		index.append_array([0, i, i + 1])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_INDEX] = index
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
 
 
 ## A coffered ceiling from the far wall's top (y = 0) up to `top`, in the

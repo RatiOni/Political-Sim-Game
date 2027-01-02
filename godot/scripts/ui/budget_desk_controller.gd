@@ -123,6 +123,26 @@ func _on_lock_toggled(on: bool, line_id: String) -> void:
 	_app._sfx_result(result)
 
 
+## The balance is the desk's answer: first and large. What it is made of follows, dim.
+## Called when the money changes and when the window does.
+func rank_figures() -> void:
+	var lead: Label = _panel.find_child("FreeFigure")
+	# At 720 the row of figures is hidden for room, so the balance stands beside the desk's name.
+	var row: Node = _panel.find_child("FiscalHeader")
+	var home: Node = _panel.find_child("Heading").get_parent() if _app._is_compact() else row
+	if lead.get_parent() != home:
+		lead.reparent(home, false)
+	home.move_child(lead, 1 if home != row else 0)
+	lead.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	lead.theme_type_variation = &"BigFigure"
+	lead.add_theme_font_size_override("font_size", 20 if _app._is_compact() else 28)
+	lead.size_flags_stretch_ratio = 1.7
+	for figure: Label in row.get_children():
+		if figure != lead:
+			figure.add_theme_color_override("font_color", UiPalette.TEXT_DIM)
+			figure.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+
 func _display_money(model: Dictionary) -> void:
 	var money: Dictionary = model.get("money", {})
 	var fmt: Callable = _app._money
@@ -130,6 +150,7 @@ func _display_money(model: Dictionary) -> void:
 	_panel.find_child("SpendFigure").text = "Spending %s M" % fmt.call(money.get("spending", 0.0))
 	var balance := float(money.get("balance", 0.0))
 	var free_label: Label = _panel.find_child("FreeFigure")
+	rank_figures()
 	free_label.text = ("Surplus +%s M" if balance >= 0.0 else "Deficit %s M") % fmt.call(balance)
 	free_label.add_theme_color_override("font_color", UiPalette.GOOD if balance >= 0.0 else UiPalette.BAD)
 	free_label.tooltip_text = "Revenue %s M, less spending %s M, which includes %s M of debt interest." % [

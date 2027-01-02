@@ -33,8 +33,9 @@ static func sync(rows: VBoxContainer, lines: Array, editable: bool, reason: Stri
 
 
 ## Where the line's money is now, then (in its own gold cell) where it goes.
+## A settled line says one figure; only a moving one shows both.
 static func readout(line: Dictionary) -> String:
-	return "%.1f%% →" % (float(line.get("actual_share", 0.0)) * 100.0)
+	return "%.1f%% →" % (float(line.get("actual_share", 0.0)) * 100.0) if moving(line) else ""
 
 
 static func target_text(line: Dictionary) -> String:
@@ -92,7 +93,8 @@ static func _update(rows: VBoxContainer, line: Dictionary, editable: bool, reaso
 	EffectTooltip.attach(figure, title, body, effects)
 	var target: Label = row.find_child("LineTarget", true, false)
 	target.text = target_text(line)
-	target.add_theme_color_override("font_color", UiPalette.GOLD if moving(line) else UiPalette.TEXT)
+	target.add_theme_color_override("font_color", UiPalette.GOLD if moving(line) else UiPalette.TEXT_DIM)
+	(row.find_child("LineName", true, false) as Label).add_theme_color_override("font_color", UiPalette.TEXT if moving(line) else UiPalette.TEXT_DIM)
 	EffectTooltip.attach(target, title, body, effects)
 	EffectTooltip.attach(row.find_child("LineName", true, false), title, body, effects)
 	var lock: CellToggle = row.find_child("LockToggle_%s" % id, true, false)
@@ -111,6 +113,7 @@ static func _row(line: Dictionary, handlers: Dictionary) -> HBoxContainer:
 	row.add_child(label)
 	var bar := BudgetLineBar.new()
 	bar.name = "Target_%s" % id
+	bar.hue = BudgetShareChart.colour_for(id, 0)
 	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	bar.value_changed.connect(func(value: float) -> void: handlers["dragged"].call(value, id))
@@ -125,6 +128,7 @@ static func _row(line: Dictionary, handlers: Dictionary) -> HBoxContainer:
 	var lock := CellToggle.new()
 	lock.name = "LockToggle_%s" % id
 	lock.text = "Lock"
+	lock.set_meta("quiet", true)
 	lock.custom_minimum_size = Vector2(LOCK_WIDTH, 0)
 	lock.tooltip_text = "Lock this line so other moves leave it alone."
 	lock.toggled.connect(func(on: bool) -> void: handlers["locked"].call(on, id))

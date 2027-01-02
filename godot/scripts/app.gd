@@ -7,7 +7,8 @@ const SAVE_SLOT := "slot_1"
 const SPEED_DELAYS := [1.5, 1.0, 0.65, 0.4, 0.2]
 const NEXT_DAY_DELAY := 0.05
 const REGION_TERMS := "Pressure is how close a region is to trouble.\nUnemployment is the share of workers without a job.\nState reach is how much of the state's work actually arrives there."
-const SITUATION_FACE_COMPACT := Vector2(72, 72)
+const ANSWER_LINE_CHARS := 90  # the card holds about 100; the rest is what wrapping wastes
+const SITUATION_FACE_COMPACT := Vector2(64, 64)  # 72 cut the last answer's frame at 720
 const SITUATION_FACE := Vector2(144, 144)
 const SITUATION_TITLE_COMPACT := 22
 const NEXT_WIDTH := 110.0
@@ -18,6 +19,10 @@ const COMPACT_MAX_HEIGHT := 850
 const DATE_WIDTH_COMPACT := 120
 const DATE_WIDTH_WIDE := 146  # 4 px to the political-capital readout, for its name in full
 const NATIONAL_WIDTH_WIDE := 288
+## The state panel has one lead in each group: the two meters, and the balance
+## the money comes to. What only feeds them steps back.
+const VITAL_RANKS := {"stability": StatBar.Rank.LEAD, "approval": StatBar.Rank.LEAD, "balance": StatBar.Rank.LEAD,
+	"debt": StatBar.Rank.QUIET, "revenue": StatBar.Rank.QUIET, "expenditure": StatBar.Rank.QUIET}
 const NATIONAL_WIDTH_COMPACT := 236
 const PROGRAMME_STATUS_CHARS := 120  # three lines at the brief's 312 px
 
@@ -231,7 +236,7 @@ func _ready() -> void:
 	_notice.bind(find_child("PreviewStatus"), footer)
 	_notice.line_taken.connect(_ticker.hold)
 	%MonthlyReport.find_child("ReportText").add_theme_color_override("font_color", UiPalette.TEXT_DIM)
-	%DateLabel.add_theme_color_override("font_color", UiPalette.GOLD)
+	%DateLabel.add_theme_color_override("font_color", UiPalette.TEXT)  # a date is information, not a highlight
 	_clock.name = "ClockDisplay"
 	add_child(_clock)
 	var pips: Array[Button] = []
@@ -267,7 +272,7 @@ func _ready() -> void:
 	find_button.text = "Find"
 	find_button.tooltip_text = "Find a law, party, minister, commitment, country, region or codex entry (%s)" % Keys.label("find")
 	find_button.pressed.connect(_open_find)
-	# Commitments head the Record desk, above the charts.
+	# Commitments head the Record desk, above the charts (_refresh_records places them).
 	var records_body: Node = %RecordsPanel.find_child("RecordsBody")
 	records_body.add_child(_trail_list)
 	records_body.move_child(_trail_list, 0)
@@ -293,6 +298,7 @@ func _ready() -> void:
 	_map_modes.mode_chosen.connect(_set_map_mode)
 	_build_header_hierarchy()
 	_build_world_scope()
+	_colour_subjects()
 	ReadingText.mark(%MonthlyReport.find_child("ReportText"))
 	var look_at: Button = %MonthlyReport.find_child("Lead").find_child("LookAt").find_child("Value")
 	# A link the height of a line: no box margins (the skin keeps empty boxes).
@@ -441,9 +447,6 @@ func _ready() -> void:
 	if settings != null:
 		settings.changed.connect(func(key: String) -> void:
 			_resize_layout()
-			# Rows coloured from the snapshot are rebuilt in the new scheme.
-			if key == "display/color_scheme" and not snapshot.is_empty():
-				apply_snapshot(snapshot)
 			# The News levels redraw the two quiet lists at once.
 			if key.begins_with("news/") and not snapshot.is_empty():
 				_show_tiers()
@@ -653,6 +656,8 @@ func _resize_layout() -> void:
 	# ("GO TO ANERA BEFORE IT SPREA…", review of 8294f68). TOUCHES YOU keeps
 	# one line a row there, whole on hover. Fixed by window size, never the month.
 	_needs.size_flags_stretch_ratio = 1.0 if compact else 6.0
+	_rank_dashboard(compact)
+	_budget.rank_figures()
 	_this_month.size_flags_stretch_ratio = 5.0 if compact else float(_this_month.shown_rows())
 	# The briefs copy the column's minimum, which follows the window.
 	_match_column_height.call_deferred()
@@ -938,7 +943,7 @@ func _show_tiers() -> void:
 			"tag_name": String(item.get("tag_name", "")), "lead": _need_lead(String(item.get("route", {}).get("event_id", "")))})
 	var more := int(tiers.get("needs_more", 0)) + maxi(0, rows.size() - NeedsPanel.ROWS)
 	_needs.show_items(rows.slice(0, NeedsPanel.ROWS), more, snapshot.get("invitation", {}) if rows.is_empty() else {},
-		{"choices": (snapshot.get("agenda", {}).get("upcoming", []) as Array).map(func(b: Dictionary) -> Array: return ["%s  %s" % [b["date_text"], b["label"]], ""])})
+		{"choices": _dates_ahead().map(func(b: Dictionary) -> Array: return ["%s  %s" % [b["date_text"], b["label"]], ""])})
 	var touches_level := String(_setting("news/touches", "all"))
 	_touches.empty_text = NewsLevels.EMPTY.get(touches_level, TouchesPanel.EMPTY_TEXT)
 	# Filtered before the five-row cap, so a big change or a commitment is not cut
@@ -946,6 +951,17 @@ func _show_tiers() -> void:
 	_touches.show_items(NewsLevels.touches(tiers.get("touches_all", tiers.get("touches", [])), touches_level).slice(0, Relevance.TOUCHES_ROWS))
 	_this_month.show_items(snapshot.get("this_month", []), String(snapshot.get("this_month_reason", "")),
 		snapshot.get("agenda", {}).get("moves_taken", []))
+
+
+## The dates a quiet month waits for: what is planned, and the close of the books
+## the clock runs to, in order.
+func _dates_ahead() -> Array:
+	var agenda: Dictionary = snapshot.get("agenda", {})
+	var dates: Array = (agenda.get("upcoming", []) as Array).duplicate()
+	var next: Dictionary = agenda.get("next", {})
+	if not next.is_empty() and not dates.any(func(b: Dictionary) -> bool: return b.get("day_index") == next.get("day_index")):
+		dates.push_front(next)
+	return dates
 
 
 ## What a waiting decision asks and its choices with their price, for NEEDS YOU.
@@ -1288,11 +1304,26 @@ func _vital_row(key: String) -> StatBar:
 	if _vital_rows.has(key) and is_instance_valid(_vital_rows[key]):
 		return _vital_rows[key]
 	var row := StatBar.new()
+	row.rank = VITAL_RANKS.get(key, StatBar.Rank.PLAIN)
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.tooltip_text = VITAL_TERMS.get(key, "")
 	_vitals_box().add_child(row)
 	_vital_rows[key] = row
+	_rank_vital(row, _is_compact())
 	return row
+
+
+## A lead figure is larger wide; at 720 every row keeps the height it had, and
+## the quiet ones give up two pixels for the word above them.
+func _rank_vital(row: StatBar, compact: bool) -> void:
+	row.lead_px = 18 if compact else 24
+	row.row_h = (20.0 if row.rank == StatBar.Rank.QUIET else 22.0) if compact else (32.0 if row.rank == StatBar.Rank.LEAD else 22.0)
+	row.custom_minimum_size.y = row.row_h
+	row.queue_redraw()
+
+
+## Where a reading stops being ordinary and where it is alarming (unemployment as in the region dossier).
+const RISK := {"unemployment": [0.10, 0.20], "inflation": [0.05, 0.09], "debt": [0.60, 0.90]}
 
 
 func _vital_rule() -> void:
@@ -1327,11 +1358,13 @@ func _refresh_vitals(player: Dictionary, economy: Dictionary, headline: Dictiona
 	var growth := float(economy.get("growth", 0.0))
 	_vital_row("growth").set_figure("Growth", _percent(economy, "growth"),
 		_trend_for("growth", growth, date_text))
+	_vital_row("growth").figure_color = UiPalette.GOOD if growth >= 0.0 else UiPalette.BAD
 
 	for metric in [["Unemployment", "unemployment"], ["Inflation", "inflation"], ["Debt / GDP", "debt"]]:
 		var amount := float(economy.get(metric[1], 0.0))
 		_vital_row(metric[1]).set_figure(metric[0], _percent(economy, metric[1]),
 			_trend_for(metric[1], amount, date_text), true)
+		_vital_row(metric[1]).figure_color = UiPalette.risk_scale(amount, RISK[metric[1]][0], RISK[metric[1]][1])
 
 	if first_build:
 		_vital_rule()
@@ -1342,10 +1375,13 @@ func _refresh_vitals(player: Dictionary, economy: Dictionary, headline: Dictiona
 		_trend_for("revenue", revenue, date_text))
 	_vital_row("expenditure").set_figure("Expenditure", "%s M" % _money(expenditure),
 		_trend_for("expenditure", expenditure, date_text), true)
+	for key in ["revenue", "expenditure"]:
+		_vital_row(key).figure_color = UiPalette.hue("COIN")
 	var balance := revenue - expenditure
 	var balance_row := _vital_row("balance")
 	balance_row.set_figure("Balance", "%s%s M" % ["+" if balance >= 0.0 else "", _money(balance)],
 		_trend_for("balance", balance, date_text))
+	balance_row.figure_color = UiPalette.GOOD if balance >= 0.0 else UiPalette.BAD  # as the Budget desk colours it
 
 ## Figures are a list (one line each, clipped); a refusal reason is
 ## prose (wrapping, its own case).
@@ -1663,9 +1699,26 @@ func _chart(key: String, title: String, height: int) -> PixelChart:
 	if _charts.has(key) and is_instance_valid(_charts[key]):
 		return _charts[key]
 	var body := %RecordsPanel.find_child("RecordsBody")
+	# The first chart has the body's width; the rest sit two abreast under it.
+	if not _charts.is_empty():
+		var grid := body.get_node_or_null("ChartGrid") as GridContainer
+		if grid == null:
+			grid = GridContainer.new()
+			grid.name = "ChartGrid"
+			grid.add_theme_constant_override("h_separation", 16)
+			grid.add_theme_constant_override("v_separation", 14)
+			body.add_child(grid)
+		body = grid
+	var cell := VBoxContainer.new()
+	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(cell)
+	body = cell
 	var heading := Label.new()
 	heading.text = title
+	heading.clip_text = true
 	heading.theme_type_variation = &"Section"
+	if _charts.has("standing"):
+		heading.add_theme_color_override("font_color", UiPalette.TEXT_DIM)
 	body.add_child(heading)
 	var chart := PixelChart.new()
 	chart.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1694,15 +1747,27 @@ func _refresh_records() -> void:
 	var budgets: Array = history.get("budgets", [])
 	var elections: Array = history.get("elections", [])
 
+	%RecordsPanel.find_child("Intro").text = record_lead(economy)
+	# How the government stands leads the Record, so its chart is first and tallest.
+	var approval: Array = []
+	var stability: Array = []
+	var months: Array = []
+	for row in economy:
+		approval.append(float(row.get("approval", 0.0)) * 100.0)
+		stability.append(float(row.get("stability", 0.0)) * 100.0)
+		months.append("%s" % row.get("year", ""))
+	_chart("standing", "APPROVAL AND STABILITY  /  PER MONTH", 220).plot_lines([
+		{"name": "Approval", "color": UiPalette.GOLD, "points": approval},
+		{"name": "Stability", "color": UiPalette.GOOD, "points": stability},
+	], months, "%.0f%%")
+
 	# Growth and inflation share an axis: both are rates, and reading them
 	# against each other is the point.
 	var growth: Array = []
 	var inflation: Array = []
-	var months: Array = []
 	for row in economy:
 		growth.append(float(row.get("growth", 0.0)) * 100.0)
 		inflation.append(float(row.get("inflation", 0.0)) * 100.0)
-		months.append("%s" % row.get("year", ""))
 	_chart("growth", "GROWTH AND INFLATION  /  PER MONTH", 150).plot_lines([
 		{"name": "Growth", "color": UiPalette.GOOD, "points": growth},
 		{"name": "Inflation", "color": UiPalette.WARN, "points": inflation},
@@ -1718,16 +1783,6 @@ func _refresh_records() -> void:
 		{"name": "Debt / GDP", "color": UiPalette.BAD, "points": debt},
 	], months, "%.0f%%")
 
-	var approval: Array = []
-	var stability: Array = []
-	for row in economy:
-		approval.append(float(row.get("approval", 0.0)) * 100.0)
-		stability.append(float(row.get("stability", 0.0)) * 100.0)
-	_chart("standing", "APPROVAL AND STABILITY  /  PER MONTH", 150).plot_lines([
-		{"name": "Approval", "color": UiPalette.GOLD, "points": approval},
-		{"name": "Stability", "color": UiPalette.GOOD, "points": stability},
-	], months, "%.0f%%")
-
 	# Budgets: the balance per year, so a run of deficits is one picture.
 	var balances: Array = []
 	var years: Array = []
@@ -1737,6 +1792,26 @@ func _refresh_records() -> void:
 	_chart("budget", "BUDGET BALANCE  /  PER YEAR  (M)", 150).plot_bars(balances, years, "%.0f")
 
 	_refresh_election_charts(elections)
+	var body: Node = %RecordsPanel.find_child("RecordsBody")
+	(body.get_node("ChartGrid") as GridContainer).columns = 1 if _is_compact() else 2
+	# Commitments head the desk once there are any; an empty list waits below the charts.
+	var trail: Dictionary = snapshot.get("trail", {})
+	var none: bool = trail.get("open", []).is_empty() and trail.get("settled", []).is_empty()
+	body.move_child(_trail_list, -1 if none else 0)
+
+
+## The Record in a sentence: where approval stands and how far it has come since
+## the first month on file.
+static func record_lead(economy: Array) -> String:
+	if economy.size() < 2:
+		return "The record starts with your first month."
+	var first: Dictionary = economy[0]
+	var now := float((economy[-1] as Dictionary).get("approval", 0.0)) * 100.0
+	var moved := now - float(first.get("approval", 0.0)) * 100.0
+	var since := "%s %d" % [Press.MONTHS[clampi(int(first.get("month", 1)), 1, 12) - 1], int(first.get("year", 0))]
+	if absf(moved) < 0.05:
+		return "Approval is %.1f%%, where it was in %s." % [now, since]
+	return "Approval is %.1f%%, %s %.1f points since %s." % [now, "up" if moved > 0.0 else "down", absf(moved), since]
 
 
 func _refresh_election_charts(elections: Array) -> void:
@@ -1803,9 +1878,9 @@ func _selected_region_row() -> Dictionary:
 func _fit_region_picture(compact: bool) -> void:
 	var picture: Control = %RegionPanel.find_child("Picture")
 	# 368 high (and the scroll 176): at 400 and 190 the dossier ran past the page at 1080 and pushed the screen up.
-	picture.custom_minimum_size.y = 160 if compact else 368
+	picture.custom_minimum_size.y = 152 if compact else 368
 	if _region_view != null and is_instance_valid(_region_view):
-		_region_view.custom_minimum_size.y = 160 if compact else 300
+		_region_view.custom_minimum_size.y = 152 if compact else 300
 
 
 func _refresh_region_panel() -> void:
@@ -1843,7 +1918,11 @@ func _refresh_region_panel() -> void:
 	]
 	for row in rows:
 		var bar := StatBar.new()
-		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		# One table: the bars start at one edge and each figure stands beside its bar.
+		bar.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		bar.custom_minimum_size.x = 380
+		bar.label_column = 190
+		bar.figure_beside = true
 		body.add_child(bar)
 		bar.set_meter(row[0], row[2], row[1], row[3])
 
@@ -1925,6 +2004,7 @@ func _open_target(id: String) -> void:
 
 func _refresh_diplomacy() -> void:
 	_escalation.show_model(snapshot.get("escalation", {}))
+	_place_escalation()
 	_refresh_orientation()
 	var rows: Array = snapshot.get("diplomacy", [])
 	var panel = %DiplomacyPanel
@@ -1971,7 +2051,7 @@ func _refresh_diplomacy() -> void:
 		lines.append("At war with itself.")
 	var treaty_names: Array[String] = []
 	for tr in selected.get("treaties", []):
-		treaty_names.append("%s (%d months)" % [tr.get("name", ""), int(tr.get("months", 0))])
+		treaty_names.append("%s (%s)" % [tr.get("name", ""), OptionPreview.months(int(tr.get("months", 0)))])
 	lines.append("Treaties: %s" % (", ".join(treaty_names) if not treaty_names.is_empty() else "none"))
 	panel.find_child("CountryDetail").text = "\n".join(lines)
 
@@ -2155,8 +2235,12 @@ func _refresh_situation() -> void:
 	elif country != "":
 		meta += " · concerns %s" % country
 	panel.find_child("SituationMeta").text = meta
-	panel.find_child("SituationMeta").add_theme_color_override("font_color", UiPalette.BAD if int(row.get("days_left", 99)) <= 3 else UiPalette.TEXT_DIM)
+	panel.find_child("SituationMeta").add_theme_color_override("font_color", UiPalette.BAD if int(row.get("days_left", 99)) <= 3 else UiPalette.WARN)  # it wants an answer
 	var compact := _is_compact()
+	# The question is what the screen is for: larger than the answers' effects, wide.
+	var asked := panel.find_child("SituationDescription") as Label
+	ReadingText.rebase(asked, 16 if compact else 20)
+	asked.add_theme_color_override("font_color", UiPalette.TEXT)
 	(panel.find_child("SituationFace", true, false) as Control).custom_minimum_size = SITUATION_FACE_COMPACT if compact else SITUATION_FACE
 	var lapse: EffectText = panel.find_child("SituationDefault", true, false)
 	lapse.show_effects("", [])
@@ -2172,13 +2256,19 @@ func _refresh_situation() -> void:
 		title.add_theme_font_size_override("font_size", SITUATION_TITLE_COMPACT)
 	options_box.add_theme_constant_override("separation", 6 if compact else 12)
 	(panel.find_child("SituationBody") as Control).add_theme_constant_override("separation", 4 if compact else 10)
+	var lines := 0 if compact else 1
+	if not compact:
+		for option in row.get("options", []):
+			var told := EffectText.SEP.join(PackedStringArray(situation_trade_off_parts(option, false).map(func(p: Dictionary) -> String: return String(p["text"]))))
+			lines = maxi(lines, ceili(told.length() / float(ANSWER_LINE_CHARS)))
 	for option in row.get("options", []):
-		options_box.add_child(_situation_option_card(option, compact))
+		options_box.add_child(_situation_option_card(option, compact, lines))
 
 
 ## One option: a short verb and its cost on the button, then its main trade-off
 ## on one trimmed line; the description and every effect are on hover.
-func _situation_option_card(option: Dictionary, compact: bool) -> Control:
+## With room, every effect whole on `lines` lines, the same for each card.
+func _situation_option_card(option: Dictionary, compact: bool, lines := 0) -> Control:
 	var card := VBoxContainer.new()
 	card.name = "OptionCard"
 	card.add_theme_constant_override("separation", 0)
@@ -2193,21 +2283,24 @@ func _situation_option_card(option: Dictionary, compact: bool) -> Control:
 	if price != "":
 		label += "   · " + price
 	button.text = label
+	button.set_meta("answer", 17 if compact else 21)
 	button.disabled = not option.get("eligible", false)
 	EffectTooltip.attach(button, str(option.get("label", option.get("title", ""))),
-		str(option.get("disabled_reason", option.get("description", ""))), rows_with_record_rule(option))
+		str(option["disabled_reason"] if option.get("disabled_reason", "") != "" else option.get("description", "")), rows_with_record_rule(option))
 	button.pressed.connect(_choose_situation_option.bind(str(option.get("id", ""))))
 	card.add_child(button)
 	# Item 2: the gist's effects each in their colour, cut with an ellipsis on one line.
 	var line := EffectText.new()
 	line.name = "OptionTradeOff"
 	line.set_meta("keep_case", true)
-	line.one_line = true
+	line.one_line = compact
+	if lines > 0:
+		line.max_lines_visible = lines
 	line.add_theme_color_override("default_color", UiPalette.TEXT_DIM)
 	line.custom_minimum_size.y = 22
 	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.mouse_filter = Control.MOUSE_FILTER_STOP
-	line.show_effects("", situation_trade_off_parts(option))
+	line.show_effects("", situation_trade_off_parts(option, compact))
 	var full := PackedStringArray([str(option.get("description", ""))])
 	full.append_array(PackedStringArray(option.get("preview", [])))
 	if str(option.get("disabled_reason", "")) != "":
@@ -2224,6 +2317,15 @@ func _situation_option_card(option: Dictionary, compact: bool) -> Control:
 	edge.content_margin_left = 10.0
 	plate.add_theme_stylebox_override("panel", edge)
 	plate.add_child(card)
+	# The card lights under the pointer or the focus, so the whole answer reads as one thing to press.
+	if not button.disabled:
+		var light := func(on: bool) -> void:
+			edge.border_color = UiPalette.WARN if on else UiPalette.EDGE
+			edge.bg_color = UiPalette.RAISED if on else UiPalette.WINDOW
+		button.mouse_entered.connect(light.bind(true))
+		button.focus_entered.connect(light.bind(true))
+		button.mouse_exited.connect(func() -> void: light.call(button.has_focus()))
+		button.focus_exited.connect(light.bind(false))
 	return plate
 
 
@@ -2269,15 +2371,15 @@ static func situation_lapse_parts(option: Dictionary, compact: bool) -> Dictiona
 	return {"head": head, "parts": parts}
 
 
-## The trade-off line as parts: the first two effects with their tones, or the
-## description, or why it is refused, in the line's own colour.
-static func situation_trade_off_parts(option: Dictionary) -> Array:
+## The trade-off line as parts: every effect with its tone (`brief`: the first
+## two), or the description, or why it is refused, in the line's own colour.
+static func situation_trade_off_parts(option: Dictionary, brief := true) -> Array:
 	var preview: Array = option.get("preview", [])
 	if preview.is_empty() or str(option.get("disabled_reason", "")) != "":
 		return [{"text": situation_trade_off(option, false), "tone": 0}]
 	var tones: Array = option.get("effects_preview", [])
 	var parts: Array = []
-	for i in mini(2, preview.size()):
+	for i in mini(2, preview.size()) if brief else preview.size():
 		var tone := int((tones[i] as Dictionary).get("tone", 0)) if i < tones.size() and tones[i] is Dictionary else 0
 		parts.append({"text": str(preview[i]), "tone": tone})
 	return parts
@@ -2431,8 +2533,8 @@ func _refresh_currencies(player: Dictionary) -> void:
 	var pc: Dictionary = snapshot.get("political_capital", {"value": player.get("political_capital", 0.0)})
 	var unsettled: Array[String] = []
 	for law in pc.get("unsettled_laws", []):
-		unsettled.append("%s (settles in %d months)" % [String(law.get("name", "")),
-			maxi(0, int(law.get("settles_turn", 0)) - int(snapshot.get("date", {}).get("turn", 0)))])
+		unsettled.append("%s (settles in %s)" % [String(law.get("name", "")),
+			OptionPreview.months(maxi(0, int(law.get("settles_turn", 0)) - int(snapshot.get("date", {}).get("turn", 0))))])
 	var pc_text := "Political capital is what you spend on bills, the budget, lobbying and the chamber."
 	if not unsettled.is_empty():
 		pc_text += "\nStill costing upkeep: %s." % ", ".join(unsettled)
@@ -2771,6 +2873,19 @@ func _open_front_page() -> void:
 ## The broadsheet header: the country's flag and name, then the figures the
 ## situation calls for (BigFigures). At 1280x720 the four destinations move to
 ## a row of their own under the header so the figures have room.
+## Which colour each part of the screen wears: a desk and its menu entry share one.
+func _colour_subjects() -> void:
+	for pair: Array in [[%BudgetButton, "COIN"], [%LegislationButton, "LAW"], [find_child("DiplomacyButton"), "WORLD"],
+			[find_child("WorldButton"), "WORLD"], [find_child("RecordsButton"), "PRESS"]]:
+		pair[0].set_meta("subject", pair[1])
+	TerminalFrame.set_subject(find_child("AssemblyHeading"), "LAW")
+	for pair: Array in [[find_child("NationalPanel"), "SKY"], [%BudgetPanel, "COIN"], [%LegislationPanel, "LAW"],
+			[%OppositionPanel, "LAW"], [_cabinet, "LAW"], [%DiplomacyPanel, "WORLD"], [_world_desk, "WORLD"],
+			[%RecordsPanel, "PRESS"], [%MonthlyReport, "PRESS"], [find_child("WireBand", true, false), "PRESS"],
+			[%RegionPanel, "LAND"], [%RegionBrief, "LAND"]]:
+		TerminalFrame.set_subject(pair[0], pair[1])
+
+
 func _build_header_hierarchy() -> void:
 	var header: Node = find_child("Header")
 	# The flag of Ardenia, not a map. 24x9 cells at 1.5 px is 36x27.
@@ -2792,6 +2907,13 @@ func _build_header_hierarchy() -> void:
 	_nav_row.owner = self
 
 
+## The tension gauge follows the initiatives at 720, where the choices need the
+## top, unless an incident or a clash waits for an answer: that always leads.
+func _place_escalation() -> void:
+	var after := _is_compact() and not EscalationSection.waits(snapshot.get("escalation", {}))
+	_escalation.get_parent().move_child(_escalation, 1 if after else 0)
+
+
 ## A fixed-width column at the report's right that the docked guide card sits
 ## over at 720; the report's own text reflows beside it.
 ## At 1280x720 a desk keeps its decision on screen without scrolling: what is
@@ -2808,10 +2930,13 @@ func _fit_decision_desks(compact: bool) -> void:
 		lapse._hold_lines()
 	for panel in [%LegislationPanel, %DiplomacyPanel]:
 		(panel.find_child("Intro") as Control).visible = not compact
-	# Diplomacy: the tension gauge follows the initiatives at 720, where the choices need the top.
-	_escalation.get_parent().move_child(_escalation, 1 if compact else 0)
+	_place_escalation()
 	var body: Container = %LegislationPanel.find_child("BillBody")
-	(body.find_child("BillTitle") as Control).visible = not compact
+	# The bill's name is the selector itself, set large: the title under it would say it twice.
+	(body.find_child("BillTitle") as Control).visible = false
+	for subject: OptionButton in [%LegislationPanel.find_child("BillChoice"), %DiplomacyPanel.find_child("CountryChoice")]:
+		subject.add_theme_font_override("font", get_theme_font("font", "Headline"))
+		subject.add_theme_font_size_override("font_size", 20 if compact else 26)
 
 
 ## Each desk's header tabs and Close button get their whole label (CellFit):
@@ -2833,6 +2958,25 @@ func _guide_dock() -> Control:
 		spacer.visible = false
 		columns.add_child(spacer)
 	return spacer
+
+
+## One lead per panel, set by the window's size and never by the state: the
+## republic's word, its lead figures, and what changed this month.
+func _rank_dashboard(compact: bool) -> void:
+	var word := find_child("StabilityLabel") as Label
+	word.theme_type_variation = &"BigFigure"
+	word.add_theme_font_size_override("font_size", 19 if compact else 32)
+	for key in _vital_rows:
+		if is_instance_valid(_vital_rows[key]):
+			_rank_vital(_vital_rows[key], compact)
+	var lead: Node = %MonthlyReport.find_child("Lead")
+	var changed := lead.find_child("Changed").find_child("Value") as Label
+	changed.theme_type_variation = &"Headline"
+	changed.add_theme_font_size_override("font_size", 18 if compact else 22)
+	for row_name in ["Changed", "Because", "LookAt"]:
+		var key_label := lead.find_child(row_name).find_child("Key") as Label
+		key_label.add_theme_color_override("font_color", UiPalette.TEXT_FAINT)
+		key_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
 func _place_nav(compact: bool) -> void:
@@ -3209,6 +3353,11 @@ func _reset_desks() -> void:
 	_budget.view_key = 0
 	_decisions_key = 0
 	_region_key = 0
+	# Nor did anything rise or fall since the game left behind.
+	_trend_current.clear()
+	_trend_previous.clear()
+	_trend_date = ""
+	get_tree().call_group(&"stat_bars", "forget")
 
 
 func _reselect(choice: OptionButton, wanted: String) -> bool:
@@ -3306,7 +3455,8 @@ func _refresh_controls() -> void:
 		# Lit through the "active" meta the cell skin reads. Stripping and
 		# re-adding theme overrides each day showed the stock button for a
 		# frame (a daily header flicker) and recomputed the theme every tick.
-		var lit: bool = open_desk == pair[1]
+		# The Cabinet opens from inside Legislation, so that is where you still are.
+		var lit: bool = open_desk == pair[1] or (open_desk == "cabinet" and pair[1] == "legislation")
 		if button.get_meta("active", false) != lit:
 			button.set_meta("active", lit)
 			button.queue_redraw()

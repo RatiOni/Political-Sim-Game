@@ -13,6 +13,10 @@ var _routes: Array = []
 var _colour := UiPalette.TEXT_DIM
 var _frame: StyleBoxFlat
 var _heading: Label
+var _band: StyleBoxFlat
+## How much of its colour an empty box's heading bar keeps: dark words still read on it.
+const QUIET_BAR := 0.9
+var _quiet := false
 var _compact_rows := 0
 var _wrapped: Array[Label] = []
 ## Wrap onto two lines at 720 too (This Month, Touches You): one line cut
@@ -41,9 +45,12 @@ func _setup(panel_name: String, heading_text: String, colour: Color, row_count: 
 	heading.name = "Heading"
 	heading.text = heading_text
 	heading.theme_type_variation = &"Section"
-	heading.add_theme_color_override("font_color", colour)
 	column.add_child(heading)
+	_band = StyleBoxFlat.new()
+	_band.content_margin_left = 4.0
+	heading.add_theme_stylebox_override("normal", _band)
 	_heading = heading
+	_shade(colour)
 	for i in maxi(row_count, wide_rows):
 		var row := TipRow.new()
 		row.name = "Row%d" % i
@@ -64,11 +71,6 @@ func _setup(panel_name: String, heading_text: String, colour: Color, row_count: 
 
 
 ## Tall windows show every row; compact ones the first `row_count`.
-## A colour scheme change: the frame's tone follows it (UiPalette.refresh_tree).
-func _scheme_changed(from: String, to: String) -> void:
-	_colour = UiPalette.recolour(_colour, from, to)
-
-
 func set_wide(wide: bool) -> void:
 	# At 720 the frames close up a little so THIS MONTH's choices get two lines.
 	_frame.set_content_margin_all(4 if wide else 2)
@@ -107,13 +109,20 @@ static func line(row: Control, label_name: String, variation: StringName, colour
 	return label
 
 
-## An empty panel is quiet: its frame and heading go dim (red or amber means
-## something is there), and `title` reads a short plain line instead of
+## The frame line and the solid heading bar, in the box's own colour with dark
+## words; an empty box keeps its colour and loses its strength.
+func _shade(colour: Color) -> void:
+	_frame.border_color = UiPalette.WINDOW.lerp(colour, 0.35) if _quiet else colour
+	_band.bg_color = UiPalette.WINDOW.lerp(colour, QUIET_BAR) if _quiet else colour
+	_frame.bg_color = UiPalette.PANEL.lerp(colour, 0.045)
+	_heading.add_theme_color_override("font_color", UiPalette.WINDOW)
+
+
+## An empty panel is quiet: its frame line goes dim, and `title` reads a short plain line instead of
 ## a headline. Pass `quiet = false` to give the title back.
 func set_quiet(quiet: bool, title: Label, variation: StringName, colour: Color) -> void:
-	var tone := UiPalette.TEXT_DIM if quiet else _colour
-	_frame.border_color = UiPalette.TRACK if quiet else _colour
-	_heading.add_theme_color_override("font_color", tone)
+	_quiet = quiet
+	_shade(_colour)
 	title.theme_type_variation = &"" if quiet else variation
 	title.add_theme_color_override("font_color", UiPalette.TEXT_DIM if quiet else colour)
 
